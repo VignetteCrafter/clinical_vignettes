@@ -1,0 +1,202 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-02 18:10:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 834,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7432,
+    "output": 15687,
+    "total": 23119
+  },
+  "vignette": "Dr. Ananda, a distinguished 77-year-old surgeon, sat across from me, his hands clasped tightly. For decades, he had navigated the intricate demands of the operating theatre, but a different kind of precision was now required to articulate the disarray within. His struggles had begun years ago, following a catastrophic highway pileup involving a fuel tanker. He had been on call, arriving at an emergency room overwhelmed with casualties suffering severe burns. The indelible scent of burnt flesh and spilled fuel permeated the air, a smell that, even now, could instantly transport him back. The intense, dry heat emanating from a patient's charred clothing had been particularly jarring, an acute tactile temperature sensation that seared itself into his memory. Despite his extensive experience, the sheer volume of critical cases, the overwhelming stress of that night, and the horrific sight of a young child succumbing to injuries under his care, had profoundly shaken him.\n\nIn the aftermath, Ananda found himself plagued by fragmented recollections. Sometimes, a wave of intense fear or sorrow would wash over him, a powerful emotion without image, leaving him reeling without any clear visual anchor. Other times, when a fragment of the event did surface, the memory felt alien, as if the horror belonged to someone else, not to him, the man who prided himself on his unwavering composure and clinical detachment. He struggled to piece together the sequence of events, finding the confused sequence of memories disorienting and deeply unsettling. This fractured internal landscape quickly gave rise to a deep-seated conviction that his own body was an enemy, constantly reacting as if he were still in danger even when physically safe in his quiet home. He began to believe there was something fundamentally wrong with him as a person, a flaw in his character that had allowed such a profound impact to take hold. This internal judgment made his recollections feel even more fragmented and elusive, as if his own mind was actively obscuring the truth to protect him from his perceived weakness.\n\nThese negative appraisals profoundly shaped his coping. Convinced there was something broken within him, Ananda started to suppress thoughts about the trauma, pushing away any flicker of the event whenever it threatened to surface. He also found himself increasingly reluctant to engage with anything that might evoke painful feelings, leading him to avoid positive feelings entirely, fearing that any emotional openness would leave him vulnerable to the resurfacing distress. He also began to avoid media, particularly news reports or documentaries about accidents or fires, lest they trigger a relapse into his internal turmoil. However, his attempts to suppress these memories often backfired; the more he tried to push them away, the more they seemed to manifest as that disembodied emotion without image, or in the confused sequence that left him feeling even more disconnected and distressed. This struggle with his memories only served to reinforce his belief that there was something defective about himself.\n\nThe constant internal battle left Ananda in a state of perpetual hypervigilance. He developed a pronounced startle response, jumping at the slightest unexpected noise, and was frequently on high alert when he heard unexpected or loud sounds, especially when navigating the bustling hospital corridors. His belief in the need for constant vigilance, a sense that \"you never know what can happen next,\" intensified this threat response. This heightened state of threat, in turn, made his memories even more chaotic, as his mind struggled to process information under such duress. To manage this relentless feeling of danger, Ananda found himself resorting more frequently to his maladaptive strategies, pushing away any flicker of positive emotion or trying harder to suppress his thoughts, convinced that this was the only way to maintain some semblance of control.\n\nHis professional life, once a source of immense pride, became increasingly strained. The stress of his surgical work, always a demanding environment, now acted as a potent trigger. He found himself taking risky behaviors, making impulsive decisions outside of work, perhaps in a misguided attempt to feel something other than dread, or perhaps reflecting an underlying self-punishment tied to his perceived failures. The specific temperature of the operating room, cool and sterile, could sometimes trigger a sudden, visceral memory of the burning heat from that night, leading to an immediate startle response. When these triggers inevitably arose, he would immediately double down on his maladaptive strategies, trying to suppress any emerging thoughts or emotions, further tightening the self-reinforcing loop. His avoidance, while seemingly offering temporary relief, made him more sensitive to these environmental cues, paradoxically strengthening the power of his triggers.\n\nNow, at 77, Ananda's wife, concerned by his increasing withdrawal and pervasive anxiety, gently urged him to seek help. He admitted he was exhausted, his life consumed by the effort of managing his internal world. He came to therapy hoping to find a way to quiet the constant alarm bells, to finally feel safe in his own skin, and perhaps, to reclaim the peace he believed he had lost forever.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

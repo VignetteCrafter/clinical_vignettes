@@ -1,0 +1,179 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-03 03:18:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 740,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6783,
+    "output": 7789,
+    "total": 14572
+  },
+  "vignette": "Liam, a 29-year-old jeweler, had spent two years as a relief worker in a conflict zone, distributing supplies in a village that came under sudden mortar fire. In the chaos, he was grabbed by a colleague to pull him behind a wall, and a child nearby was screaming. He felt his own heart hammering so hard he thought it might stop. He managed to get out physically unharmed, but that moment never left him.\n\nBack home, working in a quiet jewelry store, Liam found himself unable to shake the feeling that danger was everywhere. He started noticing potential weapons-a pair of shears on a bench, the sharp edge of a display case-and he made sure his stool was always positioned so he could see the entire room. Even when his boss assured him the shop was safe, Liam could not believe it. The vigilance felt necessary, but it drained him. When a customer touched his shoulder unexpectedly one afternoon, he flinched so hard he dropped a tray of rings. The sensation-the sudden, unannounced contact-flooded him with the same raw panic he had felt during the attack, even though he could not picture the scene. He was simply terrified, his pulse pounding, with no clear image attached: the emotion came without the memory.\n\nThat somatic trigger-his own racing heart-became a recurring problem. Precisely because his heart would race, he would then be plunged into the full emotional intensity of the trauma, again without warning or imagery. To cope, Liam developed habits he thought would help. He reminded himself it could have been worse-at least he was alive, at least he hadn't been hit. He forced himself to think only positive thoughts, to push away the fear. But these strategies backfired. The downward comparison only sharpened the memory's grip, because it made him feel guilty for complaining, which looped back to the helplessness of that day. The positive reframing-insisting everything was fine-made his body tighten further, and that increased his awareness of his own heartbeat, which in turn became another trigger. The more he tried to control his thinking, the more his heart pounded and the more he scanned the environment, scanning for threats. This checking ritual directly fed his sense of threat: he would notice a customer's large coat and imagine a hidden weapon, or catch the glint of a scissors and feel his stomach drop. He could not trust safety no matter what. On days when his sense of threat was highest-when every customer's coat seemed bulky, every quick movement a warning-the mortar-fire memory would surface unbidden, not cued by sound or image but summoned by the raw adrenaline of feeling unsafe.\n\nThe worst moments came when he heard children crying outside his shop. The sound instantly brought back the full memory-not as a series of images but as a visceral replay: the noise, the smell of dust, the feeling of being grabbed. He would freeze at his bench, the tiny screws blurring in front of him. And because the memory was triggered so suddenly, he would scramble to deploy his strategies again: Think positive. It could have been worse. But the memory only came back stronger, more real than any ordinary memory. He began to feel that the past was more vivid than the present, which made him doubt the safety of his own daily life. Because the memory felt so real, he started seeing its traces everywhere-a dropped tool became the clatter of metal, a sudden silence became the moment before an explosion-and the ordinary world filled with echoes he could not turn off.\n\nOver months, Liam became isolated. His relationships suffered because he could not bear to be touched unexpectedly or to hear a child's cry in a grocery store. At work, he kept his back to the wall and spoke only when necessary. He finally came in for help because he had started feeling the emotion without any trigger at all-just sitting at the bench, his heart would race for no reason, and he would be back inside that war zone, terrified and alone. He wanted the cycle to stop, but he was afraid that if he stopped scanning and checking, something terrible would happen. That was what brought him through the door: exhaustion, a growing sense that his own mind had become the danger, and a desperate hope that he could learn to trust safety again without feeling like he was betraying what he survived.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

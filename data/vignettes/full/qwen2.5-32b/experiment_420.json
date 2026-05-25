@@ -1,0 +1,202 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-04 05:18:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 608,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2812,
+    "output": 715,
+    "total": 3527
+  },
+  "vignette": "John is a 57-year-old North American male who has been seeking help for symptoms that have progressively worsened since he experienced a sexual assault about six months ago. John is single and works as a tutor, an occupation where his interactions with others can often be challenging. The traumatic event occurred in the evening when John was walking home from work. A man suddenly grabbed him and forced him into a nearby alley, severely violating him both physically and emotionally. The clarity of this memory remains vivid for John; every detail is etched deeply in his mind, but he also feels like parts are missing and that he can't fully articulate what happened. Since the assault, John has been hyper-vigilant, constantly watching others around him for signs of potential danger. This constant monitoring has made it difficult for him to engage normally with people, leading to a growing sense of isolation and feeling set apart from others. He finds himself avoiding any situation where he might feel strong emotions or be touched by another person. John's triggers are deeply rooted in the traumatic event: physical touch, being forced into something against his will, and the presence of men can all bring back intense feelings of fear and distress. These triggers not only remind him of the assault but also fuel his sense of constant threat and vulnerability. For example, during a tutoring session with a male student, John would become so anxious that he would leave early or cancel future appointments. This hyper-vigilance and avoidance have led to a deterioration in both his professional and personal life. He avoids unfamiliar places because the fear of not being able to assess danger is overwhelming. Even choosing where to sit becomes an exercise in safety assessment, whether it's at a restaurant or during a community meeting. The vividness of his memories also contributes significantly to John's struggles. Whenever he is triggered, those clear and detailed recollections come flooding back, making him feel as though the assault is happening all over again. He knows what happened but finds it impossible to find words to describe these experiences, which further isolates him from others. John has developed a number of maladaptive strategies to cope with his symptoms. One such strategy is smoking, which provides a temporary escape from the anxiety and fear he feels. Avoiding emotional stressors by steering clear of situations where he might feel strong emotions or physical touch helps him manage the immediate distress but further isolates him. The cycle begins to tighten when John's negative appraisals exacerbate his symptoms. He believes that his body is no longer reliable, making it difficult for him to trust even simple bodily sensations. This lack of trust extends to everything around him, contributing to a constant state of vigilance and avoidance behaviors. The fear of not being able to control the situation has made him avoidant in social settings and overly cautious, often leading to isolating behaviors that reinforce his negative beliefs. John's current state is one of profound distress. He recognizes that he can no longer function effectively at work or maintain any meaningful relationships due to these overwhelming fears and memories. What finally brought John to seek help was the realization that his quality of life had drastically declined, and he desperately wanted to regain a sense of normalcy and trust in himself and others. In therapy sessions, John hopes to learn how to manage his triggers more effectively and find ways to reconnect with people without feeling constantly on guard. He is seeking support to break this cycle and restore some level of safety and control over his life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

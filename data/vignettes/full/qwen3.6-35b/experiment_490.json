@@ -1,0 +1,198 @@
+{
+  "persona_id": 490,
+  "source_persona_id": 490,
+  "experiment_timestamp": "2026-05-04 00:21:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 68,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Psychologist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Female Presence",
+        "value": "Being alone with women"
+      },
+      {
+        "key": "Crowding/Overstimulation",
+        "value": "Crowded spaces"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2859,
+    "Triggers -- Threat": 0.8291,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3635,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4449,
+    "Negative Appraisals -- Threat": 0.0343,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.524,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9216,
+    "Memory -- Negative Appraisals": 0.6856,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.1944,
+    "Threat -- Memory": 0.8482,
+    "Threat -- Negative Appraisals": 0.4312,
+    "Threat -- Triggers": 0.2344,
+    "Maladaptive Strategies -- Memory": 0.7938,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.404,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.49963571428571424,
+  "edge_density": 0.7,
+  "vignette_word_count": 654,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2876,
+    "output": 774,
+    "total": 3650
+  },
+  "vignette": "Arthur was sixty-eight when he finally sat in the intake room, his hands resting heavily on his knees. The trauma had unfolded years earlier, not with a gradual erosion of trust, but with a sudden, brutal ambush by a romantic partner in the narrow service lane behind his home. His abuser had pursued him on a bicycle, matching his frantic pace until Arthur felt the cold reality of being trapped between a moving frame and a brick wall. The violence that followed shattered his foundational beliefs about how the world works, leaving him convinced that people are not what they seem and that his own judgment was profoundly inadequate. When he later encountered a bicycle passing his office window, found himself alone with a female colleague in a cramped conference room, or navigated the packed aisles of a university hospital, those specific situations would instantly pull him back to the service lane. The environmental cues did not merely remind him of the past; they actively reinforced his catastrophic beliefs, convincing him that the world remained fundamentally hostile and that he was perpetually vulnerable. Over the ensuing months, his clinical environment became both a testing ground and a trap. Working as a psychologist in a bustling city practice, Arthur found that constant threat monitoring had rewired his nervous system. He woke during the night repeatedly, convinced a break-in was imminent, and found it harder to feel safe at night than during the day because the darkness amplifies every shadow. Because he believed the world was shattered and people were untrustworthy, this night-time uncertainty cemented his negative appraisals, while his hypervigilance, in turn, made him interpret neutral stimuli like bicycles and crowded rooms as immediate threats. His conviction that he was inadequate and that others were dangerous actively heightened his sensitivity to these triggers, so a passing bicycle or a sudden crowd instantly registered as danger. To survive the daytime, he enacted strict behavioral controls. He began avoiding wearing similar clothes to his abuser, not out of aesthetic preference, but because the fabric against his skin felt like a trigger waiting to ignite panic. When crowds pressed around him at departmental seminars or when he had to be alone with a woman to discuss a case, his body would stiffen, his eyes would dart across the room looking for harm, and he would never allow himself to feel or express anger. He told himself he was maintaining professional decorum, but the rigid suppression of his emotions only served to isolate the trauma further. His constant checking and night-time alertness prevented proper memory processing, leaving recall stuck in disjointed, photographic frames of that afternoon, or flooded him with raw fear completely divorced from any clear image. By refusing to process the emotional intensity of the event, he ensured his recall remained fragmented. The inability to tell a coherent story of the event only deepened his sense of inadequacy, proving to him that he could not even process the trauma correctly. These fragmented recollections, in turn, solidified his conviction that people are not what they seem, turning every professional interaction into a potential threat. The avoidance of certain garments and the emotion control only heightened his sensitivity to environmental cues, so a sudden bicycle bell or a shift in a crowded hallway would immediately spike his heart rate and pull him back into that initial paralysis. Now, after years of functioning on autopilot while his marriage frayed under the weight of his distance, Arthur had come to believe that his own coping mechanisms were failing him. He sought help not because he wanted to relive the abuse, but because the tighter the cycle grew, the less he could trust his own perception of reality. He hoped to regain a sense of safety that no longer depended on constant vigilance, afraid that another year of suppression would leave him completely isolated from the life and relationships he still valued.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 457,
+  "source_persona_id": 457,
+  "experiment_timestamp": "2026-05-03 04:20:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 41,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Firefighter",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0411,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6563,
+    "Memory -- Threat": 0.4726,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1485,
+    "Maladaptive Strategies -- Memory": 0.9353,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5419
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.46595000000000003,
+  "edge_density": 0.3,
+  "vignette_word_count": 540,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2745,
+    "output": 2867,
+    "total": 5612
+  },
+  "vignette": "Emily is a 41-year-old firefighter who nearly died from sepsis two years ago. She had been fighting a wildfire when a lung infection spiraled into respiratory failure. During her three-week hospitalization, she remembers the antiseptic burn of the ICU, the sight of a central line threaded into her neck, and the sensation of her body going still as doctors worked around her. She cannot put that night into words-the terror returns as a physical collapse, her limbs frozen, the oxygen mask pressing against her face. Even now, recalling the event floods her with the same helpless dread.\n\nIn the months after her discharge, hospital smells became inescapable triggers. The faint bleach of a restroom or the alcohol wipe a paramedic uses sends her heart pounding and her body into full alert. She began scanning her surroundings constantly-checking for the gleam of a needle, listening for the hiss of an IV pump. This hypervigilance made her hypersensitive to any medical cue, so that an ambulance siren blocks away would make her chest tighten before she even knew why. Her body stays tense, ready to react, and she feels her pulse spike whenever a colleague coughs or the station's first-aid kit is opened.\n\nTo manage the memories, Emily tries to redirect her thoughts. When the ICU scene intrudes-often during quiet moments or when she feels strong emotion-she forces herself to focus on something else, like a mental list of chores or her daughter's piano recital. But this redirection barely contains the terror; soon after, the fragmented images return, heavier each time. She has also come to avoid emotional stress altogether. At the firehouse, she steps away from tense scene debriefings and avoids talking about the wildfire. She refused her annual physical last year, reasoning that she felt fine, and she now drives an extra ten minutes to avoid passing the hospital where she was treated.\n\nThese maladaptive strategies feed back into her threat system. By steering clear of medical settings and emotional conversations, she never learns that those places are safe; instead, her hypervigilance endures, and her body remains on a hair-trigger. Redirecting works only momentarily-the memories press back with greater force, and the terror on recall keeps her alert system chronically activated. She is caught in a loop: a hospital smell triggers scanning, which makes her avoid the source, which leaves her unprocessed memories even more intrusive, which in turn fuels her constant watchfulness.\n\nThe toll has become concrete. At work, she once prided herself on staying calm under pressure; now she avoids scenes that involve medical aid or emotional victims, and her crew captain has noticed her pulling back during calls. Last month, a routine station inspection-which included a brief tour of the on-site medical office-triggered a panic attack so severe that she could not breathe. She sat in the locker room afterward, ashamed and terrified, and finally told her husband that something was wrong. She is now seeking therapy in part because she cannot keep avoiding her own occupation. What frightens her most is the thought of being examined by a doctor again-but she is equally afraid that if she does not find a way through this, she will lose the career that has defined her for fifteen years.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

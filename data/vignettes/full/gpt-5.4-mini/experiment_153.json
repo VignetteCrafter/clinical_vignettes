@@ -1,0 +1,198 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-02 11:25:27",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 855,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3204,
+    "output": 992,
+    "total": 4196
+  },
+  "vignette": "Aisha, a 22-year-old South Asian delivery driver, came to therapy after a mugging that occurred late one evening while she was working a route in a part of town she did not know well. She had pulled over to check an address when two men approached her car, one standing close enough that she could not open the door without brushing past him, the other demanding her phone and wallet in a tone that left no room for negotiation. Aisha was forced to hand over what they asked for, and what has stayed with her most is not only the loss itself but the suddenness of being made powerless while sitting in a vehicle that had once felt like her own space. In the weeks afterward, places that seemed even slightly unpredictable began to feel dangerous to her, especially any situation in which someone appeared suspicious, wore the look of authority, or seemed able to control her movements. She started scanning parking lots and sidewalks for escape routes before she could settle anywhere, and she avoided driving whenever she could, sometimes asking others to take the wheel or refusing passenger rides altogether. At home she remained keyed up, waking during the night to check locks and windows, unable to relax even in a room she knew was safe. She had also begun taking drugs to blunt the edges of the day, and when she felt herself getting overwhelmed she sometimes told herself that the event did not really happen, or that it had not been that bad, because the alternative felt too heavy to carry.\n\nThose reactions made sense to Aisha in the context of the way she remembers the mugging. The event does not return to her as a full scene so much as a handful of frozen pictures: the curb under the streetlight, one man's hand near the car door, the dark shape of another body too close to hers. In between those snapshots, she sometimes feels the full emotional force of the night with no clear image at all, and at times she hears in her head the rough voices she heard then, as if the sound were still hanging in the air. When that happens, her body reacts as if the danger is back, and she becomes even more watchful, checking who is nearby, where she could run, and whether anyone might corner her again. It is in those moments that her sense of helplessness sharpens: she is certain that she cannot stop bad things from happening to her, and that belief feeds her anger at herself because she will never forgive herself for not doing more to stop what happened. She also feels isolated and set apart from other people, as though they can move through the world without carrying the same invisible danger. The more she feels trapped by those thoughts, the more the memory seems to arrive in fragments rather than a story, and the fragments themselves seem to confirm how little control she had.\n\nThat circle has become harder to break because the things she does to manage it now keep proving the threat in her mind. When Aisha avoids driving, she has to rearrange work and depend on others, but even riding as a passenger can set her off if the driver changes lanes abruptly, slows near a cluster of men on the sidewalk, or pulls up beside police cars. In those moments she is back to identifying exits, calculating whether she could get away, and feeling the same urgency to escape that she felt in the car that night. The more she stays on guard, the less able she is to relax anywhere, and that constant tension makes the suspicious-looking stranger on the street or the presence of police feel like proof that danger is near. Those encounters revive the same bodily alarm that makes the images and sounds rush back, which then deepens her belief that she is still vulnerable and alone. Her drug use and her insistence that it did not happen, or was not that bad, bring only brief relief; afterward, the memories feel more intrusive and her vigilance returns stronger, especially during overnight shifts when she is out late and the routes are unfamiliar. As a delivery driver, she cannot entirely avoid vehicles or public spaces, and she has started taking longer to accept orders, turning down late-night runs, and feeling ashamed that her work has become organized around fear. \n\nBy the time she sought help, Aisha was exhausted by the effort of keeping herself safe and by the private conviction that she would always be at risk. She came because she was tired of living in a state of constant alertness and because she feared that if nothing changed she would lose both her job and her sense of herself. What she most hopes for is to stop feeling trapped by that night, and what she most fears is that she will never again be able to trust her own safety, or herself, in a moving car, on a dark street, or anywhere a stranger's attention suddenly turns toward her.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

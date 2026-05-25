@@ -1,0 +1,198 @@
+{
+  "persona_id": 440,
+  "source_persona_id": 440,
+  "experiment_timestamp": "2026-05-04 05:22:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Victim Similarity",
+        "value": "People who look similar to the victims"
+      },
+      {
+        "key": "Positive Emotion Confusion",
+        "value": "Positive emotions"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Memory Detachment",
+        "value": "I detach myself from the memories"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3139,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0368,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.9902,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3682,
+    "Memory -- Threat": 0.2385,
+    "Memory -- Negative Appraisals": 0.0697,
+    "Memory -- Triggers": 0.0709,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8633,
+    "Threat -- Triggers": 0.2359,
+    "Maladaptive Strategies -- Memory": 0.2886,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9021,
+    "Maladaptive Strategies -- Triggers": 0.2685,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3872166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 568,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2743,
+    "output": 673,
+    "total": 3416
+  },
+  "vignette": "John is a 56-year-old male of Oceania ethnicity who works as a detective. He has been divorced for several years and reports experiencing significant distress due to childhood trauma involving physical abuse by his caregiver. John's PTSD symptoms have recently escalated to the point where he is seeking professional help. Growing up, John experienced severe physical abuse at the hands of an adult in his household, which left him with lasting emotional scars. The traumatic event was marked by a burnt smell that still haunts him today and the presence of people who remind him of the victims during those dark times. Over time, these triggers have become increasingly potent, leading John to develop maladaptive strategies such as avoiding wearing similar clothes and detaching himself from his memories. John's avoidance behaviors are intricately tied to his memory fragmentation. Whenever he tries to explain what happened, he loses the thread and cannot finish his story. This inability to articulate his experiences has made him feel like a bad coper, further reinforcing his negative beliefs about himself. The intense rage that surges through him when recalling these events makes it nearly impossible for John to maintain a coherent narrative. One of the most distressing aspects is that something in his surroundings can instantly bring back the full memory without warning. These sudden and overwhelming recollections are often triggered by positive emotions, which paradoxically evoke his traumatic past. This trigger-memory cycle has led him to withdraw from social interactions and avoid people who remind him of the victims. The physical reactivity John experiences when reminded of the trauma exacerbates his hypervigilance and sleep vigilance. He is constantly on guard, needing to stay alert at all times. This heightened state of arousal reinforces his negative appraisals about himself and the world around him, making him feel like he is a lousy coper and that something inherent in his character led to these traumatic events. Over time, John's maladaptive strategies have further entrenched his memories and negative beliefs. His avoidance behaviors, such as not wearing certain clothes or isolating himself from others, have made it difficult for him to cope with everyday life. He has come to believe that his reactions since the event show that he is a lousy coper, and this belief intensifies every time he remembers the trauma. John's current state is marked by a profound sense of shattered beliefs about how the world works. His job as a detective often brings him into contact with people who remind him of the victims or situations that trigger his trauma. The stress at work has led to significant interpersonal difficulties, and he has noticed a decline in his ability to perform tasks that once came naturally to him. John's journey toward seeking help was precipitated by an incident where a burnt smell unexpectedly brought back the full memory without warning while he was on duty. This event left him feeling overwhelmed and unable to function effectively at work. His intense fear of being reminded of the trauma, coupled with his growing isolation and inability to cope, finally compelled him to seek professional assistance. John is now most afraid that his past will continue to dominate his present life, making it impossible for him to move forward. He hopes that through therapy, he can find a way to integrate these memories without being consumed by them and regain control over his life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

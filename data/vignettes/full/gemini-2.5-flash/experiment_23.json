@@ -1,0 +1,206 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-02 15:46:18",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 902,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7536,
+    "output": 17125,
+    "total": 24661
+  },
+  "vignette": "Leilani, a 58-year-old psychiatrist, remembered the screech of tires and the sickening crunch of metal as if it were yesterday, yet the full account of the life-threatening accident remained stubbornly out of reach. Driving home late one evening, a sudden impact from a distracted driver had sent her car careening into a barrier, the force leaving her with severe injuries and a profound sense of helplessness. Now, even years later, the mere sight of crash imagery on the news or the unexpected sound of trauma-related events like a sudden brake in traffic would instantly bring back a flood of fragmented sensations, triggered without warning. These jarring intrusions constantly reinforced her deep-seated belief that the world is a dangerous place, a conviction that had tightened its grip on her since the accident.\n\nThe fragmented nature of her memory often left her bewildered; she found she could not tell a clear story of what happened even to herself, the confused sequence of events blurring into a terrifying montage. This inability to piece together a coherent narrative fueled a pervasive sense that she had permanently changed for the worse, an appraisal that further eroded her trust in her own judgment. Because her memory was so disjointed, she found herself constantly on edge, experiencing a heightened startle response to sudden noises or movements, making her feel as though danger lurked everywhere. This constant state of vigilance, driven by her belief that the world is a dangerous place, manifested as an ingrained habit: she felt profoundly unsafe unless her back was against a wall where she could see the room, a practice she maintained even in her own clinical office, much to the subtle confusion of colleagues. Her deep conviction that the world is a dangerous place made her hyper-vigilant, causing otherwise innocuous sounds or images to register as potent trauma-related events.\n\nLeilani's deep conviction that she had permanently changed for the worse, coupled with the terrifying feeling that the world is a dangerous place, led her to adopt a strict regimen of emotion control. She worked tirelessly to suppress any sign of vulnerability, fearing that to feel was to open herself up to more pain. This relentless effort to manage her internal state, however, had unforeseen consequences. The more she tried to control her emotions, the harder it became to truly relax, leaving her in a perpetual state of heightened threat. This pervasive sense of being in danger, in turn, made it incredibly difficult for her to unwind at night; she began to avoid going to sleep or lying in the dark, instead opting to stay up late reading or working, only to be plagued by waking alerts during the night as she constantly checked whether she was safe. The constant state of threat she lived in, with her hyper-vigilance and startle response, made it difficult for her mind to engage with the traumatic event in a way that would allow for a more coherent memory to form, thus maintaining the confused sequence.\n\nThe very strategies she employed to cope inadvertently amplified her distress. Her emotion control and avoidance of sleep prevented her from processing the traumatic memories, further contributing to the confused sequence and lack of a coherent narrative, making it even harder for her to integrate the event. The constant struggle with her fragmented memory, particularly the confused sequence of events, made her desperate to avoid any reminders, leading her to avoid going to sleep or lying in the dark where intrusive images might surface. This constant struggle with her fragmented memory not only reinforced her belief that she had permanently changed for the worse, but also made her increasingly sensitive to unwanted thoughts about the accident, which themselves served as potent triggers. The relentless feeling of threat, exacerbated by her lack of restorative sleep, meant that these intrusive thoughts and crash imagery would hit with even greater force, sending her spiraling back into a cycle of fear. She found herself increasingly doubting her clinical acumen, convinced she couldn't trust that she would do the right thing in complex patient situations, a fear that was particularly agonizing for a psychiatrist.\n\nOver time, Leilani's avoidance extended into her personal life. The thought of intimacy, of letting someone truly close, felt overwhelming given her internal turmoil and her belief that she had permanently changed for the worse. Consequently, she began to avoid sex, further isolating herself after her divorce. Her demanding profession as a psychiatrist, once a source of deep satisfaction, now felt like a constant battle against her own internal state. The constant need to be vigilant, to have her back against a wall, and the pervasive sense of threat she felt, made her increasingly exhausted. She recognized the irony of her situation, a mental health professional struggling silently with the very conditions she treated in others, yet the shame of her perceived weakness and her persistent self-doubt kept her from seeking help. It was only when the cumulative exhaustion began to impact her ability to focus during patient sessions, and the fear that she couldn't trust that she would do the right thing became too potent to ignore, that Leilani finally acknowledged she needed support to disentangle the pervasive fear that had become her constant companion. This conviction, that her very self was now fundamentally flawed, made it impossible for her to believe she could ever reconstruct a clear, integrated memory of the accident.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

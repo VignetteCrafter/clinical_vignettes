@@ -1,0 +1,158 @@
+{
+  "persona_id": 9,
+  "source_persona_id": 9,
+  "experiment_timestamp": "2026-05-02 15:35:47",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 37,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Database Administrator",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Avoid Exercise",
+        "value": "Exercise"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.1709,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4182,
+    "Maladaptive Strategies -- Threat": 0.9252
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat"
+  ],
+  "required_edges": [
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5047666666666667,
+  "edge_density": 0.15,
+  "vignette_word_count": 598,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2710,
+    "output": 3607,
+    "total": 6317
+  },
+  "vignette": "Michael, a 37-year-old database administrator, still bore the phantom weight of the intubation tube from three years prior. What began as a severe, unexpected bout of pneumonia rapidly escalated into acute respiratory distress syndrome, leaving him fighting for his life on a ventilator for weeks. He remembered the terrifying sensation of suffocating, the constant, invasive medical procedures, and the chilling glint of needles and drips that became a permanent fixture in his field of vision. Though he eventually recovered physically, the experience carved a deep, indelible mark on his psyche.\n\nAfter his discharge, a pervasive sense of dread began to settle in. Michael found his body felt constantly tense and ready to react to danger, a persistent \"body on alert\" that hummed beneath the surface of his daily life. He was frequently overwhelmed by strong negative feelings of fear and horror, particularly when his mind drifted back to the hospital. These feelings of acute threat soon began to dictate his actions. Convinced that his body was fragile and unpredictable, he started to rigidly control his eating, meticulously tracking every calorie and portion. He believed that by restricting what he consumed, he could exert some measure of command over his internal state, a desperate attempt to regain the control he lost when his body betrayed him.\n\nThis rigid control soon extended to other areas. What frightened him most was the possibility of triggering another episode of breathlessness, a somatic sensation that felt too close to the terror of his illness. As a result, he began to actively avoid exercise, fearing that any exertion might make him short of breath, reminding him too vividly of his time in the ICU. He also developed a profound aversion to anything remotely medical, going to great lengths to avoid medical cues. His commute to his office as a database administrator now involved a convoluted route to bypass the local hospital, and the sight or sound of ambulances would send a jolt of panic through him. He hadn't had a physical examination since his discharge, convinced that a doctor's visit would inevitably lead to more needles, more procedures, and ultimately, more fear.\n\nThese maladaptive strategies, rather than alleviating his distress, only served to tighten the grip of his symptoms. The lack of physical activity from avoiding exercise meant his stamina declined, making even mild exertion at work, like climbing a flight of stairs, result in unexpected breathlessness. This difficulty breathing, a potent somatic trigger, would instantly plunge him back into a state of panic, flooding him with the familiar physical reactivity he experienced in the hospital. The constant vigilance and the strong negative feelings of fear were exacerbated by his self-imposed isolation. His strict eating habits and avoidance of social situations where food might be less controlled contributed to the breakdown of his marriage, leaving him divorced and increasingly alone.\n\nNow, Michael lives in a self-perpetuating cycle. His body remains on high alert, his nervous system primed for danger. When a visual trigger, like a medical advertisement on a bus, catches his eye, or he experiences a moment of breathlessness after rushing to a meeting, his physical reactivity spikes. This immediate fear reinforces his belief that he must maintain his strict maladaptive strategies, further restricting his eating and reinforcing his avoidance of any activity that might elicit a trigger. He recognized that this wasn't living, merely existing in a constant state of apprehension. He came to therapy, exhausted and deeply afraid that he was slowly but surely letting his illness win, not through physical relapse, but by allowing fear to consume his entire life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

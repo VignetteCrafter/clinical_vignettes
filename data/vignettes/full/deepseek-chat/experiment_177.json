@@ -1,0 +1,202 @@
+{
+  "persona_id": 177,
+  "source_persona_id": 177,
+  "experiment_timestamp": "2026-05-02 19:30:48",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 54
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8255,
+    "Triggers -- Threat": 0.3069,
+    "Triggers -- Memory": 0.3202,
+    "Triggers -- Negative Appraisals": 0.2588,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6748,
+    "Negative Appraisals -- Threat": 0.8821,
+    "Negative Appraisals -- Memory": 0.5211,
+    "Negative Appraisals -- Triggers": 0.5042,
+    "Memory -- Maladaptive Strategies": 0.8257,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6415,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2086,
+    "Maladaptive Strategies -- Negative Appraisals": 0.248,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5181166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 909,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7616,
+    "output": 1513,
+    "total": 9129
+  },
+  "vignette": "Elena had spent twenty-seven years as a detective, most of them in the homicide division, but nothing had prepared her for the morning she walked into that abandoned basement on the South Side. The call had been routine-a suspicious death, possible overdose-but the moment she descended the stairs, the air changed. A chemical smell, sharp and sweet, hit her sinuses before she could register what it was. Within minutes, her throat closed, her lungs seized, and she was on her hands and knees, gasping, while younger officers pulled her backward up the steps. After the image broke through again-the cold concrete, the chemical sweetness-she caught herself thinking: if this could happen on a routine call, then there was no such thing as safety, and the department she had given her life to had been lying to her all along. The hospital later said it was a concentrated mix of industrial solvents, illegally stored. She spent three days in the ICU, two more on oxygen. The doctors told her she would be fine. Elena did not believe them.\n\nIn the months that followed, the memory of that basement refused to behave like a normal memory. It arrived in fragments-the cold concrete against her palms, the ringing in her ears, the face of the officer who grabbed her arm-but never in sequence, never as a whole story she could hold in her mind. She would start to recall the sound of her own breathing, the way it had turned into a wet rattle, and then something would slam shut inside her, pushing the rest away before she could reach it. When the memory did break through, it felt less like remembering and more like being pulled back into that moment, her chest tightening, her skin prickling, the present dissolving around her.\n\nShe found herself avoiding the precinct gym because the smell of sweat from the locker room made her stomach turn, and she started taking the stairs instead of the elevator because the antiseptic scent near the second-floor clinic sent her heart racing. When she heard an unexpected sound-a door slamming, a car backfiring-her whole body would lock, her muscles bracing for a threat she could not name. She began scanning every room she entered, checking exits, watching faces, her body perpetually coiled. She had come to believe that she could never let her guard down again, that the institutions she had trusted-the department, the hospital, the safety protocols she had once believed in-had failed her completely. This conviction that she had been betrayed by the very systems meant to protect her kept dragging her back to the moment of collapse, as if the memory itself was the proof she needed to hold onto. What was the point of procedure if it could not keep a veteran detective from nearly dying in a routine call?\n\nElena started covering her face with her hands whenever she felt short of breath, pressing her palms against her cheeks and nose as if she could block out the world. She learned to redirect her thoughts when the memories threatened to surface, forcing herself to think of case files, grocery lists, anything else. Each time she used a safety behaviour to get through the day-pressing her palms to her face, scanning every room for exits-she felt the quiet accumulation of evidence that she couldn't cope without it, which only confirmed what she already feared: that she was no longer the detective she had been. But not talking about it, never letting the story fully form in her mind, meant the memory had never been put anywhere-it remained in her, undisturbed and intact, and when it did surface it came with all the force of something that had been waiting. She avoided her captain, ducking into stairwells when she saw his uniform approaching, because the sight of authority now felt like a promise of betrayal. She was certain that if she stopped being vigilant, if she let herself relax even for a moment, something terrible would happen again-and this time, no one would save her. The more she avoided, the more the memories seemed to press in, demanding attention in fragmented bursts that left her dizzy and ashamed. She began to wonder if she had lost something essential, some capacity for normal feeling that other people still possessed.\n\nHer job became a minefield. Every interview in a closed room triggered a flicker of panic. Every hospital visit to a witness sent her pulse into her throat. She started delegating more cases, then avoiding the squad room altogether, working from home on administrative tasks. Her colleagues noticed. Her captain called her in for a wellness check, and Elena sat in his office with her hands clenched under her thighs, unable to look at his badge. She told him she was fine. She was not fine.\n\nWhat finally brought her to a therapist was a Tuesday morning in the precinct parking lot, when a civilian's car backfired and she dropped to the ground, covering her head, gasping for air she could not catch. A younger officer helped her up. Everyone was watching. That night, alone in her apartment, Elena realized she could not keep living this way-always scanning, always bracing, always one unexpected smell or sound away from being dragged back into that basement. She was afraid of what would happen if she stopped being afraid. But she was more afraid of what would happen if she did not.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

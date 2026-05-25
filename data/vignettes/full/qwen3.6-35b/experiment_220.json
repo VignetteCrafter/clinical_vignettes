@@ -1,0 +1,198 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-03 18:18:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 663,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2893,
+    "output": 817,
+    "total": 3710
+  },
+  "vignette": "At forty-five, Dr. Prasit stood in a sweltering operating theater when a patient's drape caught fire. He watched helplessly as the anesthesiologist froze, the acrid scent of charred tissue filling his lungs while the skin on his forearm burned with a precise, 108-degree heat. The sheer stress of watching a life slip away while he could not stop the flames rewired his nervous system. Decades later, that specific temperature on the skin, the lingering stress of morning rounds, and the faintest whiff of a burnt smell do not merely remind him of the past; they violently pull him back into it. These sensory intrusions immediately spike his physiological alarm, making him jumpy and easily startled by any unexpected sound, like a dropped instrument or a sudden phone ringing in the hallway. Because his body keeps reacting as if he is still trapped in the flames, even when he is perfectly safe, Prasit has come to believe there is something fundamentally wrong with him as a person. This conviction of defectiveness tightens his constant vigilance, forcing him to walk through his days as if disaster is always one step away. The certainty that he is broken and the need to stay hyper-alert directly push him toward avoidance; he has learned to push away positive emotions because they feel profoundly unsafe, working to suppress any thoughts that drift toward the theater. This same belief in his own brokenness amplifies his threat response, turning ordinary auditory cues into perceived dangers and causing him to take excessive risks, such as driving at reckless speeds to outrun his panic. The conviction that he is defective also fractures his recall, making the memories of that night feel like they belong to someone else rather than to him, leaving him unable to put the events in the right order. The way he remembers the trauma directly fuels his avoidance habits. When the emotional intensity of the event floods him without any clear image, he feels compelled to suppress his thoughts and avoid watching television or reading about similar accidents, fearing the media will reopen the wound. This distorted recall also keeps his threat system chronically engaged; the confusion and alienation of his memories make him jumpy, heightening his startle response and pushing him toward risky behavior. Paradoxically, these fragmented, alien memories reinforce his original negative appraisals. He tells himself that because his mind cannot hold the event in a coherent sequence, his body must be an enemy, and his constant need for vigilance is the only thing keeping him alive. His physiological threat state directly dictates his coping strategies. The constant jumpy feeling and high alertness when he hears sudden noises make it impossible for him to relax, so he doubles down on his avoidance, deliberately isolating himself from positive experiences and suppressing the trauma from his consciousness. This hypervigilance and risky pacing also disrupt his memory processing. The relentless state of threat scrambles his cognitive integration, ensuring that the memories remain disjointed and emotionally overwhelming rather than properly contextualized. Conversely, his efforts to cope with the trauma only worsen his recall and sharpen his sensitivity to danger cues. By suppressing his thoughts and avoiding media, he starves his nervous system of natural resolution, which ensures the memories remain disjointed and emotionally overwhelming rather than properly contextualized. Avoiding positive feelings leaves his amygdala unchecked, meaning the temperature on his skin or a burnt smell now triggers an immediate, full-body alarm. Over decades, this loop has cost him his marriage and his clinical license; he now works in a quiet clinic, but the stress of any unexpected sound or sudden shift in air temperature still pulls him into the past. At seventy-seven, Prasit finally walks into a therapist's office because the relentless jumpy fear and alienating memories have made his daily life unbearable. What frightens him most is that he will never feel safe in his own skin again, and he hopes only to quiet the constant noise in his head.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

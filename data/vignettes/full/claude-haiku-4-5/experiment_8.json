@@ -1,0 +1,162 @@
+{
+  "persona_id": 8,
+  "source_persona_id": 8,
+  "experiment_timestamp": "2026-05-02 13:28:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-haiku-4-5",
+      "persona_crafter": "claude-haiku-4-5",
+      "vignette_crafter": "claude-haiku-4-5",
+      "vignette_validator": "claude-haiku-4-5"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "UX Designer",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8311,
+    "Negative Appraisals -- Threat": 0.3402,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.98,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4474,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1208
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5439,
+  "edge_density": 0.25,
+  "vignette_word_count": 703,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3783,
+    "output": 958,
+    "total": 4741
+  },
+  "vignette": "Clinical Vignette: Ravi\n\nRavi was thirty-two when the chest pain began-a tightness that started one morning as he sat at his desk designing an interface for a healthcare app. He'd dismissed it at first, attributed it to stress, to the coffee, to posture. But within hours he was in an emergency room, and within days he learned he had myocarditis, an inflammation of the heart muscle that could have killed him. The doctors were careful with their language, spoke of \"lucky timing\" and \"early intervention,\" but what Ravi heard was that his body had betrayed him without warning, that something fundamental inside him was damaged, that death had come close enough to brush against him in the fluorescent light of an ambulance bay.\n\nThree years later, Ravi found himself unable to return to that proximity. Hospitals became places he could not enter-not to visit a colleague, not to accompany his wife for a routine scan. The sight of an ambulance on the freeway would send his stomach into a knot so tight he had to pull over. When his cardiologist requested he come in for his annual check-up, Ravi cancelled twice, then a third time. His wife, Priya, had stopped asking about the appointments. She'd learned that each time she mentioned the word \"examination,\" Ravi's jaw would clench, and he would find reasons to leave the room. He had come to believe that he was fundamentally broken, that the illness had exposed something defective in him that no amount of reassurance could fix. His weakness had been made visible once, and he was certain it would be again-perhaps more catastrophically. This conviction, that he was a weak person at his core, had become the lens through which he interpreted every physical sensation. When his heart raced during a meeting, it was not anxiety; it was proof of his defectiveness. When he felt emotionally flat, unable to summon enthusiasm even for things he once loved, he took it as confirmation that something essential in him had died along with the threat.\n\nThe threat monitoring had become relentless. Any delay-a text message that took an hour to answer, a meeting that ran long, a traffic jam-triggered a cascade of catastrophic thinking. His mind would race: something bad is happening, someone is hurt, time is running out. He was certain that safety was a fiction others told themselves, a comfortable lie. Even when Priya held his hand and told him he was fine, that his recent test results were normal, that he was safe, Ravi could not believe her. His body would not believe her. His muscles remained constantly tense, coiled as if ready to flee from an invisible threat. He had become hypervigilant to every internal sensation-a skipped heartbeat, a moment of lightheadedness-and each one felt like evidence that disaster was imminent, that the illness was returning, that his body was still betraying him.\n\nThis vigilance had driven him deeper into avoidance. He stopped going to the gym because exercise felt dangerous, a way of stressing his compromised body. He declined social invitations that might involve walking long distances or situations where he couldn't easily access help. At work, he'd shifted away from projects involving healthcare clients, which meant turning down promotions and high-visibility work. His manager had begun to notice his withdrawal, the way he seemed distracted, the projects he was avoiding. What Ravi didn't tell anyone was that each time he avoided something-each cancelled appointment, each declined invitation-the threat felt more real, more pressing. The avoidance itself became evidence that danger was real, that his fear was justified. His body remained on high alert, and his mind continued to spin stories about his weakness, his defectiveness, his inability to trust his own safety. The cycle had tightened around him so completely that he could no longer see a way out. It was only when Priya, after a particularly difficult evening where Ravi had become inconsolable over a delayed lab result, insisted that he see a therapist that he finally agreed. He came to the first session exhausted, convinced that nothing could help, but also-beneath the numbness and the fear-desperate for someone to tell him that he wasn't as broken as he believed.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

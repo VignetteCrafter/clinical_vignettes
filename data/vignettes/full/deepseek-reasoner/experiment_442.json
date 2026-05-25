@@ -1,0 +1,179 @@
+{
+  "persona_id": 442,
+  "source_persona_id": 442,
+  "experiment_timestamp": "2026-05-03 04:03:30",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 64,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 45
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Military Topics",
+        "value": "Talks about military"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Overworking",
+        "value": "I throw myself into work or tasks to keep my mind occupied"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9691,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9703,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.2075,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.1231,
+    "Threat -- Maladaptive Strategies": 0.0273,
+    "Threat -- Memory": 0.3554,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4524,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5012
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4507875,
+  "edge_density": 0.4,
+  "vignette_word_count": 663,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6489,
+    "output": 4434,
+    "total": 10923
+  },
+  "vignette": "Samir is a 64-year-old divorced Middle Eastern man who has served as a city councilman for the past decade. He came to therapy at the urging of his chief of staff after several colleagues noticed he had become increasingly withdrawn and irritable during public engagements. The trauma that underpins his current difficulties occurred nearly twenty years ago, when Samir worked as a relief coordinator in a conflict-ravaged region. During a ceasefire negotiation, a roadside bomb detonated near his convoy; he was not physically injured, but for hours he lay pinned beneath the wreckage, inhaling the acrid smell of burning metal and flesh while listening to the unnerving silence that followed the blast-a quiet he has never been able to shake.\n\nIn the years since, Samir entered politics, believing that public service would give him purpose. Instead, the work has become a labyrinth of triggers. When a stranger approaches him at a town hall with a question about veteran affairs, Samir's mind is instantly flooded with fragmented, terror-soaked images: the twisted jeep, the blood on his hands, the overwhelming helplessness. That memory often comes in disconnected pieces, so vivid that he feels the same raw terror he felt at the time, and he has to stop whatever he is doing, overcome by emotion. To manage this, he has learned to control his outward reactions rigidly-he forces a neutral expression, changes the subject, or excuses himself to his office where he immerses himself in paperwork. The burnt smell from a nearby restaurant's grill can send him reeling; he now avoids that block altogether, or on days he cannot, he throws himself into back-to-back meetings to keep his mind occupied.\n\nThe memory itself feeds an ever-present sense of threat. After a flashback, Samir finds himself scanning every corner of the room during a committee hearing, checking that the doors and windows are locked, even though he knows rationally that his office is secure. The unusual silence that falls in a hallway between conversations makes him freeze, certain that something terrible is about to happen. On days when that sense of threat was highest, the memory would surface unbidden-a vivid flash of the wreckage-as if his mind was trying to stay ahead of the danger by reviewing it beforehand. That anxious vigilance, in turn, drives him to redouble his maladaptive efforts: he tries to control his emotions more tightly, uses distraction-turning on talk radio at home-and overworks to the point of exhaustion. Yet these strategies backfire. His constant overworking leaves him depleted and more vulnerable to intrusive memories, which then return with greater frequency and fragmentation. His rigid emotion control also prevents him from processing the trauma, so the memories stay raw, and the threat never dissipates.\n\nAs the cycle tightened, Samir's sensitivity to triggers grew. Every military-themed news segment now feels like a direct assault; he changes the channel immediately. A stranger's casual question during a meet-and-greet can derail his entire afternoon. The memory itself makes him more attuned to any burnt odor in the environment, and he now checks the kitchen exhaust in his home repeatedly. His avoidance has cost him: he has turned down several speaking invitations at veterans' events, and his staff has noticed he often seems distant during conversations. His divorce years ago had already left him isolated; now his world has shrunk further.\n\nWhat finally brought Samir to seek help was a public incident: at a memorial service, the smell of incense (which he associates with the burnt aftermath) triggered a full emotional shutdown. He froze, could not speak, and had to be escorted out. His chief of staff insisted he see a specialist. Sitting in the clinic, Samir is afraid that seeking therapy means admitting weakness, but he is even more afraid that the fragments of memory will eventually shatter his career. He hopes, quietly, that perhaps describing the disconnected pieces out loud might make them fit together-and that the silence he dreads might one day become just silence again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

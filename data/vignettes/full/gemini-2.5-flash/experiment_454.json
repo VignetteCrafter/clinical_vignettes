@@ -1,0 +1,185 @@
+{
+  "persona_id": 454,
+  "source_persona_id": 454,
+  "experiment_timestamp": "2026-05-02 20:55:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Maid",
+    "trauma_type": "Stalking",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Catastrophising Others",
+        "value": "I worry obsessively about bad things happening to people I care about"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8665,
+    "Triggers -- Memory": 0.4487,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0389,
+    "Memory -- Threat": 0.9535,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5114,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4309,
+    "Maladaptive Strategies -- Memory": 0.7844,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4104,
+    "Maladaptive Strategies -- Threat": 0.1395
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5093555555555556,
+  "edge_density": 0.45,
+  "vignette_word_count": 758,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10558,
+    "output": 14178,
+    "total": 24736
+  },
+  "vignette": "Neha, a 42-year-old married South Asian woman, presented with persistent distress following a period of intense stalking two years prior. As a maid, her work often took her into various homes, a routine that was shattered when a man in one of the buildings began to follow her, leave notes, and make lewd comments. The culmination of this terrifying ordeal occurred when he cornered her in a secluded service hallway, grabbing her arm while reeking of alcohol and leering at her. Though she managed to break free and he was eventually arrested, the incident left an indelible mark, fundamentally altering her sense of safety. She could still vividly recall the metallic, bitter taste of fear in her mouth from that day, a taste that sometimes returned unbidden when the memory surfaced.\n\nIn the aftermath, Neha found herself increasingly on edge. Any moment of \"being looked at sexually\"-even a casual glance from a stranger-would instantly flood her with an overwhelming sense of danger, making her feel profoundly threatened. Similarly, the faint \"smell of alcohol\" could immediately trigger a wave of panic, causing her heart to race and her palms to sweat, plunging her into a state of heightened alert. These triggers often brought back fragmented images and feelings from the assault, though she often found herself \"pushing the memory away before she could fully recall it,\" leaving her with \"no coherent story\" of what had happened, even to herself. This inability to form a clear narrative was deeply unsettling, and the resulting confusion only fueled her anxiety.\n\nTo cope with the pervasive sense of threat and the fragmented memories, Neha developed a series of protective behaviours. She began to \"catastrophise obsessively about bad things happening to people she cared about,\" particularly her husband and children, imagining worst-case scenarios constantly. This intense worry, along with her attempts to control her internal world, paradoxically heightened her overall sense of vulnerability, making her feel even more \"on guard even inside her own home.\" It was as if the constant vigilance kept the traumatic event fresh in her mind, with vivid, unwelcome fragments of the assault surfacing frequently, almost as if she needed to keep reviewing them to stay one step ahead of danger. She started \"rehearsing what to say before any interaction,\" whether with her husband, her clients, or even the cashier at the grocery store, believing that meticulous preparation would prevent any unexpected, threatening situations. These elaborate mental preparations, however, left her exhausted and acutely aware of her constant state of vigilance, reinforcing her feeling that \"something dangerous was about to happen\" whenever there was \"unusual silence.\"\n\nHer strategies, meant to protect, began to tighten the grip of fear. The constant \"door and lock checking\" at home became an almost ritualistic process each night, and her vigilance extended to her clients' homes, making her work increasingly difficult. Her pervasive sense of threat made her acutely sensitive to any potential triggers; a sudden twinge of \"physical pain\" in her arm-a common occurrence in her physically demanding job-would instantly escalate into a full-blown panic, convinced it was a sign of impending harm. This constant state of alert also meant that when a memory did break through, even if fleeting, it immediately felt like an active threat, causing her to feel a surge of primal fear as if the event were unfolding again. The memories themselves, fragmented and difficult to grasp, led to an increased reliance on her maladaptive strategies, as she desperately tried to impose order on the chaos within. Her avoidance of social gatherings, particularly her decision to \"avoid seeing friends,\" grew from a need to conserve energy and avoid unpredictable situations, further isolating her and leaving her with fewer outlets for support. The very act of blocking out the traumatic memory, while a desperate attempt to gain control, inadvertently contributed to its disjointed nature, making it harder for her to process and move past. Each place she now avoided, each route she rerouted, became a stark marker of her fear, turning previously neutral environments into a new landscape of potential triggers.\n\nNeha arrived for her first session, her shoulders hunched and her eyes darting around the room, weary from years of living in this self-imposed cage of fear. She confessed that the exhaustion was overwhelming, and the constant worry about her family was straining her marriage. She felt trapped in a cycle where her efforts to be safe only seemed to make her feel more endangered, and she was desperate to find a way to reclaim her peace and her life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

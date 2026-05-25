@@ -1,0 +1,183 @@
+{
+  "persona_id": 169,
+  "source_persona_id": 169,
+  "experiment_timestamp": "2026-05-02 22:24:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 38,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Teacher",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Driving with Others",
+        "value": "Driving with people"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Faces",
+        "value": "I study people's faces and body language to detect if they are a threat"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7688,
+    "Triggers -- Negative Appraisals": 0.1036,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8737,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3081,
+    "Memory -- Negative Appraisals": 0.6915,
+    "Memory -- Triggers": 0.5842,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.523,
+    "Threat -- Triggers": 0.4901,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.542875,
+  "edge_density": 0.4,
+  "vignette_word_count": 673,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6650,
+    "output": 6247,
+    "total": 12897
+  },
+  "vignette": "David is a 38-year-old high school history teacher who still tastes the blood from that November evening. He had stayed late for parent-teacher conferences, and by the time he reached the parking lot, the school was dark and the lot was nearly empty. Two men appeared from between the cars, one shouting something he could not understand over the roar of his own pulse. The yell-loud and sudden-became the entry point of the memory. When the memory returns now, it is not just a picture: he feels the cold pavement under his back, smells the exhaust, and without warning tastes the metallic salt of his own split lip. After the image faded, he often found himself thinking that the world had shown him its real face that night, and that nothing he did would ever make it look away. The taste arrives unbidden, often in the middle of third-period lectures, forcing him to stop mid-sentence and steady himself against the whiteboard.\n\nThat taste, and the full sensory reliving that comes with it, has reshaped how he moves through his days. He scans exits as soon as he enters any room-the faculty lounge, the gymnasium, the grocery store-and finds himself studying the faces of strangers for signs of threat. In crowded hallways between classes, students jostling past trigger the memory of being surrounded and pinned down; the taste surges into his mouth, and he has to remind himself he is not on the ground. Each time the hall narrowed around him like that, the thought followed with cold certainty: this is proof that danger is everywhere, that no place is truly safe. He has started driving alone to work, avoiding the carpool he used to enjoy, because the proximity of a colleague in the passenger seat makes it harder to shake the sense that he is trapped. Because the memory arrived so fully and so often, ordinary sounds began to feel like warnings: the thud of a car door, the scrape of a chair, the sharp click of a lock. A student dropping a textbook makes him flinch, and the loud noise carries him straight back to that shout in the parking lot.\n\nWhat frightens David most is how much the world feels unfair. The police took a report but never followed up, and the men were never caught. He had always believed that schools were safe, that the system would protect him, and the silence afterward felt like a second betrayal. This sense of institutional failure and profound injustice loops back into the memory itself: the more he dwells on the unfairness of what happened, the more vividly the taste and the shouting return, as though proving that the event is unresolved and always will be. He tells his wife that the world is dangerous now, that any street, any hallway, any car could become the same trap. That belief drives him to scan every face he passes, and every face he scans seems to confirm the danger-a tight jaw, a direct stare, a hand in a pocket. Feeling this constantly on guard, day after day, was the strongest evidence he had that the world really was as dangerous as his worst thoughts told him. His threat monitoring makes him more sensitive to crowding and noise: he notices when a hallway feels too full, when a student laughs too loudly, and each noticing triggers another wave of memory and anger.\n\nThe cycle has cost him. His principal has mentioned that he seems distracted during staff meetings, and David knows he has snapped at a student for tapping a pencil. He stopped driving his colleague to school, offering vague excuses, and he can no longer watch action movies with his wife because the unexpected sounds make him jump. What finally brought him to a therapist was the taste itself-a recurring, unwanted sensory echo that he cannot explain to anyone. He wants to believe he can walk through a crowded school corridor again without feeling his heart race, and he is terrified that he cannot.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

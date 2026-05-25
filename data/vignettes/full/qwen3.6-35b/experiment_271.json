@@ -1,0 +1,189 @@
+{
+  "persona_id": 271,
+  "source_persona_id": 271,
+  "experiment_timestamp": "2026-05-03 19:24:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Policy Analyst",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Smoke)",
+        "value": "Smoke or fire smell"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1756,
+    "Negative Appraisals -- Maladaptive Strategies": 0.103,
+    "Negative Appraisals -- Threat": 0.7388,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.7375,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4916,
+    "Threat -- Triggers": 0.0234,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7131,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42614285714285716,
+  "edge_density": 0.35,
+  "vignette_word_count": 717,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": false
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2813,
+    "output": 865,
+    "total": 3678
+  },
+  "vignette": "Patricia Vance was fifty-eight when a routine industrial safety audit at a regional chemical processing plant turned catastrophic. She had been verifying ventilation schematics on an upper gantry when a pressure valve she had just inspected ruptured without warning. A sudden plume of volatile solvents erupted, carrying a sharp, acrid scent that instantly scorched her throat and lungs. The emergency fire suppression system misfired, igniting trapped vapors and sending a rolling wave of smoke and burnt insulation through the corridor. She remembered the heat pressing against her face, the disorienting haze, and the terrifying realization that she had miscalculated the airflow dynamics she was meant to oversee. When the fumes finally cleared, the lingering whiff of charred plastic and solvent clung to her clothes, imprinting a precise olfactory map of the catastrophe into her nervous system. In the months that followed, her physiological alarm system began to misfire at ordinary cues. A neighbor's barbecue grill sparking across the street would instantly spike her heart rate, her palms dampening as her breath grew shallow. The smell of whiskey at a colleague's desk triggered the same visceral lurch in her stomach that had accompanied the initial leak. Because her body reacted so violently to these olfactory reminders, she found herself unable to separate the present moment from the past danger. Every time a smoke alarm tested or a restaurant kitchen vented cooking fumes, the physical reactivity would surge first, which then amplified her perception of the smell as an imminent threat, making the burnt scent and the smoke cues feel increasingly urgent and unmanageable. This relentless physical alarm slowly eroded her confidence. She had come to believe that she could no longer rely on herself to navigate ordinary spaces safely. The memory of her flawed assessment on the gantry had solidified into a quiet conviction that she could never trust her own decisions, that a catastrophic mistake was always waiting to repeat itself. Worse, she felt a hollow detachment settling over her daily life; what frightened her most was the certainty that she would never be able to feel normal emotions again, that the exposure had burned out her capacity for calm. These interpretations did not merely linger; they actively reshaped her internal landscape, convincing her that her own judgment was fundamentally compromised and that she was permanently disconnected from her former self. To manage this mounting distress, Patricia constructed rigid routines to compensate for what she perceived as her own unreliability. She would sit at her desk at the regional policy office and meticulously ruminate about how the plant's safety protocols could have been designed differently, replaying the incident to find a variable she could have controlled. Her checking behaviors expanded into her home life; she would run through every room of her house twice, verifying windows and vents, before allowing herself to sleep. She also stopped watching television or browsing news sites, carefully avoiding any footage of chemical spills or factory fires, fearing that visual reminders would unravel her fragile composure. Within her professional work, the cycle dictated her daily reality. While drafting environmental compliance reports, the faint ozone scent of overheating office equipment would trigger a surge of adrenaline that left her trembling, forcing her to step into the stairwell until her breathing steadied. Each physical reaction she experienced in response to that stimulus fed back into her negative self-assessment, convincing her that her nervous system was permanently fractured. The more she ruminated on what went wrong and the more she checked her environment, the more convinced she became that her own judgment was unreliable. As her self-doubt deepened, the burnt scent of a car backfiring or the sharp tang of industrial cleaner no longer just startled her; it confirmed her growing belief that she was fundamentally compromised, which in turn made her hyperaware of environmental cues and kept her scanning for threats long after the danger had passed. Patricia, now sixty-one, finally sought help after her husband gently pointed out how her constant seat-shifting and refusal to leave the house for dinner had grown exhausting. She was terrified that she would never recover her sense of safety, yet she held onto the quiet hope that someone could help her untangle the fear from the facts and let her live without the weight of the past.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

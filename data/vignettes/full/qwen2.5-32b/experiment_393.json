@@ -1,0 +1,173 @@
+{
+  "persona_id": 393,
+  "source_persona_id": 393,
+  "experiment_timestamp": "2026-05-04 05:12:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 52,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Judge",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 43
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Anniversaries",
+        "value": "The anniversary of the event"
+      },
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Circumstances",
+        "value": "Being in circumstances that remind me of the event (eg, being in the dark)."
+      },
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0395,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8092,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1758,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4886,
+    "Memory -- Triggers": 0.7004,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44270000000000004,
+  "edge_density": 0.25,
+  "vignette_word_count": 562,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2583,
+    "output": 668,
+    "total": 3251
+  },
+  "vignette": "Samantha, a 52-year-old divorced judge from North America, sought psychological help following her traumatic experience as a relief worker in a war zone. The events that unfolded there have deeply impacted her daily life and led to the development of severe PTSD symptoms. On anniversaries of the event, Samantha finds herself reliving the harrowing experiences she witnessed during her time in the conflict zone. Each year, the memories flood back with such intensity that it feels as if she is right back there. The specific taste associated with the war zone-a burnt and acrid smell that lingers like smoke-triggers full sensory recollections of the traumatic events. When Samantha sees military or police uniforms, she instantly recalls the fear and chaos surrounding her in that environment. The anniversary marks a particularly difficult time for Samantha. She had come to believe that others could see what happened to her just by looking at her, making social interactions increasingly strained. Her world view has shifted dramatically; she feels isolated from others, as if no one can truly understand the terror and danger she experienced daily in the war zone. The memories are not merely fleeting thoughts but vivid and overwhelming experiences. When Samantha remembers the event, she hears things in her head that she heard during the frightening moments, such as gunshots or screaming. The recollections bring back the same intense terror she felt at the time, making it feel completely real across all her senses at once. Samantha tries to control her emotions and suppress thoughts about the trauma to manage these overwhelming memories, but this has led to a cycle of avoidance behaviors that have affected various aspects of her life. She avoids circumstances that remind her of the event, such as being in dark places or encountering situations that evoke feelings similar to those she experienced during her time in the war zone. The negative appraisals she holds-feeling exposed to others and isolated from them-intensify these memories, making it even harder for Samantha to move forward. She has become hyper-vigilant and believes the world is a dangerous place, which only heightens her anxiety and fear when confronted with triggers or reminders of the traumatic event. Samantha's daily life as a judge has been impacted significantly by her PTSD symptoms. The stressors and high-pressure environment can trigger memories that she finds nearly impossible to suppress, leading to periods where she feels completely overwhelmed and isolated from colleagues and friends alike. The cumulative effect of these experiences has taken its toll on Samantha's personal and professional relationships. Her tendency to avoid circumstances and control her emotions has led to estrangement from family members who have grown concerned about her emotional state but feel unable to reach her. Samantha finally sought help after realizing that the fear and isolation were becoming too much to bear alone. She is most afraid of being seen as weak or vulnerable, which she associates with the exposure and danger she felt during the war zone experience. However, she hopes to find a way to cope better with these memories and regain some sense of normalcy in her life. Through this process, Samantha has come to understand that her experiences are unique but also deeply impactful. She hopes to find strategies that help manage her symptoms while reconnecting with others and rebuilding the social connections she once took for granted.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

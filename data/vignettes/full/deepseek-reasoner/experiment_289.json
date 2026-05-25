@@ -1,0 +1,214 @@
+{
+  "persona_id": 289,
+  "source_persona_id": 289,
+  "experiment_timestamp": "2026-05-03 00:52:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Student",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Event Site",
+        "value": "avoid site of the event"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9453,
+    "Triggers -- Threat": 0.3044,
+    "Triggers -- Memory": 0.5685,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8456,
+    "Negative Appraisals -- Threat": 0.3296,
+    "Negative Appraisals -- Memory": 0.1866,
+    "Negative Appraisals -- Triggers": 0.8158,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.5239,
+    "Memory -- Triggers": 0.6193,
+    "Threat -- Maladaptive Strategies": 0.2919,
+    "Threat -- Memory": 0.2811,
+    "Threat -- Negative Appraisals": 0.8865,
+    "Threat -- Triggers": 0.9185,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1496
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5476142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 747,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6996,
+    "output": 8280,
+    "total": 15276
+  },
+  "vignette": "Mariana was a twenty-six-year-old graduate student in chemistry when the accident happened. She had been working late in the lab, alone, decanting a solvent under a fume hood that failed. The inhalation hit her throat like liquid fire; her eyes streamed, her chest seized, and she stumbled into the hallway gasping, unable to call out. By the time a custodian found her, she was on her knees, retching. The emergency room staff flushed her eyes and monitored her oxygen, but the physical memory never left her body. In the months that followed, Mariana dropped out of her program. She could not walk past the chemistry building without a wave of nausea that felt like the burning again-and that unbearable sensation made her certain her body was no longer something she could trust. She had come to believe there was something fundamentally wrong with her, as if the chemical had poisoned not just her lungs but her very self. That belief-that she was permanently damaged-kept dragging her back into the memory, forcing her to replay the moment in the lab again and again, searching for the exact second she had been broken beyond repair.\n\nDarkness was the first thing that undid her. Waking in the middle of the night, she felt the same suffocation she had in the lab, and in that instant she would relive the moment the fumes hit-a flash of pain in her chest and throat, but the sequence of events scrambled, so she could never tell whether the burning came before or after the panic. Because the memory surged up so intrusively, she started noticing threads of it in ordinary things-the hiss of a radiator, the click of a light switch, the weight of the dark-each one a new warning she had not seen before. The smell of antiseptic in a hallway or a clinic waiting room triggered the same physical lurch, and she would scan her surroundings frantically, searching for a source of danger she knew was not there, yet could not stop looking for. Already living under that constant threat, she found that almost anything could become a trigger-a door left ajar, a sudden silence, the shape of a shadow in a hallway-each one confirming what her body already believed. Each time her body reacted-jumping when a friend touched her shoulder, feeling her muscles locked and ready-she told herself that her body was the enemy, that it kept betraying her by acting as if she were still in that hallway. That belief made the hospital odor feel like a direct attack, and Mariana began to steer clear of any street where there might be a pharmacy, a clinic, anywhere the smell could catch her.\n\nShe tried to erase the memory outright. On bad nights she would play loud music or pace her apartment, refusing to let her mind settle, because she knew that if she did, the confusion would return-the inability to put the events in order, the physical pain in her larynx and chest that had no organic cause now but felt as real as the day it happened. The more she scanned her environment, the more her body stayed on alert, and the more she felt defective for not being able to calm down. That tension made the memories sharper, not duller. She avoided the lab site entirely, taking a bus that added forty minutes to her commute, and told herself it was the only way to keep from falling apart. But the constant scanning only amplified her startle response; she began to dread being touched at all, because any unexpected contact sent her heart racing and her mind straight back to the feeling of not being able to breathe.\n\nWhat finally brought Mariana to therapy was the realization that she had become afraid of the dark itself. She could not sleep with the lights off, yet the yellow glow of her bedside lamp made the shadows in the corners feel like a threat. She had started to believe that the darkness was waiting for her, that it held the same invisible poison. In her first session, she could not find the words to describe what had happened-she knew the facts, but they slipped away, replaced by a hollow certainty that she was broken. She was terrified that no amount of talking would ever let her trust her own body again, but she was equally afraid of another year spent scanning every room for a chemical that was not there.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

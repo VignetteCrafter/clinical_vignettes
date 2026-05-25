@@ -1,0 +1,171 @@
+{
+  "persona_id": 164,
+  "source_persona_id": 164,
+  "experiment_timestamp": "2026-05-01 23:47:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Tutor",
+    "trauma_type": "Rape",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3745,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6963,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8851,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3968,
+    "Memory -- Triggers": 0.9587,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.1731,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1565,
+    "Maladaptive Strategies -- Triggers": 0.2122,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48165,
+  "edge_density": 0.4,
+  "vignette_word_count": 808,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3042,
+    "output": 944,
+    "total": 3986
+  },
+  "vignette": "Amina is a 35-year-old tutor who came to treatment months after being raped, an assault that happened after an evening lesson when she was walking to her car through a residential block. What has remained most vivid is not a clear spoken story she can tell from beginning to end, but fragments that still seize her body: the sound of a child crying somewhere nearby from an upstairs apartment, the sharp roll of nausea as fear rose in her throat, and the terrible uncertainty of not knowing what the man was going to do next. Even now, when she tries to describe the attack, she stops and says it feels as if she is talking about something that happened to another woman. The memory does not come as a narrative she can hold at a distance; it arrives with the same terror, wordless and immediate, and that strangeness has helped convince her that something in her has been permanently altered for the worse.\n\nIn the weeks after the rape, Amina found that the things that pulled her back toward the assault were oddly specific and difficult to explain to people around her. A child crying in the hallway of the building where she tutors, or outside a family's front door as she waits for a student, can make her stomach turn instantly. Moments of uncertainty are just as potent: a late text from a parent changing a lesson time, an unfamiliar voice in a house, not knowing who else is home. The sensation of nausea itself has become a warning sign she dreads. Each time one of these moments hits, she has come to believe it proves how fragile she now is. If a crying child or a brief spell of not knowing what to expect can undo her so quickly, then in her mind it means she cannot handle even the slightest upset.\n\nBecause she is so certain that thinking about the rape will overwhelm her, Amina has organized her days around not giving it room. She repeatedly blames herself in long, punishing loops-rehearsing what she wore, why she stayed late, whether she should have noticed danger sooner-as if finding the mistake might make the event containable. She also steers away from anything that might make her feel happy or hopeful, declining outings with her partner and brushing off small celebrations after good teaching days because the lightness feels unsafe and undeserved. When friends or family edge toward asking what happened, she changes the subject or leaves. These habits make sense to her as protection; she believes that if she lets herself think directly about the assault, or lets herself feel too much of anything, she will lose control.\n\nYet the way she avoids has left the memory even less speakable. The more she cuts off conversations and turns from reminders, the less the experience feels like something she can place in words. Instead it stays in disconnected pieces that rush back with full terror. After nights spent mentally circling self-blaming questions, she often wakes already tense and nauseated, and ordinary uncertainty the next day feels charged before anything has happened. In tutoring sessions she has become acutely alert to sounds in the home, especially children crying in another room, and she reads her own bodily reaction as further evidence that she is damaged beyond repair. Avoiding hopeful moments has narrowed her life with her partner; he has begun to describe her as absent even when she is beside him, and she privately fears he is seeing the ruined version of her that she feels she has become.\n\nAt work, this has become concrete. Amina used to enjoy traveling between students' homes and adapting easily to family routines. Now she asks for as much information as possible in advance and feels panicked when plans are uncertain. If she hears a child crying as she arrives, she sometimes sits in her car until the lesson start time, fighting nausea and trying not to think. If a parent casually mentions a neighborhood incident or asks a question that brushes against safety, she becomes quiet and shut down for the rest of the session. Afterwards she may spend hours blaming herself for reacting, which only deepens her conviction that she cannot cope.\n\nBy the time she sought help, Amina felt trapped by the very measures she had been using to get through. The memories were still alien and unsayable, the triggers were multiplying, and every effort to avoid being overwhelmed seemed to leave her more easily undone. She came because she is frightened that this is permanent-that a child crying, a wave of nausea, or any moment of uncertainty will always be enough to bring the terror back-and because, despite that fear, part of her still hopes there might be a way to remember what happened without disappearing into it.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

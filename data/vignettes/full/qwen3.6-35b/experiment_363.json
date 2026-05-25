@@ -1,0 +1,198 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-03 21:34:56",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 649,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2875,
+    "output": 782,
+    "total": 3657
+  },
+  "vignette": "Six months ago, Talia walked home from a wedding reception along the service road behind her apartment complex. The street was empty until a motorcycle idled near the dumpsters, the rider shouting in Arabic at a companion before peeling away. A hand grabbed her from the shadows. The struggle was brief, brutal, and left her trembling in the dark until a neighbor finally called for help. What should have been a quiet evening walk became the blueprint for her survival, and the sensory fragments of that night never faded. In the weeks that followed, the motorcycle's engine revving outside her building instantly dragged the memory of that service road back with unrelenting clarity, complete with the phantom taste of spilled beer and the echo of the shouting. Because the memories stayed so vivid and unfiltered, they made every distant engine sound feel like an immediate threat, sharpening her sensitivity to unfamiliar voices and alcohol fumes. The rawness of those recalled moments meant her nervous system stayed locked in hyperarousal, constantly scanning the perimeter of her marital home. When she was trying to fold laundry in her bedroom, the sudden hum of the HVAC system sounded like a approaching bike, and she would freeze, certain she was back in the alley. Talia had come to believe that the streetlights were failing, that the world's basic rules of safety had been completely destroyed. She was certain she was no longer capable of simply living her life, convinced that someone else would have stopped the attack if they had been there. When the motorcycle noise or the sharp rise of another's voice in Arabic drifted past her windows, she didn't just jump; she immediately shut down. She refused to go out after dark, erased the wedding date from her calendar, and stopped looking at herself in mirrors because her own reflection felt like a target. These evasions became her only armor, yet they only deepened the wound. By staying indoors and blocking out dates, she denied her mind the chance to rewrite the experience, leaving the memories raw and perpetually ready to ambush her. Each avoided moment reinforced her shattered worldview, convincing her that she was fundamentally broken and that the environment would always be hostile. Over the following months, the cycle tightened. Her refusal to face the night or mark anniversaries meant her nervous system never learned it was safe, so the threat response never faded, leaving her bracing for attacks even in daylight. When the flashbacks hit, she would lock every door and listen intently for the creak of a break-in or the heavy tread of a footstep. She constantly checked behind her, pacing the hallway, certain that the attacker's shadow was still trailing her. This relentless monitoring and the visceral pull of the flashbacks would then drag her back into the olfactory and auditory recall of the event, which in turn made her jump at every distant motorcycle and tense at the scent of liquor in a neighbor's hallway. Because she kept checking her locks and scanning the perimeter, her nervous system never reset, fueling more flashbacks that convinced her she had lost all control over her own mind. The memory fragments, kept fresh by her isolation, kept her locked in a state of constant vigilance, which only cemented her belief that she was incapable of navigating a world that felt permanently hostile. Now at nineteen, Talia spends her days in the quiet isolation of her marital home. Her husband's gentle attempts to reconnect are met with closed doors and flinching glances. It is the sheer exhaustion of constantly bracing for an attack that finally brought her to the clinic. She hopes to find a way to stop listening for footsteps in the stairwell, to look at herself again without shame, and to believe that the world can be safe, even though her mind screams that it is not.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

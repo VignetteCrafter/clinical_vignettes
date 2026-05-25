@@ -1,0 +1,206 @@
+{
+  "persona_id": 206,
+  "source_persona_id": 206,
+  "experiment_timestamp": "2026-05-03 17:57:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Pharmacist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5775,
+    "Triggers -- Memory": 0.2637,
+    "Triggers -- Negative Appraisals": 0.7274,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2507,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.3186,
+    "Negative Appraisals -- Triggers": 0.9601,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.8864,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3156,
+    "Threat -- Maladaptive Strategies": 0.3751,
+    "Threat -- Memory": 0.5906,
+    "Threat -- Negative Appraisals": 0.0667,
+    "Threat -- Triggers": 0.8368,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2035,
+    "Maladaptive Strategies -- Triggers": 0.9094,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.52015,
+  "edge_density": 0.7,
+  "vignette_word_count": 840,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3108,
+    "output": 991,
+    "total": 4099
+  },
+  "vignette": "Elena remembered the afternoon the violence finally erupted, how it had begun not with a shouted warning but with a slow, chilling withdrawal that made her reach for her husband's arm, only to have him shrug her off with a force that sent her stumbling into the wall. When he finally swung his fist, the kitchen door had burst open behind him, the loud slam echoing through the rafters as his voice rose and his hands closed around her shoulders with bruising certainty. Years later, the specific weight of that betrayal had calcified into a hypervigilant wiring; any comment from her adult children about family harmony now felt like a precursor to conflict, any moment when someone tried to sit close to her on the sofa triggered a sudden recoil, and the sharp click of a latch or the heavy thud of a closing door instantly pulled her attention outward. The moment a family member made a sweeping remark about reconciliation, Elena's physiology would instantly shift into a state of constant readiness; her shoulders would hike and her chest would tighten, her body feeling constantly tense and ready to react to danger, while her mind would simultaneously flip open to the vivid, fragmented snapshots of the kitchen that flashed behind her eyes. Each auditory trigger, like the sudden snap of a gate or the heavy sigh of a closing door, did not just spark a startle response; it pulled the same paralyzing bodily reenactment forward, forcing her to feel her body as if it were trapped in the exact, defenseless position from years ago, and the sudden shame on recall that followed would immediately poison her outlook, convincing her that she was no longer capable of trust and that she had been a weak person to allow the abuse to continue so long. Once those judgments about her own worthlessness and shattered faith took root, they dictated her daily retreat over the following months; Elena began systematically avoiding her own body by constantly checking mirrors with clinical detachment rather than acceptance, forbidding herself from allowing herself to feel any strong emotion by keeping her voice flat and her schedule rigid, and actively avoiding people by canceling pharmacy shifts and turning down social calls, convinced that isolation was the only safe harbor. Yet this internalized belief that she was fundamentally broken and had lost faith in people did not shield her; instead, it constantly fed her memories, causing the shame on recall to return whenever she tried to rest, and it actively amplified her triggers, making a simple knock on her front door feel as menacing as a violent intrusion because her mind was already primed to interpret neutrality as a prelude to harm. When the fragmented pictures of the assault held her attention, the physiological alarm would inevitably flare; her lungs would constrict as her body on alert system misread the quiet of her living room as a prelude to attack, and she would find herself standing near the entryway, intrusion monitoring her surroundings with narrowed eyes. This recurrent imagery also sharpened her sensitivity to the outside world, so that a car backfiring or a neighbor's heavy boot on the pavement would instantly become a new trigger, dragging her attention away from her work and toward the hallway because her mind could no longer distinguish between the past violence and the present environment. Elena's chronic state of alert at home and her relentless intrusion monitoring demanded a toll; to manage the exhausting weight of her body on alert, she deepened her avoidance of feelings and withdrawal from others, knowing that staying numb was the only way to stop the constant shaking. The relentless tension also warped her recollection, making the snapshot memories bleed into one another until the bodily reenactment felt like a continuous present, and it hardened her negative appraisals, reinforcing the belief that she had lost faith in life and that she was simply no longer capable of recovery. Even her baseline vigilance looped back to sharpen her sensitivity, so that any sudden shift in her household's rhythm-her husband's lighter on the counter, a phone ringing-became a fresh trigger, demanding immediate attention. Her retreat only deepened the very convictions she hoped to escape; by consistently avoiding people and refusing to engage with her own physical sensations, Elena convinced herself further that she was a weak person and that her past was a permanent marker of failure, which in turn made her even more hyper-aware of ordinary sounds and comments, interpreting them through the lens of her own perceived deficiency. At seventy-four, working the dispensary counter, she finally sat in Dr. Aris's office because a customer's heavy sigh as the door shut behind him made her body feel constantly tense and ready to react to danger, and her avoidance of people had turned every prescription handoff into a source of dread. What she most hoped for was not a return to who she used to be, but simply a quiet mind that would stop bracing for the next blow.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 201,
+  "source_persona_id": 201,
+  "experiment_timestamp": "2026-05-02 11:33:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Fashion Designer",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 71
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9369,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2293,
+    "Triggers -- Negative Appraisals": 0.2883,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0991,
+    "Negative Appraisals -- Triggers": 0.3101,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4989,
+    "Memory -- Triggers": 0.2879,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2041,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.356825,
+  "edge_density": 0.4,
+  "vignette_word_count": 1105,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11740,
+    "output": 1681,
+    "total": 13421
+  },
+  "vignette": "María had spent most of her life in fabric rooms, fitting rooms, and show spaces, shaping dresses for other people's milestones. But at 70, she spoke of one winter afternoon in the language of a scene that had never stopped unfolding. Years earlier, while visiting relatives in another city, she had witnessed a violent accident outside a market: a car skidded on wet pavement, struck an older man, and left him crumpled in the street while bystanders froze. María had been close enough to hear the impact and the stunned silence afterward, close enough to see the color drain from his face and to feel the cold air on her skin as she stood unable to move. What lodged in her mind was not only what she saw, but her certainty that she should have done more. She had the sense that if she had stepped in faster, shouted louder, or somehow taken control of the moment, she might have protected him. Instead, she remembers herself as passive and ashamed, and she has come to believe that the people who caused it faced no consequences while the wrong person carried the guilt.\n\nIn the weeks and years that followed, the memory would force its way into her mind when she did not want it, arriving with such force that it felt less like remembering than being pulled back inside the street. When it came, it was not a picture alone but a full bodily return: the smell of exhaust, the slick shine of the pavement, the sting of cold air on her hands, the sound of tires and frightened voices all at once. Because the memory came back with such force, María began to notice related things everywhere; a winter draft, a wet sidewalk, or the sharp sound of brakes could seize her attention before she had time to think, and those ordinary moments would immediately start to feel like warnings. She found herself bracing for the scene to return whenever the weather turned cold or she stepped near traffic, as if the memory had taught her to scan for its echoes in advance. Even now, an unexpected sensation against her skin can unlock it without warning. A draft from an open doorway, a burst of winter air in the grocery aisle, the chill of a metal chair at work can suddenly carry her back into that exact moment, and she becomes rigid before she can make sense of why.\n\nThose intrusions have shaped how María lives at home and at work. She has started avoiding anything that reminds her of loss, including family photographs after funerals and conversations that turn toward people who have died. When a trigger catches her off guard, María cuts herself off from it as quickly as she can - she will leave a room, change the subject, or skip the conversation entirely because staying with it makes her feel as if the scene is opening again in front of her. She no longer watches the evening news, especially reports of crashes, street violence, or disasters, because one image is enough to set off the whole thing. At her design studio, where clients expect her to stay engaged and collaborative, she finds herself pushing away even positive feelings if they begin to soften her guard. When a fitting goes well or a granddaughter calls with good news, she feels a brief lift and then immediately mistrusts it, as though joy leaves her exposed. That sense of exposure has made her more cautious, more withdrawn, and more likely to pull away from anything that might remind her of what was lost.\n\nThe more she has tried to avoid those reminders, the more her world has narrowed to places and routines she thinks she can control. Yet control itself has become one of her sharpest triggers. And once that helplessness had taken hold, it made the memory surge back even faster, so that a small disruption or a moment of feeling cornered could drop her straight back into the market scene. The thought that she had failed to protect the man in the street then made every reminder feel more dangerous, and the more vividly she remembered, the more she watched for the next cue that might bring it all rushing in again. If a train of thought or a small disruption makes her feel cornered, her body reacts as if danger is already present. She watches doorways, checks the streets before crossing, and grows tense around any situation where she cannot decide what happens next. This vigilance is not comforting for long; it keeps the accident alive in the background of ordinary days. A news headline glimpsed on someone else's phone, a colleague mentioning a recent hit-and-run, or the cold touch of a fitting room mirror against her forearm can summon the memory before she has time to brace herself, and once it arrives, she is flooded with the same conviction that she failed to protect the man in the street.\n\nWhen the memory breaks through, it seems to confirm everything she fears about herself. She returns to the thought that she should have intervened, and from there the guilt hardens into a broader judgment: the event happened because of the way she acted, or failed to act, and the people responsible simply walked away. That appraisal intensifies the pull of the memory, and the memory in turn sharpens her sense of blame, making the scene feel present and morally unfinished. In that state, even neutral sensations become charged. A sudden drop in temperature, a news report on the radio in the studio, or the loss of control she feels when a memory appears without warning can all make her more alert for another return, as if she is waiting for the next blow.\n\nBy the time María came to treatment, she was exhausted by the narrowing of her life. Her work, once a source of pride and connection, had become something she moved through carefully, trying to avoid cold rooms, distressing news, and any conversation about death or grief. She wanted help because she was tired of feeling trapped by the same afternoon, tired of flinching at the weather and the television, and frightened that if she kept shutting out the good parts of life she would disappear into fear and guilt. What she hopes for now is not to forget what happened, but to be able to remember it without being taken back into it, and to believe that she can still live with her husband, her family, and her work without the accident ruling every room she enters.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

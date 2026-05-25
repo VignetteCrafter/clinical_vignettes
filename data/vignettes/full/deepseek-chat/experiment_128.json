@@ -1,0 +1,181 @@
+{
+  "persona_id": 128,
+  "source_persona_id": 128,
+  "experiment_timestamp": "2026-05-02 19:17:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Widowed",
+    "occupation": "Social Worker",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 45
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      },
+      {
+        "key": "Thought Suppression",
+        "value": "I try to push them out of my mind"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.5473,
+    "Triggers -- Negative Appraisals": 0.571,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3304,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.869,
+    "Negative Appraisals -- Triggers": 0.862,
+    "Memory -- Maladaptive Strategies": 0.5358,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.8212,
+    "Memory -- Triggers": 0.4595,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7363,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6369444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 726,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3018,
+    "output": 894,
+    "total": 3912
+  },
+  "vignette": "Layla, an 80-year-old widow and retired social worker of Middle Eastern descent, still lives in the apartment she shared with her late husband. The trauma that reshaped her life was not a single violent moment but a slow, agonizing ordeal: her son's childhood leukemia diagnosis and the two years of treatment that followed. He survived, now a healthy man in his fifties, but for Layla, the event never ended. She can still feel the full, suffocating weight of the grief she felt standing in the hospital corridor, the antiseptic smell so thick it seemed to coat her tongue, even though no clear image of that moment comes to mind-only the emotion, raw and undimmed, as if her body had forgotten the picture but kept the feeling. The memory forces its way into her mind when she least expects it, often triggered by something as simple as the scent of rubbing alcohol in a doctor's office or a passing comment on the news about someone losing a loved one. When this happens, the overwhelming grief she felt back then returns, and she is left feeling helpless, certain that she has permanently changed for the worse, that the woman she was before the illness is gone forever.\n\nThese triggers do more than just bring the memory back; they also reinforce her deepest negative appraisals. Every time she smells a hospital or sees a needle, she is flooded not only with grief but with the conviction that she acted in ways that go against who she is-that she was too frightened, too weak, too consumed by her own panic to be the mother her son needed. She had come to believe that she cannot stop bad things from happening, and each triggered episode only deepens that belief, making her feel even more helpless and damaged. This appraisal, in turn, makes her hypervigilant to any potential trigger in her environment, scanning for the next olfactory or visual cue that might confirm her worst fears about herself. She now avoids going out unless absolutely necessary, and when she does, she takes circuitous routes to steer clear of the hospital district. She has also learned to suppress the thoughts when they intrude, trying to push them out of her mind, though this effort often leaves her feeling more exhausted and more convinced of her own permanent damage. The maladaptive strategy of avoidance-refusing to see a doctor for her own aches and pains, canceling appointments, ignoring routine health screenings-has only deepened her sense of helplessness, creating a loop where her actions confirm her worst appraisals. The memory itself, when it intrudes, strengthens her belief that she is irreparably broken, and that belief makes the next memory more likely to surface, as she remains on constant alert for any sign of failure.\n\nThe most dominant connection in her experience is the one she feels tightening every day: the memory triggers her negative appraisals, and those appraisals trigger the memory in turn, a closed circuit with no exit. She will be sitting quietly, and the grief will rise unbidden; then the thought follows, I failed him, I am not the same person, I am helpless, and that thought alone is enough to summon the memory again, as if her mind is proving her right. She has come to believe that she is a permanent victim of her own past, and this belief has cost her. She no longer visits her son's family as often, fearing that a stray comment about a sick friend or a child's fever will pull her back into that hospital room. Her daughter-in-law has noticed, and Layla knows she has hurt them, but the shame of that only adds to her sense of permanent damage.\n\nWhat finally brought her to seek help was not the grief itself, but the realization that she had not been to a doctor in four years, even as her own body began to ache. She is terrified of what she might find, but she is also terrified of what she has become: a woman who cannot bear to walk past a hospital, who cannot talk about loss without collapsing, who has let her own trauma slowly erase her from her family's life. She is hoping, more than anything, to find a way to feel like herself again-though she is not sure she remembers who that is.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

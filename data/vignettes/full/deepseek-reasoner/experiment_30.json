@@ -1,0 +1,177 @@
+{
+  "persona_id": 30,
+  "source_persona_id": 30,
+  "experiment_timestamp": "2026-05-02 19:27:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Musician",
+    "trauma_type": "Sexual assault",
+    "pcl5": 71
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.7713,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.457,
+    "Memory -- Threat": 0.3455,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4218,
+    "Threat -- Maladaptive Strategies": 0.4325,
+    "Threat -- Memory": 0.3806,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9238,
+    "Maladaptive Strategies -- Memory": 0.8335,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1056,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5190666666666667,
+  "edge_density": 0.45,
+  "vignette_word_count": 771,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6808,
+    "output": 6690,
+    "total": 13498
+  },
+  "vignette": "Robert was fifty-six, a pianist who had spent thirty years in recording studios and small venues, known for his steady hands and his ability to read a room. That steadiness ended two years ago, one night after a session, when a colleague he trusted followed him to his car. The man wore a heavy cologne-something woody, sweet-and when Robert refused his advances, the violence came fast: a blow to the face that split his lip, then a hand clamped over his mouth, blood smearing across his own cheek, the scent of the cologne flooding his nose as the assault unfolded. He remembered that smell with unbearable clarity. He remembered the blood on his tongue. But other parts-how he got home, what he said to his wife, the hours that followed-were blank, as if someone had erased them. He could not tell a coherent story of what happened, even to himself.\n\nIn the months afterward, Robert found that whenever a memory fragment began to surface-the weight of a hand, the metallic taste-he would mentally shove it away before it could fully take shape. But even after he pushed it down, the memory had already done its work: for hours afterward, any sudden sound or hint of cologne felt like an incoming threat, and the smallest trigger-a door closing too hard, a stranger stepping close-sent his pulse racing as if the assault were beginning again. That pushing had become automatic: a way to survive. He never allowed himself to feel or express anger about what had been done to him, because anger felt like a door to something he could not control. And he began avoiding people in authority-police officers, uniformed security guards-because they made him feel small and powerless all over again. He also stopped seeing the friends he had socialised with before the assault; their faces belonged to a time he could no longer inhabit, and their casual questions about his quietness felt like accusations.\n\nThe world outside his home grew dangerous. Robert only felt safe in a very limited number of places: his studio, the room where he practiced, the corner of the couch where he could see both doors. Any sudden movement by his wife or a passerby put him immediately on guard. And when he was in that state of high alert, scanning for danger, the memory of that night would often rise up unbidden-the weight of the hand, the smell of the cologne-as if the threat itself had summoned the image to confirm that his fear was justified. His irritability spiked; he snapped at his wife for walking up behind him, for touching his shoulder without warning. When he caught a whiff of a sweet, woody cologne in a grocery store, his entire body locked into high alert-a racing pulse, a clammy chill-and he left the cart abandoned. The same happened when he saw blood, even a paper cut, or violence on a screen. His hypervigilance made him scan every scent, every gesture, every hint of force; the more he scanned, the more triggers he found. And the very act of trying to recall the assault caused him to become acutely aware of potential threats around him, as if the memory sharpened his danger radar.\n\nA cycle had tightened over the months. A sudden movement from his wife triggered a flash of the assault-the hand, the weight-and that flash left him feeling exposed, which in turn made him more vigilant, more irritable, more likely to notice a cologne or a raised voice. His avoidance of authority figures and old social contacts narrowed his life, but it also primed him: every rare encounter with a former friend or a security guard became a powerful trigger, because his system had been sensitized by isolation. And by deliberately suppressing his anger and dodging anything that might remind him of that night, he kept his memory fragmented; the story never cohered, the blank spaces never filled, and the partial clarity of the bloody moments remained frozen.\n\nEventually, Robert stopped accepting gigs that required him to enter unfamiliar venues. His income shrank, and his wife began sleeping in the guest room after he woke her one night screaming, unable to say what he had seen. It was she who finally urged him to call a therapist. He came to the first session with his hands clenched on his knees, afraid that if he let the memories finish forming, he would fall apart completely. But he was also afraid of staying where he was-afraid that the safe zone would keep shrinking until there was nothing left of the musician he used to be.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

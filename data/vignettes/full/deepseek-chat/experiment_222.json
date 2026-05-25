@@ -1,0 +1,173 @@
+{
+  "persona_id": 222,
+  "source_persona_id": 222,
+  "experiment_timestamp": "2026-05-02 19:43:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Social Media Manager",
+    "trauma_type": "Police violence",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1092,
+    "Negative Appraisals -- Threat": 0.7013,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6059,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7023,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6222,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4804,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1961,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4882,
+  "edge_density": 0.35,
+  "vignette_word_count": 631,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2867,
+    "output": 775,
+    "total": 3642
+  },
+  "vignette": "The night the police pulled him over, Amir was driving home from a late shift at the marketing agency where he managed social media campaigns. He was tired, hungry, and thinking only about the leftover baba ganoush in his fridge. The officers claimed he'd rolled through a stop sign. He remembers the taste of his own blood, metallic and sharp, after his face met the pavement. He remembers the weight of a knee on his neck, the gravel digging into his cheek, and the sound of a voice-his own-saying things he never thought he would say: pleading, apologizing, bargaining for his life. What haunts him most is not the pain but the shame of that pleading. He had acted in ways that went against who he believed himself to be, and in the months since, he has come to see the world as a place where safety is an illusion and people are never what they seem.\n\nBecause he now believes the world is dangerous and that others cannot be trusted, Amir has developed a set of strategies that feel necessary but have slowly consumed his life. He avoids all media that might remind him of police violence-no cop shows, no news about protests, no action films where sirens wail. He has also begun to avoid anything that could stir any feeling at all, positive or negative, because he has learned that emotions only lead to trouble. At work, he now sits with his back to the wall and his eyes on the door, constantly scanning the office for signs of threat. Before he can feel comfortable in any room-even his own living room-he identifies every possible escape route, noting which windows open and which doors lock.\n\nThese strategies, however, have backfired. The more Amir pushes the memory of that night away before it fully arrives-blocking it mid-recall, forcing his mind elsewhere-the more the taste of blood returns unbidden, vivid and unwelcome. He finds himself unable to relax even when he knows he is in a safe place, because the memory erupts with such intensity that it brings with it an overwhelming rage. When he remembers the event, he feels a hot, helpless fury that frightens him. That rage, in turn, reinforces his sense that the world is fundamentally threatening. His own strong negative emotions-fear, shame, anger-have come to feel like proof that danger is near, even when it is not. This makes him scan his environment even more vigilantly, and each time he identifies an exit or checks a corner, he tells himself again that he cannot trust anyone.\n\nAt home, his wife has noticed that he no longer watches television with her, that he flinches when she touches his shoulder from behind, and that he has started sleeping in the guest room because he cannot stop planning how he would escape if someone broke in. She has asked him what is wrong, but he cannot explain it in a way that makes sense. What he knows is that his avoidance strategies have only deepened his sense of violation: by constantly checking for danger, he has confirmed that the world is indeed unsafe, and by pushing away the memory, he has made it return more fiercely. He has come to believe that his own reactions are proof that he is broken.\n\nIt was his wife who finally persuaded him to seek help, after she found him standing in the kitchen at 3 a.m., staring at the back door, unable to say what he was waiting for. Amir agreed to come because he is exhausted, but what he is most afraid of is that talking about the event will make the taste return and never leave. What he hopes, barely, is that someone might show him a way to stop running.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

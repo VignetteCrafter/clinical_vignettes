@@ -1,0 +1,173 @@
+{
+  "persona_id": 333,
+  "source_persona_id": 333,
+  "experiment_timestamp": "2026-05-02 20:08:56",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 27,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Sexual assault",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Sexual Situations",
+        "value": "Sexual situations or intimacy"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociation",
+        "value": "I pretend it happened to someone else"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Body Shame",
+        "value": "I feel ashamed of what happened to my body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.112,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6031,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8707,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8383,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7268,
+    "Maladaptive Strategies -- Threat": 0.2592
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5788285714285715,
+  "edge_density": 0.35,
+  "vignette_word_count": 712,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2953,
+    "output": 887,
+    "total": 3840
+  },
+  "vignette": "Amir is a 27-year-old physical therapist, married for three years, who came to therapy at his wife's urging after months of increasing withdrawal. He described the traumatic event that had reshaped his life: two years ago, during a late shift at the rehabilitation clinic where he worked, a male patient-a man in his forties recovering from a knee replacement-lunged from the treatment table and assaulted him. The man had been wearing a heavy, musky cologne, and as he pinned Amir down, the scent filled Amir's nostrils while the man's hand pressed into the surgical scar on Amir's own lower back, a remnant of a childhood injury. The pain was sharp, specific, and Amir froze, unable to push him off until a colleague heard the struggle and intervened. The man was arrested, but for Amir, the event did not end.\n\nIn the weeks that followed, Amir found himself unable to shake the feeling that his body had been permanently marked. He had always prided himself on his physical competence-his hands were his tools, his strength his livelihood-but now he felt a deep shame about what had happened to his body. He began to avoid thinking about the assault altogether. When a memory surfaced, he would deliberately shift his attention, telling himself it had happened to someone else, a stranger in a story he had overheard. This dissociation was not a choice he made consciously; it became a reflex, a way to survive the day. Yet the avoidance did not bring peace. Instead, it left him feeling hollow, and he became certain that he would never be able to feel normal emotions again. That belief-that his emotional world was permanently broken-gnawed at him, and he started to scan his body constantly for signs of danger or injury. Every ache, every twinge in his lower back felt like a warning, a cue that he was still vulnerable, still unsafe.\n\nThe clinic became a minefield. The scent of cologne on a patient would hit him before he saw the person, and his stomach would drop. In those moments, the shame would surge-he felt ashamed of his body for having been violated, ashamed that he could not simply move on. That shame, in turn, made him hypervigilant. He became easily startled: a patient's unexpected movement on the treatment table would make him flinch, and if someone touched him without warning, he would react with a visible alarm that embarrassed him. He noticed that his startle response was worst when he was already monitoring his body; the more he checked for pain, the more likely he was to be caught off guard by a sudden touch or a shift in the room. This created a loop he could not escape: the pain in his back would remind him of the assault, which would trigger his shame, which would heighten his vigilance, which would make him even more reactive to the next unexpected movement or scent.\n\nOver time, Amir's avoidance became more elaborate. He stopped working with male patients who wore cologne, requesting reassignments that his supervisor granted without question. He avoided sexual intimacy with his wife, afraid that any touch near his lower back would send him into a panic. The more he avoided, the more sensitive he became. The scent of cologne, once merely unpleasant, now felt like a direct threat, and his startle response grew so pronounced that he would jump at the sound of a door opening. He had come to believe that he could not rely on himself to stay calm, that his body was no longer under his control. That belief made him avoid even the thought of the assault, because thinking about it felt like stepping into a trap he could not escape.\n\nWhat finally brought Amir to seek help was a moment at work when a colleague accidentally brushed his shoulder from behind. Amir spun around, fists raised, heart pounding, and saw the terror on the colleague's face. He realized then that he was becoming someone he did not recognize. He is afraid that he will lose his marriage, his career, and any sense of safety in his own skin. He hopes, quietly, that therapy can help him feel like himself again-though he is not sure what that would mean anymore.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

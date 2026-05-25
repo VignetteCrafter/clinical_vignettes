@@ -1,0 +1,154 @@
+{
+  "persona_id": 231,
+  "source_persona_id": 231,
+  "experiment_timestamp": "2026-05-02 19:33:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 37,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Psychologist",
+    "trauma_type": "Terrorism",
+    "pcl5": 69
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Auditory/Threat",
+        "value": "Gunshot noise"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Fantasy Escape",
+        "value": "I drift off into a world of my own"
+      },
+      {
+        "key": "Substance Use",
+        "value": "I drink alcohol, take medication or use drugs"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6911,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0543,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1503,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1429,
+    "Maladaptive Strategies -- Triggers": 0.5959,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3269,
+  "edge_density": 0.25,
+  "vignette_word_count": 694,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2852,
+    "output": 4097,
+    "total": 6949
+  },
+  "vignette": "Rohan, a 37-year-old psychologist, traces the fracture in his life back to a single evening ten months ago. He and his wife were dining on the patio of a crowded restaurant, the city lights diffused by a warm summer haze, when the first sharp cracks echoed from the street. The sound, which he would later identify as gunfire, was followed by screams and the shattering of glass. In the ensuing chaos, he was separated from his wife, thrown to the ground in the stampede, and forced to lie motionless in the near-darkness as the attack unfolded. He remembers the overwhelming feeling of being utterly trapped, a passive object in a world that had suddenly revealed its capacity for random, lethal violence. That sense of profound powerlessness has become the bedrock of his current distress.\n\nIn the months that followed, Rohan found that the world had been repainted in shades of threat. The sharp crack of a car backfiring outside his office window would send a jolt of ice through his veins, his heart hammering against his ribs. In the immediate aftermath of such a trigger, he would find himself cancelling his next appointment, reasoning that he was in no state to help anyone. He began keeping a flask of whiskey in his desk drawer, a small, illicit comfort to blunt the edges of the hypervigilance. Waking up in the middle of the night, plunged into the disorienting dark, was even worse. The sudden return to consciousness in the silent house would instantly evoke the memory of lying on the cold pavement, convinced he was about to die. These moments of terror solidified a chilling certainty in his mind: he was fundamentally helpless, unable to stop bad things from happening to him or his loved ones.\n\nThis conviction that the world is a dangerous place and that he is powerless within it has reshaped his life. He has come to believe that his only recourse is to shrink his world to a manageable size. He began referring his more complex trauma cases to colleagues, telling himself it was for the client's best interest, but knowing it was a way to avoid anything that could be stressful. When the weight of his thoughts becomes too much, especially in the evenings, he retreats into elaborate daydreams, losing hours as he drifts off into a world of his own where nothing can touch him. His wife has commented on his emotional distance, his vacant stares. This retreat, meant to protect him, only serves to deepen his sense of alienation. He catches his reflection and feels a wave of self-loathing; the person he has become is unrecognisable to him, a ghost haunting the life of a man who once felt competent and engaged.\n\nThe very strategies Rohan employs to manage his fear now feed the cycle that traps him. His increased reliance on alcohol for sleep has led to a fragmented, unrestful state, causing him to wake up suddenly in the dark several times a week. Each time, he is plunged back into the terror of the attack, his trigger for nighttime reactivated by the very substance he uses to escape it. His professional avoidance has also made him more sensitive; because he so carefully curates his environment to be free of stress, any unexpected demand or sudden change of plans feels like an overwhelming loss of control, another potent trigger. The more he avoids, the more the world seems to demand avoidance, and the more he sees himself as broken.\n\nHe has come to therapy because he feels he is on the verge of losing everything that once defined him. Last week, his wife found the flask in his office, her expression a mixture of fear and disappointment that felt more painful than any loud noise. He is a psychologist who cannot manage his own mind, a husband who is emotionally absent, a man who no longer recognises himself. He is terrified that this new, fractured self is permanent, but a small part of him hopes that it is still possible to find his way back to the man he was before the night the world broke open.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

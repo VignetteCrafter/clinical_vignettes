@@ -1,0 +1,173 @@
+{
+  "persona_id": 222,
+  "source_persona_id": 222,
+  "experiment_timestamp": "2026-05-02 19:25:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Social Media Manager",
+    "trauma_type": "Police violence",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1092,
+    "Negative Appraisals -- Threat": 0.7013,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6059,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7023,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6222,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4804,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1961,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4882,
+  "edge_density": 0.35,
+  "vignette_word_count": 725,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3005,
+    "output": 4184,
+    "total": 7189
+  },
+  "vignette": "Omar, a 56-year-old social media manager, described the last eight months as living in a city made of glass, where every surface reflected a danger only he could see. The trauma occurred during a downtown protest he had attended not as an activist, but as an observer, filming on his phone for a personal blog. He remembered the festive, hopeful energy souring in an instant. The memory was never a full narrative, but a series of violent sensory snapshots: the percussive pop of tear gas canisters, the panicked surge of the crowd, and the searing, chemical burn as a police officer sprayed him directly in the face. He recalled the acrid taste filling his mouth and throat just before he fell, the weight of others trampling him, and a profound, gut-wrenching shame for scrambling away, leaving his phone and his principles behind on the pavement.\n\nIn the weeks that followed, these fragments began to intrude on his life. The memories were potent and physical; when they came, he could taste the pepper spray as vividly as if it were happening again, a phantom bitterness that would send a jolt of raw terror through him. This sudden, intense feeling of threat would leave him breathless and disoriented, his heart hammering against his ribs. The rage that accompanied these moments was just as powerful, a white-hot fury at his own helplessness that left him shaking. He began to feel that the world was not the predictable, mostly safe place he had always believed it to be. Instead, he saw it now as a fundamentally dangerous place, where violence could erupt without warning.\n\nThis new conviction that the world was a minefield began to dictate his every action. At his marketing agency, a job that required him to be constantly engaged with online media, he found himself unable to scroll through news feeds. He lived in perpetual fear of stumbling upon a video of police or protests, so he avoided all media that wasn't pre-screened by a junior colleague. This belief in pervasive danger also kept him in a state of exhausting hypervigilance. He felt he could not relax, even at home with his wife, because he was certain that people were not what they seemed and that threat could emerge from anywhere. He started to distrust the motives of colleagues, then neighbours, seeing potential betrayal in every unexpected glance or change in tone.\n\nHis persistent state of high alert only reinforced his avoidance. Feeling constantly unsafe, he began mapping escape routes wherever he went-the grocery store, the cinema, even his in-laws' home. In work meetings, he would manoeuvre to sit with his back to a wall, his eyes constantly scanning the room and the hallway beyond. He had also begun to avoid any situation that might provoke strong feelings, positive or negative. He turned down invitations to his nephew's boisterous birthday party and stopped listening to the classical music he once loved, all in an effort to maintain a flat, numb emotional state he mistook for safety.\n\nThis constant effort to suppress and avoid had unforeseen consequences. By deliberately pushing the memory of the protest away the moment it began to form, he ensured it never had the chance to be fully processed. It remained a collection of terrifying, sensory-laden fragments, its power undiminished. This avoidance also cemented his negative beliefs about the world. By shielding himself from any news related to activism or law enforcement, he never encountered information that might challenge his view that all such encounters were doomed to violent chaos, which only deepened his conviction that others could not be trusted. The constant feeling of being on guard served as daily proof for his conclusion that the world was a dangerous place.\n\nOmar finally sought therapy after his manager confronted him about his declining performance and his refusal to engage with current events, a core requirement of his job. His wife had also grown distant, telling him she felt she was living with a ghost. He came to the first session looking exhausted and defeated, explaining that what frightened him most was the belief that he had irrevocably broken something within himself on that day-that he had acted in a way that went against his own values by running, and that the safe, trusting person he used to be was gone for good.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

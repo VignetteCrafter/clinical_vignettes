@@ -1,0 +1,179 @@
+{
+  "persona_id": 157,
+  "source_persona_id": 157,
+  "experiment_timestamp": "2026-05-02 18:13:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8064,
+    "Triggers -- Negative Appraisals": 0.8134,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.331,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.146,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3421,
+    "Maladaptive Strategies -- Triggers": 0.1498,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43145000000000006,
+  "edge_density": 0.3,
+  "vignette_word_count": 712,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2972,
+    "output": 4210,
+    "total": 7182
+  },
+  "vignette": "Mark presents as a 26-year-old detective, a man whose professional life is defined by order and control, yet whose internal world has been in a state of chaotic collapse for the past eight months. The precipitating event was a violent physical assault by his then-boyfriend, an incident that shattered his foundational sense of safety. The attack occurred in their shared apartment after a night of heavy drinking. Mark remembers the cloying smell of whiskey on his partner's breath, an argument that escalated with terrifying speed, and the feeling of being trapped. The memory is not a vague impression but a series of hyper-specific sensory fragments: the sharp crack of a bottle breaking on the counter, the sight of his own blood on the floor, and a wave of nausea that felt as much a product of terror as of the physical blows.\n\nIn the months since, these sensory details have become potent triggers, derailing his life with startling efficiency. At work, investigating a domestic violence case, the sight of a victim's bruised face is enough to plunge him back into his own experience. This visual cue doesn't just prompt a passing thought; it ignites a full-blown intrusive memory, so vivid and detailed that he can almost hear his ex-partner's slurred accusations in his head. In these moments, seeing another person's injuries also serves as a bitter confirmation of the cynical beliefs that have taken root: that people are not what they seem, and that intimacy is a dangerous illusion. He looks at his colleagues, processing the scene with professional detachment, and feels a profound, unbridgeable chasm opening up. He has come to believe he is permanently an outsider, marked by an experience they could never understand.\n\nThe sheer horror of these memories, which force their way into his mind without warning, has driven Mark to develop a rigid set of protective strategies. To cope with the overwhelming fear and shame the memories bring, he has taught himself to numb his feelings, creating a state of flat, grey detachment from which he observes his own life. The memory of being held down and hurt has poisoned the very idea of physical contact. He now avoids being touched by anyone, recoiling instinctively from a hand on his shoulder at work and, most painfully, from the touch of his wife, Sarah. He finds himself sleeping on the far edge of their bed, a physical boundary that mirrors the emotional one he has erected. He knows this is hurting her, but the alternative-the vulnerability of contact-feels impossible to bear.\n\nThese attempts to manage his symptoms have, over time, become the engine of his distress. His avoidance of physical intimacy has created a palpable distance in his marriage, which he interprets as proof of his deepest fear: that he has lost his faith in people because he is no longer worthy or capable of real connection. This only reinforces his identity as an outsider. Furthermore, Mark actively avoids any state of relaxation, equating it with a dangerous lack of vigilance. This constant, exhausting hyperarousal leaves him with a persistent knot of nausea in his stomach. The somatic feeling of being sick, once a component of the trauma itself, has now become a trigger in its own right, a constant bodily reminder of his vulnerability that can, in turn, spark the very memories he is trying to suppress.\n\nThe cycle is now almost entirely self-sustaining. His negative appraisals of the world and himself act as a constant summons for the traumatic memory. When he finds himself thinking about how you can't trust anyone, his mind dutifully supplies its primary piece of evidence: the vivid, auditory-laced memory of the assault, which crashes into his consciousness as if to say, \"See? You're right to be afraid.\" The memory is no longer just an intruder; it has become a trusted, albeit terrifying, advisor, validating the worldview that keeps him trapped. He sought therapy after Sarah told him, with tears in her eyes, that she felt like she was living with a ghost. The fear of losing her was the one thing that could penetrate his emotional numbness, and he is now terrified that he is permanently broken, unable to ever feel safe in the world, or in his own home, again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "persona_id": 285,
+  "source_persona_id": 285,
+  "experiment_timestamp": "2026-05-04 04:49:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Actor",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Public Transport",
+        "value": "Using public transport"
+      },
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6414,
+    "Negative Appraisals -- Threat": 0.4145,
+    "Negative Appraisals -- Memory": 0.0888,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9538,
+    "Memory -- Negative Appraisals": 0.2654,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5,
+    "Threat -- Negative Appraisals": 0.1828,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2403,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1924
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3866,
+  "edge_density": 0.45,
+  "vignette_word_count": 542,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2626,
+    "output": 649,
+    "total": 3275
+  },
+  "vignette": "Samantha, a 35-year-old actress, has been struggling with the aftermath of witnessing a traumatic event that occurred at her local theatre. The incident involved a violent confrontation between two individuals in military uniforms, which left Samantha deeply shaken and triggered a cascade of psychological responses. Since that day, Samantha's life has undergone significant changes. She recalls vividly the moment when she saw the attackers standing menacingly with weapons drawn, their uniforms making them appear even more intimidating. The scene was so intense that every time she encounters military or police uniforms now, it triggers a flood of negative emotions-fear, horror, and anger-that feel overwhelming. This has led her to avoid public transport entirely because of the possibility of encountering similar uniforms. Samantha's memories of the event are fragmented; she struggles to piece together what happened that day. Instead, they come in disjointed images and feelings that seem to replay themselves spontaneously, often triggered by seemingly unrelated cues such as a sound or a smell reminiscent of the theatre. When these memories resurface, they feel like reliving the traumatic event all over again, which reinforces her sense of danger and lack of safety. This heightened sense of threat is further compounded by Samantha's belief that she cannot trust anyone's assurance that she is safe. She has developed a habit of constantly scanning her environment for potential threats and always choosing seats where she feels protected, often sitting near exits or in areas with clear sight lines. This hyper-vigilance extends to her acting career, affecting her ability to fully immerse herself in roles that require trust or comfort. Samantha's sense of isolation has grown as a result of these experiences. She believes that witnessing the event has made her an outsider and that the people responsible for the violence have faced no consequences. This lack of accountability leaves her feeling betrayed by the justice system and society at large, further fueling her sense of being set apart from others. To cope with these overwhelming feelings, Samantha turns to compulsive spending as a means of distraction and comfort. However, this strategy only serves to exacerbate her negative appraisals; she views herself as inadequate and unable to handle her emotions effectively without resorting to impulsive behaviors. This cycle perpetuates her sense of isolation and reinforces her belief that she is an outsider. Over time, Samantha's relationships have suffered due to her avoidance behaviors and the emotional distance she maintains from others. Her work has also been impacted, as she avoids roles and settings where she might encounter uniforms or weapons, limiting her opportunities and causing frustration in her career. What finally brought Samantha to seek help was a recent incident at a public event where she nearly had a panic attack upon seeing police officers in the crowd. She realized that avoiding situations indefinitely was no longer tenable and that she needed support to break this cycle of fear and isolation. What frightens her most is being stuck in this state forever, feeling like an outsider with no control over her own life. Samantha hopes for a sense of safety and belonging again. She yearns to reconnect with others and regain the confidence to pursue her passion without the constant shadow of trauma looming over her.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

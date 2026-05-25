@@ -1,0 +1,187 @@
+{
+  "persona_id": 59,
+  "source_persona_id": 59,
+  "experiment_timestamp": "2026-05-02 20:07:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Nurse",
+    "trauma_type": "Combat",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Exercise",
+        "value": "Exercise"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.815,
+    "Triggers -- Threat": 0.8081,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1054,
+    "Memory -- Threat": 0.2,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.8171,
+    "Threat -- Maladaptive Strategies": 0.4029,
+    "Threat -- Memory": 0.412,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9903,
+    "Maladaptive Strategies -- Memory": 0.6872,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8596
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.60976,
+  "edge_density": 0.5,
+  "vignette_word_count": 877,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7309,
+    "output": 9090,
+    "total": 16399
+  },
+  "vignette": "Three years ago, during her deployment as a combat medic, Mia was riding in a Humvee that hit an IED. The blast flipped the vehicle, and the next few minutes were a nightmare of screaming, smoke, and blood. She remembered the high-pitched wail of the sirens from the medevac chopper that landed too late for the driver, and the sharp crack of small-arms fire as the ambush continued. Her own heart pounded so hard she could feel it in her throat. What stayed with her most was the rage-a hot, helpless fury at the insurgents, at the chaos, at the fact that nothing she did could save him. When she tried to tell the debriefing officer later, the words wouldn't come; the memory was a solid block of emotion that silenced her.\n\nBack home, Mia began working as an emergency-room nurse, and the triggers were everywhere. The first time an ambulance siren wailed outside the hospital, she froze mid-step, her heart suddenly racing, and she found herself scanning every corner of the hallway for cover. After that, she started avoiding the ambulance bay altogether, taking the long way through the hospital to stay away from the sirens that made her feel like she was back in that burning vehicle. Even loud noises on the ward-a dropped metal tray, a slamming door-could send her into a defensive crouch, and she learned to predict where such sounds came from so she could brace herself. She had come to believe that any unexpected loud noise might be the start of an attack, so she avoided the break room during shift changes and ate lunch alone in a supply closet. Already running on threat, she found that almost anything could tip into a warning - a van parked at an odd angle, a light left on that shouldn't have been.\n\nThe memory itself operated like a trap. When it surfaced, usually triggered by a siren or her own pounding heart after a code blue, Mia was flooded with that same rage-a fury so intense she sometimes had to grip the counter and bite her cheek to keep from shouting. After the memory had surfaced, even the most ordinary things - a kettle whistling, a door slamming - felt like warnings she couldn't afford to ignore. The overwhelm was so complete that she would stand paralysed, unable to find the words to tell her colleagues she was okay. The memory also made her hypervigilant: after a flashback, she would spend the rest of her shift scanning every patient's room, every corridor, certain that danger was about to break through the hospital doors. Conversely, her constant scanning-a threat-driven habit-kept her memory alive; every time she checked a corner or listened for approaching footsteps, she was reminded of scanning for the enemy in the desert.\n\nThe cycles tightened. When her boyfriend suggested they go for a run together, Mia refused-exercise made her heart race, and a racing heart meant she was in danger, which meant she couldn't stop scanning. Avoiding exercise left her restless and irritable, and on nights when she stayed in to avoid the gym, she would lie awake replaying the explosion. She also began to avoid positive events. Her boyfriend planned a surprise dinner, and instead of feeling happy, she felt a spike of fear: happiness felt like letting her guard down, and letting her guard down was how you got ambushed. The threat of feeling good seemed so dangerous that she snapped at him, pushing him away. In turn, her own aggression frightened her, and the flash of rage she saw in herself triggered the memory of her anger during the ambush, which left her more overwhelmed and less able to speak.\n\nAt work, her irritability became a problem. A loud noise in the trauma bay would set off a flashback, and after the flashback she would be short-tempered with the nursing assistants, snapping at them for rearranging equipment. The outbursts led her to avoid the unit altogether, too ashamed to face her colleagues, and avoidance meant she spent more time isolated, which gave her more space to ruminate on the memory. The constant checking of her surroundings made her exhausted, but she couldn't stop-every time she looked over her shoulder, she felt a little of the rage from the past leak into the present.\n\nWhat finally brought Mia to a therapist was a panicked call from her boyfriend after she shoved him away during a cuddle. She had heard a distant siren through the window, her heart jumped, and before she knew it she was pushing him off the couch, scanning the room for a weapon, her fists clenched. The look on his face was terror, and for a moment she saw herself through his eyes-a threat instead of a partner. That night, for the first time, she desperately wanted to explain, but the words wouldn't come, and the overwhelming shame made her feel like she was suffocating. She is terrified that she will hurt him again, or that the hospital will finally fire her, and she is hoping that if she can just find a way to describe what happened-to turn the block of emotion into a story-she might finally stop fighting everyone who tries to get close.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

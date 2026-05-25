@@ -1,0 +1,175 @@
+{
+  "persona_id": 201,
+  "source_persona_id": 201,
+  "experiment_timestamp": "2026-05-04 04:32:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Fashion Designer",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 71
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9369,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2293,
+    "Triggers -- Negative Appraisals": 0.2883,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0991,
+    "Negative Appraisals -- Triggers": 0.3101,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4989,
+    "Memory -- Triggers": 0.2879,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2041,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.356825,
+  "edge_density": 0.4,
+  "vignette_word_count": 589,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2652,
+    "output": 698,
+    "total": 3350
+  },
+  "vignette": "María, a 70-year-old Latin American woman and accomplished fashion designer, has been struggling with intense distress since witnessing her close friend's traumatic experience during an act of violence. The memory continues to haunt her, especially when she encounters specific triggers that bring the incident back into sharp focus. One cold winter evening, María felt a sudden chill on her skin that instantly transported her back to that fateful day. The tactile sensation triggered an overwhelming reliving of the event, complete with vivid sensory details. This unwelcome intrusion forced its way into her mind when she was least prepared, leaving her disoriented and distressed. She found herself feeling particularly vulnerable in her home studio where she worked late hours, as any slight temperature change could plunge her back into that terrifying moment. The memory's uncontrolled access and the intensity of her sensory reliving have made it impossible for María to separate her present from the past. Any news report or media coverage related to similar incidents instantly brings back the full force of the trauma. She avoids all news channels and any reminders of the event, pushing away positive emotions because they feel unsafe in this context. The memory is triggered without warning by seemingly mundane things in her surroundings, leaving her feeling powerless. The incident has left María with deep-seated negative appraisals that she cannot shake off. She believes that the people responsible for the violence have faced no consequences, and this lack of accountability adds to her sense of injustice and unresolved trauma. Her self-blame is intense; she feels responsible because she thinks she should have protected her friend but failed in doing so. This belief has led María to adopt maladaptive strategies such as avoiding grief reminders and news reports about similar events. The cycle of her negative appraisals intensifies the memory's impact, making it more intrusive and vivid. The more she blames herself for failing to protect her friend, the more real the traumatic memory feels. Her self-blame also triggers additional fear responses, where even minor temperature changes on her skin can bring back the full intensity of the memory. Her avoidance behaviors have become habitual over time. María avoids going out when it's cold and has stopped watching television altogether, fearing that a news report could trigger another episode. The isolation has strained her relationships; she feels increasingly distant from her husband, who is concerned but struggles to understand the depth of her fear. María had come to believe that if she were more alert or acted differently on that day, the outcome might have been different. This belief exacerbates her anxiety and leads her to avoid situations where she may feel a loss of control or face reminders of her friend's trauma. The memory often forces its way into her mind when she least expects it, causing her to push away positive emotions because they seem unsafe amidst such turmoil. The distress has become so overwhelming that María has finally decided to seek help. She is most afraid of feeling powerless and being unable to protect those around her again. Yet, she also hopes for a chance to find peace, to break the cycle of fear and self-blame that has consumed her life. Despite her deep-seated fears, she recognizes that without intervention, these negative patterns will continue to control her daily existence. María's journey towards healing is fraught with these interconnected struggles, but her determination to reclaim her sense of safety and well-being remains a beacon of hope in the midst of her trauma.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "persona_id": 289,
+  "source_persona_id": 289,
+  "experiment_timestamp": "2026-05-03 19:51:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Student",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Event Site",
+        "value": "avoid site of the event"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9453,
+    "Triggers -- Threat": 0.3044,
+    "Triggers -- Memory": 0.5685,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8456,
+    "Negative Appraisals -- Threat": 0.3296,
+    "Negative Appraisals -- Memory": 0.1866,
+    "Negative Appraisals -- Triggers": 0.8158,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.5239,
+    "Memory -- Triggers": 0.6193,
+    "Threat -- Maladaptive Strategies": 0.2919,
+    "Threat -- Memory": 0.2811,
+    "Threat -- Negative Appraisals": 0.8865,
+    "Threat -- Triggers": 0.9185,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1496
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5476142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 626,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2897,
+    "output": 790,
+    "total": 3687
+  },
+  "vignette": "Camila, a twenty-six-year-old American student of Latin American descent, was alone in her university's organic chemistry lab when a pressure valve sheared. She had been calibrating equipment after midnight when a plume of vaporized solvent flooded the room. The emergency scrubbers engaged instantly, hermetically sealing her in a pitch-black decontamination chamber while cold antiseptic mist coated her lungs. She spent six hours in the hospital wing, tethered to monitors that hissed in the dimly lit ward. That specific combination of suffocating darkness and sterile, chemical air became the inescapable anchor of the exposure. Now, stepping into an unlit campus study hall or catching the sharp scent of hospital-grade cleaner in a campus clinic instantly spikes her heart rate and draws a sharp, involuntary gasp from her chest. Her body, once a steady partner in her coursework, now sits perpetually braced for impact. Those same sensory cues fracture her recall into disjointed fragments; she knows the valve blew and the gas burned, but the timeline dissolves into a jumbled sequence where she cannot locate the initial crack or the moment the emergency lights finally cut through the haze. Her constant state of physiological alarm and startle responses exhaust her cognitive resources, leaving her no bandwidth for social engagement. Consequently, she abandons group study sessions, strictly avoids the chemistry building where the incident occurred, and relies on rigid scanning and suppression. The exhausting practice of constant environmental scanning, however, ensures her nervous system never receives the signal to stand down; the vigilance only hardens into a permanent state of alarm. That hypervigilance fractures her memory further, stripping the event of any narrative coherence and leaving only raw, somatic echoes of burning when the memories inevitably surface. The memories, when they surface, do not arrive as narratives. They come as acute, localized aches that mirror the original chemical burns, leaving her breathless and unable to articulate what actually happened. The inability to verbally process the trauma reinforces her conviction that she is irreparably damaged and unreliable. This core belief that she is defective operates as a cognitive filter that strips the event of any narrative coherence, leaving only raw, somatic echoes. Because she trusts her body has betrayed her, the antiseptic smell and nighttime darkness are no longer neutral stimuli; they are instantly categorized as threats that will unravel her control. Her conviction that her body is an enemy ensures that even minor physiological fluctuations are interpreted as imminent danger, fueling her constant state of readiness. Treating each sudden shiver or unexpected touch as undeniable proof of permanent damage, she abandons group study, avoids the event site, and relies on scanning and suppression. Because she has come to believe her physiology is fundamentally defective, this conviction directly drives her rigid avoidance of the chemistry building, her methodical environmental scanning, and her desperate attempts to erase the wordless images. Recalibrating her sensory world, these painful, fragmented recollections transform her anticipations. She now treats the hospital antiseptic smell and darkness not as reminders, but as imminent triggers that will induce physical reactivity. Her alert state amplifies the threat value of familiar campus pathways, turning each shadowed landing into a fresh inventory of risk. Camila finally called the campus counseling center after she dropped a heavy tray of glassware during a midterms rotation. It was not because she lost her grip, but because the fluorescent hum and the sterile scent of the supply closet sent her nerves into overload. She sits in the intake office hoping someone can untangle the knot between her breath and her thoughts, terrified that if she stops managing her environment, her own physiology will finally turn against her. She does not want to be broken; she just wants her body to stop treating safety like a trigger.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

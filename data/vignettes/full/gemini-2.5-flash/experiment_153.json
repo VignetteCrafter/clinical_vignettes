@@ -1,0 +1,202 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-02 17:14:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 790,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7145,
+    "output": 13182,
+    "total": 20327
+  },
+  "vignette": "Anya, a 22-year-old delivery driver, presented after a period of escalating distress following a mugging six months prior. One late night, while completing a delivery in an unfamiliar part of the city, she had been ambushed. A figure had appeared suddenly, forcing her out of her vehicle at knifepoint, demanding her phone and wallet. The experience of being utterly powerless, of having her autonomy stripped away as she was commanded to comply, had been terrifying. The police arrived much later, and their detached questioning only amplified her feeling of helplessness, leaving her with a lingering distrust of authority.\n\nIn the aftermath, Anya found her world shrinking. The simple act of driving, once a routine part of her job, now felt fraught with danger. When a customer would give her a firm, almost demanding instruction for a delivery, a familiar knot would tighten in Anya's stomach, and the urge to simply pull over and stop driving, abandoning the order, became overwhelming. The sight of a police car, a common occurrence in her delivery routes, would instantly send a jolt of anxiety through her, making her scan her surroundings frantically for escape routes. Hearing a car door slam unexpectedly, a sound she remembered distinctly from that night, would sometimes flood her with the full emotional intensity of the mugging, though often without a clear visual image. These visceral reactions to triggers intensified her sense of vulnerability, prompting her to constantly identify escape routes before she felt comfortable anywhere.\n\nAnya had come to believe, with unwavering certainty, that she was utterly helpless to stop bad things from happening to her. This deep-seated conviction meant that even when she was home, seemingly safe, Anya found herself unable to relax, constantly on edge. She would often wake during the night, heart pounding, compelled to check and re-check that her doors were locked, her windows secured, her apartment truly safe. This pervasive sense of powerlessness seemed to anchor her fragmented memories, pulling them into sharp, unwelcome focus, as if the mind needed to re-confirm the very helplessness she desperately wished to escape. Convinced that she was powerless, Anya found herself reaching for cannabis more and more frequently, believing it was the only way to quiet the relentless internal alarm. This conviction also fueled her growing tendency to avoid driving altogether, cancelling shifts or taking long, circuitous routes to bypass areas that felt remotely unsafe, sometimes briefly coloring the fragmented pictures of the event.\n\nThe fragmented memories themselves, often just snapshots of a few terrifying moments, would leave her feeling intensely vulnerable, ramping up her internal threat system so she would instinctively begin mapping out potential escape routes from wherever she happened to be. Each time the auditory recall of the robber's harsh voice echoed in her mind, it solidified her inaction guilt; she would re-live the moments, convinced she should have done more, deepening her sense of isolation and reinforcing the belief that she would never forgive herself for not doing more to stop what happened.\n\nThis ceaseless vigilance, the feeling of being perpetually unsafe even in her own home, deeply cemented her conviction that she was helpless, unable to prevent harm. It fed into a profound sense of isolation, as she felt no one could truly understand the constant danger she perceived. The constant, exhausting state of hyper-alertness, the inability to relax, made Anya withdraw further. She started declining shifts as a delivery driver more often, finding the thought of being in a vehicle, constantly vigilant for danger, unbearable. To cope with this pervasive sense of threat, she found herself increasingly turning to cannabis, which offered a temporary, albeit fleeting, reprieve from the relentless anxiety. Her heightened state of alert, always identifying potential escape routes, made her hyper-aware of any person acting suspiciously, turning fleeting observations into potent triggers for further anxiety. The more Anya avoided driving, the more formidable the prospect became, turning the simple act of getting into her car into an insurmountable hurdle. Her increasing reliance on drugs, while offering temporary escape, ultimately dulled her coping mechanisms, making her even more susceptible to the overwhelming impact of perceived threats.\n\nAnya's job performance suffered dramatically, leading to warnings from her employer. She often told herself the event didn't really happen or wasn't that bad, a fleeting attempt at magical thinking that never truly alleviated her distress. She felt profoundly isolated from her friends and family, convinced they couldn't grasp the terror that now dictated her life. It was the threat of losing her job entirely, combined with the crushing weight of her isolation, that finally prompted Anya to seek help, desperate for a way to break free from the tightening grip of fear and the belief that she would never be safe again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

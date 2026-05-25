@@ -1,0 +1,202 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-02 13:34:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 740,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4072,
+    "output": 1001,
+    "total": 5073
+  },
+  "vignette": "Aroha Tane is a 58-year-old Māori woman, divorced, working as a practicing psychiatrist in a mid-sized American city. She presents with a PCL-5 score of 37 following a life-threatening road traffic accident that occurred approximately fourteen months ago. She was driving home from a late hospital shift when another vehicle ran a red light and struck her car on the driver's side at speed. The impact was sudden and total - the sound of metal folding, the sensation of the car spinning, glass across her face, and then a period she cannot account for, during which she was apparently conscious but has no continuous memory. She remembers fragments: the smell of something burning, a voice she couldn't locate, her own hands on the steering wheel that was no longer where the steering wheel should have been. What she cannot do, even now, is tell herself a coherent story of what happened. The memories have no reliable sequence - she cannot say with certainty what came before the impact and what came after, and the gaps between fragments feel, to her, more frightening than the fragments themselves.\n\nIn the weeks that followed, Aroha noticed that the memory did not behave like other memories. It did not stay in the past. Something in her surroundings - the angle of headlights in her rearview mirror, a news segment showing a crumpled vehicle, an unwanted thought surfacing without invitation - could instantly return her to the inside of that car with a completeness that felt less like remembering and more like re-entering. These intrusions reinforced what she had quietly begun to believe: that she had been permanently altered. She had spent thirty years helping patients understand the relationship between mind and body under stress, and now she found herself unable to apply that knowledge to herself - which she read not as a normal human limitation but as evidence of something broken. She came to doubt whether she could trust her own judgment, professionally and personally. The world, which she had always navigated with a clinician's careful rationalism, now felt structurally unsafe.\n\nThose appraisals - of permanent damage, of a dangerous world, of a self that could no longer be relied upon - did not remain abstract. They drove her behavior in ways that accumulated over months. Because she was certain she could not trust herself to react correctly under pressure, she began suppressing her emotional responses with deliberate effort, particularly at work, where she felt the stakes of any visible disturbance were highest. She stopped approaching sleep willingly, associating lying in the dark with the loss of control she had experienced in the car; she would delay going to bed for hours, and when she did lie down, she would wake repeatedly during the night to check that she was safe, positioning herself with her back against the headboard so she could see the room. She withdrew from physical intimacy entirely - the vulnerability of closeness had become intolerable.\n\nThe effort to suppress her emotions and avoid sleep, however, did not quieten the memory. If anything, the strategies kept her in a state of chronic physiological arousal that made the fragmented recollections more accessible, not less. Hypervigilance - the constant scanning of rooms, the startle response that made her colleagues glance at her when a door slammed - kept her nervous system primed in a way that lowered the threshold for intrusion. Lying awake in the night, alert and checking, she was more likely to encounter the unbidden images of cars hitting by accident, the confused sequence of that evening returning in pieces. And each time the memory broke through, it confirmed what she feared: that she was not recovering, that the damage was real, that the world in which she drove to work each morning was one in which catastrophe could arrive without warning. That confirmation, in turn, made the triggers more potent - trauma-related events that might once have registered as background noise now carried the full weight of her appraisals, and the cycle tightened.\n\nAroha finally sought help after a session with one of her own patients - a young man describing a road accident - during which she recognized, with a psychiatrist's precision and a survivor's dread, exactly what was happening to her. What she fears most is that she is too far inside the process to be helped. What she hopes, more quietly, is that she is wrong.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

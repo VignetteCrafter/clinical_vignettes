@@ -1,0 +1,167 @@
+{
+  "persona_id": 411,
+  "source_persona_id": 411,
+  "experiment_timestamp": "2026-05-02 20:22:06",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Product Manager",
+    "trauma_type": "Torture",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7142,
+    "Negative Appraisals -- Threat": 0.4718,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0578,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1005,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4977,
+    "Maladaptive Strategies -- Triggers": 0.6476,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4149333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 652,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2897,
+    "output": 5429,
+    "total": 8326
+  },
+  "vignette": "Sanjay, a 58-year-old South Asian product manager, presented with a quiet, withdrawn demeanor, his marriage of thirty years to his wife, Priya, feeling increasingly strained. His difficulties stemmed from an experience over three decades ago, when as a young man traveling abroad for work, he was arbitrarily detained and subjected to prolonged torture by state security forces. He vividly recalled the suffocating darkness of his cell, the constant, disorienting din of guards shouting in a language he barely understood, and the repeated blows that left him perpetually dizzy, often to the point of collapse. The blare of sirens outside the facility had been a constant, terrifying backdrop, signaling arrivals and departures of his captors, always uniformed and armed. Though he eventually secured release, the trauma had never truly receded.\n\nIn the years that followed, Sanjay had come to believe, with a chilling certainty, that people simply couldn't be trusted, and a gnawing sense of intrinsic fault persisted-a conviction that there was something about him that had made the event happen, a flaw that drew such cruelty. Convinced that people couldn't be trusted after his ordeal, and harboring a deep-seated belief that there was something intrinsically wrong with him that had led to the event, Sanjay began to systematically avoid any situation that might prove stressful, retreating from responsibilities at work and social gatherings. He also developed a relentless habit of constantly checking his body for any signs of danger or injury, a vigilant watch born of his profound self-blame. This pervasive sense of impending doom, the certainty that nothing good could happen to him anymore, made true relaxation impossible; even in the quiet of his home, he felt a persistent hum of anxiety, unable to truly unwind. He frequently woke during the night to check whether he was safe, his mind racing through potential threats, and reacted with alarm when Priya would unexpectedly touch his arm, even in affection.\n\nThis constant state of internal threat, where he was unable to relax and frequently woke during the night to check his surroundings, drove Sanjay to meticulously monitor his body for any perceived signs of danger, fueling his avoidance of stressful situations. He found himself increasingly unable to tolerate the sight of any uniform or weapon, even a security guard at his office building, which would send a jolt of fear through him. In this perpetual state of alarm, even minor sensory inputs became magnified, making him acutely sensitive to triggers like the sudden wail of sirens from the street below his office window, or the confusing murmur of background chatter from his colleagues, which would instantly transport him back to the disorienting cacophony of his captivity. His efforts to avoid anything resembling stress, including situations where uniforms might be present, had the paradoxical effect of making him even more susceptible to being overwhelmed when such triggers inevitably appeared, whether a distant siren or the disorienting feeling of lightheadedness that occasionally overcame him, instantly interpreted as a sign of imminent collapse.\n\nWhile these strategies offered a fleeting sense of control, they inadvertently reinforced his core appraisal that people couldn't be trusted, as his increasing isolation left him with fewer opportunities to experience positive social interactions, confirming his deeply held belief that nothing good could happen to him anymore. At work, his role as a product manager, once a source of pride, had become a minefield. The open-plan office, with its constant, incomprehensible chatter, made him jumpy and irritable. He'd begun to delegate critical tasks to avoid potential stressors, leading to missed deadlines and strained relationships with his team. Priya, once his closest confidante, now felt distant, puzzled by his increasing withdrawal and inability to connect. The cumulative weight of these unaddressed fears and the ever-tightening grip of his avoidance had finally brought Sanjay to seek help, desperate for some respite from the pervasive threat he felt, and terrified that he was losing himself entirely.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

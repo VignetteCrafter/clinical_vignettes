@@ -1,0 +1,202 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-04 03:55:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 721,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2944,
+    "output": 859,
+    "total": 3803
+  },
+  "vignette": "Dr. Aleta Thompson, a 58-year-old psychiatrist from Oceania, has been struggling with the aftermath of a life-threatening car accident that occurred six months ago. Despite her professional background in mental health, she finds herself unable to shake off the haunting memories and intrusive thoughts that have taken over her daily life. The traumatic event itself was seared into Aleta's memory: a moment when she was driving home from work on a rainy night, and a sudden burst of light enveloped her vehicle. In an instant, she was thrown forward as the car crashed head-on into another vehicle. The sound of metal crunching and glass shattering filled the air, followed by the silence of her own heart pounding in her chest. Since then, Aleta has been plagued by triggers that remind her of the accident. Any time she sees cars on the road, especially during rainy weather, she feels an overwhelming sense of dread and panic. Unwanted thoughts about the crash keep intruding into her mind, making it difficult for her to concentrate at work or relax at home. These intrusive memories have led Aleta to believe that she has been permanently changed for the worse. She often questions whether she can trust herself to make the right decisions anymore, given how easily she was thrown off guard by such a traumatic event. This self-doubt has deepened her conviction that the world is a dangerous place, and she feels as though she must be constantly vigilant. Her fear of being caught off guard has led Aleta to adopt maladaptive strategies to cope with these overwhelming feelings. She tries hard to control her emotions, often suppressing them so intensely that she avoids situations where she might feel vulnerable. This includes avoiding sex and going to sleep or lying in the dark because these activities make her feel especially exposed. The confusion over what happened during the accident has only exacerbated Aleta's distress. She finds it difficult to tell a clear story of what occurred, with memories often becoming jumbled and disjointed. The lack of a coherent narrative adds to her sense that she is no longer in control of herself or her life. This fragmented memory makes it even harder for her to process the event, leading to more intrusive thoughts and triggers. The cycle has been self-reinforcing. Her fear of being caught off guard by another accident has made her increasingly jumpy and easily startled. She feels unsafe unless she can keep an eye on everything around her, often positioning herself so that her back is against a wall where she can see the entire room. This heightened state of alertness makes it nearly impossible for her to get restful sleep, as she wakes up during the night to check whether she is safe. Aleta's attempts to control her emotions and avoid situations that make her feel vulnerable only serve to deepen her negative appraisals about herself and the world. She believes that she has been permanently damaged by the event, which makes her more likely to experience intrusive memories and triggers when faced with reminders of the accident. Her current state is a stark contrast to the confident and capable professional she once was. The cumulative impact of these symptoms has led Aleta to feel increasingly isolated. At work, she finds it difficult to fully engage with patients or colleagues without worrying that something might trigger her again. This anxiety has also strained her personal life; after her divorce, she now feels even more alone and uncertain about the future. What finally brought Aleta to seek help was a particularly distressing incident at work where an ambulance drove by outside her office, setting off a wave of intrusive thoughts and panic that left her unable to continue her sessions for the day. She is most afraid of losing control completely or becoming entirely incapacitated by her symptoms. At the same time, she holds out hope that with professional support, she can regain some semblance of normalcy and reclaim her sense of self-worth. Aleta's journey through this traumatic experience has been marked by a complex interplay between her triggers, negative appraisals, maladaptive strategies, memories, and feelings of threat. The tight loop of these factors has made it increasingly difficult for her to find relief from the constant cycle of fear and distress.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

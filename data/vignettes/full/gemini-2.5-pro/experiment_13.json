@@ -1,0 +1,169 @@
+{
+  "persona_id": 13,
+  "source_persona_id": 13,
+  "experiment_timestamp": "2026-05-02 15:39:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 32,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Tutor",
+    "trauma_type": "Stalking",
+    "pcl5": 59
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      },
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      },
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4822,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3961,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7373,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2802
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5555399999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 709,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2923,
+    "output": 3975,
+    "total": 6898
+  },
+  "vignette": "David, a 32-year-old tutor, presented for treatment six months after the resolution of a protracted stalking incident involving a former student's parent. The ordeal began with unnervingly persistent messages but escalated over several weeks. The woman, convinced David was reciprocating her feelings, began following him home from the library where he met his students. He remembers the low, guttural growl of her motorcycle engine, a sound that became synonymous with the feeling of being hunted. The confrontation that finally led to a restraining order was the most terrifying part; she cornered him in a parking garage, her voice eerily calm as she detailed his daily routines, her expression of anger terrifyingly controlled. She told him he was being selfish, that he owed her his attention. The quiet intensity of her rage was more chilling than any shouting could have been.\n\nIn the months since, David has found no peace. His sense of pervasive threat is constant, manifesting as a knot of tension in his stomach and a sleeplessness that leaves him exhausted and frayed. This persistent feeling of being unsafe has primed him to perceive danger everywhere. Now, when walking home from a tutoring session, the sound of any motorcycle, no matter how distant, sends a jolt of adrenaline through him, and he is certain he is being followed again. His body reacts before his mind can catch up; his heart hammers against his ribs, and he ducks into a doorway, scanning the street for a threat that isn't there. This heightened state of alert means he is constantly misinterpreting benign cues as signs of danger, turning his daily commute into a series of false alarms.\n\nThese triggered moments do more than just frighten him; they serve as powerful confirmation of the new, terrifying beliefs he has formed about the world. When a parent expresses even mild frustration about their child's grades, the calm anger in their voice instantly transports him back to the garage. This experience reinforces his conviction that people are not what they seem, that a placid surface can hide a dangerous obsession. Each time he feels that jolt of fear, it solidifies his self-doubt; he thinks, \"I should have seen it coming with her. I can't trust my own judgment about people.\" This core belief that he is unable to do the right thing or accurately read others has, in turn, made him exquisitely sensitive to potential threats, constantly scanning faces and listening to tones of voice, which only makes him more likely to encounter triggers.\n\nThis deeply ingrained mistrust has poisoned his life from the inside out. Convinced he is fundamentally broken and cannot trust his own instincts, David has begun to retreat from the world. He tells himself he deserves to suffer for his failure to protect himself, a thought that cycles through his mind as a form of quiet punishment. This belief that he is untrustworthy and that others are deceptive has made him pull away from his wife. He avoids being emotionally close with her, deflecting her questions and turning away from her touch. He cannot allow himself to relax, viewing it as a dangerous lapse in vigilance. He spends his evenings ostensibly watching television but is really listening for sounds outside, unable to settle.\n\nHis attempts to manage the fear only make it worse. By avoiding intimacy, he denies himself comfort and connection, leaving him isolated with his anxiety. The self-punishing thoughts and the refusal to ever let his guard down keep his nervous system in a constant state of high alert, which directly fuels his sense of ambient threat. His world has shrunk as a result; he now insists on tutoring students only at the public library, a familiar place, turning down new clients if it would require him to go to an unfamiliar home. The resulting loss of income has become another source of marital stress. David finally sought therapy after his wife, tearfully telling him she felt like she was living with a ghost, asked if he still wanted to be married. He is terrified of losing her, but even more terrified of the idea that he is right-that he is permanently broken and can no longer be trusted to keep himself, or anyone he loves, safe.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

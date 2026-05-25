@@ -1,0 +1,154 @@
+{
+  "persona_id": 443,
+  "source_persona_id": 443,
+  "experiment_timestamp": "2026-05-02 20:44:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Tutor",
+    "trauma_type": "Natural disaster",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociation",
+        "value": "I pretend it happened to someone else"
+      },
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4313,
+    "Memory -- Threat": 0.337,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7575,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5926,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1331
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.45030000000000003,
+  "edge_density": 0.25,
+  "vignette_word_count": 731,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2916,
+    "output": 5604,
+    "total": 8520
+  },
+  "vignette": "Arthur, a 74-year-old retired history teacher who now tutors high school students, presented for therapy feeling exhausted and perpetually on edge. His struggles began five years prior, following Hurricane Agatha, which had made a direct hit on his coastal home. He remembered the terrifying roar of the wind, the water creeping relentlessly higher, and the sickening crunch as a section of his roof collapsed, trapping him in the living room for nearly a day. The putrid smell of damp plaster, salt water, and a faint, acrid scent of gas had permeated everything, and the agonizing delay in rescue had left him certain he would not survive.\n\nSince then, Arthur found that the memory of Agatha would force its way into his mind when he least expected it, often triggered by something as innocuous as a news report about a storm or the distant wail of a siren. These moments of uncontrolled access to the memory were deeply unsettling. When the vivid images of the roof giving way or the rising water intruded, Arthur would immediately feel a profound sense of unease, which quickly escalated into a heightened state of threat. He found himself constantly scanning his surroundings for signs of danger, his eyes darting from window to door, scrutinizing every shadow and movement, convinced that something catastrophic was always on the verge of happening. This pervasive feeling of being unsafe meant he couldn't relax unless his back was firmly against a wall, allowing him to see the entire room, a habit that made social gatherings and even sitting in his favourite armchair at home feel like a strategic manoeuvre.\n\nTo cope with these intrusive memories and the overwhelming sense of threat they brought, Arthur developed several strategies. Often, when the memory forced its way in, he would try to mentally distance himself, pretending it happened to someone else, as if he were recounting a story from a book rather than his own lived terror. This dissociation offered a fleeting reprieve from the emotional pain, yet it also meant that sometimes he could recall what happened but feel completely numb, as if it happened to a stranger, leaving him with a sense of unreality about his own experience. His constant vigilance and the assumption that something bad was always about to happen, particularly when anything took longer than expected, also fueled a relentless rumination about how the event could have been prevented. He replayed scenarios endlessly, searching for a flaw in his past actions, a way he could have outsmarted the storm.\n\nThis persistent rumination and the ever-present sense of danger led Arthur to systematically avoid anything that could be stressful. He stopped watching the news, declined invitations to social events that felt too \"unpredictable,\" and even limited his tutoring hours, fearing that unexpected questions or a student's emotional distress might push him over the edge. While these maladaptive strategies offered a superficial sense of control, they inadvertently tightened the grip of his distress. His attempts to suppress the memory through dissociation, for instance, seemed to ironically make the memory more fragmented and elusive, yet it still found ways to intrude, often accompanied by the phantom smell of damp and gas. Moreover, his avoidance of stressors, while intended to keep him safe, prevented him from learning that many situations were not, in fact, dangerous, thus maintaining and even exacerbating his heightened perception of threat. He was trapped in a self-reinforcing cycle, where the memory fueled the threat, which in turn drove his coping strategies, only for those strategies to keep the memory and the threat alive.\n\nHis partner, Eleanor, had noticed Arthur's increasing withdrawal and his peculiar habit of always positioning himself with his back to a wall, even in their own home. She had also gently pointed out his growing agitation whenever a student was late for a tutoring session at the local community center, his assumption that something terrible must have befallen them. Arthur, once a vibrant and engaged tutor, now struggled to focus, his mind constantly darting to potential dangers, and his students sometimes picked up on his distant, emotionless recall of historical events when his own past felt too close. He sought help because he realized his world had shrunk to a fraction of its former size, and he was terrified that he would spend his remaining years locked in a constant, exhausting battle against an invisible enemy.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

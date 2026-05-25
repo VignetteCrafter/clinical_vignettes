@@ -1,0 +1,181 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-02 01:23:48",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 950,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7334,
+    "output": 1360,
+    "total": 8694
+  },
+  "vignette": "Martin Weiss is a 66-year-old software engineer who came to treatment after decades of telling himself that what happened in childhood was over and best left unexamined. He grew up with a caregiver who could turn violent without warning. What has stayed with him most vividly is not a single story he recites straight through, but fragments organized around the body: the shock of being grabbed, the feel of temperature on his skin just before or during an assault, and the sudden pounding in his chest when he sensed danger coming. As a boy he learned to scan small details that might tell him what was about to happen, because there was no reliable safety in the home and no one he felt he could trust.\n\nIn the years since, those fragments have remained strangely alive. A particular temperature on his skin can stop him cold before he has even put words to why. Sometimes it is simply the feel of cool air from the office vent across his forearms, or the abrupt contrast of hot water in the shower, and a memory of the abuse comes into his mind with no warning. In those moments, the sensation does not stay just a sensation; it tells Martin, with the force of fact, that nowhere is ever truly safe and that he is still the kind of person who has to be on guard. Just as often, he notices his own heart racing and that sensation itself becomes the cue: the pounding is enough to pull up the old scene. When that happens, his body reacts before his mind has caught up. He becomes instantly alert, his muscles tighten, and his eyes move through the room for anything that could be used as a weapon, as if the past danger were present again.\n\nThose moments do more than frighten him; they confirm what he has come to believe about the world and his place in it. When a memory breaks in because of a bodily sensation, Martin is certain it proves that you can never relax, that you have to be especially careful because you never know what can happen next. He reads these reactions as evidence that other people are fundamentally unsafe and that he has remained outside ordinary human trust. Even in his marriage, he says there is a part of him that stands apart, watching. The old memories arrive with the force of something still unresolved, and he takes their return as proof that he is permanently an outsider now. Once he had come to see the world that way, ordinary cues multiplied around him: the cool draft in his office, a sudden change in water temperature, even the first thud of his own heartbeat would snag his attention immediately because he was already expecting danger to announce itself.\n\nThose beliefs have shaped the way he lives. Because he mistrusts people and assumes danger can come at any moment, Martin avoids physical contact whenever he can. If a coworker reaches to pat his shoulder in congratulations, he flinches sharply; over time he has learned to keep more distance so no one gets close enough to touch him unexpectedly. At work, where he spends most days as a software engineer, he chooses a seat where no one can approach from behind and keeps his interactions clipped and functional. He has also withdrawn from social contact with people he used to see more easily, preferring not to put himself in situations where others might close the distance, ask personal questions, or reach toward him casually. He does not like attending to his own body either; he avoids looking at it closely or focusing on internal sensations, as though noticing too much might open a door he is trying to keep shut.\n\nBut the life he has built around avoidance has hardened the same convictions that drive it. The less he allows touch, the stranger and more intrusive it feels, which confirms his sense that he does not belong with other people. The more he pulls back from social contact, the more he experiences himself as separate and unable to trust. Avoiding his body has not made him feel less vulnerable; if anything, ordinary signs like his heart racing feel more abrupt and menacing when they break through his attention. Then he is even more convinced that he must stay vigilant.\n\nThat vigilance is nearly constant now. He notices dangerous objects in any environment before he notices comfort: a heavy stapler in a conference room, kitchen knives at home left too close to the edge, metal tools in the garage. His body often jolts at unexpected touch before he has had time to think who is there. Once he is in that state, the triggers multiply. The pounding heart he fears becomes louder in his awareness, and that sensation calls up more intrusive fragments. A change in temperature on his skin can do the same. The more watchful he becomes, the more easily these cues find him; the more he avoids, the less chance he has to discover that not every sensation means danger.\n\nHis wife finally urged him to seek help after he recoiled when she touched him from behind in their kitchen and then spent the evening withdrawn and ashamed. Martin came in because he is tired of living as if threat is always one step ahead of him. What frightens him most is the idea that this is simply who he is now-cut off, suspicious, always braced. What he hopes, though he says it cautiously, is that he might learn how to be in his own body and with other people without feeling that danger is already there.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

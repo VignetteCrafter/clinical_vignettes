@@ -1,0 +1,214 @@
+{
+  "persona_id": 358,
+  "source_persona_id": 358,
+  "experiment_timestamp": "2026-05-03 02:23:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "School Principal",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Work or Study",
+        "value": "Going to work or study"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Comparison",
+        "value": "Somebody else would not have gotten into this situation"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.321,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8126,
+    "Negative Appraisals -- Threat": 0.9245,
+    "Negative Appraisals -- Memory": 0.3027,
+    "Negative Appraisals -- Triggers": 0.8859,
+    "Memory -- Maladaptive Strategies": 0.5091,
+    "Memory -- Threat": 0.3822,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2122,
+    "Threat -- Memory": 0.0385,
+    "Threat -- Negative Appraisals": 0.4272,
+    "Threat -- Triggers": 0.778,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3882,
+    "Maladaptive Strategies -- Triggers": 0.4497,
+    "Maladaptive Strategies -- Threat": 0.9375
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5263785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 923,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11799,
+    "output": 10807,
+    "total": 22606
+  },
+  "vignette": "Thomas was sixty-seven, a school principal of thirty-four years, when his life veered into a ditch. Driving home on a wet November evening, a sedan ran a red light and T-boned his driver-side door. The impact accordioned the frame; he was trapped for twenty minutes, conscious through the crunch of metal and the hiss of steam. In the hospital, the doctors called him lucky-bruised ribs, a fractured wrist, no internal bleeding-but Thomas did not feel lucky. He felt hollowed out, as though the crash had snapped something inside him that could not be mended. That feeling grew roots in the weeks that followed, flowering into a quiet certainty: somebody else would not have gotten into this situation. He replayed the moment of impact over and over, a film that ran unbidden, and when it ran he felt the steering wheel against his chest again, the breath knocked out of him. The memory came not in words-he could never seem to put the frightening event into language-but in images and sensations that made the present moment dissolve. He was certain he had permanently changed for the worse, and every new day confirmed that the world was a dangerous place. Having concluded that the world was fundamentally unsafe and that he was no longer the same man, staying home from work felt not like avoidance but like the only rational choice.\n\nThat felt truth shaped everything. Because Thomas believed the world was dangerous, he began to read danger into small delays: when a meeting ran five minutes late, his stomach tightened because he assumed something bad was happening. Already running on threat, he found that almost anything could tip into a warning-a car door slamming in the parking lot, a student's laughter rising too fast, the flicker of a brake light at the intersection ahead. He could not relax even in his own living room, certain that safety was an illusion. The belief that he was permanently damaged made him watchful for any sign that the crash had broken him, and that watchfulness kept the memory alive-every time he felt his body tense, the film started again. He also found that the same belief sharpened his ears to specific triggers: shouting, which had once been the normal noise of a school hallway, now made him flinch because it sounded like the paramedics yelling; loud noises of any kind-a dropped tray in the cafeteria, a slammed door-sent him back behind the wheel; and any car that had been hit, even a minor fender-bender in the parking lot, became an image he could not look away from.\n\nThose triggers, in turn, yanked him straight into the memory. A student shouting in the corridor, and suddenly Thomas was not in the corridor: he was in the crushed car, the airbag powder in his throat, the film playing frame by frame. The reliving was so vivid that he felt the event happening right now, his heart pounding, his palms slick.\n\nFaced with that onslaught, Thomas developed strategies that made sense to him but kept the loop turning. He began to avoid going to work-his own school, his own building-because the hallways were too full of shouting, and the parking lot was too full of cars. He told himself he was just taking a few sick days, but the days stretched into weeks. When he did force himself to go in, he found that the avoidance had only made the triggers more jarring, and the memory more intrusive. At home, he tried to drown the film with positive thoughts-I'm safe, it's over, everything is fine-but the forced reframing felt hollow, and after an hour of suppressing the memories he would find himself standing in the kitchen, eating cereal straight from the box, eating until his stomach ached, because the fullness was the only thing that quieted the replay. The overeating left him sluggish, which made it harder to relax, and the guilt that followed-I'm eating myself into a heart attack-only deepened his conviction that he had permanently changed for the worse. He kept telling himself that a better person would have bounced back by now, but he could not, and that failure made him watch for danger even more.\n\nThe threat itself became a fertile ground. His trouble falling asleep meant he lay in the dark replaying the crash, the memory feeding the threat, the threat feeding the memory. When something took longer than expected-a traffic light, a doctor's appointment-he felt the world closing in, and that tension directly reinforced his belief that nowhere was safe. The threat also drove him back to his strategies: after a night of broken sleep he would stay home from work again, and after a day of staying home he would eat to soothe the restlessness. And those strategies, in turn, fed the threat: avoiding work made him feel incompetent and more exposed when he finally returned, and overeating left him breathless, which he interpreted as a sign that something bad was happening.\n\nBy the time his wife insisted he see a psychologist, Thomas had been out of work for three months. The school board was growing impatient; his assistant principal was running the building. What finally brought him through the door was not insight but exhaustion. He was tired of the loop. He was afraid that if he did not get help, he might never go back to the job he had loved, and he was even more afraid that the crash had changed him so thoroughly that nothing could bring him back.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

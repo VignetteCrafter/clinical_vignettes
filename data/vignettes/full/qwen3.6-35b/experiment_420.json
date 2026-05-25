@@ -1,0 +1,202 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-03 22:50:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 593,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2802,
+    "output": 705,
+    "total": 3507
+  },
+  "vignette": "David had spent years teaching calculus to undergraduates in the quiet, predictable rhythm of his home study, but before the habit of checking every lock and scanning every doorway took root, he had been the one holding the keys. The assault occurred in a supply room during a department conference, a confined space where a male colleague had pinned him against a filing cabinet, forcing him to remain still while his body was handled without consent. In that moment, the sudden tactile pressure and the absolute loss of autonomy shattered his sense of safety, embedding a visceral fear of male presence that would later dictate his every movement. Even months afterward, a simple brush of a shoulder in the grocery aisle would instantly trigger the unwordable, fragmented images of that room-clear fragments of the fluorescent lights and the weight on his chest, yet surrounded by a hollow silence where the rest of the event simply vanished. Because the memory refused to coalesce into a coherent story, David had come to believe his own mind was betraying him, reinforcing the conviction that he could no longer trust his body to protect him or interpret reality correctly. The conviction that danger was always lurking, paired with the knowledge that his own perceptions were fundamentally unreliable, compelled David to construct a rigid perimeter around his life. He began constantly watching others for subtle shifts in posture, treating every unfamiliar hallway as an unassessable risk, and meticulously choosing his seating position to ensure a clear exit. This relentless need to scan and control his environment inevitably pushed him away from emotional engagement; situations that stirred strong feelings became intolerable, so he retreated into silence, relying heavily on cigarettes to steady his nerves and insisting on physical distance from anyone who might attempt to approach him. When the vivid, wordless flashbacks returned-often pulled by the mere sensation of a door latch clicking shut-David's body would lock into a defensive freeze, which only deepened his isolation and convinced him that he must remain hyper-vigilant to survive. The more he avoided unfamiliar places and constantly monitored his surroundings, the more the fragmented memories seemed to press against his consciousness, refusing to fade because he never allowed himself to process them in a neutral setting. During long tutoring hours, the cramped desk forces him to maintain six feet of space, turning every lesson into a careful negotiation of boundaries rather than a collaborative exchange. The male student's casual reach for a pen occasionally jolts David's nervous system, immediately flooding his awareness with the suffocating pressure of that supply room. This sensory recall forces his threat monitoring into overdrive, making him watch the student's every gesture for signs of aggression, which in turn convinces him that his body is fundamentally unreliable and that the environment remains perilous. The avoidance of emotional stress and the reliance on cigarettes become necessary rituals to dampen the rising panic, yet they only deepen his isolation, leaving him to face each session alone. As the weeks accumulate, the avoidance of unfamiliar places and the constant scanning of exits keep the fragmented memories vivid and unprocessed, ensuring the cycle tightens with each passing day. He is finally seeking therapy not because the cycle has eased, but because the weight of it has begun to fracture his ability to teach; he fears that if he does not find a way to quiet the internal alarm, he will lose the only profession that ever gave him structure, and he hopes, desperately, to learn how to trust his own mind again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "persona_id": 345,
+  "source_persona_id": 345,
+  "experiment_timestamp": "2026-05-03 21:08:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 43,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9032,
+    "Triggers -- Threat": 0.1915,
+    "Triggers -- Memory": 0.9441,
+    "Triggers -- Negative Appraisals": 0.6841,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5409,
+    "Negative Appraisals -- Memory": 0.5744,
+    "Negative Appraisals -- Triggers": 0.1282,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.503,
+    "Threat -- Maladaptive Strategies": 0.9956,
+    "Threat -- Memory": 0.1183,
+    "Threat -- Negative Appraisals": 0.8348,
+    "Threat -- Triggers": 0.7649,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6192,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0506
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5336066666666667,
+  "edge_density": 0.75,
+  "vignette_word_count": 640,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2912,
+    "output": 776,
+    "total": 3688
+  },
+  "vignette": "Three years ago, Leah adjusted the resistance band on a rehabilitation machine for a patient, misjudging the torque by a fraction. The cable snapped, whipping him backward into the steel frame with a sharp crack. Blood pooled on the linoleum as he gasped, and Leah's hands hovered uselessly over him, paralyzed by the realization that her own technique had caused the fracture. Her Samoan upbringing had taught her to bear hardship silently, but the shame of that moment shattered any quiet stoicism. Now, when she catches the sharp scent of liquor on a commute, the olfactory cue instantly fractures her focus, dragging a hyper-real, uncoherent flashback forward. Hearing a colleague recount a workplace mishap does the same, pulling the fragmented memory vividly to the surface. These external cues instantly convince her that if she allows the event into conscious thought, she will completely lose control, while cementing her belief that the person she has become is unrecognizable. The triggers activate a physiological alarm that sharpens her threat detection. A passing glance at a colleague's pocket knife immediately registers as a potential weapon, and the sudden spike in fear mirrors the moment of the snap, making the threat feel as immediate as the injury. The memory itself has become a self-perpetuating alarm. Because Leah cannot piece together a coherent narrative of the accident, the experience remains stored as disjointed sensory fragments. These vivid fragments act as internal triggers, pulling her attention away from the present and back into the clinical office. When she sits on the floor, overwhelmed by flashbacks that make her feel as though the impact is happening again, the intensity of those negative emotions directly feeds her negative appraisals. She interprets her reactions as proof that she is fundamentally broken, which convinces her that she will never forgive herself for not doing more to stop the injury. The persistent dread loops back into her threat system, making her hyperaware of dangers and lowering her threshold for external triggers. Every time a rehabilitation brochure or a clinic door handle appears, her nervous system misinterprets it as the accident returning, pushing her toward her maladaptive strategies. She tells herself she must stay near the exit to maintain an escape route, and she begins taking drugs to dull the surge of horror. These behaviors quickly become the engine of her deterioration. The compulsive spending on retail items, paired with the chemical numbing, deepens the profound shame she feels when she looks in the mirror. This shame on recall directly reinforces her negative appraisal that she is unrecognizable and unfixable, which in turn keeps the memory vivid and unprocessed rather than integrated. Worse, the erratic decisions and substance use sensitize her nervous system, meaning that the next time a familiar scent of alcohol or a conversation about the accident drifts into her periphery, it triggers an immediate threat response. The avoidance strategies strip away her sense of safety, keeping her threat appraisal permanently active and ensuring that the memory remains stuck in high alert. Her partner notices the distance first, followed by her inability to focus during clinical rotations, where she now leaves patient rooms the moment she senses a sharp object. The cycle tightened relentlessly over months, with each component feeding the next. Leah finally booked an intake session after her partner found an unopened bottle of sedatives next to a stack of credit card statements and asked her what had become of her. What frightened her most was not the original accident, but the realization that she was trapped in a feedback loop of her own making, convinced that any attempt to process the event would shatter her completely. She came to the clinic hoping someone could help her untangle the guilt from the fear before the unrecognizable self she has built finally consumes the woman she used to be.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

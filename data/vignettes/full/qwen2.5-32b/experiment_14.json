@@ -1,0 +1,202 @@
+{
+  "persona_id": 14,
+  "source_persona_id": 14,
+  "experiment_timestamp": "2026-05-04 03:53:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Combat Engineer",
+    "trauma_type": "Military",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Fire/Flames)",
+        "value": "Fire or flames"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9517,
+    "Triggers -- Memory": 0.8366,
+    "Triggers -- Negative Appraisals": 0.7515,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9524,
+    "Negative Appraisals -- Threat": 0.0779,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0407,
+    "Memory -- Maladaptive Strategies": 0.8408,
+    "Memory -- Threat": 0.2462,
+    "Memory -- Negative Appraisals": 0.1232,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2637,
+    "Threat -- Memory": 0.6098,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3179,
+    "Maladaptive Strategies -- Triggers": 0.9296,
+    "Maladaptive Strategies -- Threat": 0.9089
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5607785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 569,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2777,
+    "output": 681,
+    "total": 3458
+  },
+  "vignette": "Maria, a 54-year-old Latin American woman and combat engineer, has been struggling with intense psychological distress since her deployment in Afghanistan. Her traumatic experience was marked by a devastating explosion that engulfed her unit in flames. The fire and the shouting from her comrades left an indelible mark on Maria's psyche. Since then, specific triggers have become deeply ingrained in her daily life. Any visual cues of fire or flames cause her body to tense up immediately, readying for imminent danger. A particular temperature on her skin-a sensation similar to that day-triggers a flood of anxiety and hyper-vigilance. Shouting, especially in the field during training exercises, echoes back the terror she felt when her unit was under attack. Maria's body is constantly alert, and unusual silence makes her feel as though something dangerous is about to happen. The difficulty she has concentrating often leaves her frustrated and unable to focus on tasks at work. These symptoms are deeply intertwined with the memories of that fateful day. Something in her surroundings can instantly bring back the full memory without warning. She sometimes hears the shouting and explosions again, vividly recalling the chaos. What frightened Maria most was not just the event itself but the realization that she could not tell a clear story of what happened to herself or others. This fragmentation of memory has made it hard for her to process and integrate those experiences into her life. The incoherence of the memory exacerbates her sense of being defective as a person, contributing to her feelings of injustice over the fact that nothing substantial has been done about the traumatic event she endured. Maria's negative appraisals drive many of her maladaptive strategies. She avoids anything that could be stressful, fearing that it might trigger another episode of intense anxiety and panic. Her constant scanning of the environment for signs of threat is a mechanism to feel more in control, but it only serves to heighten her sense of danger. Maria's feelings of being defective have led her to numb her emotions as a way to cope with the pain. This emotional numbing is also a response to the overwhelming memories that can arise unexpectedly, making her withdraw from social interactions and even from her husband, who she feels cannot truly understand what she has been through. Her avoidance behaviors often lead to isolation, which in turn reinforces her negative beliefs about herself. The narrative of Maria's life since the trauma shows how each trigger amplifies the threat she perceives, leading to a cascade of memory recall and reinforcing her negative appraisals. The more she feels defective, the more she avoids situations that might trigger these memories, creating a self-perpetuating cycle of fear and avoidance. Maria's current state is one where she recognizes that this pattern cannot continue without significant consequences for her quality of life and relationships. She is most afraid of losing her sense of self and being trapped in a world where danger feels omnipresent. However, she also hopes to find a way to reclaim some control over her reactions and memories, so she can reconnect with the world around her. The cumulative weight of these symptoms has finally brought Maria to seek help. She wants to understand why her body reacts so strongly to certain triggers and how she can break free from the cycle of fear and avoidance that now governs much of her life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

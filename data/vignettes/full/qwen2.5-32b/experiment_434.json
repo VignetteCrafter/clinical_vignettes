@@ -1,0 +1,171 @@
+{
+  "persona_id": 434,
+  "source_persona_id": 434,
+  "experiment_timestamp": "2026-05-04 05:21:08",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 31,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Divorced",
+    "occupation": "Paramedic",
+    "trauma_type": "Police violence",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5893,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2439,
+    "Threat -- Maladaptive Strategies": 0.2441,
+    "Threat -- Memory": 0.6568,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5818,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5604
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47938333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 567,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2576,
+    "output": 680,
+    "total": 3256
+  },
+  "vignette": "Sara, a 31-year-old European-American divorced paramedic, has been struggling with the aftermath of an incident involving police violence. The traumatic event occurred during one of her shifts when she was responding to a call at a volatile scene. During the chaos, a police officer aggressively restrained her and used excessive force, causing significant emotional and physical trauma. Since then, Sara has found herself reacting strongly to stressors that remind her of this incident. Her nausea often returns whenever she recalls the event or feels under intense pressure. She is particularly sensitive to unexpected touches, which trigger flashbacks and an overwhelming sense of dread. These triggers have become a part of her daily life as a paramedic, where sudden physical contact can happen frequently during emergency situations. The memory of that traumatic night remains vivid and disorienting for Sara. When she tries to recount the event, she struggles to piece together the sequence of events clearly, often losing track of what happened next. This fragmented recall not only makes it difficult for her to explain what occurred but also amplifies her sense of vulnerability and danger. The memory feels as if it is happening in real-time rather than something that is over, which perpetuates a constant state of hypervigilance. Sara's heightened threat response has become a central part of her daily life. She constantly scans her surroundings for signs of danger and always seeks to situate herself where she feels safest. This hyperawareness has led her to avoid situations where she might encounter authority figures, particularly those in uniform. As a paramedic, this avoidance significantly impacts her work as she often finds herself avoiding emergency scenes or medical facilities that remind her of the police officer who harmed her. Her maladaptive strategies have compounded these issues. Sara suppresses any feelings of anger and avoids expressing it, believing that such emotions will only lead to more harm if she allows them to surface. This suppression is linked to her fragmented memory, as she often fails to fully process or confront the traumatic event. Instead, her avoidance behaviors further solidify her sense of threat, creating a vicious cycle where her attempts to cope exacerbate her symptoms. The fear and confusion around the incident have made it challenging for Sara to maintain relationships and trust in authority figures. Her husband's inability to understand her experiences contributed to their divorce, and she now struggles with loneliness and isolation. In her current role as a paramedic, these difficulties manifest in her work environment where she avoids certain calls and colleagues who remind her of the trauma. What finally brought Sara to seek help was a particularly harrowing shift during which she nearly broke down while providing care at an accident scene that reminded her of the police violence. She realized that she could no longer function effectively or safely without addressing these overwhelming emotions. At this point, Sara is most afraid of losing control and becoming unable to continue her work as a paramedic. However, she also hopes for relief from the constant vigilance and the intrusive memories that plague her. Through this journey, Sara's primary concern is finding a way to regain some sense of safety and normalcy in both her personal life and professional environment. Her narrative highlights how the complex interplay between memory fragmentation, heightened threat response, and maladaptive coping strategies has created a self-perpetuating cycle of distress and avoidance.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

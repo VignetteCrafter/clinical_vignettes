@@ -1,0 +1,202 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-02 02:08:14",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 914,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3308,
+    "output": 1048,
+    "total": 4356
+  },
+  "vignette": "Kwame is a 34-year-old parole officer who came to treatment after months of feeling as if his life had narrowed to vigilance, dread, and the effort of getting through each day without being overwhelmed. He had been in a relationship with a woman who became physically abusive behind closed doors. What he returns to most often is one night after an argument in their apartment, when she cornered him in the kitchen, struck him repeatedly, and shoved him hard enough that he hit the counter and bit the inside of his mouth. He can still summon the metallic, bloody taste from that moment. Later, when he was treated for his injuries, the sharp antiseptic smell of the hospital fixed itself in his mind alongside the sound of her voice during the assault, so that now those sensory details seem fused to the event rather than separate from it.\n\nIn the weeks afterward, situations that resembled pieces of the assault began to feel charged with danger. At work, if he passed the medical unit in the courthouse annex and caught the smell of disinfectant, his body would go rigid before he had time to think. If a client's relative looked at him in a way he experienced as sexualized, or if he found himself alone in a room with another man during a home visit, he became instantly watchful, shoulders tight, eyes moving over exits, hands, posture. He described constantly studying other people for signs they might turn on him. Those same moments also pulled the assault into the present: with the hospital smell in particular, he heard her words in his head as if spoken again, tasted blood in his mouth, and for several seconds lost the sense that it was a memory rather than something happening now. Each trigger also carried a bitter conclusion. Being set off so easily seemed to him proof that what happened had ruined his life, and he would think with anger that it was deeply unfair that she had done this and faced no real consequence.\n\nAs these episodes accumulated, Kwame came to believe that he was no longer the man he had been. He said more than once that his life felt destroyed, and on his worst nights he was not sure it was worth living like this. The force of the memories drove those judgments deeper. When the scene came back with her voice in his head and the taste in his mouth, it did not feel like recollection but re-entry, and afterward he took that loss of footing as evidence that the abuse still owned him. The more persistently his body stayed on alert, the more he read that tension as confirmation that the danger had not ended inside him. Even before anything happened in a room, he was already scanning, already braced, and he understood that constant readiness as a sign that the trauma had permanently damaged him.\n\nFrom there, his efforts to cope began to organize his life. Because he had come to see vulnerability as unsafe and any relief as precarious, he pushed away positive feelings when they appeared, cutting off moments of warmth with his current partner because letting himself feel good seemed like letting his guard down. Because he expected danger in other people, he avoided eye contact, especially in the office waiting area and during field visits, telling himself it was better not to invite attention. Because disagreement had preceded the worst assault, he started avoiding conflict altogether, backing down quickly with coworkers and softening decisions with parolees to prevent any confrontation. These habits made immediate sense to him, but they also kept his body tense and searching. By not looking directly at people, he felt less able to read them and watched them even more covertly. By steering around disagreements, he became more sensitive to any hint that one was emerging. By flattening positive emotion, he lived in a state with little relief from alarm.\n\nThose strategies also seemed to make the memories easier to trigger. In sessions he noticed that when he spent a day avoiding eye contact and swallowing irritation, he was more likely to be thrown by a glance he read as sexual or by being left alone with a man in a conference room. On those days the antiseptic smell from a clinic hallway could bring everything back at full intensity. He had begun to associate whole stretches of his work environment with the possibility of being set off, and that expectation itself made him enter them already braced. The loop had tightened enough that he was pulling back not only from clients and colleagues but from his partner, who told him he was present in body and nowhere else.\n\nWhat finally brought him in was a recent incident at work when the smell of disinfectant outside an interview room made him hear his ex-partner's voice so vividly that he had to leave the floor. He sat in his car afterward convinced that nothing would ever change, furious at the unfairness of what had been done to him, and frightened by how often the thought came that maybe life was not worth living if this was all it would be. He is seeking help because he wants the memories to feel past, not present, and because he is afraid that if he keeps living this guarded and hunted, he will lose both his work and the relationship that has so far survived with him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

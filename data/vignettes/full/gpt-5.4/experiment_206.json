@@ -1,0 +1,206 @@
+{
+  "persona_id": 206,
+  "source_persona_id": 206,
+  "experiment_timestamp": "2026-05-02 00:05:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Pharmacist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5775,
+    "Triggers -- Memory": 0.2637,
+    "Triggers -- Negative Appraisals": 0.7274,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2507,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.3186,
+    "Negative Appraisals -- Triggers": 0.9601,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.8864,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3156,
+    "Threat -- Maladaptive Strategies": 0.3751,
+    "Threat -- Memory": 0.5906,
+    "Threat -- Negative Appraisals": 0.0667,
+    "Threat -- Triggers": 0.8368,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2035,
+    "Maladaptive Strategies -- Triggers": 0.9094,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.52015,
+  "edge_density": 0.7,
+  "vignette_word_count": 885,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3299,
+    "output": 1036,
+    "total": 4335
+  },
+  "vignette": "Elena Morales is a 74-year-old pharmacist who has been married for many years, and when she first described the assault by a former romantic partner from earlier adulthood, she did so in images rather than a story. What came back to her were a few fixed moments: his hand on the door, the sharp sound of it slamming shut behind him, her body pinned and twisted in a position she can still feel, and the humiliation of being looked at while she could not move the way she wanted. Even now, when the memory comes, it is less a sequence than snapshots, and with them comes a bodily reenactment so immediate that her shoulders draw in and her torso stiffens as if she is back in that exact position. What is strongest in those moments is shame. She does not simply remember being hurt; she relives the sense that something about her was exposed and diminished.\n\nOver time, certain things came to carry the force of the assault. At work in the pharmacy, if a stockroom door opens suddenly or a customer lets the front door slam, Elena's whole body tightens before she can think. At home she listens for the slightest sound that might mean someone is entering, and even in her own kitchen she stays braced, as if danger could cross the threshold at any moment. Comments about family can unsettle her in a different but equally immediate way. If someone asks why she and her relatives are not closer, or remarks that family should be a place of safety, she feels a jolt of dread and distrust; someone getting emotionally close to her has a similar effect. In those moments she is not only on guard but pulled back toward the event itself, as if the trigger and the memory have fused.\n\nWhat frightens Elena is how quickly these cues become proof, in her mind, of what she has come to believe about herself and the world. A slammed door or a well-meant question about family leaves her thinking, again, that she is weak, that she is no longer capable in the ways that once defined her, and that faith in people was a naïve mistake. She had once taken pride in being composed, knowledgeable, and reliable in the pharmacy, someone others depended on. Now, when she notices herself jump at a sound or recoil from warmth, she reads that reaction as evidence of damage. The more on edge she feels, the more certain she becomes that she has been fundamentally altered for the worse.\n\nThose beliefs shape how she has tried to manage herself. Convinced that strong emotion will overwhelm her and reveal her weakness, Elena works hard not to let herself feel too much of anything. She keeps conversations practical, withdraws from people when they become too personal, and avoids looking at or attending to her own body because bodily awareness so quickly evokes the posture of the assault and the shame attached to it. Her watchfulness at home feeds these habits: because she is already listening for entry sounds and feeling keyed up inside her own house, retreating from others and from her own emotional life seems, to her, like the only way to stay contained.\n\nBut these strategies have narrowed her world and deepened what she believes about herself. Avoiding people has left her lonelier and more convinced that closeness is unsafe and that trust is gone for good. Turning away from her body and her feelings has not made the past less powerful; instead, it has made her feel less capable, as though even ordinary human experience is now more than she can handle. When a colleague at the pharmacy tries to speak warmly to her after a difficult shift, Elena often cuts the exchange short and later takes that withdrawal as more evidence that she is diminished. The less she allows herself contact, the more comments about family or gestures of emotional closeness stand out as threats the next time they occur.\n\nHer vigilance also keeps the memory close. Because she is continually listening for doors and scanning for signs of intrusion, the old snapshots are easily reactivated; and once they surface, the bodily reenactment intensifies her sense of immediate danger. A door opening in the pharmacy can bring back the image of the partner entering and closing off her exit; later that evening, alert at home, she hears ordinary household sounds as if they belong to him. In this way, the memory teaches her what to fear, and her fear teaches her where to look, until slamming doors, family remarks, and emotional intimacy all feel increasingly charged.\n\nBy the time Elena sought help, her marriage had been strained by how much she pulled away from closeness, and her workday had become organized around avoiding startle and exposure. She came in after realizing that even inside her own home she no longer felt at rest, and that a life spent guarded had begun to feel smaller than the one she once knew herself capable of living. What she fears most is that this guarded, ashamed version of herself is now permanent. What she hopes, though she says it cautiously, is that she might stop living as if every door opening means the past is entering again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

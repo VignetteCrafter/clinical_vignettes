@@ -1,0 +1,181 @@
+{
+  "persona_id": 270,
+  "source_persona_id": 270,
+  "experiment_timestamp": "2026-05-02 20:11:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Potter",
+    "trauma_type": "Refugee",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2136,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2951,
+    "Negative Appraisals -- Triggers": 0.7365,
+    "Memory -- Maladaptive Strategies": 0.5082,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3123,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.322,
+    "Maladaptive Strategies -- Triggers": 0.1955,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36902857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 821,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10786,
+    "output": 11631,
+    "total": 22417
+  },
+  "vignette": "Arjun has been a potter for over fifty years, but now, at seventy-five, his hands tremble for reasons that have nothing to do with age. It was his wife, Sitara, who finally made the call, her voice tight with a concern he could no longer deflect. For decades, the past was a country he had left behind, a sealed border in his mind. But in the last few years, the border has dissolved. The story he has never been able to tell in words now lives in his body, speaking through the sudden rigidity of his spine and the frantic darting of his eyes. The memories of his family's flight from their village are not a narrative but a series of sensory shards: the low, grinding rumble of a truck engine, the blinding glare of the sun off a soldier's rifle, the smell of dust and fear, and the sight of hastily covered mounds of earth by the roadside. These flashes feel more real to him than the memory of his own wedding day, arriving without warning and leaving him breathless and disoriented in his own sun-drenched studio. Because these sensory fragments feel so immediate and real, his senses have become finely tuned to any echo of them in the present; the rumble of a distant engine is no longer just background noise, and the glint of sun on a passing car can stop him in his tracks.\n\nThe intrusive, wordless nature of these memories has reshaped his world. Believing he is fundamentally unable to handle even the slightest upset, the fragments of the past have taught him that safety lies in absolute control of his environment. He spends hours at the large window of his studio, not admiring the street, but scanning it, a self-appointed watchman guarding against a threat only he can perceive. This constant scanning has trained his senses to be exquisitely sensitive, turning previously neutral sounds like a truck's engine or the glint of sun on a car into potent alarms. The sight of a police car cruising down the block is no longer an ordinary event; it is a confirmation of his deepest fear that danger is ever-present and he must remain on high alert. This sense of imminent threat has bled into his perception of himself, reinforcing a devastating belief that he is no longer the capable man who built a life and a business from nothing. He feels brittle, convinced that any unexpected event, even a happy one, could shatter him.\n\nThis cycle of fear and vigilance feeds itself relentlessly. His conviction that he must always be on guard makes him hyper-aware of his surroundings, which in turn makes him more likely to notice the very things that torment him. The sound of a car backfiring sends a jolt of terror through him, not just a startling noise but an echo of a gunshot from a past he cannot articulate. This immediate threat perception validates his belief that he is right to be so careful, that the world is indeed a minefield. The memories themselves are also shaped by this pervasive sense of inadequacy; when he feels most weak and incapable, the fragmented images return with greater force, their vividness a testament to his powerlessness. It is in those moments that he feels most certain he cannot cope, that the past has finally defeated him.\n\nOver the last year, these patterns have hardened into rigid rules for living. He has started avoiding any situation that might hold a hint of confrontation, deferring to his wife on every small decision and refusing to discuss his increasingly withdrawn behaviour. This avoidance, meant to protect him, only deepens his sense of being incapable. More painfully, he has begun to retreat from joy. He declined to attend his grand-nephew's first birthday party, terrified of the noise and the crowd. He recently learned of the death of an old friend and could not bring himself to go to the funeral, the very idea of a cemetery bringing forth unbearable, silent images of those roadside graves. Each event he avoids serves as fresh evidence of his own fragility, tightening the loop of anxiety. His world has shrunk to his home and his studio, and now even the studio, once his sanctuary, feels like a cage.\n\nHe sought therapy because he found himself unable to work. The clay felt foreign in his hands, his focus shattered by the need to scan the street, to listen for approaching engines. The craft that had defined his identity, that had been his anchor in a new country, was slipping away. He told his wife he felt like a ghost, haunting the edges of his own life. What he hopes for, he explained quietly, is not to forget, but to feel solid again, to be able to sit at his wheel and feel the spin of the clay without the world spinning away from him.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

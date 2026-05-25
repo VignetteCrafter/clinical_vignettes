@@ -1,0 +1,234 @@
+{
+  "persona_id": 345,
+  "source_persona_id": 345,
+  "experiment_timestamp": "2026-05-02 20:54:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 43,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9032,
+    "Triggers -- Threat": 0.1915,
+    "Triggers -- Memory": 0.9441,
+    "Triggers -- Negative Appraisals": 0.6841,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5409,
+    "Negative Appraisals -- Memory": 0.5744,
+    "Negative Appraisals -- Triggers": 0.1282,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.503,
+    "Threat -- Maladaptive Strategies": 0.9956,
+    "Threat -- Memory": 0.1183,
+    "Threat -- Negative Appraisals": 0.8348,
+    "Threat -- Triggers": 0.7649,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6192,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0506
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.6,
+  "mean_required_edge_weight": 0.5336066666666667,
+  "edge_density": 0.75,
+  "vignette_word_count": 1803,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 33393,
+    "output": 5225,
+    "total": 38618
+  },
+  "vignette": "Malia, a 43-year-old physical therapist of Oceanic descent, had always found joy in her work helping patients regain their strength and mobility. However, a tragic incident had turned her life upside down. During a routine therapy session, Malia accidentally caused a serious injury to a patient when a piece of equipment malfunctioned. The moment the accident happened, she felt a rush of horror as she watched the patient fall, and the guilt that followed was immediate and consuming. Since that day, Malia's world had constricted, and the echoes of that fateful moment haunted her daily life. Certain triggers now set her heart racing with fear and guilt. The smell of alcohol, which had never bothered her before, now sent her spiraling into panic, reminiscent of the night she had been celebrating with colleagues when the accident occurred. This powerful reminder of that night intensified her anxiety, compelling her to retreat into compulsive shopping as a way to distract herself from the overwhelming emotions that threatened to surface. Whenever someone mentioned the event, Malia felt an overwhelming urge to escape, her breath hitching as her mind flooded with the vivid, unrelenting memories of that day. The resurgence of these memories heightened her sense of danger, leaving her convinced that she was under constant threat, even in safe environments. Memories that felt more real than anything else in her life now-she could recall every detail, every anguished expression on her patient's face, yet she struggled to weave a coherent story around the incident. Each recollection was laced with intense shame, leaving her feeling unrecognizable, as if she were a stranger in her own body. These intrusive memories served as triggers, amplifying her anxiety and making her hyper-aware of every detail around her, as if the past were a shadow lurking in every corner. To cope, Malia had developed a series of maladaptive strategies. She often found herself compulsively spending money on things she didn't need, as a way to distract herself from the pain of her memories. The thrill of shopping provided a fleeting sense of comfort, yet it was always followed by the gnawing guilt of her impulsive choices. If she went out, she would stay near the exit, convinced that she might need to flee at any moment if memories of the accident threatened to overwhelm her. On particularly hard days, she turned to drugs, hoping to numb the relentless guilt and fear that had taken root within her. Yet, every time she indulged in these behaviors, she felt a deepening sense of inaction guilt, believing she would never forgive herself for not having done more to prevent the accident. As Malia navigated her daily routine, she became hyper-vigilant, constantly on the lookout for potential dangers in her surroundings. Her belief that the world was unsafe meant that she interpreted even benign cues as potential threats, leading her to feel on edge and alert at all times. She noticed sharp objects and anything that could be interpreted as a weapon, her heart racing at the thought of another catastrophic incident. The combination of her negative emotions-fear, guilt, and shame-created a tumultuous storm within her, amplifying her sense of threat. This amplified sense of threat drove her to engage in maladaptive strategies, as she sought to find ways to manage the overwhelming anxiety that felt insurmountable. \"Each reminder of the accident prompted her to engage in impulsive shopping, as if the temporary thrill could drown out the suffocating guilt that threatened to consume her.\" \"When the smell of alcohol entered her awareness, it would trigger a compulsion to shop, as if buying things might momentarily alleviate the guilt that washed over her in waves.\" Every reminder of her past felt like a trigger, sending her spiraling into a cycle of anxiety and despair. \"This belief that she was permanently changed fed her sense of threat, making her hyper-vigilant and convinced that danger lurked around every corner.\" \"Her conviction that she was weak and incapable of managing her feelings meant that she anticipated disaster at every turn, as if her very presence in a room could stir danger into being.\" \"Her negative appraisals became a lens through which she viewed the world, leading her to believe that even mundane situations held an inherent risk, heightening her sense of threat and making her feel continuously on edge.\" \"Once she concluded that she was incapable of managing her feelings, even benign conversations about accidents felt like ominous warnings, further confirming her belief that the world was fundamentally unsafe.\" Even the simplest conversations about trauma-related events would reignite her fears, pushing her further into isolation. \"This persistent feeling of danger kept the memories of the accident close, as if reviewing them was necessary to stay ahead of potential harm.\" Malia's internal landscape was a tangled web of negative appraisals, creating a self-reinforcing cycle. \"She believed that indulging in these behaviors was the only way to cope with the ongoing threat she felt, as if avoiding the pain through distraction could somehow keep her safe.\" She had come to believe that if she allowed herself to think about the accident, she would not be able to handle the emotional fallout. \"She feared that if she faced those memories, the threat they carried would become overwhelming, reinforcing her belief that she was incapable of handling the emotional fallout.\" This thought avoidance compounded her feelings of unworthiness, leaving her feeling disconnected from the person she once was. \"The avoidance behaviors she adopted became a map of her fears, with each location she avoided reinforcing the notion that the world was filled with potential dangers she couldn't face.\" \"Each time she turned away from a place that reminded her of the accident, it confirmed her belief that she needed to avoid these triggers to stay safe, deepening her isolation and reinforcing her sense of helplessness.\" \"This growing list of places and situations to avoid only heightened her anxiety, as she felt she was constantly retreating from reminders of the past, reinforcing the belief that the world was indeed unsafe.\" \"Each time the smell of alcohol wafted through the air, Malia would find herself rushing to the nearest store, compulsively buying items she didn't need, seeking the fleeting comfort that shopping provided, as if it could drown out the guilt that threatened to engulf her.\" It was as if she had become a shadow of herself, forever wrestling with the implications of her choices. \"Yet, every time she indulged in these behaviors, the guilt that followed only served to deepen her sense of threat, leaving her convinced that she was more fragile than she had ever believed.\" \"This guilt compounded her negative self-assessment, convincing her that her reliance on maladaptive strategies proved she was incapable of coping with her past, further entrenching her feelings of inadequacy.\" \"Not facing her memories created a sense of ongoing danger, leading her to believe that the threat was real and that she must remain vigilant, further entrenching her feelings of vulnerability.\" In her mind, the triggers perpetuated her negative beliefs; every smell, every word, every fleeting thought about the event only served to remind her of the person she had failed to be. \"These memories became triggers that compelled her to seek refuge in compulsive shopping, convincing her that the momentary thrill of buying something new could distract her from the intense discomfort of facing the accident's reality.\" \"But rather than alleviating her sense of threat, these maladaptive strategies only served to confirm her fears, as she felt increasingly unable to cope with her reality.\" \"This cycle of anxiety only confirmed her negative appraisals, making her feel even more vulnerable and perpetuating her isolation from others.\" As months passed, Malia's mental state deteriorated. \"This pervasive sense of danger made even the most ordinary moments feel charged with risk, causing her to flinch at reminders of her past and triggering heightened anxiety in daily situations.\" \"This thought avoidance perpetuated her negative appraisals; the more she avoided confronting her memories, the more certain she became that she was weak and incapable of managing her feelings.\" The memories of her patient's injury became inescapable, and the weight of her guilt was suffocating. \"With every impulsive purchase or avoidance of social situations, Malia's self-doubt deepened, convincing her that she needed these maladaptive strategies to survive, thus confirming her negative self-assessment.\" \"Yet, this fear only solidified her belief that she was unworthy of healing, reinforcing the negative appraisals that kept her locked in a cycle of despair.\" She reluctantly sought help after a particularly vivid flashback left her feeling as if she were reliving the accident all over again. Malia had realized that she could no longer bear the burden alone, but she was terrified of confronting the memories and feelings she had tried so hard to suppress. What frightened her most was the fear that she might never reconcile her past with her present-that she would remain trapped in this cycle of guilt and shame forever. In her heart, she hoped for a path toward healing, a chance to reclaim the vibrant life she once led and the therapist she aspired to be. \"Her conviction that she had failed to protect her patient only intensified the intrusive memories, making them more vivid and harder to escape.\" \"The conviction that she should have anticipated the accident only intensified those memories, making them more vivid and reinforcing her sense of failure in a way that kept her trapped in the past.\" \"The belief that the world was unsafe meant that any mention of accidents or injuries sent her heart racing, confirming her fears and compelling her to withdraw even more from social situations.\" \"This persistent sense of danger made her feel as though any small trigger could spiral her into a panic, reinforcing her belief that she was not just vulnerable, but in constant danger.\" \"Living in a state of constant alertness, she felt that every reminder of her past was a validation of her fears, confirming that she was indeed forever changed.\" \"Her body remained on high alert, never having the chance to learn that safety could exist in her world, reinforcing the belief that the threat she felt was both real and enduring.\" \"Telling herself that she should have foreseen the accident made each flashback sharper and more vivid, reinforcing her belief that she was trapped in a past she couldn't escape.\" \"The belief that she had failed to protect her patient kept pulling her back to the moment of the accident, intensifying her recollections and making it harder to escape the weight of her guilt.\" \"The vividness of the memory made her hyper-aware of her surroundings, as if the details of that day were embedded in every environment, turning even the most mundane of sights into reminders of her trauma.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

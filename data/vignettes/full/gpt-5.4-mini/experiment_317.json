@@ -1,0 +1,204 @@
+{
+  "persona_id": 317,
+  "source_persona_id": 317,
+  "experiment_timestamp": "2026-05-02 11:52:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Police",
+    "pcl5": 65
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6415,
+    "Triggers -- Memory": 0.1908,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5068,
+    "Negative Appraisals -- Memory": 0.5351,
+    "Negative Appraisals -- Triggers": 0.3071,
+    "Memory -- Maladaptive Strategies": 0.5753,
+    "Memory -- Threat": 0.1648,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1656,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7909,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.9335,
+    "Maladaptive Strategies -- Threat": 0.8577
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5153727272727273,
+  "edge_density": 0.55,
+  "vignette_word_count": 931,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7326,
+    "output": 1380,
+    "total": 8706
+  },
+  "vignette": "Daniel Rivas, a 46-year-old European American graphic designer, described the trauma as beginning on an ordinary evening drive home when a patrol car appeared suddenly behind him, lights flooding his rearview mirror and siren cutting through the quiet road. He had done nothing wrong, he said, but the officer's tone was sharp and insistent, and when Daniel was ordered out of the car he saw, in the glare of the cruiser, a man on the roadside with visible blood on his sleeve and a cut across his forehead from an unrelated collision nearby. That image stayed fixed in him: the authority of the police, the bright lights, the injuries on another person, and the sense that at any moment something could go horribly wrong without warning. In the weeks after, anything that reminded him of that scene-an unwanted thought of the stop, a glimpse of wounds or bandages on someone in the street, even seeing police near his office building-could bring back the full memory before he was ready for it. When it came back, he felt overwhelmed by emotion and often had to stop speaking entirely; at intake he would start to explain what happened and then lose the thread, as if the memory itself swallowed the rest of the sentence.\n\nAs the memory began intruding more often, Daniel came to believe that what had happened was not just frightening but deeply unfair and life-altering. He said it felt as though his life had been destroyed by something he could neither undo nor properly answer for, and the fact that no one had \"made it right\" left him angry and hollow. Once he had come to believe that the world could turn violently unsafe without warning, ordinary details seemed to sharpen into threats; a police car in the distance, a bandage on a stranger's hand, or a sharp voice near him could all snag his attention as if they were signs that another bad moment was already unfolding. Those appraisals fed directly into his sense of danger: he could not relax even in his own home, because the experience had convinced him that safety was fragile and temporary. He described always checking escape routes before he felt comfortable anywhere, sitting in restaurants with his back to the wall and scanning for exits, and feeling his body stay tense and ready to react even during quiet evenings with his wife. The more he thought about how meaningless things felt now, and how unfair the whole event had been, the more his mind seemed to stay locked on the possibility of another sudden confrontation. That persistent sense of danger kept the event close in his mind, and when he was on alert the memory would surface with unusual force, as if his body were dragging him back to the stop to prepare for whatever might happen next. In that state, police uniforms, flashing lights, and even small signs of injury on strangers became potent reminders; the presence of authority did not just recall the event but made him feel the same tightening in his chest and the same expectation that something bad was about to happen.\n\nTo keep those moments at bay, Daniel began spending long hours on his phone, gaming late into the night, and scrolling the internet while deliberately keeping his mind occupied all the time. He said he had learned that when the memory broke through, distraction was the only way to blunt it, so he kept noise and screens around him to stop the scene from getting a foothold. The quiet felt dangerous to him because silence seemed to give the image room to return. He avoided other people whenever he could, turning down invitations and inventing reasons not to linger after work. For a while, those routines blunted the immediate distress, but they also meant he was alone with the memory whenever distraction slipped. A smell in the hallway, a passing siren outside his studio, or a sudden thought about being pulled over could break through the mental noise and bring the scene back with frightening clarity. Each time that happened, his body tightened again, and the effort to escape the feeling made him more vigilant about possible reminders in the environment. He found himself noticing police vehicles on his commute, scanning coworkers' faces for visible injuries after casual weekend stories, and mentally mapping exits in every building he entered. The same habits that were meant to protect him seemed to keep his system on alert, and the more he used them, the more the reminders seemed to appear everywhere.\n\nAt work, Daniel's graphic design projects had become harder to sustain because he was spending so much time trying not to think about the trauma that his concentration would break the moment an unwanted thought surfaced. He would disappear into screens at his desk, then miss parts of conversations with colleagues and withdraw from lunch breaks, which strained his relationship with others and made him feel even more cut off. What finally brought him to seek help was a recent afternoon when he saw a police officer standing outside his building beside a man with a bandaged hand; Daniel felt the old surge of fear, had to leave his workstation, and spent the rest of the day unable to settle. He came in saying he wanted relief from the constant tension and the sense that his life had been emptied out, but what he feared most was that one unexpected sight-or one more encounter with police-would pull him back under before he could ever feel normal again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

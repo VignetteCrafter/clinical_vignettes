@@ -1,0 +1,211 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 20:31:28",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 0.08333333333333333,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 2177,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 35459,
+    "output": 6716,
+    "total": 42175
+  },
+  "vignette": "Ravi, a 46-year-old firefighter from a South Eastern Asian background, had dedicated much of his life to helping others, but a harrowing experience as a relief worker in a war zone had left him feeling like a shadow of his former self. The trauma he endured during that time had imprinted on him in ways he could not fully articulate, and now, years later, he found himself grappling with a persistent sense of guilt and shame. Ravi vividly recalled the chaos of the explosions that filled the air, the cries of those in pain, and the unbearable moral violations he witnessed. Every time he heard a loud bang or explosion, he was thrust back to that place, where he felt powerless. The sounds were not merely auditory triggers; they ignited memories that surged forth, often leaving him in physical pain reminiscent of the horrors he had experienced. Hearing those familiar sounds would transport Ravi back to the scene of the explosions, where he was once again engulfed in chaos, each recollection tightening the grip of his trauma. Each loud bang or explosion triggered vivid memories of the chaos he had experienced, sending him spiraling back into the feelings of helplessness and pain he thought he had left behind. In those moments, the loud bangs and explosions triggered vivid memories of the chaos he had experienced, bringing back the pain and helplessness he had endured. As Ravi navigated his daily life, the weight of these memories became an ever-present burden. He would often find himself overwhelmed by strong negative emotions, feeling consumed by fear and guilt. This emotional turmoil frequently erupted in irritability; he would snap at colleagues or friends, unable to control the anger that bubbled beneath the surface. His emotional instability was compounded by a deep-seated belief that he had violated his own values during the crisis. This belief that he had failed not only intensified his feelings of threat but also reinforced his maladaptive strategies, leaving him feeling that he needed to inflict punishment on himself to cope with the unrelenting guilt. Ravi had acted in ways that contradicted his core beliefs about humanity, and this internal conflict led him to conclude that his life had been irrevocably destroyed by his experiences. This conviction that he was fundamentally flawed made him feel as though he could never atone for his actions, leading him to engage in self-harm as a misguided attempt to release his emotional pain. He felt as though he no longer belonged anywhere, trapped in a world that felt foreign and hostile. This conviction fed his sense of threat, leading him to perceive even mundane interactions as potential sources of danger that could reinforce his feelings of alienation. Each time he felt that sense of alienation, it was as if he was confirming his belief that he was unworthy, which made him hyper-aware of his surroundings, interpreting normal situations as threats to his safety. In an effort to cope, Ravi developed maladaptive strategies. His belief that he had irrevocably failed not only fueled his self-harm but also kept him from confronting the memories; the avoidance felt necessary to protect himself from the pain he feared would overwhelm him. \"This conviction fueled his maladaptive strategies, leading him to engage in self-harm as a misguided attempt to atone for his perceived failures.\" He believed that by inflicting pain on himself, he could distract from the overwhelming memories that invaded his thoughts, which only reinforced the cycle of distress. He engaged in physical self-harm, believing that inflicting pain on himself would release the overwhelming feelings that surged within him. This maladaptive strategy was born out of his conviction that he could never atone for his actions, as he thought that only by hurting himself could he possibly distract from the emotional pain that came with his negative self-judgments. He also found himself performing mental rituals, convinced that if he concentrated hard enough, he could somehow prevent the bad things he had witnessed from happening again. These rituals were a response to the fear that persisted within him, as he felt that without them, he was exposing himself to the very threats he feared most. When memories of the traumatic events surfaced, Ravi would desperately try to suppress them, hoping to find relief from the emotional agony. However, the act of suppression only amplified his sense of threat, as he felt that by denying the memories, he was inviting the very dangers he was trying to escape. Yet, suppression only seemed to reinforce the cycle; the more he tried to block out the memories, the more intense his feelings of threat became, as if the very act of denial was an invitation for danger to return. Ravi's attempts to avoid triggers often failed, as he remained haunted by the memories that would crash over him in waves, each one bringing with it a sense of confusion. He struggled to put the events in chronological order and often found himself at a loss for words when trying to describe what he had experienced. This inability to articulate his trauma deepened his feelings of isolation and despair, further entrenching his belief that he did not belong. He frequently felt a sense of impending doom, especially in moments of unusual silence, convinced that something dangerous lurked just beyond the calm. This constant anticipation of danger further entrenched his negative appraisals, solidifying his belief that he would never again feel safe in the world. The ongoing sense of threat he experienced served as a painful reminder of his perceived failures, leading him to conclude that he was fundamentally flawed and would always be vulnerable to harm. Each encounter with a trigger only reinforced his negative appraisals. When he overheard comments about sexual violence or witnessed moral violations in everyday life, it stirred up his feelings of shame and guilt. These moments served as painful reminders of his own perceived failures, reinforcing his belief that he was unworthy and had let others down during the crisis. The memories that accompanied these triggers were painful, and the physical sensations he experienced mirrored the trauma he had faced. As these memories surged, they brought with them a visceral sense of threat, making him feel as if the trauma were happening all over again, leaving him in a state of heightened anxiety. These potent memories served as reminders of his perceived failures, reinforcing the belief that he was unworthy and that danger was ever-present, lurking just outside his awareness. These memories, coupled with his overwhelming emotions, led him to a place where he felt that the threat of his past was not just memories but a present reality that he could not escape. \"Ravi's feelings of being fundamentally flawed compounded his sense of threat, making him hyper-aware of his surroundings and convinced that others could see his shame.\" In these moments, the resurfacing memories not only reignited the past trauma but also intensified his belief that he was unworthy of safety, leaving him feeling incapable of escaping the cycle of fear. \"Each experience of threat reinforced his negative appraisals, convincing him that he was not just a victim of circumstances but that he was inherently incapable of achieving safety.\" In moments of introspection, Ravi recognized that these triggers not only ignited memories but also led him to believe that he was unworthy, that he had failed to protect those who needed him most. \"Each time he struggled to express his memories, it reinforced his negative appraisals, leading him to believe that his experiences were too shameful to share, deepening his sense of worthlessness.\" \"However, each effort to suppress these memories only heightened his sense of threat, as he felt that the more he fought against them, the stronger they became.\" \"After experiencing these triggers, Ravi often found himself spiraling into negative thoughts, convinced that he was still trapped in the chaos and that he had irreparably failed those he had tried to save.\" Now, as he sat in the therapist's office, Ravi felt a mix of fear and hope. \"Ultimately, each memory that surged back confirmed his negative appraisals, leading him to believe that he had failed to protect those who needed him, solidifying his sense of unworthiness.\" \"Yet, in those moments, the resurfacing memories acted as a trigger, heightening his sense of threat and reinforcing the belief that he was trapped in a relentless cycle of fear and despair.\" He had come to realize that he could no longer cope on his own. \"These negative appraisals fed into his perception of the world as a dangerous place, making him hyper-vigilant and constantly on the lookout for signs of danger.\" \"Each recollection brought with it an overwhelming sense of threat, as if the past trauma was not just a memory but an active danger still looming over him.\" His relationships had suffered, and his job as a firefighter, which once provided him with purpose, had become another source of anxiety. \"The deep-seated belief that he was unworthy of connection made him interpret even the smallest interactions as potential rejections, heightening his sense of threat.\" He feared the possibility of facing his trauma directly, yet he also longed for relief from the relentless grip of his past. His maladaptive strategies had become a means of coping, but also a barrier to confronting his memories; he felt that without them, he would be unable to manage the overwhelming sense of threat that loomed over him. \"These rituals, rooted in his belief that he was responsible for the traumas he had witnessed, only served to deepen his sense of threat, as he felt that without them, he was exposed to danger.\" His fears were compounded by the belief that confronting his trauma could lead to even greater vulnerability, reinforcing the notion that he was trapped in a cycle of danger with no way out. \"Each time those memories surged, they intensified his feelings of threat, convincing him that the trauma was not just a past event but a continuing reality.\" The thought of reclaiming his life felt daunting, but deep down, he hoped to find a way to heal, to once again belong to the world he had once fought so hard to protect. \"This ongoing threat to his sense of safety made him increasingly isolated, as he began to withdraw from colleagues and friends, further entrenching his belief that he was unworthy of connection.\" \"Each loud bang or explosion pulled Ravi back into the past, and with it came the vivid recollections of the chaos, making it impossible for him to escape the memories that haunted him.\" \"His conviction that he was unworthy made him feel that self-harm was the only way to manage the emotional pain; he believed that if he could just inflict enough pain on himself, he might somehow atone for his perceived failures.\" \"Every time he felt that sense of alienation, it only solidified his belief that he was unworthy of connection, igniting an ever-growing fear that he would be judged or rejected by those around him.\" \"This belief that he had failed to uphold his values only fueled the memories of trauma, making them feel even more potent and inescapable.\" \"Yet, he felt that seeking help could expose him to even greater vulnerability, further reinforcing his belief that he was unworthy of healing or connection. His fears of confronting his trauma were intertwined with his negative appraisals, leading him to believe that any attempt to address his past would only reaffirm his sense of threat and unworthiness.\" \"Every loud bang and explosion would pull Ravi back into the chaos of the war zone, flooding his mind with the vivid recollections of pain and helplessness he had endured. These strategies of avoidance, however, only served to keep the memories fresh and potent, as he unknowingly maintained a cycle where the act of evasion heightened the threat he felt from his past.\" \"This belief that he had failed only reinforced his negative self-view, leading him to see himself as unworthy of redemption or safety.\" \"Each struggle to express his memories left him feeling even more inadequate, reinforcing the notion that he was unworthy of understanding or support.\" \"This constant suppression of his memories led Ravi to believe that he would forever be at the mercy of his past, amplifying his sense of vulnerability.\" \"This anticipation of danger further solidified his belief that he was a target, inherently incapable of achieving safety in any situation. Each experience of threat compounded his belief that he was incapable of achieving safety, leaving him feeling increasingly trapped in a world that offered no refuge. Each time Ravi felt that sense of alienation, it reinforced the notion that he was unworthy of connection and made him hyper-aware of his surroundings, convinced that any new interaction could lead to further rejection or harm.\" His conviction that he was fundamentally flawed led him to engage in self-harm, a misguided effort to manage the overwhelming feelings of guilt, as he believed that only through pain could he find some semblance of relief.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 11
+    }
+  ]
+}

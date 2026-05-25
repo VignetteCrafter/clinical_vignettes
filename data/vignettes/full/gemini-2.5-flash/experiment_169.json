@@ -1,0 +1,179 @@
+{
+  "persona_id": 169,
+  "source_persona_id": 169,
+  "experiment_timestamp": "2026-05-02 17:26:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 38,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Teacher",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Driving with Others",
+        "value": "Driving with people"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Faces",
+        "value": "I study people's faces and body language to detect if they are a threat"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7688,
+    "Triggers -- Negative Appraisals": 0.1036,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8737,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3081,
+    "Memory -- Negative Appraisals": 0.6915,
+    "Memory -- Triggers": 0.5842,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.523,
+    "Threat -- Triggers": 0.4901,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.542875,
+  "edge_density": 0.4,
+  "vignette_word_count": 769,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3091,
+    "output": 6180,
+    "total": 9271
+  },
+  "vignette": "Thomas, a 38-year-old high school history teacher, sought therapy after months of struggling to maintain his composure and focus. The ordeal began nearly a year ago when he was brutally mugged while walking home through a bustling downtown market. He remembered the sudden, jarring impact from behind, the metallic taste of blood in his mouth as he hit the ground, and the overwhelming noise of the crowd that seemed to swirl around him, none of whom intervened. He was briefly forced into a car, robbed, and then left dazed amidst the distant sirens and the rumble of traffic in a nearby alley.\n\nSince that night, the world had fundamentally shifted for Thomas. What once felt safe now bristled with danger. He found that crowded places, like the school hallways between classes or the local grocery store, would often force the memory of the attack into his mind when he did not want it to. He would be back in that alley, the full sensory reliving so intense that he could almost feel the rough pavement and, most disturbingly, taste the metallic tang of blood once more. These unwelcome intrusions left him profoundly shaken, confirming his growing conviction that the world is a dangerous place, a belief that had taken root deep within him.\n\nThis constant sense of peril manifested in his daily life. As soon as Thomas entered any room or building, whether his classroom or a restaurant, he would instinctively scan for exits, his eyes darting, assessing potential escape routes. He also found himself constantly studying people's faces and body language to detect if they were a threat, particularly among his students, whose youthful exuberance sometimes felt unpredictable. This heightened state of vigilance meant that unexpected movement nearby, even a student suddenly standing up, would cause him to react as if he were in danger, his heart racing, adrenaline surging. Such moments of intense alarm reinforced his belief that the world is fundamentally dangerous, solidifying his negative appraisals.\n\nHis hypervigilance wasn't just a reaction; it also acted as a precursor. The constant scanning and monitoring made him acutely sensitive, leading to new triggers. For instance, the loud noises typical of a busy school cafeteria or the sudden bang of a locker door would instantly put him on edge, and encountering these familiar sounds would immediately validate his belief that the world is a dangerous place. His conviction that the world is a dangerous place also meant that when a memory did surface, it felt even more potent, as if his mind was actively searching for evidence to confirm his fears, making the memory force its way into his mind with intense clarity and full sensory reliving. Similarly, driving with people, particularly in busy traffic, became a source of profound anxiety. The close proximity, the inability to control the environment, and the sudden movements of other vehicles would often trigger the memory of the attack, making him feel trapped and vulnerable, much like he had felt in the car with his assailants. He had come to believe that the people or institutions that should have protected him, like the police who never caught his assailants, had let him down, leaving him with a deep sense of injustice festering within him.\n\nThe intrusive memories themselves, with their vivid taste and overwhelming realism, also served to heighten his threat response. After a particularly strong flashback, he would spend the rest of the day in an even more hyper-alert state, every shadow and sound seeming to carry potential menace. These episodes further solidified his negative appraisals, convincing him that what happened to him was deeply unfair and nothing had been done about it, contributing to a profound sense of helplessness. The more he experienced these vivid recollections, the more sensitive he became to any potential triggers, creating a self-perpetuating cycle of fear.\n\nThe cumulative effect had begun to take a significant toll on Thomas's professional life. His teaching suffered as he struggled to manage his classroom, becoming irritable and withdrawn. He avoided school events and social gatherings, isolating himself from colleagues and friends. His wife had noticed his increasing anxiety and the way he flinched at sudden sounds, urging him to seek help. He finally made the appointment, exhausted by the relentless vigilance and the feeling that his life was no longer his own, desperate for a way to break free from the constant shadow of the past. He feared that he was losing himself, and what frightened him most was the thought of living the rest of his life perpetually looking over his shoulder, certain that danger lurked around every corner.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

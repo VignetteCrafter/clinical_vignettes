@@ -1,0 +1,218 @@
+{
+  "persona_id": 255,
+  "source_persona_id": 255,
+  "experiment_timestamp": "2026-05-02 19:01:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Military Medic",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Avoid Exercise",
+        "value": "Exercise"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8786,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9777,
+    "Triggers -- Negative Appraisals": 0.7927,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5652,
+    "Negative Appraisals -- Threat": 0.1142,
+    "Negative Appraisals -- Memory": 0.5744,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8754,
+    "Memory -- Threat": 0.3554,
+    "Memory -- Negative Appraisals": 0.5398,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.1885,
+    "Threat -- Memory": 0.96,
+    "Threat -- Negative Appraisals": 0.4388,
+    "Threat -- Triggers": 0.0738,
+    "Maladaptive Strategies -- Memory": 0.6083,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7439,
+    "Maladaptive Strategies -- Triggers": 0.46,
+    "Maladaptive Strategies -- Threat": 0.949
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.6470588235294118,
+  "mean_required_edge_weight": 0.593864705882353,
+  "edge_density": 0.85,
+  "vignette_word_count": 1897,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 34066,
+    "output": 5094,
+    "total": 39160
+  },
+  "vignette": "At 49, Rajiv had dedicated his life to serving others as a military medic, but the shadows of his past loomed large over him. His story began with a relationship that was supposed to bring joy and companionship, but instead, it led to a harrowing experience of physical abuse at the hands of a former partner. The memory of those brutal encounters haunted him, surfacing unexpectedly and leaving him disoriented and in pain. Whenever he encountered certain triggers, particularly the presence of authority figures like police officers or even the scent of someone's sweat, it would send him spiraling back to that time of terror. In those moments, the overwhelming anxiety from the triggers pushed Rajiv to avoid situations where he might encounter authority figures, making him feel that staying away was the only way to protect himself from reliving those traumatic moments. He would often find himself sweating profusely, his heart racing, as he was transported back to moments of helplessness. In those moments, the anxiety from the triggers compelled Rajiv to withdraw from situations that might evoke similar feelings, leading him to create barriers that kept him isolated from potential reminders of his trauma. These triggers not only rekindled the memories but also ignited intense feelings of shame and self-loathing, leading him to believe that there was something fundamentally wrong with him as a person. \"This connection between the triggers and his memories led Rajiv to avoid situations where he might encounter authority figures, making him feel that staying away was the only way to protect himself from reliving those traumatic moments.\" This perception weighed heavily on Rajiv, fostering a belief that he would never be worthy of love or respect, which further entrenched his feelings of worthlessness and loss of meaning in life. This conviction that he was unworthy of love only reinforced his tendency to dwell on painful memories, as he believed they were evidence of his flaws and failures, making it easier for those memories to resurface. The conviction that he was unworthy of love kept drawing him back to the memories of his abuse, as he repeatedly told himself that if he had been stronger, he would have avoided the situation altogether. \"Each time he was confronted with these triggers, the shame surged within him, amplifying his belief that he was unworthy of love and respect, which only deepened his desire to isolate himself.\" In an effort to cope with the emotional turmoil, Rajiv developed various maladaptive strategies. However, these coping mechanisms only kept his painful memories alive, as avoiding reminders of his trauma meant he never truly processed what had happened, leaving those memories undisturbed and intact. In fact, by steering clear of these reminders, he unintentionally made his memories feel more potent; the lack of confrontation allowed the pain to linger just beneath the surface, as if waiting for a moment to reemerge. He avoided wearing certain types of clothing that reminded him of his past, opting instead for loose, neutral items that helped him feel less exposed. Yet, this avoidance of specific styles became a constant reminder of his trauma, reinforcing the grip of his memories and making it more difficult for him to engage with his past in a healthy way. Exercise, once a healthy outlet, became something he shunned. He feared that engaging in physical activity might trigger memories of the abuse that would surge back to the forefront of his mind, reminding him of the pain he had endured. Moreover, he increasingly withdrew from social interactions, isolating himself from friends and family in a misguided attempt to shield himself from further emotional pain. He convinced himself that it was safer to be alone, even as the loneliness deepened his sense of despair. The impact of Rajiv's negative appraisals was profound and pervasive. \"What frightened him most was the thought of remaining in this cycle, trapped by memories that haunted him and negative beliefs that reinforced his sense of worthlessness.\" He often lay awake at night, his body tense and alert, convinced that he needed to be vigilant to avoid any potential threats. \"This withdrawal became a strategy to mitigate the threat he felt from potential triggers, creating a smaller world where he believed he could feel safer. Yet, this choice to isolate from the world heightened his sense of threat, as he never allowed himself to test whether his fears were valid, leaving him with an unchallenged conviction that danger was always present.\" \"However, this very withdrawal led to a constant sense of threat, as he never allowed himself to test whether his fears were valid; the world outside remained uncharted and perilous in his mind.\" Sleep evaded him, as he would startle at the slightest noise, his heart racing in response to sounds that would ordinarily be mundane. \"In an effort to cope with the overwhelming feelings these triggers evoked, Rajiv began to avoid places where he might run into authority figures, believing that steering clear of such environments would spare him from reliving those traumatic moments.\" \"Each time he felt the threat of those memories resurfacing, it only confirmed his conviction that he needed to remain on guard, perpetuating his state of alertness.\" This hyper-vigilance fed into his belief that he could not trust the world around him, reinforcing his preference for a limited number of places he deemed 'safe.' His perception of safety had shrunk to a few corners of his home, where he could cocoon himself from the outside world and its dangers. \"He realized that the threat he felt was not something he could navigate alone any longer; the accumulated weight of his avoidance strategies only served to tighten the grip of his fear. This persistent sense of threat made even mundane activities feel risky, leading him to create a smaller world where he believed he could feel safer, which further entrenched his avoidance behaviours.\" The absence of accountability for his abuser gnawed at him, as he felt an overwhelming sense of injustice; the people responsible for his suffering had faced no consequences, solidifying his belief that he was powerless and that his suffering was meaningless. The memories of his traumatic experience were vivid and visceral. Rajiv would often feel physical pain in his body, mirroring the injuries he had once endured, as if the trauma was imprinted in his very being. When he tried to verbalize these experiences, he found himself at a loss for words, unable to articulate the depth of the fear and shame that enveloped him. Instead, he relived the event in his mind, caught in a cycle where the recollections felt immediate and real, as though the violence was occurring all over again. This incessant reliving of his trauma perpetuated his negative self-view, leading him to believe that he was irreparably damaged. Each memory that surfaced added another layer to his belief that he was unworthy of happiness and that nothing in his life held meaning anymore. As the months wore on, Rajiv realized that his coping mechanisms were becoming increasingly detrimental. The avoidance of social situations and physical activity only served to deepen his isolation, reinforcing the very memories he sought to escape. \"His belief that he was fundamentally flawed translated into a need to avoid situations that reminded him of his past, convincing himself that this avoidance was the only way to prevent further pain.\" He found himself trapped in a self-reinforcing cycle where his strategies to cope were preventing him from healing. Each time he relied on these maladaptive strategies, he felt the weight of evidence accumulating against his ability to cope, further solidifying his negative self-view and deepening his sense of fragility. Each time he resorted to these maladaptive strategies, he felt a quiet accumulation of evidence that he couldn't cope without them, reinforcing his negative self-appraisal and making him feel even more fragile. \"As he started to realize that his avoidance strategies were only perpetuating the very memories he sought to escape, the weight of his negative appraisals began to feel too heavy to bear alone.\" \"Each time he chose to avoid a social gathering or skip out on a workout, it only solidified the belief that he was fragile and unable to cope, further entrenching his negative self-view.\" The emotional distance he maintained from others, including his wife, left him feeling even more disconnected and desolate. \"This choice to isolate further reinforced his negative appraisals, as each day alone confirmed his belief that he was a burden to others and incapable of being loved.\" \"In these moments, Rajiv found himself retreating further into avoidance strategies; he would deliberately steer clear of any situation that involved authority figures, convincing himself that this was the only way to shield himself from the onslaught of memories that would follow.\" Despite the love and support she offered, Rajiv felt like a burden, believing that he would only bring her pain if he allowed her to see the depths of his struggles. \"This feeling of powerlessness only reinforced his maladaptive strategies, leading him to believe that staying isolated was the only way to protect himself from further harm.\" Ultimately, it was the mounting weight of his symptoms that finally drove Rajiv to seek help. He realized that he could no longer navigate the labyrinth of pain alone. What frightened him most was the thought of remaining stuck in this cycle forever, unable to reclaim any sense of normalcy or hope. As he sat in the therapist's office, he felt a flicker of what could be-a desire to understand and confront the shadows of his past, with the hope that perhaps, one day, he might rediscover meaning in his life. \"Each time he was reminded of the trauma, the memories would come rushing back, making him feel as if the danger was still present and that he was never truly safe.\" \"With every recollection, the conviction deepened that he was irreparably damaged, solidifying his negative self-view and reinforcing the belief that he would never be able to escape his past.\" \"As he distanced himself from others, this belief crystallized into a conviction that he was a burden, reinforcing his decision to isolate, further deepening his sense of shame and hopelessness.\" \"These memories loomed larger in his mind as he avoided confronting them, creating a paradox where his attempts at avoiding the pain only kept the memories alive and potent.\" \"Each time he chose to withdraw, Rajiv felt a quiet confirmation of his negative self-view, leading him to believe that he was indeed unworthy of connection and support.\" \"Consequently, he began to avoid social situations altogether, believing that distancing himself from others was the only logical response to protect them from the burden of his perceived unworthiness.\" \"This vivid recollection made it increasingly difficult for Rajiv to engage in conversations about his past; he avoided discussing the trauma at all costs, believing that bringing it into the light would only amplify the pain associated with those memories.\" Each time these vivid memories resurfaced, they intensified his belief that he was irreparably damaged, reinforcing his negative self-view and leading him to believe that he would never be able to escape his past. This withdrawal was not just a choice but a necessity in his mind, as he believed that distancing himself was the only way to avoid confronting the painful memories that could surface in social settings.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 17
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

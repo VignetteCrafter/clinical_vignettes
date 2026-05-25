@@ -1,0 +1,177 @@
+{
+  "persona_id": 401,
+  "source_persona_id": 401,
+  "experiment_timestamp": "2026-05-04 05:14:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Dentist",
+    "trauma_type": "Police violence",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6991,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2075,
+    "Memory -- Threat": 0.8435,
+    "Memory -- Negative Appraisals": 0.5684,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4771,
+    "Threat -- Memory": 0.2524,
+    "Threat -- Negative Appraisals": 0.3428,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2488,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2353,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43054444444444445,
+  "edge_density": 0.45,
+  "vignette_word_count": 487,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2570,
+    "output": 586,
+    "total": 3156
+  },
+  "vignette": "Dr. Thomas Johnson has been a dentist for over three decades, and his practice in a bustling downtown area was once a source of pride and fulfillment. However, his life changed drastically when he experienced an incident involving police violence two years ago. During the event, he was falsely accused of driving under the influence by aggressive officers who brutalized him both physically and verbally before realizing their mistake. Since that day, Thomas has found himself trapped in a vicious cycle of avoidance and heightened vigilance, his mind constantly haunted by memories of the trauma. The memory feels alien to him; it often seems like something that happened to someone else rather than to himself. Yet, when the memory does surface, he vividly hears the harsh commands from the officers and experiences physical pain in the same parts of his body where he was injured. This painful recall has led Thomas to adopt several maladaptive strategies to cope with the overwhelming emotions it evokes. He avoids anything that might trigger these memories or cause any kind of emotional response-whether positive or negative-and constantly scans his environment for signs of potential threats. The belief that something intrinsic about him made the event happen has become deeply ingrained, reinforcing the idea that he is permanently damaged and that life as he knew it is over. Thomas's fear and hypervigilance have extended into his daily routine. At work, he now always chooses a seat in the dental chair that feels safest from any perceived threat, even though this often disrupts the smooth flow of patient care. He has become so preoccupied with these feelings that he avoids going out alone at night, and his once robust social life has dwindled to almost nothing. His relationship with his partner has also been affected by this heightened state of vigilance. What frightens Thomas most is the constant fear that strangers approaching him in ordinary situations might be a sign of impending danger. This belief is deeply rooted in his negative appraisals, which intensify whenever he relives the trauma through vivid auditory and pain recall. The cycle has become self-reinforcing: as Thomas's memories grow more intense and alienating, they trigger stronger reactions that drive him further into avoidance and hyper-vigilance. This heightened state of threat monitoring in turn exacerbates his negative appraisals, making him feel even more inherently flawed and trapped by the trauma. Thomas has recently reached a breaking point where the weight of these experiences has become too much to bear alone. He finally decided to seek help out of sheer desperation, hoping that someone could provide him with strategies to break this cycle and regain some semblance of normalcy in his life. What he fears most is being permanently marked by the trauma, unable to escape its shadow. His greatest hope lies in finding a way to reconcile these memories with his identity and reclaim control over his emotional responses.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

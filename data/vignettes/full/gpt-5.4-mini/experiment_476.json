@@ -1,0 +1,206 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-02 12:18:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 922,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7796,
+    "output": 1766,
+    "total": 9562
+  },
+  "vignette": "Darnell was 34, an African American parole officer in a busy county office, and he came to treatment after months of feeling as if his life had narrowed around a single relationship he could not quite outrun in his own mind. The abuse had occurred with a former romantic partner, a man who, over time, moved from jealous remarks to threats and physical assaults that Darnell still described in clipped, careful terms. What stayed with him most was not only the pain of the blows but the way ordinary moments had become loaded with danger: the sharp antiseptic smell of the emergency room when he finally went in after one assault, the humiliating feeling of being looked at sexually by other men when he was already on edge, and the particular dread he felt whenever he found himself alone with men who seemed bigger, angrier, or too interested in him. Even now, if he caught a hospital smell in a clinic hallway or in the break room at work, his body would tense before he had time to think, his shoulders rising and his stomach tightening, as if the danger were already in the room.\n\nThose moments did more than startle him. They pulled him back into what he had lived through, and the memory came with a force that made it feel less like recollection than repetition. He would suddenly hear pieces of what had been said during the assaults, as if the words were hanging in the air around him again, and he could taste the metallic bitterness of the night he had tried to swallow fear and saliva at the same time. When that happened, the memory did not feel past; it landed in the present tense, and with it came the conviction that what had happened had ruined everything. Darnell had come to believe his life had been destroyed by the trauma, that it was deeply unfair that nothing had been done about it, and that there was no real future worth wanting. In those moments he found himself thinking that maybe life was not worth living anymore, not in a dramatic or impulsive way, but with the weary certainty of someone who felt he had already lost something essential.\n\nFrom there, his body seemed to take over. He was constantly tense and ready to react, scanning every room, street corner, and office doorway for signs of danger, and watching people closely for the smallest cues that they might harm him. That alertness fed the memory, because the more he watched, the more his mind caught on gestures, voices, smells, or a man standing too close, and each cue could bring the scene rushing back. The memory in turn made his threat system flare harder, leaving him more convinced that his surroundings were unsafe and that other people could turn on him without warning. It also intensified his appraisals: if the past could still seize him like this, then, in his mind, the trauma had not ended and he had been fundamentally damaged by it.\n\nThose beliefs shaped the ways he tried to cope. Darnell pushed away positive feelings because they felt unsafe, as if letting himself feel good would lower his guard and invite another collapse. He avoided eye contact with coworkers, clients, and strangers, especially men, because looking directly at someone felt too exposing and too likely to invite attention. He also avoided any situation that might involve disagreement or confrontation, which was a serious problem in his work as a parole officer, where tense conversations were routine. He began taking longer routes through the office, keeping doors between himself and others, and minimizing conversations that might become heated. He did this partly because he felt constantly on alert, and partly because the memory made any conflict feel like the start of the old violence again. Yet these strategies quietly fed the cycle: by avoiding eye contact and conflict, he became more inward and watchful, which made him notice threat everywhere; by trying to suppress any hopeful or warm feeling, he felt more cut off and alone, which made the trauma seem even more final. The more he withdrew, the more his surroundings seemed threatening.\n\nThat withdrawal also changed the very triggers that could reach him. At work, hospital odor from a nearby clinic attached to the parole office, or the cologne of a man standing too close in the elevator, or a client's lingering stare, could all set off the same immediate tightening in his body. Because he had learned to stay guarded and avoid confrontation, he rarely challenged these moments or let himself settle into them; instead, he braced, scanned, and watched, which kept the danger feeling alive and made the memories more likely to surface. He noticed that each time he had one of those intrusive moments, he left the encounter more convinced that he was unsafe and more certain that his life had been altered beyond repair.\n\nBy the time he sought help, Darnell was still functioning at work, but only by living in constant restraint. He had come because the fear, the vigilance, and the hopelessness were becoming harder to hide from his partner and harder to manage during long days with clients. What frightened him most was that he did not trust himself to feel safe even in ordinary places, and what he hoped for, though he could barely say it at first, was the chance to stop living as if the abuse were still happening in the next room.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

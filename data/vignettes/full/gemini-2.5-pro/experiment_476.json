@@ -1,0 +1,206 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-05 12:36:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 859,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7539,
+    "output": 10224,
+    "total": 17763
+  },
+  "vignette": "Kofi once carried himself with an easy authority, a quality that served him well in his work as a parole officer. Now, at 34, that confidence has been replaced by a quiet, gnawing tension that seems to hum just beneath his skin. The change began eight months ago, after the night his then-partner, Mark, attacked him in their shared apartment. The assault was a blur of betrayal and violence, ending with a trip to the emergency room. It is the sensory details of that night, and its immediate aftermath, that have become the architecture of his fear. The specific way Mark had looked at him just before, a gaze that stripped him of his personhood, now makes any hint of sexual objectification feel like a physical threat. The antiseptic smell of the hospital where his lip was stitched has clung to his olfactory memory, turning the sterile scent of his own government office building into a minefield.\n\nThese triggers are not simply reminders; they are portals. A routine check-in at work, where he must sit alone in a small room with a male parolee, can become an exercise in terror. The combination of the man's presence and the faint, clean smell of the building is enough to send him spiraling. Each time it happens, the trigger delivers a fresh judgment, telling him with a logic he cannot argue with that his life has been fundamentally destroyed. This sensory input immediately activates a profound sense of threat; Kofi's body clenches, his fists tightening under the table as he begins scanning the other man's face and posture for any sign of aggression. Simultaneously, the trigger yanks the memory into the present. He isn't just remembering; he can hear the low, cruel words Mark spoke during the assault, and the coppery taste of blood fills his mouth as if the injury were fresh. The memory feels so immediate, so viscerally present, that his body reacts as if the danger is happening all over again, his heart hammering against his ribs. Feeling this afraid all the time, he has eventually come to accept the conclusion his body keeps offering: that he is not the kind of person who gets to feel safe anymore. This state of high alert, in turn, makes the memories more accessible and vivid, creating a feedback loop where the more threatened he feels, the more intensely he relives the trauma.\n\nThis constant bombardment has reshaped his view of himself and the world. He has come to believe that his life has been fundamentally destroyed by the trauma, a conviction of profound injustice that poisons his every interaction. This conviction that the world is now an unsafe place means he moves through his days as if they are mined-every ambiguity, from a stranger's prolonged gaze to footsteps behind him on the street, has become a potential signal of attack. The feeling that his life is no longer worth living surfaces often, a flat, hopeless conclusion. These dark appraisals are the engine of his daily behaviour. Believing his life is ruined, any flicker of joy or affection from his new partner feels like a dangerous lie, an opening for more pain, so he instinctively pushes it away. This core belief that what happened was deeply unfair makes him see potential perpetrators everywhere, turning every man he is alone with into a source of potent danger.\n\nFrom this place of fear and negative conviction, a host of protective strategies have emerged, each one tightening the trap. He assiduously avoids eye contact with others, especially the men on his caseload, and sidesteps any situation that might lead to conflict, often conceding points at work just to end a conversation. These safety behaviors have effectively drawn a map of the event around him; the very act of averting his gaze now serves as its own reminder, turning every unreadable male face into a new source of potential danger. But these attempts to manage the threat only feed it. Avoiding eye contact leaves him guessing at others' intentions, a void his mind fills with the worst-case scenario, keeping his body on constant alert. His attempts to suppress positive emotions leave a vacuum that the intrusive memories rush to fill, often catching him off guard with their auditory and gustatory vividness. The memories themselves reinforce his belief that he is permanently damaged, which then fuels his drive to avoid any potential trigger or emotional risk. His world has shrunk into a series of carefully managed corridors, designed to prevent the past from erupting into the present.\n\nThe consequences have been stark. His supervisor has noted his increasing detachment and reluctance to handle difficult cases. His new partner, Amina, feels him slipping away, walled off behind a barrier of anxious vigilance she cannot breach. It was after she found him sitting motionless in his car for an hour, unable to enter their apartment after a difficult day at work, that he finally agreed to seek help. Kofi came to therapy not with a clear hope for recovery, but with a desperate, terrifying question: what if he is right, and his life really has been destroyed for good?",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "persona_id": 222,
+  "source_persona_id": 222,
+  "experiment_timestamp": "2026-05-03 18:21:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Social Media Manager",
+    "trauma_type": "Police violence",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1092,
+    "Negative Appraisals -- Threat": 0.7013,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6059,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7023,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6222,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4804,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1961,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4882,
+  "edge_density": 0.35,
+  "vignette_word_count": 899,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3008,
+    "output": 1061,
+    "total": 4069
+  },
+  "vignette": "Tariq, an American-born man of Middle Eastern heritage, was fifty-six when a routine traffic stop escalated into a violent confrontation that fractured his life. He had been standing by his sedan, discussing community outreach with a colleague, when a patrol car screeched to a halt and officers emerged with drawn weapons. The shouting was sudden and overwhelming; he was pinned to the hood of his car, his cheek pressed against warm metal, the acrid taste of dust and a split lip flooding his mouth. He froze, his body rigid and compliant, while the authority figures treated him as a suspect rather than a peaceful citizen. In the aftermath, Tariq found himself convinced that he had acted in ways that went against who he was, a profound sense of violated values that settled heavily in his chest. This conviction, paired with a dawning belief that people were not what they seemed and that the world was a dangerous place, did not remain an abstract thought. Instead, it directly shaped his daily coping, compelling him to adopt strategies that would isolate him from the very stimuli he now associated with risk. Rather than staying intellectual, these negative appraisals quickly ignited his physiological threat system. Because he believed the world was dangerous and people untrustworthy, his body remained on high alert, making it impossible for him to relax even when he knew he was in a safe place. This unyielding suspicion forced him to always identify escape routes before he would feel comfortable anywhere, while simultaneously making him hyper-aware of any moment he might experience strong negative feelings such as fear, horror, anger, guilt, or shame. His cognitive conclusions did not just describe the past; they actively bred the physical hyperarousal that would come to dominate his days. When a sudden sound or familiar environment triggered a recollection, the intrusion would follow a precise sequence. The specific taste he had tasted during the event would return first, followed immediately by an overwhelming surge of intense rage that seized his chest. This rage on recall did not pass quietly; it forced his threat response into overdrive, making his heart pound and driving him to constantly scan his surroundings for signs of threat before he could steady his breathing. The memory intrusion did not simply recall the past; it directly reactivated the physiological alarm that governed his waking hours. The chronic physiological arousal did not stay contained. Because he was unable to relax and lived in a state of perpetual vigilance, he found himself deliberately avoiding media to escape the constant stream of violent news. He stopped watching television programmes or films or reading about similar events, and he began avoiding anything that could cause negative or positive feelings, retreating into an emotional flatline to keep the alarm from sounding. His persistent threat state made passive engagement with the outside world feel physically unbearable, leaving avoidance as his only viable coping mechanism. Yet, this defensive shutdown did not quiet the danger he perceived. The chronic inability to relax and the relentless habit of escape route planning reinforced his original conclusions, making his distrust of others feel like empirical fact rather than fear. Each time his body braced for an attack, his mind used that physical evidence to confirm that the world was a dangerous place and that people were fundamentally untrustworthy. His ongoing threat responses did not merely reflect his beliefs; they actively cemented them as unshakeable truths. In turn, his compulsive strategies began to warp his relationship with the trauma itself. By refusing to process his emotions and deliberately avoiding media, he starved his memory of the contextual processing it needed to settle. The traumatic memory remained blocked before complete, stuck in a loop where he could never fully recall the sequence. His avoidance ensured that the memories never matured into simple narratives; they remained raw, fragmented intrusions that bypassed his rational mind entirely. The strategies he built to stay safe directly sabotaged his ability to integrate the event. This avoidance also widened the emotional distance between him and his social circle. By shunning all feelings and withdrawing from shared experiences, he convinced himself that his isolation was a necessary protection, which only deepened his belief that people were not what they seemed. This emotional distance directly fed his original conclusions about violated values and the inherent danger of the world. His occupation as a social media manager made this withdrawal increasingly unsustainable. In his modern home office, where large monitors displayed live engagement metrics, Tariq would sit with his back to the glass wall, his eyes constantly darting to the street below. He had come to believe that scrolling through feeds was a direct pathway to danger, so he kept his screens dark, managing his work through low-bandwidth channels that felt safer. It was his wife who finally insisted he seek help after he walked out of a client video conference during a routine product launch, his hands trembling and his gaze locked on the passing delivery truck outside. He sat in his therapist's office now, not because he wanted to revisit the event, but because the emotional flatline had begun to feel indistinguishable from grief. He was most afraid of losing his family and his livelihood, yet he desperately hoped to find a way to live without constantly scanning for threats or bracing for the taste of dust on his tongue.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

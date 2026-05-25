@@ -1,0 +1,171 @@
+{
+  "persona_id": 389,
+  "source_persona_id": 389,
+  "experiment_timestamp": "2026-05-03 22:09:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 79
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      },
+      {
+        "key": "Prevention Rumination",
+        "value": "I dwell on how the event could have been prevented"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5934,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8313,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4689,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9239,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.2721,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.5838,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6122333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 501,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2560,
+    "output": 618,
+    "total": 3178
+  },
+  "vignette": "Thida, a thirty-five-year-old physical therapist of South Eastern Asian descent, had navigated two years of severe psychological distress, her symptom burden clearly reflected in a PCL-5 score of 79. The trauma originated during a violent confrontation with her former partner, who physically pinned her to the ground and twisted her arms behind her back. During the assault, the biting cold of the hallway tile against her cheek and the absolute loss of autonomy became inextricably fused to his grip. When she later attempted to process the incident, the memory would not settle as a historical event; instead, it felt as though it were happening right now, flooding her with such overwhelming emotion that she would have to stop mid-sentence, losing the thread entirely when trying to explain what happened. This vivid, uncontainable reliving cemented her core beliefs: she felt permanently humiliated by the violation, convinced there was something fundamentally defective about her as a person, and convinced the event happened entirely because of the way she had acted. Over the following months, these appraisals began warping her daily clinical environment. In her rehabilitation center, where adjusting a patient's shoulder or checking spinal alignment required steady, contact-heavy work, a colleague's accidental brush against her elbow would immediately ignite a spike of self-blame and humiliation. That acute sense of defectiveness and shame then propelled her into rigid maladaptive patterns: she began mentally scanning every corridor for men who looked aggressive, and she spent hours dwelling on how the event could have been prevented. The cycle quickly tightened as her internal warnings dictated her physical reality. The constant conviction that she was permanently humiliated and broken turned ordinary sensations into alarms; a glass of water left too cold on her treatment desk felt like a direct threat to her autonomy, and any request that sounded directive made her throat close up as if her wrists were being bound again. Her relentless prevention rumination and hypervigilance toward people meant she could never truly relax, and her heightened state of alertness kept her body braced for the very temperatures and physical intrusions she dreaded, ensuring the triggers remained sharp and immediate. By the time Thida walked into the intake clinic, her marriage had grown strained by her withdrawal. Her husband's attempts to comfort her with a hand on her shoulder now felt like a cage, and she had learned to flinch before he could even reach for her. She sought help not because she wanted to forget, but because the weight of convincing herself that something was irrevocably wrong had made her unable to function at work or at home. Most of all, she was terrified that the shame would never lift, that she would spend the rest of her life braced for the next grip, the next chill, the next moment she might be forced to yield. Yet, sitting on the edge of the chair, she held onto a fragile hope that understanding the trap might finally give her back the agency she had lost.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

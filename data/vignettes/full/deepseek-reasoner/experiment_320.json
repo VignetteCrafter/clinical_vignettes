@@ -1,0 +1,169 @@
+{
+  "persona_id": 320,
+  "source_persona_id": 320,
+  "experiment_timestamp": "2026-05-03 01:35:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Ship Captain",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Gambling",
+        "value": "I gamble to distract myself or feel excitement"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5783,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4439,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5511,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5611,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1491,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4567,
+  "edge_density": 0.25,
+  "vignette_word_count": 616,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2823,
+    "output": 4203,
+    "total": 7026
+  },
+  "vignette": "James, a 42-year-old ship captain, still remembers the morning the Meridian Star exploded. He was on the bridge of his own vessel, docking at a port when a nearby cargo ship-later found to be carrying unsecured military-grade explosives-blew apart in a chain of detonations. A deafening bang threw debris across the docks; a chunk of metal struck the bridge window an inch from his face. Coast Guard and port police arrived in full uniform, but their response was disorganized and delayed. The owners of the other ship were never charged, let alone convicted. No one was held accountable. In the months after, James tried not to think about those moments-the hot shockwave, the screaming-because he was certain that if he let the memory surface, it would overwhelm him entirely.\n\nThe first sign that something was wrong was his sleep. Even at home, with the house quiet, he couldn't let himself drift off; he needed to stay alert, listening for any sudden bang. He started choosing the seat at the dinner table with his back to the wall, scanning the room before sitting down. At work, he became hypervigilant toward his own crew, watching for anyone who seemed unpredictable or aggressive. The belief that he could not rely on other people-that they would fail him, that they were potential threats-made every unfamiliar port feel dangerous, so he began avoiding new routes and delegating safety inspections to his first officer, giving up a core responsibility just to stay in known waters where he felt he could assess the risks. He also took up online gambling late at night, using the rush to distract himself from intrusive images of the explosion.\n\nThat same belief-that others were untrustworthy and that the people responsible had faced no consequences-sharpened his reaction to triggers. Seeing a police or military uniform now made his pulse race, because authority figures reminded him of the failed response. A crew member tossing a rope coil onto the deck would make him flinch, as if the object were a piece of shrapnel. The louder the bang-a docking horn, a cargo hatch slamming-the more his body braced for the next explosion. And because he was constantly scanning for danger, he saw more of it: a uniformed port official walking toward him felt like an accusation, a worker throwing a line felt like an attack.\n\nThe strategies he had adopted to manage the threat only deepened his negative appraisals. By dropping important duties, he told himself that he could not trust anyone else to handle them properly, reinforcing the idea that he was alone and that others would let him down. Gambling kept his mind off the memories for a few hours, but afterwards he felt more out of control, more convinced that no one was ever held to account. The cycle tightened: his hypervigilance made him avoid people and places, which made him more isolated, which confirmed that he could not rely on anyone. At home, his wife grew frustrated by his refusal to go to new restaurants or visit friends, and she found the credit card statements showing his gambling losses.\n\nWhat finally brought James to seek help was a near-miss on the bridge. A junior officer accidentally knocked a heavy tool box off a shelf; the crash sounded like the explosion. James froze, grabbed the railing, and shouted at the man-then realized that his own fear had made him a danger to the crew. He was most afraid that he would never stop seeing the world as a series of possible detonations, and he quietly hoped that talking about it might loosen the grip of a disaster that, for everyone else, was already years in the past.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

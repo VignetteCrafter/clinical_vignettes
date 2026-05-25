@@ -1,0 +1,195 @@
+{
+  "persona_id": 331,
+  "source_persona_id": 331,
+  "experiment_timestamp": "2026-05-03 01:46:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Painter",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8604,
+    "Triggers -- Memory": 0.9313,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9556,
+    "Negative Appraisals -- Memory": 0.2102,
+    "Negative Appraisals -- Triggers": 0.9695,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3959,
+    "Memory -- Negative Appraisals": 0.4271,
+    "Memory -- Triggers": 0.3287,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5736444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 571,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6174,
+    "output": 12532,
+    "total": 18706
+  },
+  "vignette": "Margaret is a 73-year-old painter who lives alone in the home she once shared with her husband. Two years ago, a man-made disaster took his life and shattered her world. It was a fire at the community arts center where she had her studio. Her husband had come to see her new series. A man who had been drinking heavily knocked over a kerosene heater; the smell of alcohol saturated the room. In the chaos, someone pushed Margaret from behind, hands on her shoulders, and she stumbled out. She turned back, but it was too late. Her husband did not make it. She remembers the scene in photographic detail-the orange glow, his face, the heat on her skin. When the memory comes, she feels her body lock in that same position, frozen and helpless, and a wave of guilt crashes over her: she should have pulled him out, she should have died instead. After the memory had surfaced, she began to see threads of it everywhere - in the smell of a stranger's breath, in a hand on her arm - until every sensory detail became a potential assault she could not afford to ignore. She has come to believe that her life is no longer worth living, that she will never feel normal emotions again, and that her previous trust in the world has been completely destroyed.\n\nIn the months after, every-day life became a minefield. The smell of alcohol coming from a neighbor's breath instantly drops her back into that burning room, her body stiffening. The same happens when someone touches her unexpectedly-a pat on the back, a hand on her arm-she startles and feels her skin crawl. She becomes irritable, snapping at anyone who comes too close, and she finds herself listening for sounds that might mean someone is entering her home. Because she believes she is fundamentally broken and that the world is unsafe, she is hypervigilant, checking locks multiple times a night. That same belief makes her sensitive to crying; the sight of a tearful face on television reminds her of her own emotional deadness, and she turns away. Her conviction that she will never recover also distorts how she remembers the event: the memory feels even more like a photographic slide, alien and fixed, because she cannot imagine ever feeling differently. The guilt that clings to the memory makes her scan every room for the scent of alcohol, so she now notices that smell from a distance. And when the memory intrudes, her irritability spikes and she lies awake, convinced that someone is outside. The memory also deepens her guilt and reinforces her belief that she is worthless. The constant irritability and the nightly hypervigilance wear her down, and she finds more evidence that her life is not worth living.\n\nMargaret avoids news reports about fires. She tries hard not to think about the event. She keeps her mind occupied by painting for hours every day, filling canvases with tranquil landscapes, but the work is mechanical, without the emotion she once had. She no longer attends gallery openings. The last time she did, a friend touched her elbow in encouragement, and Margaret had to leave in tears. That moment, a few weeks ago, finally convinced her to seek help. She is most afraid that she will never feel anything except guilt, but she hopes that talking about it might quiet the photographs in her mind.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

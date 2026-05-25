@@ -1,0 +1,175 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-04 05:14:13",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 629,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2680,
+    "output": 735,
+    "total": 3415
+  },
+  "vignette": "Marcus is a 29-year-old North American man who worked as a relief worker in a war zone before returning to his occupation as a jeweler. His experience has left him with a complex web of symptoms that have significantly impacted his life. During his time as a relief worker, Marcus was caught in the crossfire of an intense battle while delivering supplies to refugees. The chaos and danger were overwhelming; he vividly remembers the sound of children crying in fear, the pounding of his own heart, and the unexpected touch from others trying to help him find shelter. These experiences have become potent triggers for him. Marcus has developed a heightened sensitivity to certain stimuli that remind him of those traumatic moments. For instance, the sound of kids crying can instantly bring back the full memory of that horrific day, overwhelming him with an intense emotional response without any clear visual image accompanying it. The feeling is so real and vivid that he often finds himself unable to distinguish between his current reality and the memories from the war zone. The presence of these triggers has led Marcus to employ several maladaptive strategies in an attempt to cope. He constantly scans his surroundings for signs of threat, ensuring his back is always against a wall where he can see everything around him. Even when others assure him that he's safe, he finds it nearly impossible to believe them. This constant vigilance and fear have made his memories even more intrusive. For example, during one particularly busy day at work, Marcus heard the sound of children crying from a nearby playground. Instantly, he was transported back to the war zone, feeling his heart race as if he were in danger again. The intensity of this reaction compelled him to leave his workstation and seek a quiet place where he could regain some sense of control. To manage these overwhelming experiences, Marcus has developed several maladaptive strategies. He frequently engages in positive reframing, forcing himself to think only positive thoughts whenever the memories surface. However, these efforts often lead to feelings of guilt and inadequacy, reinforcing his belief that he should be able to handle things better. Additionally, he relies on downward comparison, reminding himself that it could have been worse, but this reasoning doesn't provide lasting relief. The cycle of triggers, memory intrusions, and maladaptive strategies has become increasingly self-reinforcing over time. For instance, when Marcus feels his heart racing while at work, the memory of the battle is triggered, causing him to feel even more unsafe. This heightened sense of threat then leads him to scan his environment more intensely for potential dangers, further reinforcing his belief that he cannot trust his safety. Despite these efforts, Marcus's symptoms have only intensified over time. His constant vigilance and avoidance behaviors have strained his relationships with colleagues and friends. He has become increasingly isolated, finding it difficult to engage in social activities or even go about his daily routines without being reminded of the trauma. What finally brought Marcus to seek help was a particularly distressing incident at work where he had a panic attack while working on an intricate piece of jewelry. The sound of a child crying nearby triggered the full memory of the war zone, causing him to drop tools and flee the shop in a state of sheer terror. This event left him feeling humiliated and deeply afraid that he might not be able to continue his work. Marcus is most hopeful for relief from these overwhelming memories and triggers so that he can regain control over his life and relationships. He is most afraid that the trauma will continue to dictate how he experiences the world, leaving him trapped in a cycle of fear and isolation.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

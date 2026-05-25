@@ -1,0 +1,191 @@
+{
+  "persona_id": 10,
+  "source_persona_id": 10,
+  "experiment_timestamp": "2026-05-14 16:45:34",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "deepseek-reasoner",
+      "persona_validator": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Plumber",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5143,
+    "Triggers -- Threat": 0.8452,
+    "Triggers -- Memory": 0.0373,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5848,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6006,
+    "Threat -- Memory": 0.7886,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9844,
+    "Maladaptive Strategies -- Memory": 0.9005,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0539,
+    "Maladaptive Strategies -- Threat": 0.5247
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.58343,
+  "edge_density": 0.5,
+  "vignette_word_count": 899,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7495,
+    "output": 9266,
+    "total": 16761
+  },
+  "vignette": "Leilani, a thirty-year-old plumber living in a coastal town, grew up with her mother's partner, a man whose anger was as predictable as it was sudden. She can still feel the sting of his open hand, the way his voice would rise before the blow, but the memory is fractured: some moments are excruciatingly clear-the smell of beer, the glint of his watch as his arm pulled back-while others are completely blank, as though the film of her childhood had been spliced in the wrong places. Sometimes the whole scene feels as though it happened to someone else, a girl she barely recognizes, and that alien quality makes it harder to anchor herself in what she knows is true.\n\nNow, as an adult, Leilani is married and works in a trade that keeps her moving from house to house, from job site to job site. The work itself is steady, but the environment is unpredictable. At a recent renovation, a foreman shouted across the yard to get her attention, and her body went rigid before she even registered that she was not in danger. After that morning she began turning down jobs on large crews, quietly telling her supervisor she preferred solo work - it was easier to avoid the shouting and the eyes that way. The shouting-any shouting, even a customer raising their voice in frustration-triggers an immediate physical response: her muscles lock, her breath shortens, and she feels watched, as though eyes are on her from every corner. The same sound also sends the childhood scenes flooding back: the smell of beer, the glint of his watch, the moment before the hand connected. Being observed while she works, even by a friendly client, makes her skin prickle; she has come to believe that others are judging her, waiting for her to fail. Expressions of anger, even calm ones, send her scanning for exits. These triggers feed directly into a state of constant threat. Her body stays tense, ready to react to danger, and unexpected movement nearby makes her flinch as if she is about to be struck again. Her concentration suffers-she loses track of tools, forgets steps in a repair-because her attention is always half-diverted to the environment.\n\nTo cope, Leilani has developed a set of strategies that she believes keep her safe. She tries not to think about the abuse, pushing the images away whenever they surface. She has also started declining jobs in houses with certain floor plans - open, with a loud central room - and each house she turns down adds itself to the mental map of what she cannot do, each refusal a fresh reminder of what she is running from. But when those images do break through, she feels the danger is still there - that he is still in the house, that the threat has simply moved from the past into her present. She keeps her mind occupied constantly-podcasts, music, mental checklists-so there is no silence for the memories to fill. And she has started undereating, sometimes skipping meals altogether, because the hollow feeling in her stomach feels more manageable than the fullness that precedes anxiety. Yet these strategies have consequences. Suppressing thoughts only makes the memory feel more alien, more like an intruder rather than a part of her own past. When she restricts food, her energy dips, and her body feels even more on edge, amplifying the startle response. Mental distraction sometimes backfires: a sudden shout catches her off guard because she was not monitoring for it, and the trigger hits harder.\n\nThe threat state itself feeds back into her memory. When she is hypervigilant-tense, scanning for danger-the fragmented recollections of the abuse become even more disjointed, as though her brain refuses to assemble the full picture while it is on alert. And the very experience of being on guard makes her more sensitive to triggers: she now notices every raised voice, every pair of eyes, every flicker of irritation on a client's face, where before she might have let them pass. The cycle is tight. A trigger intensifies her sense of threat; the threat drives her to suppress and distract; the suppression makes the memory feel alien and incomplete; and that alien memory, in turn, leaves her more vulnerable to the next trigger, because she cannot fully trust what she remembers. At the same time, her maladaptive strategies amplify the threat: undereating weakens her body, making her feel less able to defend herself, and thought suppression leaves no space for processing, so the danger feels ever-present.\n\nLeilani's marriage has started to feel the strain. She is short with her husband when he surprises her from behind, and she often picks at her dinner, claiming she is not hungry. Her work supervisor noticed she had missed a critical step on a pipe installation and warned her about concentration. What finally brought her to seek help was a moment at a client's house: the client's teenage son slammed a door, and Leilani dropped her wrench, trembling, and for a few seconds she could not remember where she was. That night, she told her husband she could not keep living with the feeling that something was always about to happen. She is afraid that the memories will never feel like her own, and she is hoping to find a way to be in her body without being constantly on guard.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

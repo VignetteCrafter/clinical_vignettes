@@ -1,0 +1,199 @@
+{
+  "persona_id": 116,
+  "source_persona_id": 116,
+  "experiment_timestamp": "2026-05-02 15:36:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Navy Officer",
+    "trauma_type": "Natural disaster",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Spatial Triggers",
+        "value": "Physical locations"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      },
+      {
+        "key": "Avoid Circumstances",
+        "value": "Being in circumstances that remind me of the event (eg, being in the dark)."
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5895,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.5407,
+    "Triggers -- Negative Appraisals": 0.6158,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2117,
+    "Negative Appraisals -- Triggers": 0.562,
+    "Memory -- Maladaptive Strategies": 0.5635,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9886,
+    "Memory -- Triggers": 0.7765,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.1467,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2375,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 0.6,
+  "mean_required_edge_weight": 0.52325,
+  "edge_density": 0.5,
+  "vignette_word_count": 1240,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 25213,
+    "output": 3254,
+    "total": 28467
+  },
+  "vignette": "James, a 34-year-old Navy officer, had always taken pride in his ability to maintain composure in the face of adversity. However, after being involved in a devastating hurricane rescue operation that claimed several lives, he found himself trapped in a cycle of distressing memories and overwhelming emotions. The aftermath of the disaster left him with haunting images of destruction and loss, which he often replayed in his mind. Whenever he encountered crowded places, the overwhelming noise and presence of others triggered vivid memories of the chaos he had witnessed, and he could almost feel himself back in the thick of it, frozen in the same position he had been during the storm. These triggers led him to avoid crowded environments altogether, as he was certain that any exposure would only intensify the pain of those memories. Each time the chaos flooded back, it reinforced his belief that he was unworthy of joy, leading him to think that he would always be trapped in this cycle of suffering. This bodily reenactment deepened his distress, making it difficult for him to separate the past from the present.\n\nAs time passed, James began to avoid friends and social gatherings, believing he deserved to suffer for what had happened. Each time he chose to isolate himself, the memories of the hurricane would flood back with increasing intensity, as if the very act of avoiding connection was a trigger for his past trauma. He felt that engaging with others would only expose them to his misery-a burden he didn't want to impose. This belief made him avoid social gatherings altogether, as he was convinced that any interaction would only serve as a painful reminder of his isolation and unworthiness. Each time he avoided a gathering, the absence of connection reinforced his negative beliefs, leading him to think that his friends would be better off without him, which only deepened his desire to hide away. This self-punishing mindset manifested as a relentless belief that he no longer belonged anywhere, fostering a sense of isolation. The conviction that he was unworthy of connection made the memories of happier times feel tainted, intensifying his belief that he could never reclaim the joy he once felt. Whenever he was reminded of the event, whether by the smell of alcohol at a gathering or the darkness of evening, he would retreat further into himself. Each trigger reinforced his negative appraisal of his worth, leading him to think that happiness was a thing of the past. He often told himself that he was unworthy of joy, which only served to deepen his despair and further entrench him in avoidance behaviors. This negative appraisal of himself made it difficult for him to recall the happier memories without feeling tainted by his current state, leading him to focus on the pain of his past rather than the joy he once experienced. This negative appraisal shaped his perception of social situations, leading him to avoid gatherings entirely, convinced that any interaction would only expose others to his misery. This belief shaped his memories, making every recollection of happier times feel tainted; he could only see them as reminders of what he had lost, intensifying the pain of his current existence. Each time he retreated from social situations, the absence of connection reinforced his negative appraisal, leading him to believe that he could never reclaim the happiness he once experienced.\n\nJames often found himself reminiscing about the days before the hurricane. He could recall moments of laughter and shared experiences, but they felt distant and surreal now. The memories of his past happiness clashed violently with his current state, leading him to question if he had ever truly felt joy. This disconnection made it hard for him to believe that the person he once was could ever return. The visual memories of the storm-images of wreckage and terrified faces-would flood his mind, and he would feel a heavy weight settling on his chest, a physical reaction that reminded him of his helplessness during the disaster. Each time these memories surfaced, they reinforced the narrative in his mind that he was fundamentally flawed, making it harder for him to see any hope for the future. In response to these distressing memories, he found himself retreating further into isolation, avoiding places where he might encounter reminders of the trauma. Each time he was jolted back to those moments, he would find himself questioning his worth, thinking that if he had acted differently, perhaps he could have saved someone, reinforcing his belief that he was fundamentally flawed. To cope with these distressing memories, he began to isolate himself further, avoiding places and situations where he might be reminded of those painful images, convinced that solitude was a safer option. However, the longer he stayed away, the more vivid those memories became; he had been avoiding any mention of the hurricane for so long that when the memories finally surged back, they were louder and more chaotic than ever. His efforts to suppress the memories through avoidance paradoxically kept them fresh in his mind, as he found that the more he tried to forget, the more pronounced and overwhelming the recollections became. His efforts to suppress the memories through avoidance only kept them fresh and intact, making each encounter with them more overwhelming than the last.\n\nThe cycle of avoidance solidified as he found refuge in solitude. He no longer ventured into crowded environments, fearing the onslaught of memories they would provoke. Each time he avoided these places, he inadvertently marked them as reminders of his trauma, creating a landscape filled with locations he could no longer face without feeling overwhelmed. Yet, each time he stayed home, the avoidance itself became a trigger, as the silence and stillness of his surroundings would often bring back memories of the chaos he desperately tried to escape. His solitude served as a constant reminder of his trauma; every moment spent alone echoed with the sounds of the storm, reinforcing his belief that he was trapped in a cycle of pain with no way out. Each place he avoided became a reminder in itself, drawing a map of the event around him, marking the locations and social situations he felt he could no longer face. Yet every time he stayed home, the memories still crept in, leaving him feeling trapped. The smells and sounds of his surroundings would often trigger flashbacks, and he would retreat further into his mind, convinced that he was undeserving of happiness and connection. Each time he shut himself away from the world, he reinforced the belief that he belonged nowhere, and that isolation became a painful but familiar state.\n\nDespite his struggles, the pressing realization that he could no longer handle the weight of his experiences led James to seek help. He began to recognize that the avoidance strategies he had developed were only perpetuating his suffering, leading him to relive the trauma rather than confront it. The memories that had once felt like an inescapable burden now seemed to him like a vast landscape he had yet to explore. In the depths of his despair, he found a flicker of hope-perhaps by sharing his story, he could find a path back to the life he once enjoyed. But what frightened him most was the fear that he would still be trapped in his memories, unable to escape the pain that had defined him since that fateful day.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

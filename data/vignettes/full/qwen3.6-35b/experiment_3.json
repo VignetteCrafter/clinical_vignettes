@@ -1,0 +1,183 @@
+{
+  "persona_id": 3,
+  "source_persona_id": 3,
+  "experiment_timestamp": "2026-05-03 13:27:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 55,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Bomb Disposal Technician",
+    "trauma_type": "Natural disaster",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Unpredictability",
+        "value": "Unpredictable situations"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0729,
+    "Triggers -- Threat": 0.9962,
+    "Triggers -- Memory": 0.9714,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7235,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.5416,
+    "Threat -- Maladaptive Strategies": 0.6446,
+    "Threat -- Memory": 0.4404,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9543,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.5056,
+    "Maladaptive Strategies -- Threat": 0.9135
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6764,
+  "edge_density": 0.5,
+  "vignette_word_count": 596,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2670,
+    "output": 723,
+    "total": 3393
+  },
+  "vignette": "At fifty-five, married for two decades, Kwame sat across from his clinician long after the storm had passed, yet his nervous system still waited for it to strike. Years ago, while providing explosive safety oversight on a remote military range, a Category 4 tornado had ripped through the ordnance sector without warning. The sky shifted from clear to bruised in seconds. Support beams sheared with thunderous cracks, emergency coordinators screamed over radios and megaphones, and Kwame spent hours navigating unstable debris under a completely unpredictable weather front. The sheer volume of collapsing structures and the sudden, deafening panic left a permanent imprint, teaching him that disaster arrived without signal. As months turned into years, his body began to anticipate the collapse before his mind could process it. His chest would tighten and his palms would sweat the moment a car backfired or a television announced breaking news. What frightened him most was the certainty that danger was already present, even when the environment felt entirely calm. He had come to believe that his physiological readiness was proof of an imminent threat. The trauma also fractured his recall. He found himself pushing the narrative away before he could fully assemble it, feeling like he was only remembering fragments of the storm while the rest remained stubbornly absent. When he finally let the images surface, a hot, suffocating anger would flood his chest, making the present feel suddenly unsafe. His work as a bomb disposal technician became a minefield of these reactions. A dropped wrench or a supervisor's raised voice would instantly flood his system with the conviction that disaster was unfolding, his heart racing as if the ground were fracturing beneath him. The sheer volume of a loud noise would yank the chaotic scenes of the storm out of the dark, forcing the splintered debris and the coordinator's desperate shouts into his awareness. The raw anger that accompanied the fragmented recall would spike his adrenaline, causing his body to brace for an attack that wasn't there. That lingering rage and the gaps in his memory would sharpen his listening, ensuring that every sudden shift in tone or unexpected movement felt like a warning sign. Fearing that danger was perpetually waiting around the corner, he began refusing complex callouts and filling his evenings with strategy games, needing constant mental occupation to keep the false alarms at bay. By avoiding stressful assignments and keeping his mind perpetually occupied, he inadvertently heightened his baseline alertness, making him more susceptible to sudden noises and unpredictable situations. The mental distraction and emotional numbing from overeating only deepened his physiological tension, which then masqueraded as an active, external threat. His hyper-vigilance and the constant sense of impending collapse starved the traumatic narrative of closure, leaving the events blocked and pieced together only in broken shards. The relentless sense of an unseen threat flooded his perception, ensuring that ordinary background sounds were instantly filtered as potential hazards. The moment a siren wailed or a neighbor shouted, the old panic would seize him, driving him to shove heavy meals into his mouth and retreat into mental fog to numb the alarm. Kwame finally sat in my office because his wife had found him shaking in the garage after a minor power outage, unable to speak, and his captain had issued a mandatory review after he froze during routine training. He was exhausted, terrified that he was losing his grip on reality, and secretly hoping someone could help him stop feeling like he was standing in the middle of that storm, waiting for the next collapse.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

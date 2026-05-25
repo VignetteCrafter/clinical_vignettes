@@ -1,0 +1,210 @@
+{
+  "persona_id": 335,
+  "source_persona_id": 335,
+  "experiment_timestamp": "2026-05-02 20:42:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 20,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Pharmacist",
+    "trauma_type": "Torture",
+    "pcl5": 69
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Water/Flooding)",
+        "value": "Water, flooding, or large bodies of water"
+      },
+      {
+        "key": "Arguments",
+        "value": "Arguments"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Avoid Similar People",
+        "value": "Seeing other people that were involved in the event or that look similar"
+      },
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Survival Guilt",
+        "value": "I feel guilty for surviving when others did not"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4621,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.6862,
+    "Triggers -- Negative Appraisals": 0.9659,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7859,
+    "Negative Appraisals -- Threat": 0.7021,
+    "Negative Appraisals -- Memory": 0.7709,
+    "Negative Appraisals -- Triggers": 0.5629,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7433,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5048,
+    "Threat -- Memory": 0.3583,
+    "Threat -- Negative Appraisals": 0.8071,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.3128,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.412,
+    "Maladaptive Strategies -- Threat": 0.6431
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.42857142857142855,
+  "mean_required_edge_weight": 0.6226714285714285,
+  "edge_density": 0.7,
+  "vignette_word_count": 2102,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 35634,
+    "output": 6090,
+    "total": 41724
+  },
+  "vignette": "Zara, a 20-year-old pharmacist, had always dreamt of helping others through her work, but her current reality felt overshadowed by an experience that had transformed the very fabric of her life. Just over a year ago, while traveling abroad, she was subjected to a harrowing event that would haunt her for months on end. During a violent uprising, she was captured and tortured by a group of militants. The vivid memories of being restrained and hearing the cries of others still echoed in her mind, but what struck her most were the moments when water was used as a method of torment. Whenever she encountered a body of water, the memories would flood back, bringing with them the visceral sensations of fear and helplessness that she fought so hard to avoid. Whenever she encountered a body of water, the memories of her captivity flooded back, bringing with them the visceral sensations of fear and helplessness that she fought so hard to avoid. The sensation of drowning, the panic that followed, and the chilling effect of large bodies of water became triggers that would send her spiraling into a state of distress. Even the sight of a simple puddle would ignite a torrent of anxiety, forcing her to quickly avoid places where she might encounter water. She stopped taking that route to work entirely - better to add twenty minutes to her commute than to feel that way again. Each encounter with water became a catalyst for her to devise new strategies to keep herself safe, like choosing to take longer routes to work that avoided any possibility of coming across a lake or fountain. The avoidance had grown in all directions until the city was full of routes she no longer used and things she could no longer say, each decision reinforcing the trauma she was trying to escape. In Zara's daily life, she found herself implementing various strategies to cope with her overwhelming feelings. She would avoid anything that reminded her of that day, including people who bore even a passing resemblance to her captors or those who had been involved in the incident. During her shifts at the pharmacy, she would meticulously scan her surroundings, always on the lookout for potential threats, and when she returned home, she would plan escape routes in her mind before allowing herself to relax. These strategies, however, became a double-edged sword. The more she engaged in these safety behaviours, the more she reinforced her belief that the world was dangerous, keeping the sense of threat alive and unchallenged. While they provided a fleeting sense of control, they also reinforced her feeling of being trapped. Each time she dodged a reminder of the event, it made her feel more disconnected from herself, leading to an incomplete picture of her memories. Zara often found herself in a state of bodily reenactment, feeling as if her body was reliving the trauma, creating a cycle that was hard to break. The memories that resurfaced during these episodes felt immediate and physical, as if the danger she had experienced was still present, not something that had happened in the past. Each time these memories came rushing back, she would tighten her defenses, convinced that the threat was as real now as it had been then, reinforcing her maladaptive strategies to cope with the overwhelming emotions. The triggers of water and arguments reminded her of the loss of autonomy she had experienced during her torture. \"Each time the memories resurfaced, Zara found herself instinctively steering clear of any place where water might be present, as if by avoiding these triggers, she could keep the memories at bay.\" Her belief that she was unworthy of connection only intensified her fear, leading her to avoid conversations or situations that might remind her of those moments when she felt powerless. She believed that if she allowed herself to confront those memories, she would collapse under the weight of the emotions tied to them. This belief fed into a narrative of survival guilt that plagued her thoughts; she felt undeserving of her freedom while others had suffered far worse fates. Her negative appraisals of herself led her to conclude that she had to be hyper-aware of her surroundings, as if she was somehow responsible for the suffering of others who hadn't made it out, amplifying her sense of threat in everyday life. She had come to believe that the world was fundamentally unsafe, and this belief fed into her hyper-vigilance, making her feel that potential danger lurked behind every corner. Zara was stuck in a loop of negative appraisals, convinced that she was always in danger and that her survival had come at a cost. The constant sense of threat was the most convincing proof she had that her life had changed beyond repair, reinforcing her negative view of herself. These thoughts not only heightened her hypervigilance but also made her feel as if she had to be on guard at all times. The fear that thinking about her experience would lead her to a breaking point kept her trapped in a cycle of avoidance. This constant sense of threat created an atmosphere where she felt she had to remain on high alert, believing that any slip could expose her vulnerability and lead to a catastrophic breakdown. Whenever the memories surfaced, she felt a tightening in her chest, a desperate urge to push them away, and yet they lingered, demanding attention she was terrified to give. Zara's memories of the event often surfaced during quiet moments or when she was trying to fall asleep, and the resulting nightmares left her feeling exhausted and on edge throughout the day. The threat of these memories resurfacing hung over her like a cloud, making her feel as if she were still in danger, even in her own home. The constant threat of those memories resurfacing kept her in a state of heightened alertness, making it nearly impossible to relax. The persistent threat of these memories made her feel as if danger was always lurking, and she often found herself trying to distract her mind from the past, which only fueled her anxiety further. Instead of finding solace, she found herself caught in a web of anxious thoughts, convinced that her past experiences would define her future. The very act of remembering became a source of fear, as if each recollection would pull her deeper into the abyss of her trauma. Despite her efforts to maintain a semblance of normalcy, Zara's relationship with her partner was becoming strained. She often withdrew, unable to engage in conversations, particularly if they veered toward emotionally charged topics. Her belief that she was unworthy of connection kept her from sharing her experiences, reinforcing the isolation that deepened her negative self-view and made her feel even more trapped. She feared that if she let her guard down, her partner would see the extent of her suffering. Her belief that speaking about it would only make things worse kept her silent, and the more she withdrew, the more isolated she felt, reinforcing her negative self-view. The avoidance strategies she employed only served to deepen her sense of isolation, creating a barrier that was increasingly hard to breach. \"These avoidance strategies, however, created a map of her trauma, as each chosen detour reinforced the belief that she must evade these reminders to maintain her safety.\" As she withdrew from social interactions, the absence of connection further solidified her negative appraisals, leading her to believe that she was fundamentally flawed and incapable of being understood. \"The moments of physical reenactment were often triggered by reminders of her captivity, compelling her to avoid any situation that might evoke those visceral feelings and reinforcing her maladaptive strategies to cope.\" \"The more Zara engaged in avoidance, the more convinced she became that her trauma was an ever-present threat, reinforcing her belief that she remained in danger.\" Each missed connection reinforced the negative beliefs she held about herself, amplifying her feelings of unworthiness. \"In those moments, the memories crashed over her like waves, pulling her back to the trauma and making her feel as though she were once again trapped, amplifying her instinct to evade any reminders of that day.\" \"Her avoidance of emotional conversations, driven by her belief that she was unworthy of connection, only served to deepen the divide between them, amplifying her feelings of isolation.\" \"These moments of reenactment were intensified by her negative beliefs about her own strength, leading her to feel even more vulnerable and helpless in the face of her memories.\" It was only recently, after a particularly distressing episode triggered by a storm that flooded the streets near her home, that Zara felt overwhelmed by the weight of her experiences. \"The more she engaged in these safety behaviours, the more she reinforced her belief that the world was dangerous, keeping her sense of threat alive and unchallenged.\" \"These negative appraisals shaped her interactions, making her withdraw from social gatherings, convinced that any engagement might expose her vulnerabilities and trigger painful memories.\" The reality of her situation became too heavy to carry alone, as the persistent sense of threat left her feeling trapped and in constant turmoil. \"Her avoidance of emotional conversations only served to deepen her sense of isolation, making her believe that she had to remain on guard to prevent the memories from surfacing.\" \"This conviction not only kept her on high alert but also made her perceive threats where there might have been none, amplifying her anxiety in everyday situations.\" The reality of her situation became too heavy to carry alone, and she knew she needed help. \"Her negative self-view led her to believe that any attempt to share her experiences would only serve to burden him, reinforcing her avoidance of emotional intimacy and leading her to feel more isolated.\" \"This struggle against her memories only heightened her perception of threat, as each attempt to suppress them seemed to affirm that the danger they represented was still very much alive.\" What frightened her most was the thought of having to confront her past-yet, deep down, she hoped that by reaching out, she could finally begin to reclaim her life. \"In those moments, Zara would feel an overwhelming urge to escape, leading her to avoid outings that might expose her to water, reinforcing a cycle of avoidance that left her feeling increasingly isolated.\" \"This constant distraction kept her from processing her experiences, ensuring that the memories remained vivid and powerful, further heightening her sense of threat.\" Her negative view of herself made her reluctant to seek help, convinced that her pain was something she should handle alone, yet the mounting pressure of her experiences left her feeling desperate for relief. \"The more Zara relied on avoidance to cope, the more she internalized her negative beliefs about herself, which in turn fed her need to steer clear of anything that might provoke painful memories.\" \"Each time her memories surfaced, she felt a tightening in her chest, and this sense of threat made her instinctively avoid discussions about her past, as if acknowledging them would only amplify her distress.\" \"Because she viewed herself as fundamentally flawed, Zara often convinced herself that staying silent about her experiences was the only way to protect herself from further pain, resulting in a growing isolation that left her feeling even more trapped.\" \"This belief also led her to avoid situations that could trigger those memories, as she thought any reminder would only deepen her sense of despair.\" \"Despite her fears around confronting the past, the weight of her negative self-view urged her to reach out, hoping that a fresh perspective might help her reclaim her life.\" \"Once the memories broke through, they left her feeling as though she was still in that moment of danger, confirming her belief that threats were ever-present and that she needed to remain vigilant.\" \"This conviction manifested in her memories, drawing her back to the traumatic event whenever she felt exposed, reinforcing her fears and amplifying her experience of threat.\" \"This state of constant alertness not only kept her from processing her experiences but also heightened her sense of threat, as each distraction felt like a temporary solution to an ever-present danger.\" \"This conviction kept her from reaching out for support, compelling her to withdraw from social situations where emotional intimacy could arise, further deepening her sense of isolation.\" \"Each detour she took became a reminder of her trauma, reinforcing her belief that she needed to evade her past to maintain her safety, ultimately trapping her in a cycle of fear and isolation.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    }
+  ]
+}

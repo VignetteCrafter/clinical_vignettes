@@ -1,0 +1,177 @@
+{
+  "persona_id": 330,
+  "source_persona_id": 330,
+  "experiment_timestamp": "2026-05-03 20:48:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Non-binary",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Police violence",
+    "pcl5": 54
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Conflict",
+        "value": "Confrontations"
+      },
+      {
+        "key": "Others Cycling",
+        "value": "People cycling"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.349,
+    "Triggers -- Memory": 0.0725,
+    "Triggers -- Negative Appraisals": 0.6459,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2349,
+    "Negative Appraisals -- Triggers": 0.12,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3028,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4418,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8683,
+    "Threat -- Triggers": 0.4036,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3820888888888889,
+  "edge_density": 0.45,
+  "vignette_word_count": 589,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2691,
+    "output": 731,
+    "total": 3422
+  },
+  "vignette": "Two years ago, Kavi was cycling home through their neighborhood when an unmarked sedan mounted the curb and three officers barked commands. Before Kavi could comply, they were flipped onto the asphalt, pinned by a heavy knee and dragged by the collar. The violence was absolute, stripping away any illusion of predictable safety. When Kavi later returned to work as a software engineer, the glass-walled open-plan office became a landscape of constant threat assessment. A delivery rider on a rental bike gliding past the lobby entrance instantly triggered a visceral jolt of adrenaline. This sudden physical reactivity automatically pulled Kavi away from their standing desk and toward the reinforced pillar at the edge of the server room, where they always positioned themselves to monitor the room's sightlines. The memory of the restraint never formed a clear timeline; instead, Kavi would find themselves pushing the experience away the moment it began to surface, ensuring it stayed fragmented. Because the past refused to organize into a coherent story, the unresolved fear of that afternoon constantly amplified Kavi's baseline threat response, turning ordinary office noises into potential alarms. As the months passed, the cognitive appraisals deepened alongside the hypervigilance. Kavi began to believe their understanding of how the world works had been completely shattered, certain that harm could emerge from anyone without warning. This conviction made Kavi deliberately block any attempt to reconstruct the event, pushing the fragments away before they could cohere into a narrative. The belief that strangers could read the violence off Kavi's face further distorted daily interactions. When Kavi's spouse or coworkers initiated what were meant to be lighthearted exchanges, the fear of harm automatically converted the dialogue into a potential threat. Similarly, moments of genuine relaxation became dangerous; feeling happy or relaxed felt like lowering a guard that had already failed once, which in turn reignited the initial physical alarm. The memory fragments, now constantly cued by these avoided emotional states, bled into the present as intense panic episodes that arrived with no visual anchor, which in turn heightened Kavi's sensitivity to routine office encounters. Consequently, the appraisal that the environment was fundamentally unsafe hardened further, as every triggered moment confirmed the original shattered beliefs. In the daily rhythm of sprint planning and code reviews, the maintaining cycle tightened into a rigid routine. Kavi watched others closely during stand-up meetings, interpreting crossed arms or rapid footsteps as precursors to violence. This constant scanning drained cognitive resources and cemented the conviction that danger was always imminent. The resulting anxiety then made Kavi hypersensitive to workplace disagreements, transforming routine feedback sessions into overwhelming confrontations. Meanwhile, the inability to tell a clear story of what happened meant that each triggered episode felt like a fresh assault rather than a remembered one. The loop became a self-sustaining engine: threat monitoring fueled appraisals of exposure and harm, which dictated avoidance of happiness and conflict, which left memory unprocessed, which in turn kept the nervous system primed for others cycling past the office or any sudden shift in tone. Kavi sought help only after a sprint deadline collided with a panicked retreat to the stairwell during a team celebration, leaving colleagues confused and Kavi utterly exhausted. What brought them to the clinic was not just the fatigue, but a quiet desperation to untangle a past that refused to stay in the past. Kavi hoped to reclaim the ability to feel safe in their own body and to stop bracing for a violence that, while it had happened, no longer dictated every step forward.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

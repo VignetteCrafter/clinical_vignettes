@@ -1,0 +1,183 @@
+{
+  "persona_id": 194,
+  "source_persona_id": 194,
+  "experiment_timestamp": "2026-05-03 17:40:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Counselor",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7776,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5421,
+    "Memory -- Threat": 0.7217,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5454,
+    "Threat -- Memory": 0.5166,
+    "Threat -- Negative Appraisals": 0.3473,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0332,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2661
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.46875,
+  "edge_density": 0.4,
+  "vignette_word_count": 521,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2583,
+    "output": 643,
+    "total": 3226
+  },
+  "vignette": "Clara was thirty-five when the heavy shelving unit in her counseling office buckled. She had been rearranging therapy workbooks during a group session when a rusted corner bracket snapped without warning. The metal frame dropped onto a client's lower leg, shattering the tibia and sending a wave of panic through the room. In the immediate aftermath, Clara's mind refused to hold the sequence of events. She came to believe the accident was entirely her fault, a direct consequence of how carelessly she had handled the materials. She was certain she had failed to protect someone under her care, and slowly, nothing in her professional life felt meaningful anymore. These heavy interpretations immediately flooded her system with a relentless tide of fear, horror, and shame, locking her nervous system into a state of perpetual watchfulness. Her heart hammered against her ribs, the emotional weight of the event keeping her awake, while her body remained on guard for a collapse she knew was already over. As the physiological alarm became her baseline, her recall fractured further. The fragmented pieces of the accident would surface unbidden, each fragment triggering overwhelming grief that left her breathless. This disorienting grief directly pushed her toward withdrawal, steering her away from hospitals and ambulances, her stomach churning at the thought of a physical examination or the sight of emergency responders. The threat she felt in her body bred the avoidance, and as the negative emotions compounded, they disrupted her recall, ensuring the memories remained stubbornly disconnected. The trauma she lived in her nervous system refused to align into a coherent story, leaving her grasping at flashes of sound and shadow instead of a narrative. Her attempts to manage the distress only tightened the knot. By trying hard not to think about the trauma, she ensured the memories stayed fragmented and unprocessed, the suppression acting as a wall that kept the event from ever being integrated. The unprocessed fear backfired, amplifying her hypervigilance and making her hyperalert to every creak of her own house and every shift in tone during her counseling sessions. Avoiding eye contact with clients and colleagues became her new norm, not out of shyness, but because meeting a gaze felt like risking a return to the horror she was desperately trying to outrun. These habits accumulated over months, quietly eroding the structure of her life. At work, she began canceling client hours, fearing that another lapse might occur in her office, while her marriage frayed as she withdrew from shared domestic spaces. Yet the cycle persisted: the threat she carried continued to fuel the appraisals that blamed her, which in turn deepened her physiological alarm, and the avoidance only guaranteed the memories would stay disjointed and terrifying. Clara finally sought help when a routine walk past a nearby clinic triggered a panic attack so severe she had to be carried to a bench, realizing that her strategies were no longer shielding her but imprisoning her. She is hoping to piece together a narrative she can finally face and quiet the relentless fear, even as she dreads the grief that will surface if she stops running.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

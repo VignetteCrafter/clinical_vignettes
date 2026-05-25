@@ -1,0 +1,204 @@
+{
+  "persona_id": 278,
+  "source_persona_id": 278,
+  "experiment_timestamp": "2026-05-02 20:21:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 71,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Insurance Agent",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9736,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.258,
+    "Memory -- Maladaptive Strategies": 0.7524,
+    "Memory -- Threat": 0.3806,
+    "Memory -- Negative Appraisals": 0.0392,
+    "Memory -- Triggers": 0.1166,
+    "Threat -- Maladaptive Strategies": 0.1419,
+    "Threat -- Memory": 0.5609,
+    "Threat -- Negative Appraisals": 0.4962,
+    "Threat -- Triggers": 0.2332,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5332,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.034
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4155153846153846,
+  "edge_density": 0.65,
+  "vignette_word_count": 954,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7738,
+    "output": 11951,
+    "total": 19689
+  },
+  "vignette": "Robert has been an insurance agent for forty-five years, a life built on the quiet assessment of risk. At seventy-one, he is methodical, precise, and keeps his clients at a professional, unbreachable distance. He has lived alone for decades, a solitude he once saw as a strength but now feels as a crushing weight. For most of his life, he believed he had successfully contained the past, walling it off behind a dam of relentless work and routine. But in the quiet of his impending retirement, the dam has begun to crack, and he has sought help for the flood he can no longer hold back.\n\nThe memories that haunt him are not of a single event, but of a season of terror in his childhood. He was seven when his parents left him with his uncle for a summer. The man was a trusted figure, but behind closed doors, fueled by whiskey, he was a monster. Robert remembers the sour, sweet smell of alcohol on his breath, a scent that became synonymous with pain and fear. The fragments of memory that surface now, sixty years later, are intensely vivid, more real than his recollection of yesterday's breakfast. He feels the rough texture of the living room carpet on his cheek, sees the dust motes dancing in the sliver of light under the door. He remembers one night, after a particularly brutal episode, seeing the flash of red and blue lights through the window and hearing the wail of sirens growing closer, a sound that promised rescue but faded into the distance, leaving him alone in the silence. Because the memory can return with such sensory force, he spends much of his time on high alert, becoming acutely sensitive to the very triggers embedded in the memory, like the sound of distant sirens or the sight of flashing lights on the street.\n\nOver the decades, Robert developed a host of silent strategies to manage the intrusions. He learned to keep his mind perpetually occupied, filling every spare moment with puzzles, talk radio, or the endless minutiae of insurance policies. When a sudden piece of the past would break through-the image of his uncle's face, the phantom scent of whiskey-he would immediately begin a mental ritual, reciting the names of state capitals in alphabetical order until the memory receded. Each time a fragment surfaced, it served as fresh evidence for his deepest fear: that he was fundamentally broken, and that the past was not truly past but a poison still actively circulating within him. This constant mental effort was his way of preventing the worst from happening again, a desperate attempt to control a past that felt dangerously present. He meticulously avoided television shows or films depicting any form of domestic violence, changing the channel at the first sign of a family argument. By never allowing himself to discover that these situations were safe, his constant avoidance only served to reinforce his sense of imminent danger; his nervous system learned that the threat must be real, because his frantic efforts were the only thing keeping it at bay.\n\nThe core of Robert's suffering is a profound sense of betrayal that has metastasized over time, poisoning his perception of the world. He believes the man responsible faced no consequences, a burning injustice that leaves him feeling utterly alone. This conviction that he was failed by those meant to protect him fuels a pervasive sense of threat. He sees danger in the most ordinary situations, believing his body is an enemy that keeps reacting as if he is still that helpless seven-year-old boy. The constant feeling of being unsafe only confirms his belief that he is permanently damaged, that his body's alarms are broken beyond repair. This appraisal, in turn, makes him hypervigilant to the very things that trigger him; because he believes the world is unsafe, he is always scanning for the approach of a stranger or the distant sound of a siren.\n\nThis cycle dominates his daily life. A conversation with a new client at his office, a necessary part of his job, feels like a threat interrogation. The simple act of talking to a stranger can send a jolt of fear through him, instantly activating the deep-seated belief that he was betrayed and is fundamentally unsafe. At home, the feeling of being in danger is a constant companion. He listens intently for any sound that might signal an intruder, his body tensing at the creak of a floorboard or the rustle of leaves outside his window. This state of high alert often triggers the memories he works so hard to suppress; the feeling of being hunted in his own home can suddenly conjure a vivid fragment of the past, making the threat feel immediate and real. To manage this terror, he retreats into his rituals, checking the locks three times, keeping his mind busy until exhaustion finally claims him.\n\nThe very strategies he uses to survive have become a cage. The constant mental distraction and avoidance have reinforced his belief that he is too fragile to cope with his own mind, that his body is an enemy he must perpetually outwit. This has kept him isolated, unable to form close relationships for fear of another betrayal. Now, on the cusp of retirement, the prospect of endless, unstructured days terrifies him. The work that served as his primary distraction is ending, and he is afraid of what will rush in to fill the void. He came to therapy not because he believes he can be cured, but because he is exhausted by the vigilance. His only hope, he said quietly in his first session, is to feel safe in his own house before he dies.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

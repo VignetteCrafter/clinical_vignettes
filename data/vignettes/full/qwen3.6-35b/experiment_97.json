@@ -1,0 +1,202 @@
+{
+  "persona_id": 97,
+  "source_persona_id": 97,
+  "experiment_timestamp": "2026-05-03 15:29:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 52,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Widowed",
+    "occupation": "Actor",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Media Exposure",
+        "value": "Related media content"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Auditory (Sounds)",
+        "value": "Related sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Avoid Crowds",
+        "value": "Crowded places such as shopping centres or public events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1376,
+    "Triggers -- Threat": 0.5928,
+    "Triggers -- Memory": 0.8256,
+    "Triggers -- Negative Appraisals": 0.2979,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.3445,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.9024,
+    "Memory -- Threat": 0.1965,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2361,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7367,
+    "Threat -- Triggers": 0.1773,
+    "Maladaptive Strategies -- Memory": 0.654,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8778,
+    "Maladaptive Strategies -- Triggers": 0.5394,
+    "Maladaptive Strategies -- Threat": 0.9947
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5366642857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 725,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2999,
+    "output": 894,
+    "total": 3893
+  },
+  "vignette": "Tariq was fifty-two when he finally walked into a clinic, but the weight of his symptoms had been building for nearly a decade. It began at the old Meridian Theatre, during a dress rehearsal where a collapsed lighting grid killed his younger brother, Layth. Tariq had been in the front row, watching as steel cables snapped without warning. The event never played out as a continuous narrative for him; instead, he experienced photographic recalls of Layth pinned beneath the wreckage, followed instantly by fragmented pieces of scattered rigging and his brother's stunned face. When those disconnected images surfaced with their accompanying guilt, Tariq felt compelled to surrender his own boundaries, going along with whatever his directors or casting agents demanded just to feel momentarily safe, while his isolation in empty rooms only allowed the memories to replay louder. Digging through the aftermath, he learned the theater company had buried hazard reports and quietly signed off on the equipment. The official inquiry cleared everyone. No accountability was ever pursued, and Tariq had come to believe the institutions that should have protected them had fundamentally let him down. Over the following months, ordinary stimuli became relentless entry points into that trauma. A radio news segment about a venue fire would instantly pull him back to the Meridian, conjuring the same flash-like memories of the collapse. Even subtle auditory cues-a dropped set piece, a sudden clatter backstage, or the distant wail of a child in a grocery aisle-sped up his pulse and triggered those photographic flashes. These sensory shocks did not stop at fear; they cemented his conviction that the institutions guarding public spaces were fundamentally compromised, locking his inaction guilt in place. Because his negative emotions and inability to trust safety ran so high, he became hyper-vigilant to media and ambient sounds, which in turn sparked the next wave of panic. When the sensory shocks spiked his heart rate, Tariq felt forced to flee crowded venues like shopping centers or public theaters, telling himself these habits were just career boundaries when they were really flight responses to a threat system that could not be switched off. The avoidance and appeasement only sharpened his internal alarm. Every time the memories surfaced, the guilt on recall tightened his chest, and the negative emotions that followed-horror, shame, and paralyzing fear-made it impossible for him to concentrate on script lines. Because he could not trust that safety was real, even when agents swore the new inspections were thorough, Tariq felt compelled to avoid being alone in any room or building after dark. The negative appraisals of institutional failure and inaction guilt compounded the threat; if the system had abandoned Layth once, it would abandon him too, and he would be forever responsible for not preventing it. The paralysis of fear and shame reinforced his belief that the system had failed them and would never change, while continuing to appease everyone and avoid crowds only convinced him that he lacked the agency to demand justice, reinforcing his negative appraisal that no accountability would ever come. At fifty-two, the loop had become the architecture of his days. A director's casual mention of \"the old warehouse stage\" would trigger a cascade: the memory of Layth's pinned shoulder would flash, the inability to trust safety would spike his heart rate, and the conviction that the system had abandoned them once would lock his throat shut. His constant people-pleasing had cost him his marriage; his late wife had left years ago, unable to tolerate a husband who flinched at children crying in the grocery aisle or who refused to share a quiet dinner alone. The fewer crowds he navigated, the less tolerance he had for unexpected noise, meaning everyday background sounds suddenly felt as dangerous as the collapse itself. This constant hypervigilance kept his concentration shattered and his guilt and shame at a boil, making safety feel perpetually out of reach while the cycle fed on itself. What finally brought him to a clinic was a near-collapse during a monologue rehearsal, where the lights dimmed and he was certain the grid was groaning again. He sought help not to forget Layth, but to break the suffocating cycle where every sound, every crowd, and every quiet moment only proved to him that the world was unsafe, the system was corrupt, and his guilt was a permanent sentence.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "persona_id": 349,
+  "source_persona_id": 349,
+  "experiment_timestamp": "2026-05-03 02:04:56",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 62,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Bank Teller",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.6143,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6318,
+    "Negative Appraisals -- Triggers": 0.1061,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0313,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.099,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7461,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.37143333333333334,
+  "edge_density": 0.3,
+  "vignette_word_count": 540,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2741,
+    "output": 2878,
+    "total": 5619
+  },
+  "vignette": "Robert, a 62-year-old bank teller, had always prided himself on being careful behind the wheel. That changed one evening when a child darted into the street as he drove home from work. He slammed the brakes, but the impact was unavoidable. The child survived with a permanent spinal injury. Robert was not charged, but the guilt settled into his bones. In the weeks that followed, sudden fragments of the accident-the thud, the flash of a small body, the scream-would appear without warning, bringing back the same raw terror and a crushing sense of guilt. He began having difficulty falling asleep because he felt he had to stay alert, as if the threat could recur at any moment. Even at home, in what he knew was a safe place, he could not relax; his body remained locked in a state of watchfulness.\n\nThe triggers were everywhere. At the bank, a customer accompanied by a young child-especially one who moved suddenly-sent a spike of stress through him. That stress instantly fed his sense of inadequacy: \"I can't even be around a kid without falling apart,\" he'd think, \"I'm a lousy coper, permanently damaged.\" Those appraisals, in turn, made the memories more invasive. After a day of telling himself he was a bad person, a fragment of the accident would flash into his mind as he unlocked his front door, the terror and guilt hitting him fresh. His sense of permanent change also made him hyper-aware of potential triggers. He now scanned the bank lobby constantly, interpreting every quick movement or raised voice as a sign of danger, and in doing so he noticed every child, every stressed customer, every unexpected touch. When a colleague once tapped his shoulder from behind, Robert flinched violently, his heart racing-that tactile surprise became another powerful trigger, reinforcing his belief that he could not cope.\n\nThe memories themselves drove his vigilance. A sudden recollection would send his gaze darting, his muscles tensing for no visible reason, and he would stay on high alert for hours afterward. That chronic hypervigilance, in turn, triggered more intrusive pieces: lying in bed, unable to relax, he would suddenly see the child's face again. His threat state also amplified his sensitivity to triggers-being so watchful made him acutely aware of every approaching customer, every child's laughter in the lobby, every accidental brush against his arm, so that even ordinary stress at work now felt overwhelming.\n\nOver months, the cycle deepened. Robert stopped going to the grocery store with his wife because children were too common there. At work, he avoided teller windows near the entrance, where customers with strollers passed. His wife noticed he was distant, irritable, always on edge. He could not explain that he felt fundamentally broken, a bad coper who had permanently changed for the worse. What finally brought him to seek help was a morning when a young mother approached his window, and the sight of her child's backpack triggered a full-blown panic attack. He had to excuse himself to the break room, trembling. That day, he called a clinic. He was terrified that he would never be able to feel normal again, but the fear of losing his job and his marriage pushed him through the door.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

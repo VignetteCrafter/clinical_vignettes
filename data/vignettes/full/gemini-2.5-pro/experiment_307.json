@@ -1,0 +1,197 @@
+{
+  "persona_id": 307,
+  "source_persona_id": 307,
+  "experiment_timestamp": "2026-05-02 21:00:47",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 25,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Housekeeper",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Tactile (Texture)",
+        "value": "A specific texture associated with the event"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Fantasy Escape",
+        "value": "I drift off into a world of my own"
+      },
+      {
+        "key": "Never Alone",
+        "value": "make sure never to be alone with another person"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Dehumanization",
+        "value": "I feel like an object, not like a person"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9721,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2517,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4638,
+    "Memory -- Maladaptive Strategies": 0.3791,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9771,
+    "Memory -- Triggers": 0.8832,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9805,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9282,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.7294625,
+  "edge_density": 0.4,
+  "vignette_word_count": 712,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6671,
+    "output": 7943,
+    "total": 14614
+  },
+  "vignette": "David was 25, but he felt much older, worn down by a vigilance that never ceased. He came to therapy after losing another job, this time as a housekeeper at a mid-range hotel. For years, the events of his childhood had been a tightly locked box, but now the lock was broken. The memories of his uncle, the dark basement closet, and the scratchy wool blanket were no longer contained. They bled into his days and owned his nights. The abuse had happened in darkness, often with the sound of his younger cousin crying in another room, a sound that had become a permanent fixture in David's own mind. The uncle would throw a coarse, foul-smelling blanket over him, and the texture of it against his skin is a sensation he can still conjure with perfect, sickening clarity.\n\nHis current life is a carefully constructed defense against these memories. Because he believes you can never know who will harm you, he is perpetually on guard, scanning faces, doorways, and shadows. This constant state of alert makes him acutely sensitive to his triggers. The sound of a child crying in the hotel corridor is enough to pull him back instantly. When a trigger hits, the memory returns not as a thought but as a full sensory reliving. Suddenly, he isn't in a hallway on the third floor; he is seven years old again, the rough wool scratching his cheek, the darkness absolute, his heart hammering against his ribs. Because the memory returns with such terrifying, sensory force, David now scans his environment for any echo of that basement room, making him acutely sensitive to the sound of a child's cry or the texture of rough fabrics. He feels his body react before his mind can catch up, a cold sweat breaking out as he braces for a blow that isn't coming.\n\nThese moments are so overwhelming that his only recourse is to escape. He might drift off into a detailed fantasy world, a place he has built in his mind where he is safe and powerful, leaving his cleaning cart abandoned in the hallway. This retreat into his own world is one of the few strategies that offers temporary relief from the film of the event that plays over and over in his head. The memory itself reinforces his most deeply held fears about himself and the world. When it replays, it brings with it the sickening certainty that he is not a person but an object, something to be used and discarded. He feels this shame is visible on his skin, that guests and coworkers can see what happened to him just by looking at him, a belief that makes any social interaction an exercise in terror.\n\nHis strategies for survival have, over time, built a cage around him. Waking up in the dark is intolerable, sending a jolt of panic through him that demands immediate action. He lunges for the lamp, needing to flood the room with light. This fear dictates his living situation; he makes sure he is never alone, moving from one roommate to another, often straining relationships by insisting a light be left on all night. This constant avoidance has starved the memory of any chance to be processed or integrated. By refusing to be alone or in the dark, he ensures the memory remains frozen, pristine in its horror, ready to replay with full force the moment his guard slips.\n\nThe consequences of this cycle have been devastating. Each time he has to flee a situation or give up a responsibility-like abandoning a night shift he'd agreed to work-it cements the belief that he is fundamentally broken and exposed. He sees the proof of his dehumanization in every failed attempt at normalcy. He finally sought help after his most recent roommate, a friend from high school, told him he needed to move out. The prospect of having to find a new place, of potentially being alone, was more terrifying than the memories themselves. David now sits in the therapy room, quiet and watchful, afraid that he is beyond repair but holding onto a desperate hope that he might one day be able to stand in a dark room without feeling like he is about to be erased.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

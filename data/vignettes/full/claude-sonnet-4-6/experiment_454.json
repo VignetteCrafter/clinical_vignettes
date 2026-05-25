@@ -1,0 +1,177 @@
+{
+  "persona_id": 454,
+  "source_persona_id": 454,
+  "experiment_timestamp": "2026-05-02 16:57:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Maid",
+    "trauma_type": "Stalking",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Catastrophising Others",
+        "value": "I worry obsessively about bad things happening to people I care about"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8665,
+    "Triggers -- Memory": 0.4487,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0389,
+    "Memory -- Threat": 0.9535,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5114,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4309,
+    "Maladaptive Strategies -- Memory": 0.7844,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4104,
+    "Maladaptive Strategies -- Threat": 0.1395
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5093555555555556,
+  "edge_density": 0.45,
+  "vignette_word_count": 752,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3872,
+    "output": 1005,
+    "total": 4877
+  },
+  "vignette": "Priya is a 42-year-old South Asian woman who works as a residential maid, employed by a family in a quiet suburban neighbourhood. She is married, and until approximately fourteen months ago, she described her life as unremarkable in the best possible way - predictable, safe, and centred on her family. That changed when a man began stalking her over the course of several months. He would appear outside the homes where she worked, follow her on foot between bus stops, and on one occasion cornered her in a narrow service corridor of a client's house. He had been drinking; she remembers the sharp, sour smell of alcohol on his breath as he stood too close, his eyes moving over her body in a way that made her feel stripped of personhood. She felt a sudden, searing pain as he grabbed her wrist and twisted it before she managed to pull free and run. He was eventually reported to police, but was never prosecuted, and Priya has never been certain he is gone.\n\nIn the months that followed, Priya found that certain moments at work would pull her back without warning. The smell of alcohol - a client leaving a wine glass on the counter, a bottle opened at a dinner party she was cleaning up after - would immediately flood her with a sense of imminent danger, her body bracing before her mind could catch up. Being looked at in a way she perceived as sexual, even fleetingly, produced the same lurching alarm. Physical pain anywhere in her body, even minor aches from lifting or kneeling, seemed to reactivate something deeper - as though her wrist still remembered. Each of these triggers did not merely unsettle her; they pulled fragments of the memory forward, arriving not as a coherent narrative but as sensory shards: the taste of the coffee she had been carrying, the particular quality of the silence in that corridor just before he appeared. The memory itself remained fractured. Priya cannot tell a clear story of what happened, even to herself. When she tries, something in her pushes it away before it is fully formed, leaving her with an unresolved sense of incompleteness that feels more disturbing than the fragments themselves.\n\nThis fractured quality of the memory has made everything harder to manage. Because she cannot fully process what happened, she has begun rehearsing every interaction before it occurs - scripting conversations with clients, with her husband, even with shopkeepers - as though careful preparation could protect her from being caught off guard the way she was in that corridor. She has gradually stopped seeing friends, finding that social situations feel uncontrollable and that she cannot predict what might be said or seen that would unsettle her. She worries obsessively about harm coming to her husband and children, imagining scenarios of danger with a vividness she cannot switch off. These strategies, rather than providing relief, keep the threat feeling close: the rehearsing and the withdrawal narrow her world until the stalker seems to occupy all of it, and the catastrophic worry pulls her attention back again and again to images of harm - images that blur into memory fragments and make the original event feel current rather than past.\n\nAt home, Priya checks the locks on doors and windows repeatedly before she can attempt to sleep. Even inside her own house she remains on guard, scanning for anything out of place. Unusual silence - the kind that falls when her husband steps outside or the children are at school - carries a specific dread, as though quiet itself is a warning sign. This hypervigilant state means that ordinary sensory details in her home environment can suddenly feel like precursors to threat, which in turn makes the sensory triggers - an alcohol smell from a neighbour's gathering, a twinge of pain in her wrist - feel like confirmation that danger has returned. The loop between vigilance and re-experiencing has tightened steadily over the months.\n\nWhat finally brought Priya to seek help was a morning when she froze completely in a client's kitchen, unable to move or speak for nearly a minute after smelling wine in a glass left from the night before. Her employer asked if she was all right, and Priya could not answer. She is most afraid that she will never feel safe again - and most hoping, tentatively, that someone might help her find a way to tell the story she has not yet been able to finish.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

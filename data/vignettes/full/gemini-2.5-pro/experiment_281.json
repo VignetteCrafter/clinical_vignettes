@@ -1,0 +1,187 @@
+{
+  "persona_id": 281,
+  "source_persona_id": 281,
+  "experiment_timestamp": "2026-05-02 20:25:08",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Refugee",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Alcohol Use",
+        "value": "drink alcohol"
+      },
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9319,
+    "Triggers -- Memory": 0.784,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6121,
+    "Memory -- Threat": 0.6868,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4874,
+    "Threat -- Maladaptive Strategies": 0.3835,
+    "Threat -- Memory": 0.7043,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1244,
+    "Maladaptive Strategies -- Memory": 0.6195,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3497
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.56836,
+  "edge_density": 0.5,
+  "vignette_word_count": 766,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6890,
+    "output": 9060,
+    "total": 15950
+  },
+  "vignette": "For more than fifty years, Anja had lived with the ghosts of a single night. She was a young woman then, not the 74-year-old physical therapist her patients knew, a woman with gentle hands and a quiet, steady presence. The trauma was a lifetime ago, a continent away, but its architecture remained intact inside her. It began with the splintering of her family's front door. The soldiers who burst in were loud, reeking of cheap schnapps, their faces flushed. Anja remembers the scene not as a story, but as a series of frozen, brilliant images: the gold tooth of the man who grabbed her father, the glint of a rifle barrel, and through the shattered window, the terrifying orange glow of a neighbor's barn being put to the torch. These sensory fragments were the seeds of a fear that had shadowed the rest of her life.\n\nThe past rarely announces its arrival. Last week, working at her clinic, a patient's son rushed down the hallway toward her to ask a question. The sudden approach of a stranger sent a spike of pure terror through Anja's body, a visceral certainty of attack that had no place in the brightly lit corridor. This feeling of being threatened by strangers, even in the most ordinary situations, often brings the memories rushing back. The sight of the young man's face momentarily morphed into the leering face of a soldier, and she had to brace herself against a wall, her breath catching in her throat. Any sudden trigger-the smell of burnt toast on the stove, or her husband pouring a glass of wine-is enough to dissolve the decades. The smell of alcohol, in particular, can instantly conjure the memory, not just as a picture but as a full sensory replay where she can hear the slurred, menacing voices in her head as if the men were in the room with her now.\n\nWhen these memories surface, they are not memories at all, but a reliving. The fifty years between then and now collapse, and the terror feels immediate, happening right now. This profound sense of present-danger, fueled by the vividness of the memory, dictates her actions. After being immersed in the memory so completely, her awareness of potential threats sharpens, and she finds herself noticing things-the smell of alcohol on someone's breath, a sudden shout from the street-that she knows could plunge her back into the past. Convinced that the past threat is now a current one, she is compelled to protect herself. Her home, once a sanctuary, has become a place of high alert. She listens intently for any sound that might signal an intruder, her body tensing at the groan of a floorboard or the rustle of leaves outside the window. This constant monitoring for threat keeps her perpetually on edge, making her jump at the slightest unexpected noise, reacting as if in mortal danger when it is only the house settling for the night.\n\nThis state of high alert has, over the months and years, carved deep grooves in her life. The intense fear that follows a memory forces her into a rigid set of behaviours she believes keeps her safe. After a particularly bad flashback, she will spend the evening scanning her surroundings, peering through the blinds at every car that passes, checking that the doors are locked three, four, five times. To numb the overwhelming dread, she has started pouring herself a glass of whiskey, the very scent that triggers her now repurposed as a flawed solution. The alcohol dulls the fear for a while, but the act of drinking itself often brings back images of the soldiers, tightening the loop. Her hypervigilance, meant to reduce the threat, only serves to amplify it; by constantly searching for danger, she finds evidence for it everywhere, which in turn makes the intrusive memories more frequent and more potent. In quieter moments, she finds herself dwelling on the woman she used to be before the attack-outgoing, trusting, unafraid-a habit that only deepens her sense of loss.\n\nIt was after an evening when the smell of a neighbor's bonfire sent her into a full-blown panic that her husband found her sitting in the dark, shaking, that she agreed to seek help. She confessed to him that her world had shrunk to the size of what she could control, and it was still shrinking. She came to therapy not with the hope of forgetting, but with the desperate wish to convince her own mind that the soldiers were gone, that the fire was out, and that she was finally, truly, safe.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

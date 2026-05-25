@@ -1,0 +1,169 @@
+{
+  "persona_id": 13,
+  "source_persona_id": 13,
+  "experiment_timestamp": "2026-05-02 18:56:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 32,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Tutor",
+    "trauma_type": "Stalking",
+    "pcl5": 59
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      },
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      },
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4822,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3961,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7373,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2802
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5555399999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 638,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2816,
+    "output": 3367,
+    "total": 6183
+  },
+  "vignette": "Eric is a 32-year-old tutor who works one-on-one with students in his home office. The stalking began quietly: a student named Kevin started staying after sessions to talk, then began sending long emails, then waiting outside the building. One evening, Kevin cornered Eric in the parking lot, his face twisted with anger as he shouted accusations. Then he revved his motorcycle and sped away, leaving the engine noise ringing in Eric's ears. That was the last time Eric saw him, but the sound of a motorcycle or the sight of someone following too closely on the street now makes his stomach drop. Each time he hears an angry voice-even a colleague's calm frustration-his mind snaps back to that moment, and the old thought surfaces: I should have seen this coming. I can't trust myself to know who people really are. This self-doubt has become a constant companion, feeding a broader certainty that people are not what they seem and that everyone carries a hidden threat.\n\nBecause Eric has come to believe that he cannot judge others accurately, he has begun to avoid situations where he would have to let his guard down. He tells himself he deserves the isolation-that he should have been more careful, that suffering is what he gets for being naive. So he avoids emotional closeness with his wife, staying late at the desk or going to bed after she is asleep. He also avoids relaxing, because stillness feels exposed; if he lets his mind wander, danger might creep in. These habits feel like penance, but they also keep him constantly vigilant. At night, the same hypervigilance wakes him several times, barely audible sounds pulling him upright. He often startles at nothing-a creak in the house, a car outside-and his heart hammers as if Kevin were in the room again. These false alarms convince him that danger is imminent, and that feeling of being unsafe sends him scanning his environment all over again. The more he scans, the more he misinterprets ordinary events: a neighbor walking behind him on the sidewalk becomes someone following him; the rumble of a truck sounds like a motorcycle. Each misinterpretation then confirms his distrust of people and his own judgment.\n\nAt work, Eric now refuses to meet new students at unfamiliar coffee shops or libraries. He insists that they come to his home, where he can control the exits. Yet even there, he cannot relax: last week a student raised his voice in excitement over a test score, and Eric froze, seeing anger where there was none. He ended the session early and spent the evening ruminating-punishing himself for overreacting, but also for not trusting his own instincts. The cycle tightens: his avoidance of unfamiliar places reinforces his belief that the world is dangerous; his belief that people cannot be trusted makes him avoid intimacy; and the growing exhaustion from broken sleep only sharpens his false alarms. He has stopped going to the grocery store alone, and his wife has noticed how he flinches when she touches his shoulder from behind. She has asked him to talk to someone, but he tells her he deserves to feel this way.\n\nWhat finally brought Eric to therapy was a morning when he could not bring himself to unlock the front door for a scheduled tutoring session. He stood in the hallway, sweating, convinced that the student had been sent by Kevin to confront him. He knew it was not rational, but the fear was absolute. Now he sits in the office and says he wants to stop living in a world where every person and every sound feels like a trap. He hopes that someone can show him how to trust again-but he is terrified that if he lets his guard down, he will only prove that he never should have.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "persona_id": 333,
+  "source_persona_id": 333,
+  "experiment_timestamp": "2026-05-02 01:03:28",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 27,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Sexual assault",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Sexual Situations",
+        "value": "Sexual situations or intimacy"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociation",
+        "value": "I pretend it happened to someone else"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Body Shame",
+        "value": "I feel ashamed of what happened to my body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.112,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6031,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8707,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8383,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7268,
+    "Maladaptive Strategies -- Threat": 0.2592
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5788285714285715,
+  "edge_density": 0.35,
+  "vignette_word_count": 922,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3139,
+    "output": 1075,
+    "total": 4214
+  },
+  "vignette": "Omar Haddad is a 27-year-old physical therapist who came to treatment months after being sexually assaulted by a man he had known through a professional sports clinic. The assault happened after an evening work event, when the other man offered him a ride and later forced himself on him in an apartment that smelled sharply of expensive cologne. What Omar remembers most vividly is not a full sequence but fragments that seem fixed in his body: the press of weight pinning him, pain in his side and hip, the scent on the man's neck and jacket, and the shock of being touched in a way that turned instantly from familiar to violating. Since then, sexual intimacy with his wife has become one of the clearest points at which the memory intrudes, not as a coherent recollection but as an abrupt bodily certainty that he is back in danger.\n\nIn the weeks afterward, Omar tried to return to his usual life at the rehabilitation clinic, telling himself he should be able to carry on. Instead, moments in ordinary settings began to hit him with humiliating force. If a patient or coworker passed wearing a similar cologne, or if he felt pain flare in the same area of his body while demonstrating an exercise, he was seized by the thought that something about him had been permanently damaged. Intimacy at home brought the same collapse in meaning. He had come to believe that what happened to his body had marked him in a way he could not undo, and that the deadened, cut-off feeling that followed meant he would never feel normal emotion again. The triggers did not just remind him of the assault; they seemed to prove his worst conclusions about himself.\n\nThose conclusions gradually shaped what he noticed everywhere. Because he felt ashamed of his body and uncertain that he could rely on himself, Omar began moving through the world as if his own reactions might fail him at any moment. At the clinic, if someone came up beside him quickly while he was documenting notes, his whole body jerked. An unexpected hand on his shoulder from a coworker could make him recoil before he knew who it was. Sudden movement in the therapy gym caught his attention immediately, and he would turn with a burst of alarm that felt wildly out of proportion but completely convincing to him in the moment. He was certain that if he let his guard down, he would miss danger again.\n\nThat same fear made the triggers spread. Once he started believing he could not trust himself and that his body was now a source of shame, the smell of men's cologne on the subway, a small ache after lifting equipment, even the anticipation of his wife reaching for him in bed all felt loaded before anything had actually happened. He scanned these moments for what they might mean. A sensation in his hip was no longer just soreness; it became evidence that his body still carried the assault. The possibility of intimacy was no longer simply closeness; it was a test he expected himself to fail.\n\nAs he grew more jumpy, Omar developed ways of getting through the day that made sense to him at the time. When his body surged with alarm, he would mentally step away and tell himself it had happened to someone else, as if distance might keep him from being overwhelmed. He worked hard not to think about the assault directly. He also began checking his body repeatedly, pressing at the painful area, monitoring for signs of injury or tension, trying to catch danger before it caught him. Yet these habits narrowed his world. The more he dissociated, pushed the memory away, and scrutinized his body, the more readily smell, pain, and sexual contact set him off. During sessions with patients, body positioning and hands-on treatment became minefields; at home, his wife experienced him as far away even when he was physically present.\n\nOver time the pattern tightened. Because he was watching for danger in his body and surroundings, he startled more easily; because he startled so easily, he relied even more on checking, mental distance, and not thinking. A patient shifting suddenly on the treatment table or a colleague approaching from the side could leave him rattled for the rest of the hour. Afterward he would search his body for tension and pain, and that searching itself pulled him back toward the sensory fragments he was trying to avoid. Intimacy with his wife became increasingly rare, not from lack of caring but from dread of freezing, flinching, or feeling nothing at all. What frightened him most was the sense that this was becoming his permanent life: a body he could not trust, emotions he could not fully feel, and a marriage organized around what he could not bear.\n\nHe finally sought help after recoiling sharply when his wife touched him unexpectedly in the kitchen, then seeing her face fall as he stepped back as if from a threat. Omar said he could live with being tense at work, but he could not stand what the assault was doing to his marriage and to his sense of himself. He wants relief from the constant vigilance and the way ordinary sensations now ambush him. At the same time, he is afraid that talking about what happened will confirm what he already believes: that his body is ruined, that he failed to protect himself, and that he may never feel normal again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

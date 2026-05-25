@@ -1,0 +1,202 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 11:53:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 871,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3239,
+    "output": 1022,
+    "total": 4261
+  },
+  "vignette": "Ravi had spent most of his adult life as a firefighter in a large American city, but the event that later defined his treatment had taken place years earlier, when he was deployed as a relief worker in a war zone after shelling had torn through a residential district. One afternoon, while helping pull survivors from a collapsed building, an explosion went off nearby with a force that seemed to shake the street itself. In the confusion he heard men shouting, then the sudden silence that followed, and he saw the aftermath of violence that made ordinary rules feel useless. What he has never been able to fully settle in his mind is his own role in those hours; he came away feeling that he had acted in ways that went against who he was. That conviction settled quickly into the belief that his life had been destroyed by the trauma and that he no longer belonged anywhere, not with the local families he had tried to help, and not later among the people back home who could not understand what he had seen.\n\nIn the months that followed, Ravi began to react sharply to anything that resembled the war zone in miniature. A bang from a dumpster lid slamming in the station bay, a mortar-like backfire on the street, or even a sudden pop from a construction site could bring the event back with frightening force. At those moments, the memory did not return as a clean story but as fragments he could not put in the right order: the wall buckling, someone crying, his own hands moving before he could think. He could not find words to describe what had happened, and when the memory came on, he felt physical pain in the same parts of his body as during the event, as if the strain had been stored there. The same was true when he encountered comments about sexual violence on the news or heard someone making light of people's suffering, or when he watched people misbehaving in ways that struck him as cruel or reckless; those moments reopened the same scene and made him feel that the world was again full of danger and disgrace. Each reminder fed his sense that he had crossed a moral line and that his life had been irreparably altered, and he began to read even ordinary encounters through that lens, seeing himself as cut off from others and permanently marked.\n\nThose appraisals soon shaped his attempts to get through the day. Ravi would try hard not to think about the trauma, forcing himself away from any image or thought that might surface. When the feelings became too strong, he sometimes hurt himself physically just enough to release the overwhelming pressure, later describing it as the only thing that made the inner noise stop for a moment. He also performed private mental rituals, repeating phrases and checks in his head to prevent bad things from happening again, as though enough precision might keep the past from returning. Yet these efforts never stayed contained. The more he tried to suppress the memories, the more they seemed to slip back in, jagged and incomplete, and the more his body registered them as pain. In turn, the return of those fragments made him feel more threatened, more ashamed, and more certain that he was not safe in his own mind. His fear and shame made him even more determined to control his thoughts, and that control only kept the event alive.\n\nOver time Ravi also became increasingly on guard. Strong negative feelings such as fear, horror, anger, guilt, and shame came on quickly, and he became irritable, snapping at people at work and at home, sometimes with an aggression that left him embarrassed afterward. Unusual silence was especially hard for him; if a room went quiet, he felt something dangerous was about to happen, as if the stillness itself were the prelude to another blast or another deadening loss. Those states of alarm made his belief that he had ruined his life feel even more convincing, and they sharpened his sense that he belonged nowhere. They also pushed him back toward the same attempts to manage himself through silence, suppression, ritual, and, at the worst moments, self-harm. Because he expected danger and felt so contaminated by what he remembered, he became more sensitive to every potential cue: every bang near the firehouse, every cruel remark on television, every sign of moral failure in other people.\n\nRavi's work and daily life had slowly contracted around these reactions. At the station he could not relax when the apparatus floor went quiet, and at home after his divorce he found himself alone with the very thoughts he most wanted to avoid. He finally came for help when his irritability and physical self-injury began to frighten him, and when he realized that the rituals and suppression were taking more from him than they were protecting. What he wants most now is to stop feeling that he is still back in that war zone, and what he fears most is that if the memories break through again, they will prove that he has already become someone he does not recognize.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "persona_id": 71,
+  "source_persona_id": 71,
+  "experiment_timestamp": "2026-05-02 20:20:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Welder",
+    "trauma_type": "Torture",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Entrapment",
+        "value": "Having no options"
+      },
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Auditory/Threat",
+        "value": "Gunshot noise"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Memory Detachment",
+        "value": "I detach myself from the memories"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2146,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0688,
+    "Triggers -- Negative Appraisals": 0.2883,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3304,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2747,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.1043,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.2135166666666667,
+  "edge_density": 0.3,
+  "vignette_word_count": 674,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6628,
+    "output": 5916,
+    "total": 12544
+  },
+  "vignette": "Carlos was seventy, a welder who had spent forty years in the United States after fleeing torture in El Salvador. In his early twenties he had been a union organizer; paramilitaries abducted him from his home, blindfolded him, and held him for three days in a windowless cell. They beat him with rifle butts, put a pistol to his head and pulled the trigger on an empty chamber, and fired live rounds into the wall beside him. He could do nothing-his hands were bound, his mouth taped, and every noise told him he was utterly without options. The worst part, he later told himself, was that he had not fought back; he had gone limp, nodded when they demanded information he did not have. He was released, eventually, but the shame and the fury stayed.\n\nIn the decades that followed, Carlos built a quiet life-raised a daughter, worked long shifts in fabrication shops. But the triggers were everywhere. A car backfiring outside the shop would send the gunshot noise crashing through him, and the memory would arrive not as a recollection but as a present-tense assault: he could taste the grime of the blindfold, feel the cold concrete against his back, and the rage would surge so hot that his hands shook. And in that moment the conviction solidified: this is what he got for not fighting back-he had only himself to blame. When he tried to explain what had happened to a coworker, he would lose the thread mid-sentence and stop, the words dissolving into a jumble of images he could not sequence. That inability to describe it cleanly only deepened another conviction: the event had happened because of the way he had acted-because he had been passive, compliant-and he would never forgive himself for not doing more to stop it.\n\nHis work routine became a minefield. Narrow welding booths, with their enclosed sides and limited exits, triggered the sensation of entrapment: having no options, just like in that cell. The feeling of being cornered would instantly revive the memory's presence, and with it the gnawing fear that he could never know who would harm him next-any stranger, any coworker, any sudden noise could be a threat. To cope, Carlos developed habits that were barely conscious. When a trigger struck, he would force himself to suppress the thoughts, trying to push the images away. At the same time, he would detach from the memory, watching himself as if from a distance, numb. And when he felt threatened-say, a foreman raised his voice-Carlos would become overly compliant, nodding, agreeing, offering no resistance, the same posture he had taken in the torture chamber. The guilt he carried made this fawn response automatic: he believed that if he had acted differently then, he would not have suffered, so now he tried to preempt any danger by placating. That same guilt taught him to see danger in ordinary exchanges-a raised voice in the next bay, a sudden step behind him-so that anything unexpected could become a signal that he was about to fail again.\n\nThe hypervigilance that grew from his fear of harm turned every unexpected noise into a potential trigger, and the memory itself-so raw, so present-functioned as its own trigger, sending him into a spiral of scanning and vigilance. Over the months he began avoiding any situation that felt enclosed or unpredictable. He turned down welding jobs in tight crawl spaces. He left a grocery store once because a child's balloon popped. At home he would sit in his armchair with the television off, trying to stay inside a bare, quiet room where no surprises could reach him.\n\nHis daughter finally insisted he see someone after he froze for ten minutes at the sound of a dropped steel beam, unable to speak or move, the memory so vivid he had not known where he was. Carlos came to the clinic afraid that his mind was broken, but also hoping-desperately, silently-that there might be a way to stop the cycle without having to stay numb forever.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

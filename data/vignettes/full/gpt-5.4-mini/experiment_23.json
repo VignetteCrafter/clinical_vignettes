@@ -1,0 +1,202 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-02 11:05:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 960,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3353,
+    "output": 1140,
+    "total": 4493
+  },
+  "vignette": "Mere months after the accident, Aroha began to notice that ordinary moments could turn treacherous without warning. She was driving home from her outpatient clinic in Auckland when a car ahead of her lurched at a junction, its rear bumper crumpling in a way that made her stomach drop; the sight of one vehicle striking another brought back the original collision so sharply that, for an instant, she felt as if she were again hearing metal tear and seeing headlights sweep across the windscreen. What frightened her most was not only the memory itself but the meaning she had come to attach to it. Aroha, who had spent decades thinking of herself as composed and reliable, found herself believing that she had been permanently changed for the worse, that she could no longer trust her own judgement in the way she once had, and that the world had become a dangerous place in ways she had been naïve enough to overlook. Those thoughts clung to her after each reminder: when she saw cars hit by accident in the news, when a horn sounded too sharply in the hospital car park, when even an abrupt swerve in traffic made her heart race. Each trigger seemed to confirm that the danger was still near, and that she had not fully recovered her place in a safe world.\n\nThe crash itself remained strangely broken in her mind. Aroha could recall the jolt, the shock of being thrown forward, the smell of dust and hot plastic, but she could not tell a clear story of what happened even to herself. The sequence refused to settle into order; she knew there had been a blur of movement, a sense of impact, and then confusion, but the scene came back in fragments rather than a coherent chain. Sometimes a detail would seize her unexpectedly - the angle of a white ute, the sound of something striking glass, the sudden wrenching feeling in her chest - and the full memory would arrive without warning, flooding her with the same helplessness she had felt in the moment. These recollections were not stable or narratable; they were vivid intrusions that left her doubting her own account of the event and wondering whether her inability to make sense of it meant she had somehow failed to understand what she should have done. That self-doubt fed directly into her sense of permanent damage. She began to think that if she could not even remember the accident in order, she could not trust herself to make the right calls under pressure, at work or at home.\n\nFrom there, her days narrowed. Aroha started trying hard to control her emotions, especially when she felt the first stirrings of panic or grief, because she believed that if she let herself feel too much she would fall apart in front of patients, colleagues, or family. She avoided sex with her ex-husband when they occasionally met, and she came to dread going to sleep or lying in the dark, where the day's distractions vanished and the images could take over. At night she would wake to check whether she was safe, scanning the flat, listening for sounds outside, unable to settle until she had confirmed the doors were locked. At work she found herself preferring rooms where her back was against a wall and she could see the door and everyone entering the room; in meetings she subtly repositioned herself, telling herself it was only a habit of good clinical awareness, though privately she knew she needed the room in view to feel less exposed. The world's danger, as she now saw it, made these routines feel necessary rather than excessive, and the more she relied on them, the more difficult it became to relax.\n\nHer body, in turn, seemed to learn the lesson of threat before her mind could intervene. She was jumpy and easily startled, flinching at the slam of a cabinet, the ring of a phone, the sudden movement of a patient's hand. That bodily vigilance kept her keyed up, and when she was on edge the car accident memory would return more readily, often without any clear prompt she could identify, as if her nervous system were searching for proof that something terrible could recur at any moment. Those intrusions then made the world feel even more dangerous, reinforcing the belief that she had to stay on guard. She noticed that the more she tried to keep her emotions in check and the more she arranged her surroundings to feel protected, the less settled her sleep became; the dark remained full of danger, and each waking check of the room only deepened the impression that safety had to be actively inspected because it could not be assumed. Even during the day, the self-protective habit of keeping her back to a wall made her more attentive to every entrance, every movement, every vehicle outside, so that the ordinary sights and sounds around her became ready-made triggers.\n\nBy the time she finally sought help, Aroha was exhausted by the tightness of this pattern. As a psychiatrist, she felt ashamed that she could articulate trauma in others yet still find herself cornered by her own fear, and that shame fed the belief that she was somehow failing at the one thing she should have understood. She came to treatment after a particularly difficult week in which a near-miss in traffic on the way to clinic brought back the crash, left her shaken for hours, and made sleep nearly impossible. She was most afraid that the feeling of being permanently altered would never lift, and most hoping that she might recover some trust in her own mind, her own body, and the ordinary world around her.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

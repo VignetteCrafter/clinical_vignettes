@@ -1,0 +1,202 @@
+{
+  "persona_id": 14,
+  "source_persona_id": 14,
+  "experiment_timestamp": "2026-05-03 13:40:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Combat Engineer",
+    "trauma_type": "Military",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Fire/Flames)",
+        "value": "Fire or flames"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9517,
+    "Triggers -- Memory": 0.8366,
+    "Triggers -- Negative Appraisals": 0.7515,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9524,
+    "Negative Appraisals -- Threat": 0.0779,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0407,
+    "Memory -- Maladaptive Strategies": 0.8408,
+    "Memory -- Threat": 0.2462,
+    "Memory -- Negative Appraisals": 0.1232,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2637,
+    "Threat -- Memory": 0.6098,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3179,
+    "Maladaptive Strategies -- Triggers": 0.9296,
+    "Maladaptive Strategies -- Threat": 0.9089
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5607785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 537,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2763,
+    "output": 667,
+    "total": 3430
+  },
+  "vignette": "Elena, fifty-four, spent twenty-two years as a combat engineer, her hands accustomed to stabilizing collapsed terrain and routing explosive hazards. That professional certainty shattered in a narrow desert pass when a concealed charge detonated ahead of her convoy. The lead vehicle erupted into a rolling fireball, and Elena felt the searing heat of the blast imprint on her forearms before the desert night rushed in, dropping the temperature sharply against her sweat-soaked uniform. As she scrambled toward a rocky overhang, the radio cracked with frantic shouting, drowning out all coherent commands. In that moment, her mind refused to stitch the event into a linear sequence; she could not tell a clear story of what happened even to herself, only a fractured collage of smoke, blistering heat, and fractured voices. Years later, that specific sequence of sensory violations continued to dictate her reality. Whenever she encountered roaring campfires, sudden drafts of cold air, or raised voices in her civilian architecture firm, her autonomic nervous system immediately flooded her with physiological alarms. These cues did not merely alert her; they bypassed conscious processing and instantly dragged her back to the pass, replaying the radio chatter and the scent of burning rubber in her mind. The relentless repetition of these sensory spikes convinced her that the world was a dangerously unpredictable place and that the injustice of her survival remained entirely unaddressed. Her conviction that she was fundamentally broken and that the environment was hostile kept her body on perpetual alert, while her expectation of danger sharpened her attention, causing ordinary stimuli to immediately trigger the same physiological cascade. Because the memories arrived without warning, carrying the visceral weight of the original terror, Elena began constantly scanning every client meeting room for sightlines and exits. The unprocessed flashbacks kept her physiological arousal locked in a heightened state of readiness, deepening her sense of injustice and reinforcing her belief that there was something wrong with her as a person. Unable to tolerate the exhausting tension or the difficulty concentrating on structural load-bearing calculations, Elena began avoiding anything that could be stressful. She stopped attending industry conferences, retreated into emotional numbing when her husband Mateo tried to discuss their strained marriage, and developed a rigid habit of checking every exit. This avoidance and hyper-vigilance, however, quickly curdled back into self-condemnation; she interpreted her withdrawal as moral failure. The more she checked her surroundings and numbed her emotions, the more she isolated herself from normalizing feedback, ensuring that minor temperature shifts or distant echoes immediately sparked fresh waves of threat monitoring. Maintaining this rigid routine exhausted her, ensuring her body remained locked in alert mode rather than recovering from the past, guaranteeing that the memories would continue to intrude, the appraisals would harden, and the cycle would tighten until the mounting isolation finally drove her to a veteran clinic. Her PCL-5 score of 62 confirmed what she had lived with for months. She sat in the intake room now, fearing that if she did not find a way to quiet the constant readiness, she would lose the last vestiges of the marriage she had fought so hard to protect, desperate for a path back to the stability she believed she had irreparably lost.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

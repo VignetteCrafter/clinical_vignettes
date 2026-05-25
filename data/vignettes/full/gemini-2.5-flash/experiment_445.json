@@ -1,0 +1,200 @@
+{
+  "persona_id": 445,
+  "source_persona_id": 445,
+  "experiment_timestamp": "2026-05-02 20:46:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Chef",
+    "trauma_type": "Refugee",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Emergency Contexts",
+        "value": "Ambulances"
+      },
+      {
+        "key": "Crash Discussions",
+        "value": "Talk about accidents"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Survival Guilt",
+        "value": "I feel guilty for surviving when others did not"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1825,
+    "Triggers -- Threat": 0.1912,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5992,
+    "Negative Appraisals -- Threat": 0.9128,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0245,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4365,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.036,
+    "Threat -- Memory": 0.5204,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1798,
+    "Maladaptive Strategies -- Memory": 0.0644,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6687,
+    "Maladaptive Strategies -- Triggers": 0.8052,
+    "Maladaptive Strategies -- Threat": 0.1041
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36348461538461535,
+  "edge_density": 0.65,
+  "vignette_word_count": 887,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7285,
+    "output": 11492,
+    "total": 18777
+  },
+  "vignette": "Rohan, a 44-year-old single South Asian man, entered therapy with a quiet intensity, his hands clasped tightly. For years, he'd been a dedicated chef, finding solace in the precision of the kitchen, but lately, even that sanctuary felt besieged. His journey to America had been a harrowing one, fleeing conflict in his homeland over two decades ago. He vividly recalled the chaos: the desperate dash for safety, the sudden explosions, the sight of people gravely injured, the helplessness he felt as he watched events unfold, unable to intervene. He had witnessed unimaginable violence, the faces of suffering etched into his mind, and the memory of the military presence, their uniforms and weapons, still made his stomach clench.\n\nIn the years that followed, Rohan found it incredibly difficult to articulate the full horror of what he'd endured. Sometimes, he could recall fragments of what happened, but it felt as if it had occurred to a stranger, a detached, emotionless recall that left him numb. Other times, the memories would flood back with an overwhelming wave of grief, a raw, unyielding sorrow for all that was lost. These shifts in memory quality deeply fed into his conviction that he would never forgive himself for not doing more to stop what happened, and a pervasive survival guilt gnawed at him, the belief that he had permanently changed for the worse. He was certain that the trauma had fundamentally broken something within him, a belief that solidified his negative appraisals of himself and the world. This pervasive self-blame and conviction of being irreparably damaged made him acutely sensitive to any reminders of vulnerability or past failures, turning seemingly innocuous details into potent triggers for his alarm system.\n\nThese deeply held negative appraisals, particularly his profound inaction guilt and the sense that he was permanently damaged, made him feel constantly on edge, like danger was always lurking just beneath the surface, significantly increasing his overall sense of threat. This heightened perception of threat made him acutely sensitive, turning everyday sounds and sights into potent triggers. For instance, the distant wail of an ambulance would instantly plunge him into a state of hypervigilance, his body tensing, his mind racing, making it incredibly difficult to concentrate on the complex demands of his kitchen duties. When a colleague recently started discussing a minor car accident, the casual talk about injuries immediately triggered a similar, intense threat response. His hyper-alertness meant he was always identifying escape routes whenever he entered a new space, a necessity born from the profound sense of vulnerability he carried. This constant state of alarm and hyper-alertness also made it difficult for him to calmly access and process his traumatic memories, often leaving them feeling fragmented and out of reach, or conversely, overwhelming in their intensity.\n\nIn response to these pervasive feelings of threat, Rohan had developed a repertoire of maladaptive strategies. The sound of an ambulance, or any emergency context, immediately propelled him into action, leading him to actively avoid open spaces where he felt exposed and vulnerable, preferring the enclosed, predictable environment of his kitchen. He also meticulously avoided any public spaces where he might encounter military or police uniforms, crossing streets or taking detours to prevent such encounters. When he did feel cornered or threatened, he often defaulted to a fawn response, becoming overly compliant and agreeable, hoping to de-escalate any perceived danger. These avoidance behaviours, by narrowing his world and increasing his hyper-focus on potential dangers, ironically made him even more susceptible to new triggers, as his brain was constantly scanning for cues that might justify his avoidance. These maladaptive strategies, while offering a fleeting sense of control, inadvertently maintained his heightened sense of threat, as they prevented him from ever truly testing his safety beliefs.\n\nThe self-reinforcing cycle continued to tighten its grip. His constant hypervigilance and the difficulty concentrating, born from his pervasive sense of threat, made him even more sensitive to potential triggers, turning even benign events into alarms. His avoidance of uniforms and open spaces, while providing temporary relief, paradoxically reinforced his conviction that the world was a dangerous place and that he was still in peril, further solidifying his negative appraisals. These appraisals, in turn, continued to drive his maladaptive strategies; his belief that he was permanently damaged and deserved his suffering made him less likely to challenge his avoidance, keeping him trapped. The more he relied on these strategies, such as avoiding discussions about accidents or withdrawing, the less opportunity he had to process his traumatic memories, which remained fragmented and difficult to integrate.\n\nThe cumulative effect on Rohan's life had become undeniable. His difficulty concentrating impacted his ability to manage his kitchen staff effectively, leading to errors and increased stress. He found himself increasingly isolated, declining social invitations that involved unfamiliar or open venues. He came to therapy feeling exhausted, trapped in a cycle he couldn't break. He was tired of the constant hypervigilance, the endless escape route planning, and the persistent guilt that shadowed his every step. What frightened him most was the thought that his belief about being permanently changed for the worse was true, and that he would never again feel truly safe or at peace. He sought help with a quiet desperation, hoping, against his own deep-seated convictions, that some part of him could still be mended.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

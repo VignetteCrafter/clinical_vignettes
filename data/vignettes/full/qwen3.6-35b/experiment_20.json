@@ -1,0 +1,183 @@
+{
+  "persona_id": 20,
+  "source_persona_id": 20,
+  "experiment_timestamp": "2026-05-03 13:47:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      },
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8707,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0637,
+    "Memory -- Threat": 0.6264,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4476,
+    "Threat -- Maladaptive Strategies": 0.2744,
+    "Threat -- Memory": 0.2951,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0386,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8013,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.427225,
+  "edge_density": 0.4,
+  "vignette_word_count": 737,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2802,
+    "output": 886,
+    "total": 3688
+  },
+  "vignette": "Meera was forty-four when the quiet rhythm of her retail job fractured in the concrete loading dock where she had worked for a decade. She had been unloading a delivery of canned goods when a visibly intoxicated customer vaulted the service counter, shoving the store manager into a metal cart before a violent struggle ensued. Meera watched, frozen behind a pallet of cardboard, as the man's jacket tore and the manager's head struck the floor with a sickening crack. The sight of the spilled coffee pooling around the manager's unconscious form, mixed with the sharp copper scent of blood, seared itself into her mind. Over the next several months, the incident did not fade. Instead, it began to loop, arriving without warning whenever she found herself in narrow stockrooms or heard a sudden shout from the sales floor. What frightened her most was not just the images, but the way her own body had become a reliable alarm system. The first signs were small but relentless. When a coworker asked how her weekend went and she mentioned the loading dock, Meera would suddenly find herself crying and feeling dizzy, the physical sensations acting as a catalyst that pulled the fragmented event back into her consciousness. Once that recurrence surfaced, the confused sequence of the fight-the way she could not put the moments in the right order, the overwhelming grief that struck her chest, the way she had to stop mid-step because the emotion made her legs give out-directly forced her into a new set of habits. She began scanning the store aisles for exits, constantly checking her surroundings for signs of threat, and telling her husband to cancel their dinner plans so she could go along with whatever he wanted just to feel safe. The recurrence did not stay confined to her mind; the overwhelming grief and disjointed sequence turned her body into a state of constant watchfulness. She became superalert, scanning for danger in every glance and every footstep, her nerves frayed until even the drop of a stapler made her jump. Yet, every time the dizziness returned or she caught herself talking about the event to relieve the pressure, the recurrence only tightened its grip. The recurrence itself, in its overwhelming grief and confused sequence, directly fueled the return of her crying and dizziness, creating a loop that refused to break. Her state of constant watchfulness and relentless scanning for danger soon dictated how she moved through her days. Being jumpy and perpetually on guard made it impossible to focus on inventory counts; instead, it compelled her to check the back corridors twice and yield to others, smoothing over minor disputes just to avoid any spark that might escalate. This relentless alertness, however, did not protect her. Her easily startled nerves and the exhausting vigilance kept the recurrence from fading, acting as a continuous signal that the danger was still present, which in turn fed the recurrence's urgency. She tried to manage the intrusion through meaning-seeking, telling herself there had to be a reason the event happened to her, but this rumination only drained her cognitive reserves. The mental exhaustion from constantly scanning, placating her manager, and searching for answers left her emotionally hollow, which made the recurrence return with even less resistance. Her body, depleted by the effort of checking and bending to others, soon broke the cycle with another wave of tears and lightheadedness, as her habits of yielding and scanning directly triggered the return of her somatic and affective symptoms. The consequence was immediate and severe; her supervisor, noting her absent stares and sudden exits from the floor, placed her on a performance improvement plan, and her husband grew distant, unsure how to reach the woman who flinched when he reached for her hand. It was the night she dropped a box of merchandise in the checkout line, gasping as the sound echoed like a gunshot, that she finally made the appointment. She had come to believe that her body was betraying her, that the crying and the dizziness were signs of a failing mind rather than a nervous system trapped in survival mode. She sat on the therapist's couch now, hands folded tightly in her lap, terrified that stepping into the memory would unravel her completely, yet desperate for a way to stop the cycle that had stolen her focus, her safety, and the quiet evenings she once took for granted.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

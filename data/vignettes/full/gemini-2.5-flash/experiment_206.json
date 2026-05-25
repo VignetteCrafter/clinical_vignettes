@@ -1,0 +1,210 @@
+{
+  "persona_id": 206,
+  "source_persona_id": 206,
+  "experiment_timestamp": "2026-05-02 17:59:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Pharmacist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5775,
+    "Triggers -- Memory": 0.2637,
+    "Triggers -- Negative Appraisals": 0.7274,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2507,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.3186,
+    "Negative Appraisals -- Triggers": 0.9601,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.8864,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3156,
+    "Threat -- Maladaptive Strategies": 0.3751,
+    "Threat -- Memory": 0.5906,
+    "Threat -- Negative Appraisals": 0.0667,
+    "Threat -- Triggers": 0.8368,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2035,
+    "Maladaptive Strategies -- Triggers": 0.9094,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.52015,
+  "edge_density": 0.7,
+  "vignette_word_count": 941,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7629,
+    "output": 15478,
+    "total": 23107
+  },
+  "vignette": "Maria, a 74-year-old Latina pharmacist, had spent decades meticulously managing medications, but recently, her own internal chemistry felt dangerously out of balance. She sought help after her husband, concerned by her increasing withdrawal, gently suggested it. The source of her distress lay years in the past, a relationship with a previous partner that had turned violent. She remembered the nights vividly, though not in a smooth narrative. Instead, her mind offered a series of stark, terrifying pictures - a \"snapshot memory\" of his hand raised, another of her cowering, the cold floor against her cheek. The pervasive \"negative appraisal\" that she was a \"weak person\" seemed to draw these fragmented, terrifying \"snapshot memories\" to the forefront of her mind, particularly those images that confirmed her perception of her own helplessness during the event. Each time these images flashed, a profound \"shame on recall\" washed over her, making her flinch as if physically recoiling. This deep shame, fueled by her growing belief that she was a \"weak person,\" colored every recollection, making the past feel like an indelible mark of her own perceived inadequacy. What haunted her most was the feeling of her body contorting into the very position she'd been forced into - a \"bodily reenactment\" that left her breathless and trembling. These vivid recollections, especially the physical sensation, immediately intensified her \"body on alert,\" making her heart pound as if the danger were present again.\n\nThe physical abuse had ended long ago, but its echoes resonated powerfully in her present. An innocent \"door opening or slamming\" in her pharmacy, or the gentle creak of her own front door at home, could instantly plunge her into a state of heightened alarm. These \"triggers\" would not only bring back the horrifying \"snapshot memories\" but also immediately activate her nervous system, leaving her body feeling \"constantly tense and ready to react to danger.\" Each instance of being caught off guard by these familiar sounds cemented her belief that she was truly \"no longer capable of doing the things that defined her,\" a painful \"negative appraisal\" of her own failing competence. She found herself \"listening for sounds that might mean someone is entering her home,\" even when her husband was just moving about, her \"body on alert\" at all times. This pervasive sense of \"threat,\" of being \"on guard even inside her own home,\" made her feel utterly depleted. Over time, this relentless vigilance began to corrode her sense of self. Maria had come to believe, with a heavy heart, that she was \"no longer capable of doing the things that defined her,\" a \"negative appraisal\" reinforced by the constant feeling of danger.\n\nThis belief that she was inherently weak made her increasingly sensitive to external cues; even \"family-related comments\" from well-meaning relatives, or moments when \"someone was getting emotionally close to her,\" would trigger a wave of anxiety, making her feel even more vulnerable and exposed. Convinced by this \"negative appraisal\" that she was a \"weak person\" incapable of managing intense feelings or social demands, Maria developed a series of \"maladaptive strategies\" to shield herself from perceived threats. To cope with the overwhelming \"threat\" and the resurfacing \"memories,\" Maria developed a series of \"maladaptive strategies.\" She began to \"avoid allowing herself to feel any strong emotion,\" pushing down joy and sorrow alike, fearing that any intense feeling might open the floodgates to the unbearable shame. She also started to \"avoid paying attention to or looking at her own body,\" dissociating from physical sensations that might remind her of her vulnerability or the bodily reenactments. The most noticeable change, however, was her increasing tendency to \"avoid other people.\" She started declining invitations from friends, making excuses to leave family gatherings early. This retreat, while offering a temporary sense of safety from potential \"triggers\" like emotionally close conversations or unexpected sounds, ultimately reinforced her belief that she was \"no longer capable\" of navigating social interactions. The very act of avoiding further cemented her \"negative appraisal\" of herself as a weak and isolated individual.\n\nThe cycle tightened relentlessly. Her constant feeling of \"threat,\" the pervasive \"alertness at home,\" meant that her \"body was on alert\" almost continuously, which in turn made the \"snapshot memories\" more intrusive and frequent. These intrusive memories, with their accompanying \"shame on recall,\" often served as internal \"triggers\" themselves, pushing her further into a state of hypervigilance. This constant state of readiness, the feeling that danger lurked everywhere, deepened her conviction that she had \"lost her faith in people, life, or a higher power,\" making her trust in the world around her crumble. This state of constant threat also made her even more sensitive to potential \"triggers\" in her environment, perceiving innocuous sounds or comments as dangerous.\n\nAt the pharmacy, Maria found herself increasingly distracted. A sudden loud noise from the street, an unexpected \"door slamming\" in the back room, would immediately put her \"body on alert,\" making it difficult to focus on prescriptions. She meticulously avoided making eye contact with customers, fearful that even a kind word could lead to \"emotional closeness,\" which she now associated with vulnerability and potential harm. Her avoidance had become so ingrained that it exacerbated her sensitivity to triggers; because she rarely allowed herself to feel or connect, any slight emotional or auditory cue felt overwhelmingly dangerous. She was certain that her avoidance was necessary, a shield against further harm, but it left her feeling profoundly lonely. Her husband's gentle insistence was what finally brought her to therapy, a step she took with immense reluctance, still believing she was too \"weak\" to truly heal, but desperately hoping for some respite from the tightening grip of fear.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

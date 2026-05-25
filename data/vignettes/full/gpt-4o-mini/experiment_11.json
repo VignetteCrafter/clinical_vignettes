@@ -1,0 +1,203 @@
+{
+  "persona_id": 11,
+  "source_persona_id": 11,
+  "experiment_timestamp": "2026-05-02 12:52:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 43,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Chef",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Physical Vulnerability",
+        "value": "My body has been permanently damaged by what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4356,
+    "Negative Appraisals -- Threat": 0.6582,
+    "Negative Appraisals -- Memory": 0.4477,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4785,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0939,
+    "Threat -- Memory": 0.6366,
+    "Threat -- Negative Appraisals": 0.8202,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2324,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0342
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 0.3333333333333333,
+  "mean_required_edge_weight": 0.42636666666666667,
+  "edge_density": 0.45,
+  "vignette_word_count": 1451,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 27745,
+    "output": 3900,
+    "total": 31645
+  },
+  "vignette": "Clara had always taken pride in her culinary skills, pouring her heart into each dish as a chef at a popular restaurant in her hometown. However, everything changed when she was diagnosed with stage III breast cancer. The news felt as surreal as a bad dream; it was a moment she could hardly believe had happened to her. The treatments were grueling, leaving her body weak and vulnerable, and as she fought for her life, her perception of herself began to shatter. \n\nIn the months following her diagnosis, Clara found herself enveloped in a fog of grief and anxiety. She would often gaze at her reflection, searching for the woman she once was, but the person looking back felt like an imposter. She came to believe that she had lost her ability to feel normal emotions, numbing herself to avoid the overwhelming sadness that threatened to consume her. Instead of seeking joyful moments, she began to avoid situations that might evoke hope or happiness, fearing that if she allowed herself to feel anything positive, it would only lead to deeper despair. This sense of vulnerability expanded into every aspect of her life, and she found herself unable to relax even in the comfort of her own home, her mind racing with thoughts of her illness. She had come to believe that the world was a dangerous place where she was exposed to threats at every turn, and as a result, staying home felt like the only sensible option, reinforcing her avoidance of the outside world. This belief that she was permanently changed kept bringing her back to the moment it had happened, as if she needed to locate exactly where she had been lost, intensifying her feelings of vulnerability and fear. Having decided that she was now irreparably altered, she walked into situations braced for impact, convinced that danger was lurking within every interaction, which only heightened her sense of threat. This belief led her to construct barriers around her life, as she felt the need to protect herself from the perceived dangers lurking outside, which only served to confirm her view that the world was indeed unsafe. This conviction that she was perpetually vulnerable only deepened her sense of threat, making her feel that each interaction with the world outside her home was fraught with potential dangers that she could not face. Each night, she would stay up late, her body in a state of heightened alertness, convinced that danger lurked just beneath the surface.\n\nClara's memories of her illness were haunting. They returned in vivid and sensory-rich flashes, plunging her into moments of panic that felt as though they were happening all over again. Each recollection brought a rush of overwhelming grief, as she relived the fear of what her body had endured. The treatments, the uncertainty of survival, and the physical changes that came with sickness were etched in her mind as if imprinted on her very being. These memories were not just fleeting thoughts; they consumed her, and she often felt as though her body was betraying her, reacting to perceived threats before her mind could catch up. In response to these distressing memories, she found herself instinctively withdrawing from situations that might remind her of her illness, believing that avoiding these triggers was the only way to keep the panic at bay. In response to these distressing memories, she found herself instinctively withdrawing from situations that might remind her of her illness, believing that avoidance was the only way to keep the panic at bay. In response to these distressing memories, she found herself instinctively withdrawing from situations that might remind her of her illness, believing that avoidance was the only way to keep the panic at bay. The anguish of reliving those moments made her increasingly reluctant to engage with anything that reminded her of her illness, leading her to avoid even conversations about health, convinced that they would only trigger more distress. These intrusive memories reinforced her belief that her body was an enemy, compelling her to withdraw from situations where she might have to confront her past, further entrenching her maladaptive strategies. This relentless state of alertness reinforced her negative beliefs about herself-that her body had become an enemy, one that could no longer be trusted to keep her safe.\n\nAs Clara navigated her daily life, the weight of her negative appraisals became a suffocating shroud. She believed that her body had been irreparably damaged, which further fueled her anxiety and fear. This belief solidified her need to avoid confronting her emotions or engaging with others, reinforcing her conviction that she was fragile and incapable of handling the world without these protective barriers. This belief solidified her need to avoid confronting her emotions or engaging with others, reinforcing the idea that she was fragile and incapable of handling the world without these protective barriers. The more she felt this way, the more she engaged in her maladaptive strategies. Each time she relied on these strategies to navigate her day, she internalized the message that her fears were justified, leading her to conclude that she was fragile and incapable of facing the world without them. Each time she relied on these strategies to navigate her day, she internalized the message that her fears were justified, leading her to conclude that she was fragile and incapable of facing the world without them. She avoided social gatherings, fearing that the presence of others would force her to confront her feelings of inadequacy and loss. She became adept at numbing her emotions, constructing a barrier between herself and the world that felt too painful to engage with. This reliance on emotional numbing led her to conclude that her feelings were untrustworthy, confirming her negative appraisals and deepening her isolation as she distanced herself from both her emotions and her connections with others. In this way, her avoidance behaviors only compounded her negative beliefs about herself, leading her to feel increasingly convinced that she could not handle her emotions, which left her feeling even more isolated and lost. This self-imposed isolation only deepened her sense of despair, tightening the grip of her negative thoughts. Each time she chose to stay away from social situations, she reinforced her belief that she was fragile and incapable of handling the world, making it harder to imagine a future where she could cope without these strategies. \n\nClara's constant vigilance and hyperarousal made it almost impossible to escape the cycle of threat and memory. Even mundane tasks in the kitchen, once a source of joy, became laden with reminders of her illness. The smell of certain spices could trigger flashbacks to the hospital, where her body felt foreign and frail, and she would find herself momentarily frozen, gripped by the sensation of panic. The threat of another health crisis loomed large in her mind, and each intrusive thought served to reinforce her belief that she was forever vulnerable. This constant sense of threat drove her to engage in maladaptive strategies, such as isolating herself and avoiding any reminders of her illness, as she believed these actions were necessary to keep her safe from further harm. When the threat felt this close, planning her exit from every room she entered wasn't a symptom - it was just sensible, a means of preserving her fragile sense of safety. By continuously avoiding these reminders, she never had the opportunity to challenge her fears, reinforcing the notion that danger was ever-present and that she had to remain vigilant to survive. Her constant avoidance of triggers, however, only heightened her sense of danger, as she never stayed in situations long enough to recognize that she was safe, leaving her feeling perpetually on edge. By continuously avoiding these reminders, she never had the opportunity to challenge her fears, reinforcing the notion that danger was ever-present and that she had to remain vigilant to survive. Each time she chose to avoid these reminders, it reinforced the notion that her fears were justified, making her feel more threatened and vulnerable in her daily life. \n\nNow, at 43, Clara was seeking help, her PCL-5 score a stark indicator of her distress. As she sat in the therapist's office, she felt a mixture of hope and fear swirling within her. She was terrified that she might never be able to escape this cycle of grief and despair, yet she longed to reconnect with the joy she once found in cooking and life itself. What frightened her most was the thought that her body might always be a prison, but deep down, she hoped that with support, she could reclaim her sense of self and learn to live beyond the shadows of her past.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

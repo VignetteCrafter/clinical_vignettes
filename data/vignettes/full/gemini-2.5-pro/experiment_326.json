@@ -1,0 +1,206 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 21:19:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 800,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7140,
+    "output": 8054,
+    "total": 15194
+  },
+  "vignette": "Bao, a 46-year-old firefighter, moves through the station with a coiled stillness that his crew has learned to treat like a downed power line. It has been three years since his deployment as a relief worker, and the man who returned is not the one who left. The easy camaraderie he once shared with his team has been replaced by a tense perimeter of silence, a space his colleagues are afraid to cross. His ex-wife had called it living with a ghost.\n\nThe ghost was born in a village reduced to rubble and dust. Bao was helping to distribute medical supplies when the mortar hit the marketplace. The world dissolved into a deafening bang, a wave of force that threw him against a wall, searing his ribs with a pain that still visits him in his sleep. In the chaos that followed, the veneer of civilization cracked. He saw a man, no older than his own son, looting supplies from an injured woman, and something inside Bao froze. He did nothing. Moments later, from the shelter of a collapsed storefront, he overheard the triumphant, jeering comments of soldiers dragging a young girl away. He could not find the words then, and he cannot find them now, to describe the sounds that followed. The sequence of that day remains a blur of disjointed images and sounds, a confusing loop of failure he cannot put in order.\n\nBack home, the sounds of the city became a minefield. A car backfiring on the street outside the firehouse is enough to trigger a flashback, not as a clear narrative, but as a sensory assault: the smell of dust and cordite, the sharp, phantom pain blooming in his ribs. This sudden recall of physical agony floods him with a raw, nameless horror. The fragmented memory of his inaction-seeing the theft, hearing the soldiers-invariably follows, cementing the appraisal that he acted in ways that go against everything he is. He is no longer a helper, a protector; he is a man who stood by. This belief has become the lens through which he sees everything. Because he is so convinced of his own moral failure, situations he once would have dismissed-news reports about violence, people behaving selfishly in public-now feel like personal indictments, potent triggers that pull him back to the marketplace. When he sees people misbehaving on the news or cutting in line at the store, it doesn't just irritate him; it's a personal confirmation of his own moral failure, a trigger that sends him spiraling back into shame.\n\nThis crushing self-appraisal dictates his life. The certainty that he has violated his own values leaves him perpetually on edge, his anger a hot wire just beneath his skin. This constant state of threat reinforces his belief that his life has been destroyed by the trauma, that the good man he thought he was is gone forever. To manage the overwhelming guilt and rage, he has developed a series of desperate strategies. He tries to suppress the memories, pushing them down with all his might, but this effort only seems to make them resurface more violently later, more jumbled and terrifying. The failure of this suppression leaves him feeling even more agitated and unsafe.\n\nThe conviction that he is a contaminated person, that he no longer belongs anywhere, has driven him to seek control in meticulous, private rituals. Before every shift, he mentally recites the names of every person he has ever saved as a firefighter, a magical attempt to balance the scales and prevent more bad things from happening. But when a memory breaks through, or the feeling of worthlessness becomes unbearable, the rituals are not enough. In those moments of intense threat, he retreats to his car or a bathroom stall and digs his fingernails into his forearms until the physical pain is sharp enough to eclipse the emotional torment. He has come to believe this is a necessary penance.\n\nThese cycles have cost him everything. His constant irritability and emotional distance eroded his marriage until it crumbled. At work, he feels like an outsider. The unusual silence of the station between calls feels menacing, pregnant with unspoken danger. He can't join the casual banter, terrified a stray comment about a news story involving sexual violence will reveal the monster he believes he is. He is convinced he is fundamentally broken, a man whose life was shattered not just by a mortar, but by his own cowardice. Bao finally sought therapy after his captain found him in the locker room, fists clenched and shaking, after a routine fire alarm test. He said he didn't know if he could be fixed, but he was terrified of what would happen if he didn't try to find a way to live with the man he had become.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

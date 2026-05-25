@@ -1,0 +1,190 @@
+{
+  "persona_id": 83,
+  "source_persona_id": 83,
+  "experiment_timestamp": "2026-05-02 14:46:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Bus Driver",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0523,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1763,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8235,
+    "Negative Appraisals -- Triggers": 0.0392,
+    "Memory -- Maladaptive Strategies": 0.1811,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.1953,
+    "Memory -- Triggers": 0.8846,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3022,
+    "Maladaptive Strategies -- Triggers": 0.5552,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies"
+  ],
+  "edge_coverage_rate": 0.1,
+  "mean_required_edge_weight": 0.38327,
+  "edge_density": 0.5,
+  "vignette_word_count": 1785,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 29890,
+    "output": 4768,
+    "total": 34658
+  },
+  "vignette": "María, a 61-year-old bus driver from a small Latin American community, had spent decades navigating the busy streets of her city, always proud of her role in keeping people safe. However, that pride shattered one fateful afternoon when she witnessed a horrific accident from her bus. A car veered onto the sidewalk, striking a group of pedestrians, and despite her frantic attempts to alert her passengers, she felt helpless as the chaos unfolded. Since that day, María's life had spiraled into a cycle of distress and avoidance, marked by vivid memories and emotional turmoil that haunted her every waking moment. The sight of blood, the screams of the injured, and the image of twisted metal replayed in her mind with jarring clarity. Each time this memory resurfaced, it felt as if she were right back at the scene, the panic washing over her anew. This overwhelming sensation left her grappling with guilt and regret. Each time the memories resurfaced, they reinforced her negative appraisals, leading her to believe that she had failed to protect others and was unworthy of love and support. Each time the chaotic images surged back, they reinforced her belief that she had failed to protect others, deepening her conviction that she was unworthy of love and support. Each time the memories crashed back, they whispered to her that she had failed to protect others, reinforcing her belief that she was unworthy of love and support. María believed she should have done more to intervene or protect those victims, a feeling that cemented her belief that she had failed in her duty to keep others safe. She often thought, \"How could I have just stood there?\" This haunting question magnified her sense of self-blame, leading her to dwell on the moment of the accident with an intensity that made the memories feel as if they were etched into her very being. This thought led her to conclude that the world was a dangerous place and that she was powerless to change anything, making her avoidance of reminders feel like the only rational choice. Her negative beliefs about her own inadequacy and the dangers in the world made her avoidance strategies seem not just reasonable, but essential for her survival. This inaction guilt weighed heavily on her, creating a painful narrative in her mind that suggested her life had little worth anymore. As the guilt tightened its grip, María found herself developing maladaptive strategies to cope with the emotional fallout. She began to avoid anything that reminded her of that day, steering clear of news reports about accidents or even the sight of cars on the street. However, the more she avoided those reminders, the more potent the memories became, as if her attempts to suppress them only kept them fresh and vivid in her mind. The simple act of watching a vehicle approach would trigger memories that left her breathless with anxiety. To protect herself from the emotional pain, she performed mental rituals, convincing herself that if she focused hard enough on positive thoughts, she could prevent another tragedy from occurring. Despite her efforts, the memories were relentless, crashing into her consciousness without warning, often accompanied by the same suffocating feelings of fear and regret. Each invasion of memory solidified her negative appraisals, convincing her that she was forever defined by her inability to prevent the tragedy. To cope with these invasive thoughts, she began to isolate herself, believing that by shutting out the world, she could keep the painful memories at bay. This isolation, however, only served to reinforce her negative appraisals, as she felt even more disconnected from those who could offer support, deepening her sense of unworthiness. María also withdrew from physical contact, believing that any touch could lead to an overwhelming flood of emotions linked to her trauma. This belief made every attempt at intimacy feel threatening, echoing her negative self-assessment that she was fragile and incapable of handling emotional closeness. She would flinch if her husband reached to comfort her, convinced that physical closeness might somehow reawaken the memories she was desperately trying to keep at bay. Her avoidance of intimacy reflected her internal negative appraisals, reinforcing the idea that she was unworthy of comfort, which made her feel even more isolated. This struggle to avoid intimacy only served to deepen her belief that she was unworthy of comfort, a notion that would circle back to the guilt she felt about her perceived failures on that tragic day. Each act of avoidance confirmed her negative appraisals, further entrenching her conviction that she was somehow less deserving of love and support. Her avoidance of intimacy had become a protective measure, but it only served to confirm her belief that she was unworthy of comfort and connection. Each time she recoiled, she felt a fresh wave of guilt wash over her; she thought, \"I should let him hold me, but I can't bear the feelings it brings.\" This line of reasoning only deepened her despair, as she feared she was alienating herself from the very person who wished to support her. The memories of that day were not just painful; they were pervasive. María could feel the emotional intensity of the trauma without clear images, a haunting specter that left her feeling as if she were reliving the moment. It was as if time had collapsed, and she was trapped in a cycle of anguish that blurred the lines between past and present. Each sensory recollection-the smell of gasoline, the sound of sirens-would trigger a cascade of self-reproach, leading her to question her worth and her ability to cope with life. The thought that she had failed to protect others and could not prevent such horrors from happening again haunted her, reinforcing her belief that her existence was meaningless. In the weeks and months that followed the accident, María's world shrank significantly. She limited her interactions and avoided driving whenever possible, fearing that another accident might occur. Each decision was rooted in her perception that by avoiding triggers, she might stave off the feelings of guilt and loss. Yet, as she maneuvered around her life, avoiding places and situations that could remind her of the accident, she realized that her strategies had created a map of her trauma, marking everywhere she felt she couldn't go. Yet, as she steered clear of reminders, she realized they still lurked in the shadows of her mind, waiting to ambush her with memories that felt all too real. The memories had a way of infiltrating her thoughts, feeding into her negative appraisals and making her feel increasingly unsafe in her own life. \"Each time the memories crashed back, they served as reminders of her perceived failures, reinforcing her belief that she was responsible for the tragedy and deepening the negative appraisals that haunted her.\" The paradox of her avoidance only deepened her sense of failure, as she ruminated on how her actions were leading her further from the life she once cherished. \"Yet, the more she avoided those reminders, the more she felt trapped by the belief that she was incapable of facing her trauma, which only fueled her anxiety and reinforced her sense of isolation.\" \"The vivid memories of that day fed into her negative appraisals, convincing her that she was forever marked by her inaction, unable to escape the weight of her perceived inadequacies. Each time the memory forced its way into her mind, it further entrenched her belief that she was fundamentally flawed and incapable of moving forward. \"Her belief that she was fundamentally flawed made her feel that avoiding reminders was the only way to manage her overwhelming emotions, solidifying her coping mechanisms as necessary to survive.\" Every time a memory surfaced, it brought with it the thought that she had let this happen, reinforcing her belief that she was fundamentally flawed.\" \"This avoidance of intimacy stemmed from her conviction that she was unworthy of comfort, a belief that solidified with every missed opportunity to connect with her husband.\" Now, sitting in front of a therapist, María felt a mix of relief and reluctance. The thought of confronting her past brought a swell of anxiety, as she feared it would only reinforce the negative beliefs she had been holding onto for so long. Each avoidance act became a signal to her that she was fragile, leading her to believe that confronting her memories would only reveal the depth of her perceived shortcomings. \"Each avoidance act became a signal to her that she was fragile, leading her to believe that she was incapable of managing her emotions without resorting to these coping strategies.\" She had finally come to understand that she could no longer carry the burden alone. Yet, the thought of facing her memories left her anxious, as she was convinced that doing so would only reinforce her negative self-image and sense of inadequacy. \"However, the weight of her avoidance and the memories she had suppressed for so long left her feeling uncertain about whether she would ever feel whole again. Each reflection brought her to the conclusion that her consistent avoidance had only deepened her sense of failure, leading her to feel trapped in a cycle of worthlessness.\" However, a nagging fear lingered: what if facing her memories only intensified the pain? \"Her avoidance of intimacy confirmed her negative appraisals, as each missed opportunity to connect deepened her conviction that she was unworthy of comfort.\" Would confronting her past make her feel more alive or push her further into despair? María feared that facing her memories might only amplify her negative appraisals, confirming her belief that she was too fragile to handle the truth of what had happened. These intrusive memories only served to reinforce her negative beliefs about herself, making her feel that she was destined to relive her failures over and over again. With a heavy heart, she hoped for the strength to reclaim her life, to find a way to navigate her grief and guilt without losing herself in the process. \"Each time the memories surged back, they whispered to her that she had failed to protect others, reinforcing her belief that she was unworthy of love and support.\" \"She discovered that her efforts to avoid the memories only heightened her emotional distress, reinforcing the notion that her trauma was something she could never escape.\" \"This constant evasion only reinforced her sense of being unprepared for life, leading her to believe she was incapable of facing her trauma and confirming her fears of inadequacy.\" \"She feared that confronting her memories might only deepen the evidence of her perceived failures, leaving her to grapple with the belief that she was too fragile to handle the truth.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 10
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    }
+  ]
+}

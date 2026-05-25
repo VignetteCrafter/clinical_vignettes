@@ -1,0 +1,171 @@
+{
+  "persona_id": 367,
+  "source_persona_id": 367,
+  "experiment_timestamp": "2026-05-03 21:40:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4789,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.5913,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9947,
+    "Memory -- Triggers": 0.9631,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2596,
+    "Maladaptive Strategies -- Triggers": 0.2529,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5900833333333334,
+  "edge_density": 0.3,
+  "vignette_word_count": 790,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2887,
+    "output": 951,
+    "total": 3838
+  },
+  "vignette": "Four years ago, Dev Patel was driving his department-issued sedan home after a lengthy property audit. The asphalt was slick from a passing rain shower, and a delivery van had suddenly swerved to avoid a deep pothole. Dev braked, but his tires locked. The sickening crunch of metal on metal echoed through the cabin as he struck the van's side door, leaving the driver with a fractured pelvis and collapsed lung. Dev had been certain he could have braked sooner or steered wider, but his moment of hesitation had left a stranger permanently vulnerable. The shame settled in his chest immediately, a heavy weight that would not lift. He felt permanently humiliated by what happened, convinced that his professional competence meant nothing against a moment of ordinary slip. His beliefs about how the world works had been completely destroyed. Before, he trusted that diligence and control kept danger at bay; now, the pavement felt treacherous, and he could not escape the conviction that he should have protected others and he failed. In the weeks that followed, this fractured worldview dictated how the event resurfaced. Because he believed he had fundamentally failed to protect a stranger and that the world was fundamentally unpredictable, those gaps in the narrative felt like deliberate omissions, pushing him to feel like he was only remembering parts of what happened and the rest was missing. Some moments of the event were extremely clear while others were completely blank. When the clarity broke, he sometimes heard things in his head that he heard during the frightening event-the wet thud of impact, the driver's sharp intake of breath. The memory fragments refused to settle into a coherent timeline; instead, they bled into his daily routine as a tax inspector. While reviewing case files late at night, the distant wail of a siren would instantly summon crash imagery in his mind. When his colleague's father died and Dev attended the funeral, he sat rigidly among the pews, his throat tightening as he watched the caskets being lowered. These triggers felt inescapable because the event itself had stripped away his sense of control, turning ordinary moments into potential threats. Faced with the sudden crash imagery or the suffocating atmosphere of the graveside service, Dev instinctively turned to coping mechanisms that only deepened his distress. Trying to manage the rising panic, he told himself he deserved to suffer because of what happened, enforcing a quiet penance by declining promotions and working double shifts. He forced himself to remind himself it could have been worse, clinging to the fact that the man had survived. Whenever the event recall threatened to surface, he tried hard not to think about the trauma, pressing his lips together and focusing intensely on spreadsheet columns. Yet the more he tried to bury the event, the more his internal narratives hardened into self-flagellation. His punishment thinking convinced him that enduring isolation and exhaustion was the only way to atone, which cemented his belief that he had failed to protect others. The downward comparisons offered no comfort; they were merely a brittle dam holding back the realization that his identity was permanently stained. This relentless suppression had a predictable cost. Because he tried hard not to think about the trauma, his mental defenses eventually collapsed, and the forced silence only made the crash imagery and grief-related events intrude more forcefully. The recurring auditory echoes and disjointed fragments did not fade; they actively reactivated the original triggers, making the scene at the intersection feel imminent rather than past. Each time the memories resurfaced, they pulled his shame and shattered beliefs deeper into focus, convincing him that any lapse in attention was a moral failing. Over months, these habits calcified. He stopped answering calls after office hours, his phone left face-down on his desk because the vibration felt like a summons to a scene he could not outrun. His wife noticed the distance, the way he flinched when she drove them to dinner, but his silence was rooted in a terror of exposure. What finally brought him to seek help was a morning when he sat in his car outside the tax assessment building, unable to turn the key, paralyzed by the memory of the shattered windshield and the deafening realization that he had let a stranger bleed. He did not want to be defined by the crash, but he was desperate to stop waiting for the other shoe to drop, hoping someone could help him untangle the knot of guilt before it strangled the rest of his life. He feared that speaking about the incident would confirm his own inadequacy, yet he clung to the fragile hope that he might finally learn to live without bracing for the next impact.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

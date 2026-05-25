@@ -1,0 +1,175 @@
+{
+  "persona_id": 434,
+  "source_persona_id": 434,
+  "experiment_timestamp": "2026-05-08 18:28:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 31,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Divorced",
+    "occupation": "Paramedic",
+    "trauma_type": "Police violence",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5893,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2439,
+    "Threat -- Maladaptive Strategies": 0.2441,
+    "Threat -- Memory": 0.6568,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5818,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5604
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47938333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 780,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6747,
+    "output": 6186,
+    "total": 12933
+  },
+  "vignette": "Sarah had been a paramedic for six years, a job she loved for its sense of order amidst chaos. That order shattered nine months ago during a multi-vehicle pile-up on the interstate. She was stabilizing a patient inside a crushed sedan when two officers, responding to reports of a belligerent driver, arrived on the scene. In the confusion of shouting and sirens, one of them mistook her movement inside the car as a threat. He wrenched the door open and dragged her out by the arm. The sudden, unprepared touch sent a jolt of shock through her, followed by a wave of nausea as she was shoved hard against the side of the vehicle, her head connecting with the window frame. The other officer was yelling, but the words were a blur. All she remembers is the rough texture of the uniform against her cheek and the feeling of being utterly powerless.\n\nIn the weeks that followed, the memory of the event refused to settle into the past. It wasn't a coherent story she could tell, but a series of sensory fragments that would ambush her: the sickening lurch in her stomach, the scrape of polyester on her skin, the feeling of being grabbed from behind. These flashes felt intensely present, as if they were happening all over again, not just being remembered. Because these fragments were so raw and unpredictable, the world began to feel saturated with potential reminders; the memory had turned the feel of a certain fabric, the sight of a uniform, or an unexpected touch from behind into tripwires for panic. This persistent feeling that the assault was not truly over left Sarah in a state of constant, exhausting vigilance. She came to believe that the world was fundamentally unsafe and that danger could erupt from nowhere. At the station, she started choosing the chair in the corner of the break room, the one with a solid wall behind it and a clear view of the door. On calls, she found herself scanning the faces of bystanders, police, and even other first responders, searching for any sign of impending threat.\n\nThe nature of the memory itself seemed to poison her present. A well-meaning colleague putting a hand on her shoulder to get her attention would cause her to flinch violently, the innocent touch instantly triggering the memory of being dragged from her patient. The nausea that had overwhelmed her on the roadside now returned whenever she felt a surge of work-related stress, a near-constant companion during her shifts. Living with this pervasive sense of danger, Sarah began to systematically shrink her world to manage the perceived threat. She started making excuses to avoid calls where police were already on scene, her heart pounding at the mere sight of a squad car. This avoidance soon broadened to include any person in uniform or a position of authority. She felt a deep, burning anger at the injustice of what had happened, but she never allowed herself to feel it, let alone express it. She had learned a powerful lesson that night: anger made you a target, and silence was survival.\n\nThis combination of avoidance and suppression created a vicious, self-sustaining cycle. By refusing to go near any reminders of the event, she starved her mind of any new information that might contradict the belief that all authority figures were dangerous. This constant avoidance only amplified her sense of threat, confirming her fear that she was right to be afraid. In turn, her hypervigilant state kept the traumatic memory raw and accessible, preventing it from being processed and filed away as a past event. Her attempts to suppress her anger had a similar effect, locking the memory in place. When her ex-husband, frustrated by her withdrawal, had pressed her to explain what was wrong, she found she couldn't. The words would get stuck, the sequence of events would become hopelessly jumbled, and she would lose the thread, leaving her feeling broken and incompetent.\n\nThe strategies that felt necessary for her survival ended up dismantling her life. Her unreliability on the job led to a formal warning, and she ultimately took an indefinite leave of absence, unable to face the daily possibility of encountering police. Her emotional distance and inability to explain her terror created a chasm in her marriage that led to divorce two months ago. Sarah finally sought therapy after spending a full week inside her apartment, realizing her world had shrunk to the size of her living room. She came to treatment not with a clear goal, but with a desperate question: how do you learn to feel safe again when your own memories won't let you?",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

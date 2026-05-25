@@ -1,0 +1,188 @@
+{
+  "persona_id": 285,
+  "source_persona_id": 285,
+  "experiment_timestamp": "2026-05-02 19:42:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Actor",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Public Transport",
+        "value": "Using public transport"
+      },
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6414,
+    "Negative Appraisals -- Threat": 0.4145,
+    "Negative Appraisals -- Memory": 0.0888,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9538,
+    "Memory -- Negative Appraisals": 0.2654,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5,
+    "Threat -- Negative Appraisals": 0.1828,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2403,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1924
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 0.4444444444444444,
+  "mean_required_edge_weight": 0.3866,
+  "edge_density": 0.45,
+  "vignette_word_count": 1845,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 31238,
+    "output": 5015,
+    "total": 36253
+  },
+  "vignette": "Samantha, a 35-year-old actor from North America, had always been drawn to the thrill of performance, but lately, her life felt like a series of disconnected scenes, each one more disorienting than the last. Last summer, she had witnessed a traumatic incident while rehearsing for a play in a busy urban park. A man, seemingly out of nowhere, had an explosive argument with another, and in the midst of the chaos, shots were fired. Although she wasn't physically harmed, the violence she witnessed left her feeling as if she had been a part of something far more devastating. The memory of that day haunted her, surfacing in fragmented pieces that left her gasping for breath, as if she were reliving the terror in real time. The chaos, the screams, and the sight of people running for their lives would suddenly invade her thoughts, and she often found herself paralyzed by the fear that something similar could happen again. Once these memories broke through, they brought an overwhelming sense of threat, as if the danger was not just a past event but a present reality that could resurface at any moment. Once the memory surfaced, it brought with it a palpable sense of threat that felt immediate and physical, as if the traumatic event were not just a past occurrence but a danger that could strike again at any moment. Each time the memory emerged, it brought with it a sense of danger that felt immediate and physical, as if the trauma was still unfolding in the present, leaving her feeling hunted even in the safety of her own home. Once the memory had surfaced, she couldn't shake the sense that the danger was still present - it felt as if the chaos from that day had simply moved into her body, refusing to dissipate. In the months following the event, Samantha's instinct to protect herself transformed into a web of maladaptive strategies. She began avoiding public transport, convinced that she would encounter someone dangerous or be caught in another violent episode. It became easier to spend money impulsively on things she didn't need-luxury clothes, extravagant meals, anything that could distract her from the gnawing anxiety that had taken hold. Samantha believed that by indulging in these distractions, she was avoiding the painful truth of her situation, reinforcing her sense of inadequacy with each impulsive purchase. Yet, each impulsive purchase only reinforced her sense of inadequacy, as she felt she could not cope without these distractions, which only confirmed her belief that she was weak and needed to rely on external sources for relief. This reliance on impulsive spending became a painful reminder of her perceived fragility, leaving her feeling even less capable of facing the world without external validation, which only entrenched her negative self-assessment. Each time she resorted to these maladaptive strategies, it confirmed her belief that the world was dangerous and that her reliance on distractions was necessary for survival, heightening her underlying sense of threat. This reliance on maladaptive strategies made her more alert to potential threats, as she felt she must remain vigilant in a world that she believed was filled with danger, further entrenching her anxiety. Each time she found herself resorting to these strategies, she felt a quiet internal message echoing - that she was not only fragile but incapable of managing her own fears, reinforcing her negative view of herself. Each time she relied on these maladaptive strategies, it deepened her conviction that she was fragile and deficient, further embedding the negative view she held of herself. Her reliance on safety behaviors became a constant source of evidence against her, whispering that if she could not navigate life without them, it must mean she was weaker than others, reinforcing her negative self-assessment. Yet, each purchase offered only a fleeting reprieve, and she would soon find herself spiraling back into isolation, feeling like an outsider who no one could understand. The people around her, friends and colleagues alike, would assure her that she was safe, but Samantha found it impossible to trust their reassurances. This ongoing sense of threat led her to conclude that she was not the kind of person who got to feel safe, reinforcing her negative appraisals about her own vulnerability and worthiness. Her belief that she was inherently unsafe made her feel constantly on edge, as if every unfamiliar situation might culminate in danger, which heightened her perception of threat around her. The feeling of danger clung to her like a damp shroud, and she could not shake the belief that the world was inherently unsafe. Her conclusion that she was unworthy of safety heightened her perception of threat, making her feel as though every unfamiliar face concealed a potential danger, confirming her belief that she was a target in a hostile world. This pervasive sense of threat confirmed her appraisals of herself as someone who was not only vulnerable but also undeserving of safety and peace. The constant need to avoid triggers only served to maintain her perception of the world as dangerous, as each instance of avoidance reinforced the idea that she could not face challenges like others could. This pervasive sense of threat confirmed her belief that she was fragile and couldn't trust her own instincts, making her feel even more isolated in an unsafe world. This pervasive sense of threat deepened when she would revisit the traumatic memory. Each recollection felt disjointed, as if she were trying to piece together a puzzle with missing parts. The conviction that she had failed to protect herself made each memory appear more vivid and damning, reinforcing her belief that she was fundamentally inadequate. The images would flash in her mind, but the words eluded her, leaving her grappling with a profound sense of guilt and shame for not being able to articulate what had happened. Samantha often felt that the people responsible for the chaos had faced no consequences, and this only fueled her feelings of isolation and helplessness. Her conviction that she was powerless to change her circumstances only intensified her sense of threat, as the unresolved nature of the event loomed large, manifesting in her daily life like an ever-present shadow. The haunting memory of the event, coupled with the belief that she was powerless to change anything, solidified her negative view of herself as someone who was weak and unable to cope. Every time the memory broke through, it triggered a familiar thought: that her inability to protect herself during the trauma revealed a fundamental flaw in her character, deepening her self-doubt. This pervasive sense of threat confirmed her appraisals of herself as someone who was not only vulnerable but also undeserving of safety and peace, which left her feeling trapped in a cycle of fear and helplessness. Each time the memory surged back, it magnified her sense of failure, leading her to believe she was not only affected by the trauma but that it reflected a fundamental flaw in her character. She began to see herself as permanently set apart from others, unable to connect with those who had not shared her experience. Her negative appraisals transformed her world, creating a distorted lens through which she viewed every interaction and every environment. Despite her efforts to steer clear of anything that reminded her of the violence, she could not escape the impact it had on her thoughts and emotions. By avoiding situations that could lead to confrontation or discomfort, she never allowed herself the opportunity to realize that these fears were unfounded, thus the threat remained as potent as ever. Each act of avoidance reinforced her negative self-view, suggesting that if she needed to evade these reminders, it must mean she was weaker than others who could face such situations. Each time she resorted to isolating herself or avoiding public spaces, she took this as proof that she was more fragile than others, deepening her negative self-view and further entrenching her maladaptive strategies. Every time she saw someone in a military or police uniform, her heart raced uncontrollably, and she would choose her seat in public spaces based on how safe she felt, often opting for corners or places with clear exits. Her hyper-vigilance kept her in a state of alertness, where the mere sight of uniforms would trigger memories of the trauma, making the threat feel immediate and unrelenting. This constant state of readiness reinforced her belief that she was living in a world filled with danger, confirming her negative views about her own inability to cope safely with her surroundings. This hyper-vigilance made her acutely aware of potential threats, leading her to conclude that the world was filled with danger, which in turn confirmed her negative self-assessment as someone incapable of navigating it safely. This hyper-vigilance served as both a protective measure and a constant reminder of her trauma, fueling her anxiety. Each time she felt the need to monitor her surroundings, it reinforced the belief that danger was ever-present, further amplifying her sense of threat and making it even harder to let her guard down. This constant threat made it difficult for her to move on from the memory, ensuring that it remained vivid and ever-present, further entrenching her feelings of inadequacy. With each passing day, the weight of her memories bore down on her, intertwining with her negative beliefs about herself and the world around her, making it even harder to break free from the cycle of avoidance and fear. The ongoing struggle to reconcile her experiences with her self-perception further entrenched her fear, as she came to believe that the memories were not just reminders of her past but indications of a flawed character. Samantha's current state of distress brought her to the decision to seek help, a step she had avoided for too long. Yet, the belief that she was somehow broken and incapable of healing lingered, making her question whether seeking help would only confirm the worst of her fears about herself. She hoped to find a way to reclaim her life, to untangle the mess of emotions and memories that felt so insurmountable. Yet, her persistent negative appraisals made her question whether she could ever be whole again, as she feared the darkness she carried would forever define her existence. Yet, beneath her hope lay a deep-seated fear: what if the darkness she had been carrying was too heavy to lift? What if she remained an outsider forever, trapped in a world that felt perpetually unsafe? As she sat in the therapist's office, she felt a flicker of uncertainty about whether she could ever trust safety again, but she also clung to the possibility that healing was within reach. This persistent sense of danger kept her close to the event in her mind, as if she had to keep reviewing it to stay one step ahead of whatever might come next. This intrusive recollection compounded her negative self-image, leading her to believe that her trauma not only defined her experience but also marked her as fundamentally flawed in the eyes of others.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

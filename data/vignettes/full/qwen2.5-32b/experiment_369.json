@@ -1,0 +1,187 @@
+{
+  "persona_id": 369,
+  "source_persona_id": 369,
+  "experiment_timestamp": "2026-05-04 05:07:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 48,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Shopowner",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      },
+      {
+        "key": "Victim Memories",
+        "value": "Reminders of victims"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4502,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1478,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4437,
+    "Threat -- Memory": 0.7019,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.5299,
+    "Maladaptive Strategies -- Memory": 0.6385,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4789,
+    "Maladaptive Strategies -- Threat": 0.5617
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.494075,
+  "edge_density": 0.4,
+  "vignette_word_count": 508,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2546,
+    "output": 601,
+    "total": 3147
+  },
+  "vignette": "John is a 48-year-old North American male who owns a small shop in his local community. His life took a tragic turn when he witnessed the violent assault of his younger brother during an attempted robbery at their family-owned business several months ago. John's brother did not survive, and since then, John has been struggling to cope with the profound loss and the traumatic event. John's daily routine is now punctuated by vivid memories that feel as if they are happening right now rather than something in the past. The image of his brother being attacked replays like a film, playing over and over in his mind whenever he walks into his shop or hears sounds reminiscent of the night of the assault. He often starts at ordinary noises, such as doors slamming or sudden movements nearby, reacting as if danger is imminent. This hyper-vigilance has become a constant presence in John's life. John avoids anything that reminds him of his brother's death. He skips funerals and even steers clear of conversations about loss, finding them overwhelming. His attempts to avoid thinking about the event have only served to make the memories more vivid and intrusive. When he cannot distract himself from these thoughts, he turns to smoking as a way to cope with the strong negative feelings like fear, anger, and guilt that surface when the memories replay. The more John tries to avoid reminders of his brother's death, the more intensely the memories come back. The sounds and movements that trigger his startle response are now interwoven with these vivid recollections, making it difficult for him to find any respite from the traumatic images. Even simple tasks like opening the shop or checking on customers can be a harrowing experience. Over time, John's efforts to avoid reminders of the event have started to affect his daily life and relationships. He often isolates himself, avoiding social gatherings and even interactions with regular customers who might bring up memories of his brother. This isolation has led to a growing sense of disconnection from his community and his marriage, as he feels increasingly alone in dealing with these overwhelming emotions. What frightens John most is the fear that he will never be able to escape the constant reminders of the traumatic event. He worries that every sound, movement, or conversation could trigger another vivid memory, leaving him feeling trapped in a cycle of avoidance and distress. The weight of his brother's loss and the trauma he witnessed continue to feel overwhelming, making it difficult for John to see how he can ever return to a life without these intrusions. John finally decided to seek help after realizing that his attempts at coping were not working and were instead causing him more pain. He is most hopeful for finding a way to manage his memories and triggers so that he can regain some sense of control over his daily life and reconnect with the people around him, including his family and friends who have been deeply affected by his withdrawal.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

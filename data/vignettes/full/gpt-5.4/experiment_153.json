@@ -1,0 +1,198 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-01 23:42:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 853,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3204,
+    "output": 980,
+    "total": 4184
+  },
+  "vignette": "Priya Shah is a 22-year-old South Asian American woman who came to treatment several months after being robbed while working a delivery shift. Late one evening, she had pulled up outside an apartment building with a food order and was still half-turned in the driver's seat when a man yanked open her car door and ordered her out. What has stayed with her are not long, orderly memories but a few fixed moments: the door flying open, the sharp sound of his voice in her ear, the metallic jolt of panic in her chest as she froze. At times she hears that voice again in her head without wanting to, and sometimes the fear arrives in full force with no picture attached at all, just the same helpless surge that leaves her shaky and breathless. In those moments she goes back to the fact that she did not fight, did not scream, did not somehow stop it. She has come to believe this says something final about her, that she cannot protect herself and that bad things can happen to her at any time.\n\nSince the robbery, the situations that catch Priya most quickly are ones that carry the feeling of being overpowered. Being told what to do in a sharp tone, seeing police near a parking lot or apartment complex, or noticing someone loitering and watching too closely can make her body react before she has fully thought through why. On deliveries she finds herself scanning every entrance and staircase and checking where she could run if she had to before she can tolerate getting out of the car. Even at home she wakes in the night and checks the locks, then lies there unable to settle, knowing logically she is in her room but feeling as if safety could vanish without warning. The more she lives in that keyed-up state, the more suspicious movements in other people stand out to her, so that ordinary encounters in public start to feel loaded with danger.\n\nHer memory of the robbery feeds that vigilance. A man raising his voice in a hallway or the sight of someone approaching her car too quickly can bring back the barked command she heard that night, and with it the same bodily terror. Because the memory comes in snapshots and sounds rather than as a story with an ending, she experiences it as something that is still liable to break into the present. That leaves her braced for another attack, already identifying exits in restaurants, stores, and pickup locations before she can focus on anything else. When she cannot relax even in places she knows are safe, it confirms for her how exposed she really is.\n\nPriya has also begun to make sense of the robbery in ways that deepen the problem. She is harsh with herself about freezing and feels she will never forgive herself for not doing more. She describes feeling different from other people her age, as if they move through the world assuming things will probably be fine while she knows they may not. That belief-that she is fundamentally unable to stop bad things from happening-makes her watchful at all times, but it also drives what she does to cope. She has started turning down delivery shifts and avoiding driving whenever she can, even riding as a passenger only when absolutely necessary. On some nights she uses drugs to dull herself enough to stop thinking and get a little sleep. At other times she tells herself the robbery was not really that bad, or almost that it did not happen the way she remembers, a private attempt to push away both the fear and the shame.\n\nThose strategies have narrowed her life and, in turn, made the triggers more potent. Because she now avoids driving, each time she does have to get behind the wheel for work she is already tense before leaving the house, hyperaware of police cars, strangers near curbs, and anyone whose behavior seems off. The drug use gives her brief relief, but the nights she wakes alert and checks whether she is safe have not stopped. Skipping routes and deliveries has also created friction with her employer, and she feels embarrassed explaining to friends why she does not want to go out if they are driving downtown. The more isolated she becomes, the more convincing it feels that other people are separate from this kind of danger and she is not.\n\nBy the time she sought help, Priya felt trapped between constant alertness and the ways she had developed to escape it. What finally brought her in was realizing she was close to losing the delivery job she had depended on, while still feeling no safer anywhere. She says what frightens her most is that this reaction means the robber \"took something permanent\" from her and that she will always be the kind of person who freezes, scans for exits, and waits for the next bad thing. What she hopes, cautiously, is not to erase the event but to stop feeling as if it is still happening around every corner.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "persona_id": 20,
+  "source_persona_id": 20,
+  "experiment_timestamp": "2026-05-01 22:41:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      },
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8707,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0637,
+    "Memory -- Threat": 0.6264,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4476,
+    "Threat -- Maladaptive Strategies": 0.2744,
+    "Threat -- Memory": 0.2951,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0386,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8013,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.427225,
+  "edge_density": 0.4,
+  "vignette_word_count": 1008,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7499,
+    "output": 1456,
+    "total": 8955
+  },
+  "vignette": "Anjali Patel was 44 when she sought treatment, a married South Asian American woman who had spent years working the sales floor at a large discount store. The trauma she returned to in fragments was the day she witnessed a customer collapse during a chaotic rush near the front registers. A woman had begun crying hard while arguing on the phone, swayed, and fell. Anjali remembered the sound of a basket hitting the floor, people shouting for help, and the woman's body looking suddenly wrong and still. What stayed with her most was the crying just before the collapse and the helplessness of standing nearby, watching others crowd in while she froze, lightheaded and unable to take in what was happening. Even now, when she tries to tell the story, she loses the order of it-whether the crying came before the fall or after the shouting started-and the confusion itself unsettles her.\n\nIn the weeks afterward, ordinary moments at work began to pull the memory back with alarming force. If a customer started crying at a register, Anjali felt the scene rush up whole in feeling but not in sequence. If she became dizzy from standing too long under the bright lights, that bodily sensation seemed to transport her back to the moment she thought she might faint. Being asked by her husband or a coworker to explain what had happened was often just as potent; as soon as she tried to talk about it, she was flooded by grief and had to stop, pressing her lips together as if words themselves might undo her. The memory had become both easily provoked and hard to hold onto in an organized way, surfacing as an emotional blow more than a coherent account. Once it was living in her this way, Anjali began to find pieces of it everywhere; after a bad spell of remembering, the sound of someone crying, the glare of the front lights, even a brief wave of dizziness no longer felt neutral but charged, as if the memory itself had taught her what to notice and fear.\n\nWhen the memory returned, Anjali did not simply feel upset; she felt overcome. She described a wave of grief so strong that she had to sit down or leave the room, and because she could not place the moments in the right order, she kept circling back to them, trying to understand what exactly she had seen and why it had happened in front of her. She found herself dwelling on the question of why this event had happened to her, as if there must be some explanation that would settle her. At the same time, she began adjusting herself around other people. At work she became more agreeable, saying yes to shift changes, extra tasks, and customer demands with very little resistance, because going along with what others wanted made her feel less exposed and less likely to face conflict or emotion she could not manage. The more overwhelming and disorganized the memory felt, the more she relied on these habits to get through the day.\n\nThat same disjointed, grief-laden recall also left her feeling persistently unsafe. Anjali had come to feel that danger could appear without warning, the way it had in the store aisle. She became superalert in crowded places, scanning faces, hands, and movements for signs that someone might suddenly collapse or that some crisis was about to unfold again. Small noises made her jump. In those keyed-up moments, the event came back more readily, as though staying on guard kept pulling her mind toward the woman on the floor; the more danger she felt around her, the less the scene stayed in the past and the more vividly it returned. On the sales floor, she often caught herself watching customers more than she was stocking shelves, tracking who looked unsteady, who sounded distressed, who might need help before something terrible happened. Because the memory remained incomplete and overpowering, it never felt fully in the past; it behaved as if it were still a live possibility.\n\nOver months, this watchfulness fed directly into the ways she tried to cope. The more on guard she felt, the more she checked her surroundings, sweeping the store entrance, register lines, and endcaps for signs of trouble. Her people-pleasing intensified too; if a manager asked her to handle an upset customer, she complied immediately, not because she felt confident, but because refusing felt dangerous. She believed that keeping others calm and satisfied might prevent another scene. Yet these efforts did not settle her. Constant scanning kept her body tense and her attention fixed on possible danger, and that state of tension made the memory easier to trigger. A crying customer, a spell of lightheadedness, or a simple question about the event could again bring the grief and confusion crashing back.\n\nThe cycle had grown tighter by the time she came for help. Her checking of the environment meant she noticed every small sign of distress in the store, and each noticed sign carried the memory closer to the surface. Her attempts to think through why it had happened only pulled her deeper into the same disordered recollections, and once those recollections surged, she became more jumpy and more vigilant. At home, her husband had grown used to seeing her fall silent when he asked about difficult days; sometimes she would start to speak, tear up, and stop mid-sentence, shaken and ashamed that she still could not tell the story straight. She finally sought treatment after nearly leaving the sales floor when a customer began sobbing near the checkout and Anjali became so dizzy and overwhelmed that she had to hide in the stockroom. What frightened her most was the sense that she was no longer in charge of her own mind-that a sound, a question, or a feeling in her body could pull her back instantly-and what she most hoped for was to be able to remember what happened without falling apart in the middle of an ordinary workday.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

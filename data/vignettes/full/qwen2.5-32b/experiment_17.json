@@ -1,0 +1,206 @@
+{
+  "persona_id": 17,
+  "source_persona_id": 17,
+  "experiment_timestamp": "2026-05-04 03:53:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Widowed",
+    "occupation": "Coast Guard",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Being in Nature",
+        "value": "Being in a natural environment similar to where it happened"
+      },
+      {
+        "key": "Future Orientation",
+        "value": "Talking about the future"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Thought Suppression",
+        "value": "I try to push them out of my mind"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8631,
+    "Triggers -- Memory": 0.0747,
+    "Triggers -- Negative Appraisals": 0.5813,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1602,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2557,
+    "Memory -- Maladaptive Strategies": 0.422,
+    "Memory -- Threat": 0.6222,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.9094,
+    "Threat -- Maladaptive Strategies": 0.5926,
+    "Threat -- Memory": 0.5729,
+    "Threat -- Negative Appraisals": 0.9605,
+    "Threat -- Triggers": 0.7651,
+    "Maladaptive Strategies -- Memory": 0.272,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2475,
+    "Maladaptive Strategies -- Triggers": 0.165,
+    "Maladaptive Strategies -- Threat": 0.6925
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50979375,
+  "edge_density": 0.8,
+  "vignette_word_count": 547,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2848,
+    "output": 679,
+    "total": 3527
+  },
+  "vignette": "Mr. Rajiv Patel was an 80-year-old South Asian widower who had spent his career in the Coast Guard. His traumatic experience occurred decades ago when he accidentally caused a serious injury to another crew member during a rescue operation. Since then, Mr. Patel has lived with the constant shadow of this event, finding it difficult to move forward. The natural environment, particularly being near water or open spaces, triggered profound distress in him. He often avoided such settings because they reminded him of the traumatic day. The sirens from emergency vehicles would evoke a visceral response, plunging him into a state of hypervigilance and fear. The sound would trigger fragmented memories, pieces that jumbled together but never formed a coherent whole. Mr. Patel's memory of the event was sporadic; it came in disconnected snippets that were hard to recall deliberately. When these fragments surfaced, they felt vividly real, overwhelming him with intense sensory details. This pattern of memory loss and reliving made it difficult for him to talk about the future without being consumed by his past trauma. He had developed a series of maladaptive strategies to cope with his distress. He often told himself that the event did not really happen or was less severe than he knew it to be, attempting to push away the painful thoughts and force himself into a state of positivity. However, these efforts only exacerbated his fragmented memories and reinforced his negative self-appraisals. The fear of being in unfamiliar places increased as he became more certain that there was something fundamentally wrong with him-a defective core that made such incidents inevitable. This conviction led him to avoid new experiences, choosing instead the safety of familiar surroundings where he could always assess potential dangers. His hypervigilance grew, and he found himself constantly on guard, convinced that any moment could lead to another tragic event. Mr. Patel's thoughts and behaviors created a vicious cycle. The memory fragments would trigger his distress, leading him to avoid natural environments and emergency sounds. He believed that these triggers were evidence of his defective self, which in turn fueled his maladaptive strategies. When he tried to suppress the memories or force positive thoughts, it made them more difficult to recall deliberately and intensified his fragmented recollections. His hypervigilance extended into his daily life, influencing how he chose to sit, always seeking a safe position that would provide a sense of security. This constant state of alertness was both exhausting and isolating, limiting his interactions with others. He found himself avoiding conversations about the future because it only highlighted his fears. The combination of negative appraisals and maladaptive strategies had severe consequences in his life. His hypervigilance led him to take unnecessary risks as a way to confront his fears head-on, but this often resulted in increased anxiety and self-blame. The cycle seemed unbreakable; each component fed into the others, deepening his distress. Finally, it was the inability to engage with family and friends without these intrusive thoughts that brought Mr. Patel to seek help. He was most afraid of being forever trapped by his trauma, unable to find peace or move forward. What he most hoped for was a way to break free from this relentless cycle and regain some semblance of normalcy in his life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

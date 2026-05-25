@@ -1,0 +1,173 @@
+{
+  "persona_id": 416,
+  "source_persona_id": 416,
+  "experiment_timestamp": "2026-05-03 03:33:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "QA Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6096,
+    "Triggers -- Memory": 0.3746,
+    "Triggers -- Negative Appraisals": 0.7105,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.19,
+    "Negative Appraisals -- Triggers": 0.9954,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.1739,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6297,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5262428571428571,
+  "edge_density": 0.35,
+  "vignette_word_count": 553,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2805,
+    "output": 2763,
+    "total": 5568
+  },
+  "vignette": "Margaret, a 73-year-old QA engineer, still carries the weight of a childhood she rarely speaks about. When she was eight, her father-the man she trusted most-would punish her for small mistakes with unpredictable beatings. She remembers one afternoon in particular with photographic clarity: the way the light fell across the kitchen linoleum, the pattern on his shirt, the exact sound of his belt buckle. Even now, recalling that scene, she sometimes feels completely numb, as if it happened to a stranger, and she can never find the right words to describe what she endured. What has stayed with her most sharply is a sense of betrayal-she was supposed to be safe with him-and a crushing helplessness that she can't stop bad things from happening to her, along with a guilt she will never forgive herself for: not doing more to stop what happened.\n\nThose appraisals have shaped how she moves through the world. Uncertainty of any kind-an ambiguous email from a male colleague, an unmarked change in software requirements-floods her with hypervigilance. Her body reacts before her mind can catch up: heart pounding, breath shallow, as though danger is already upon her. Sudden movements by others put her immediately on guard, and being alone with men triggers an automatic, visceral alarm. She has come to believe that every ambiguous situation, every male presence, every reminder of death-she avoids funerals and cemeteries entirely-is a threat waiting to unfold. A few months ago, a coworker invited her to his mother's funeral; she declined without explanation, but the mere invitation brought back the memory of her father's funeral at age fifteen, and with it the old helplessness and guilt.\n\nHer beliefs about herself reinforce the way she recalls the abuse. Because she sees herself as someone who failed to act, her memory of the beatings often surfaces not as a story she can narrate but as a series of sharp, silent images-photographs in her mind-that she cannot translate into words. When she is alone with a male colleague in a conference room, her negative appraisals intensify: she becomes hypervigilant, certain that she is vulnerable again, and this threat state confirms her belief that she is inherently helpless. She thinks, \"I can't stop this from happening,\" even when nothing is happening. That conviction, in turn, makes her scan the environment for signs of danger, so that even ordinary male presence becomes a perceived trigger.\n\nAt work, she has learned to avoid situations that involve unpredictability, delegating tasks that require spontaneous meetings with male team members. She stays in her cubicle, running regression tests in silence. The hypervigilance and bodily reactions she experiences around male coworkers only deepen her sense that she is still the powerless child she was sixty-five years ago. She has never told her husband the full story; she fears he would see her as broken. What finally brought her to seek help was a moment at a funeral visitation for a distant relative-she had felt compelled to go, but the sight of the casket triggered a photographic memory so vivid she excused herself, trembling, and drove home in a state of panic. Now she is afraid that she will never be able to feel safe again, and she is desperate to understand why a lifetime of avoidance has not protected her from the past.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

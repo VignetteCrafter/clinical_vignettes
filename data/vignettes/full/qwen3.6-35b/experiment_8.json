@@ -1,0 +1,162 @@
+{
+  "persona_id": 8,
+  "source_persona_id": 8,
+  "experiment_timestamp": "2026-05-03 13:33:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "UX Designer",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8311,
+    "Negative Appraisals -- Threat": 0.3402,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.98,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4474,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1208
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5439,
+  "edge_density": 0.25,
+  "vignette_word_count": 669,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2667,
+    "output": 823,
+    "total": 3490
+  },
+  "vignette": "David Nguyen's life fractured when his pancreatitis turned septic, plunging him into a sudden, violent collapse that demanded immediate intubation and emergency surgery. The sterile beep of monitors, the clinical pressure of strangers working in rapid succession, and the helplessness of lying paralyzed on a gurney became etched into his nervous system. As he clawed his way back from weeks in the ICU, David began to experience a profound internal shift. He felt a deep, structural fracture, convinced there was something fundamentally wrong with him as a person. What frightened him most was the realization that he had survived only by the grace of others, cementing his belief that he was inherently weak. This sense of being broken was not passive; it actively pushed him away from the very places and thoughts that could have helped. Because he viewed himself as defective and emotionally hollow, he systematically retreated from medical settings, stopped thinking about the ordeal, and began dodging any situation that taxed his body. This avoidance was a direct refuge from the self he now despised. Within months, David's hypervigilance became his baseline. His body sat on constant alert, muscles coiled and breathing shallow, as if the sepsis could return without warning. Even when his wife gently assured him he was healing, he found it impossible to believe the reassurance, his nervous system dismissing comfort as temporary. This distrust of safety fused with his trauma, shaping how he interpreted everyday moments. When a software deployment for his UX design firm stalled, or when a grocery checkout line moved sluggishly, he assumed something terrible was unfolding. His threat monitoring sharpened, interpreting uncertainty as imminent danger, and that fear rapidly fed back into his self-view. The longer the wait felt, the more convinced he became that he was fragile and incapable, reinforcing his negative appraisals. He came to see his own hypervigilance not as a response to trauma, but as proof of his weakness. His role as a UX designer brought these cycles into sharp relief. During a late-night usability test at his desk, a prototype for a cardiac monitoring app began lagging. The screen froze, and as the loading spinner rotated, David's breath hitched and his shoulders locked. He was certain the delay meant a system crash, that the same catastrophic failure was happening again. Because he perceived the waiting as an immediate threat, he found himself unable to tolerate the mounting tension, which drove him to abruptly close the laptop and leave his workstation. His avoidance of physical exertion and medical interfaces had been intended to keep him safe, but the strategy only starved his nervous system of corrective experiences. Without exposure to manageable stress, his body grew more reactive, and his distrust of safety deepened. He found himself skipping morning runs and refusing to schedule routine blood work, believing that pushing himself would trigger the collapse he feared. The more he retreated, the more his physiological alarms rang, convincing him that the world was inherently unsafe and that he was ill-equipped to navigate it. Over the past year, these patterns have woven into a rigid rhythm. David's emotional numbness has made intimacy feel distant, leaving him isolated in his own marriage despite his wife's patience. He has come to believe that his body is a traitor, constantly signaling danger where none exists, and that his inability to relax is evidence of a broken constitution. At thirty-five, the cumulative weight of sleepless nights, avoided appointments, and constant muscle tightness finally became unsustainable. He sought therapy not because he wanted to relive the illness, but because the loop had become suffocating. He fears that if he ever stops managing his environment with meticulous care, the collapse will return. What he hopes for is not a return to who he was, but a way to sit with uncertainty without feeling his own chest tighten, to trust that a delayed response might simply be a delay, rather than a death sentence. He is ready to stop running from his own mind.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

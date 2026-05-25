@@ -1,0 +1,179 @@
+{
+  "persona_id": 157,
+  "source_persona_id": 157,
+  "experiment_timestamp": "2026-05-02 22:06:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8064,
+    "Triggers -- Negative Appraisals": 0.8134,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.331,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.146,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3421,
+    "Maladaptive Strategies -- Triggers": 0.1498,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43145000000000006,
+  "edge_density": 0.3,
+  "vignette_word_count": 544,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2738,
+    "output": 3688,
+    "total": 6426
+  },
+  "vignette": "Marcus was twenty-four when his girlfriend Jenna came home drunk, the sour smell of whiskey billowing off her breath. She had always been volatile, but that night she was a different person. She accused him of things he hadn't done, and when he tried to calm her, she swung. He still remembers the sound of his own head hitting the tile, the metallic taste of blood, and her voice screaming something he could never quite make out. The visible bruises on his face took weeks to fade, but the invisible ones dug deeper.\n\nIn the months afterward, he found himself reacting to things that had never bothered him before. The first time he caught the faintest whiff of alcohol on a witness during an interrogation, his stomach lurched into nausea and the memory of Jenna's shouts filled his ears-vivid, uninvited, unmistakable. That moment, standing there trying to look professional, he felt something crack inside: he no longer believed people were good. Anyone could flip. Anyone could hurt him. The nausea and the smell became a direct line to that belief, and he started seeing danger everywhere. As a detective, he encountered wounded bodies daily, and every visible injury on a victim sent him reeling back to his own battered face, reinforcing his sense that he was permanently separate from the innocent world.\n\nHis distrust grew into a quiet certainty that others were not what they seemed, and that certainty would not let the memory rest. He replayed the night over and over, trying to find the moment he should have left, the sign he missed. The memory was so clear-the sound of her voice, the pattern of the floor tiles-that it felt like a recording he could not stop. To keep it from overwhelming him, he started numbing his emotions. He avoided relaxing because stillness felt like an open door to the past. He avoided physical contact entirely, even flinching when his wife Sarah reached for his hand across the dinner table. He told himself it was just a habit, but the numbness spread, and soon he felt like a stranger in his own marriage.\n\nThe irony was that his very attempts to stay safe made everything worse. By refusing to let his guard down, he became hypervigilant to every possible trigger: the sudden onset of nausea, the glimpse of a scar on someone else's skin, the faintest trace of alcohol at a work event. Each time he tensed, he felt his alienation deepen, and the memory of Jenna roared back with fresh intensity. He was caught in a loop he could not name. Sarah tried to talk to him, but he dismissed her concerns, certain she could not understand. The only thing that made him feel in control was staying busy, staying distracted, staying untouched.\n\nIt was after a case where he had to photograph a woman's facial fractures that he came home, showered, and sat on the edge of the bed unable to move. Sarah sat beside him and did not touch him. That night, he admitted he needed help. He was terrified of what it would mean to let the memories surface without his walls up, but he was more afraid of losing the one person who still reached for him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

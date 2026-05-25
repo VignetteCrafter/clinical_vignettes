@@ -1,0 +1,169 @@
+{
+  "persona_id": 152,
+  "source_persona_id": 152,
+  "experiment_timestamp": "2026-05-02 19:24:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Widowed",
+    "occupation": "Tailor",
+    "trauma_type": "Military",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.6374,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0622,
+    "Negative Appraisals -- Triggers": 0.7807,
+    "Memory -- Maladaptive Strategies": 0.5175,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7365,
+    "Memory -- Triggers": 0.961,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.045,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5343285714285714,
+  "edge_density": 0.35,
+  "vignette_word_count": 662,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2884,
+    "output": 822,
+    "total": 3706
+  },
+  "vignette": "Margaret, a seventy-nine-year-old widow and tailor of European descent, had spent most of her adult life in the quiet rhythm of her craft, measuring hems and stitching seams for neighbors in her small Ohio town. But that rhythm had shattered decades ago, during her service as a military nurse in a field hospital. She could still see the soldier's face, pale and slack, as blood pooled across the gurney under her hands. She had tried to stop the bleeding, but the wound was too deep, and he had died while she pressed down, her fingers slipping in the warm, dark red. That moment had never left her, though it had become fragmented-she could not put the memories in the right order, only flashes: the metallic smell, the wet sound, the weight of his hand going limp. She could not put the event into words either, not even now, decades later. When she tried to tell her late husband, the words would not come, and she would only feel a surge of rage-hot and sudden-at the soldier, at the war, at herself for failing.\n\nIn the years after, Margaret had learned to manage. She avoided seeing friends, especially those who might ask about her past or share good news about their grandchildren. She had come to believe that feeling happy or hopeful was dangerous, as if joy invited disaster, so she pushed away any positive emotion, refusing to let herself smile at a compliment or savor a sunny afternoon. She was certain that nothing good could happen to her anymore. She used to be a happy person, she told herself, but now she was always miserable, dead inside, and she saw no point in pretending otherwise. When a neighbor invited her to a holiday gathering, she declined, telling herself it would only remind her of what she had lost.\n\nHer work as a tailor kept her isolated, bent over seams in her small home workshop, but even there, she could not escape. Unwanted thoughts of the soldier's face intruded without warning, especially when a client mentioned a family trip or a wedding-certain conversation topics about joy or reunion stabbed at her. She had come to believe that such talk was a lie, a cruel reminder that she no longer belonged in that world. The rage on recall would flare, and she would stab her needle into the fabric harder than necessary, her breath quickening. Once, while watching a documentary in the other room, she glimpsed a scene of a medical procedure, and the sight of blood-a visual cue she had not anticipated-sent her heart pounding so fiercely that she had to sit down, her hands shaking.\n\nOver the weeks and months, the cycle tightened. The triggers-a stray word, a flash of red-reinforced her belief that she was hollow, that happiness was a trap. She began to avoid even the thought of positive events, telling herself she did not deserve them. Her memory, already fragmented, grew worse; the rage on recall would blur into a general numbness, and she would sit for hours staring at her sewing machine, unable to remember what she had been doing. She stopped answering the phone when her daughter called, certain that any conversation would lead to a topic that would undo her. The avoidance deepened her isolation, which in turn confirmed her negative appraisals: she was right to feel dead inside, because there was nothing left.\n\nWhat finally brought Margaret to seek help was a physical collapse-she had fainted at her sewing table, and her daughter, concerned, had driven her to the clinic. The doctor found nothing physically wrong, but Margaret, trembling, admitted that she could not go on like this. She was most afraid that talking about the memories would make them worse, that she would lose the fragile control she had built. But she was also, quietly, hoping for something she could not name-a crack of light in the numbness she had worn for so long.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

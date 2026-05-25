@@ -1,0 +1,221 @@
+{
+  "persona_id": 110,
+  "source_persona_id": 110,
+  "experiment_timestamp": "2026-05-02 15:27:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6746,
+    "Triggers -- Memory": 0.2923,
+    "Triggers -- Negative Appraisals": 0.2016,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3351,
+    "Negative Appraisals -- Threat": 0.6965,
+    "Negative Appraisals -- Memory": 0.5712,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3201,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2839,
+    "Threat -- Memory": 0.6828,
+    "Threat -- Negative Appraisals": 0.4852,
+    "Threat -- Triggers": 0.777,
+    "Maladaptive Strategies -- Memory": 0.1177,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0912,
+    "Maladaptive Strategies -- Triggers": 0.8282,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory"
+  ],
+  "edge_coverage_rate": 0.35714285714285715,
+  "mean_required_edge_weight": 0.4541,
+  "edge_density": 0.7,
+  "vignette_word_count": 2951,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 42078,
+    "output": 8662,
+    "total": 50740
+  },
+  "vignette": "Marlene, a 60-year-old politician known for her fiery speeches and commitment to social justice, found herself trapped in a cycle of anxiety and despair that stemmed from a traumatic event she could hardly bear to recall. Two years ago, while driving to a campaign event, she accidentally struck a pedestrian who had stepped into the road. The image of the crash replayed in her mind like a relentless film loop, filled with the sounds of screeching tires and the sickening thud that accompanied the impact. Every time she encountered a car on the road, especially those that seemed to be accelerating carelessly, her heart raced and her palms became clammy. The mere thought of a vehicle crashing ignited a visceral response, one that made her feel as if the accident were happening all over again. Since that day, Marlene's life had transformed dramatically. The shouts of her staff during heated discussions or the loud honking of horns outside her office sent her spiraling back to that fateful moment, triggering a storm of emotions she could hardly face. It wasn't just the sounds; the pain in her neck, which had started shortly after the incident, felt like a physical reminder of her guilt and shame. Whenever she felt that tension, it was as if her body was echoing her emotional turmoil, reinforcing the belief that she was to blame for the accident. Marlene often found herself engulfed in a wave of humiliation. She had come to believe that people saw her not as a dedicated public servant but as a reckless individual who had caused irreparable harm. In the wake of her trauma, Marlene adopted a series of avoidance strategies. She began to steer clear of driving altogether, fearing that the act would spark memories of the accident. Even being a passenger in a car became unbearable, as she was consumed by the anxiety that any sudden movement could trigger another disaster. To further protect herself, she distanced herself from stressful situations, opting out of social gatherings and political events that could stir up any emotional response. Marlene thought that if she could suppress her feelings-whether good or bad-she might shield herself from the pain of her memories. However, this only deepened her sense of isolation and shame, leading her to question her worthiness of love and friendship. Marlene's negative appraisals of herself grew stronger with each passing day. She felt permanently humiliated, believing that she would never be able to move past the accident. The guilt weighed heavily on her, convincing her that she could have done more to prevent the tragedy. Every time she saw a news headline about a car accident, she felt a prick of panic, reminding her that she would never forgive herself for what had occurred. These thoughts led to a heightened sensitivity to any reminders of the incident, reinforcing the cycle of avoidance that had taken root in her life. These reminders were like triggers, pulling her back into the memory of the crash, as if the past was still alive and looming over her. Yet, the more she tried to push the memory away, the more vivid and threatening it became, as if her attempts at avoidance only intensified the danger it represented. \"The sight of those headlines pulled her back into the memory of the crash, vivid and unforgiving, as if the past had come rushing back to reclaim her attention and feed her guilt.\" Rather than confronting her emotions, she succumbed to them, feeling trapped by the belief that she deserved this torment. \"With every failed attempt to suppress the memory, the sense of threat grew, convincing her that she couldn't escape the chaos of her past.\" As the months turned into years, Marlene's memory of the accident became increasingly fragmented. \"This ongoing self-reproach kept her anchored in the memory of the accident, as it made her feel that she would always be tied to that moment of failure.\" She struggled to recall the details deliberately, yet when fleeting memories surfaced, they were accompanied by intense physical pain in her neck, as if her body was reliving that traumatic moment. The auditory echoes of the crash would sometimes invade her thoughts, an unwelcome soundtrack that filled her with dread. With every reminder, her anxiety escalated, leading her to retreat further into her shell, avoiding anything that could provoke a similar reaction. The physical reactivity to her memories was overwhelming. Marlene often experienced intense feelings of fear and anger, emotions that seemed to rise without warning. The more she tried to escape these feelings and memories, the more they tightened their grip on her. Each time she felt threatened by a reminder of the accident, it reinforced her negative self-perception and deepened her resolve to avoid any situation that might lead to emotional distress. Each encounter with a car sent a jolt of danger through her, making her heart race as if the threat was imminent, just like that day two years ago. This constant threat loomed over her, embedding itself in her psyche, leading her to believe she would never escape the shadow of her actions. The pervasive sense of threat she felt daily reinforced her need to avoid situations, as if she were constantly on guard against the possibility of reliving her worst moment. These feelings were her mind's way of alerting her to a persistent danger, as if her body was reminding her that the threat was always lurking just beneath the surface. In those moments, the threat felt palpable, as if she were not just remembering but experiencing the fear all over again, reinforcing her desire to stay hidden from her reality. These physical responses were a direct reminder of the threat she perceived, as if her body was telling her that the danger was still very much present. Although she believed she was safeguarding herself, the threat she felt from her memories and triggers only served to deepen her sense of loneliness and despair. \"The sight of those cars sent her body into a state of alarm, igniting a feeling of danger that felt as real as the original event, as if she were back in that moment of impact.\" \"This intense reaction confirmed her fears that she was incapable of handling her emotions, leading her to believe that the only safe choice was to avoid situations that could trigger those feelings.\" The circle felt inescapable, and she found herself trapped in a web of her own making. \"That self-blame fueled an ever-growing sense of threat, leading her to feel that every mistake she made was proof that she was not worthy of safety or happiness.\" \"This overwhelming threat she felt daily confirmed her belief that she was destined to live in a world fraught with danger and that she could never be free from the shadows of her past.\" It was only after a particularly distressing episode, triggered by a loud argument in her office that reminded her of the chaos of that day, that Marlene finally decided to seek help. \"When the threat felt this close, her instinct was to retreat, making each day a careful calculation of how to navigate the world without triggering those urgent emotions.\" She realized that her avoidance tactics were isolating her from those she cared about and from her career, which had always been her passion. \"Each encounter with a car or the sound of screeching tires sent a surge of danger through her, as if the original threat were resurfacing in her mind like a ghost, forcing her to confront the chaos of that fateful moment once more.\" The fear that perpetuated her avoidance made every decision feel like a matter of survival, keeping her locked in a cycle where the past dictated her present. \"This careful avoidance created a landscape of triggers in her daily life, where every car, every sudden noise, became a potential reminder of her trauma.\" \"Each new avoidance only served to reinforce her belief that she was in constant danger, keeping her trapped in a cycle where she felt she couldn't escape her past.\" \"With each trigger, the looming sense of threat became more palpable, as if her environment was constantly reminding her of the danger that lay just beneath the surface.\" Deep down, she hoped for relief from the relentless pain and shame, but she was terrified of confronting the memories that haunted her. \"As the threat tightened its grip, her memories of the accident became more vivid, making her feel as if she was not just recalling a past event, but reliving it all over again.\" \"She believed that by avoiding any reminders of the accident, she could protect herself from the shame and fear that came flooding back each time she confronted her memories.\" \"The longer she stayed away from the world, the more evidence she gathered that she was indeed fragile, as if her avoidance was the only proof she had of her vulnerability.\" What frightened her most was the possibility of facing the truth of what had happened and the vulnerability that came with it. \"Her avoidance of triggers only deepened her negative appraisals, as she began to see herself as fragile and vulnerable, convinced that she was not equipped to face the world around her.\" \"The more she avoided her triggers, the more convinced she became that she was powerless, reinforcing the idea that she would never reclaim her life.\" \"This ever-present sense of threat validated her negative self-views, leading her to feel that her life was irrevocably changed and that she was destined to live in constant fear.\" Yet, the desire to reclaim her life began to flicker within her, nudging her toward the idea that perhaps, with help, she could find a way to navigate through the shadows of her past. \"Their avoidance felt necessary, as the belief that she was responsible for the crash led her to conclude that steering clear of cars was the only way to escape the weight of her guilt.\" \"However, the memories of her trauma loomed large, and each time she considered confronting them, the threat of their intensity made her hesitate, reinforcing her belief that she might never truly overcome her past.\" \"This hesitation further solidified her negative appraisals, convincing her that she was fragile and ill-equipped to handle the emotional fallout from revisiting those memories.\" \"This hesitation further solidified her negative appraisals, convincing her that she was incapable of facing her fears without succumbing to them.\" Each time she was reminded of her accident, the thought solidified in her mind: she was not just guilty of a mistake but defined by it, deepening her self-reproach. \"These feelings served as a constant reminder that she was perceived as damaged, reinforcing her negative appraisals and keeping her locked in a cycle of avoidance.\" \"This avoidance strategy was rooted in her belief that being behind the wheel would expose her to the very memories she was desperate to keep at bay, reinforcing her sense of vulnerability.\" \"This persistent sense of guilt fed an ever-present threat, making her feel that danger was not just a possibility but an undeniable truth that shadowed her every step.\" She had convinced herself that avoiding these situations was the only way to protect her fragile sense of self, a belief that reinforced her negative view of her worthiness to engage with others. \"This cycle of avoidance and fear kept her anchored in a state of alertness, where every thought about the accident was a further reminder of the peril she believed was ever-present.\" \"This constant threat made her feel as if she were in a precarious position, reinforcing her belief that she could not handle the world around her without becoming overwhelmed.\" This self-blame became a lens through which she viewed the world, making her feel vulnerable and convinced that she was deserving of the shame and fear that followed her. \"Each act of avoidance seemed to validate her belief that she was not strong enough to handle her emotions, confirming her negative self-perception with every passing day.\" \"Each time she felt threatened by a trigger, it confirmed her belief that the world was an unsafe place, compelling her to avoid situations that could lead to emotional distress.\" This cycle of fear made her think that engaging with the world would only expose her to more harm, solidifying her belief that she was incapable of handling her past. \"This avoidance became a protective strategy, as she felt it was the only way to manage the threat that loomed large in her life, reinforcing her belief that she was incapable of confronting her past.\" \"This conviction that she was deserving of punishment only heightened her sense of threat, making her feel that every day was a reminder of her inadequacy.\" The thought of facing those memories felt overwhelmingly dangerous, as if acknowledging them would shatter the fragile sense of safety she had managed to create around her. \"This sense of threat was a constant companion, leading her to believe that she was always just a moment away from another catastrophe.\" Yet, she understood that remaining in her current state only confirmed her worst fears - that she was trapped in a life defined by her past, with no way out. \"This fear of facing her memories was rooted in her belief that doing so would expose her to the threat of her own fragility, reinforcing her negative self-assessment.\" \"The constant threat she sensed in her daily life only served to validate her belief that confronting her past would be a dangerous and overwhelming task.\" \"Each time she heard the sounds of a revving engine or the sudden honking of a horn, vivid memories of that traumatic day surged back, pulling her into the chaos of the crash as if no time had passed.\" \"Each encounter with a car or reminder of the accident reinforced this belief, whispering to her that this was what her life had become - a constant reminder of her failures.\" \"If she believed that the world was dangerous and she was incapable of handling it, then avoiding these events was the only logical choice, a strategy that only deepened her isolation.\" \"Once those memories broke through, they left her feeling hunted, as if the danger of that day was still very much present, lurking in the shadows of her mind.\" \"Each reminder of the accident, like the sound of a car racing by, reinforced her belief that she was to blame, deepening her conviction that she was forever marked by her mistake.\" \"This constant sense of guilt fed into her feelings of vulnerability, leading her to view the world as an inherently dangerous place where she was powerless to protect herself.\" \"Each time a car approached, it carried with it a sense of danger that felt as real as the day of the accident, heightening her anxiety and making her heart race with fear.\" \"These encounters didn't just elevate her anxiety; they triggered vivid memories of the crash, pulling her back into the harrowing details of that day as if she were reliving it in real-time.\" \"Each reminder of the accident reinforced this negative self-image, whispering to her that she would forever be defined by her mistake, deepening her feelings of unworthiness.\" \"Once these memories surfaced, they brought with them an immediate sense of danger, as if the trauma was not confined to the past but was something she was still experiencing.\" \"This fear of vulnerability was a direct product of the threat she felt, convincing her that exposing her true self would only lead to further shame and humiliation.\" \"This sense of danger kept her tethered to her past, as if the mere act of recalling the memories would invite chaos back into her life.\" \"The sight of those cars sent a wave of danger through her, igniting a feeling that something terrible was about to happen, as if the threat from that day was resurfacing in her mind.\" \"Every time she heard a car door slam or a loud honk, those sounds dragged her back to that moment, replaying the trauma with vivid clarity and making it impossible to escape the memories.\" \"This belief was reinforced whenever she encountered someone looking at her, making her feel exposed and judged, just as she had felt after the accident.\" \"This anxiety also fed into her belief that she was incapable of handling the emotional turmoil, leading her to avoid any situation that might expose her to similar feelings of vulnerability.\" \"This sense of humiliation deepened her conviction that she was permanently damaged, leading her to believe she could never reclaim her life as it once was.\" \"Each time she felt that familiar sense of danger, it confirmed her assumption that she was forever marked by her past actions, heightening her feelings of unworthiness.\" \"This constant state of alertness led her to avoid driving altogether, as she believed that confronting the act of being behind the wheel would expose her to the memories she feared.\" \"This panic was a stark reminder that her guilt was ever-present, making her feel as if her life was forever intertwined with that moment of chaos.\" \"However, this suppression only reinforced her belief that she was fragile, deepening her negative self-perception and making her feel unworthy of connection.\" \"This contraction of her world became a daily reminder of her perceived weakness, reinforcing her belief that she was not strong enough to face the life she once loved.\" \"This realization fueled her sense of threat, as she felt the walls closing in, making it clear that she was not just haunted by her memories but also by her own limitations.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    }
+  ]
+}

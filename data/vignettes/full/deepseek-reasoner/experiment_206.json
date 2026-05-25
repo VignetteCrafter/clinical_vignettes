@@ -1,0 +1,214 @@
+{
+  "persona_id": 206,
+  "source_persona_id": 206,
+  "experiment_timestamp": "2026-05-02 23:13:14",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Pharmacist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5775,
+    "Triggers -- Memory": 0.2637,
+    "Triggers -- Negative Appraisals": 0.7274,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2507,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.3186,
+    "Negative Appraisals -- Triggers": 0.9601,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.8864,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3156,
+    "Threat -- Maladaptive Strategies": 0.3751,
+    "Threat -- Memory": 0.5906,
+    "Threat -- Negative Appraisals": 0.0667,
+    "Threat -- Triggers": 0.8368,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2035,
+    "Maladaptive Strategies -- Triggers": 0.9094,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.52015,
+  "edge_density": 0.7,
+  "vignette_word_count": 713,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11056,
+    "output": 16532,
+    "total": 27588
+  },
+  "vignette": "Carmen Rivera is a 74-year-old pharmacist, originally from Puerto Rico, who has been married to her second husband, Eduardo, for nearly forty years. But her first serious relationship, in her late twenties, left a scar that never healed. One evening, her then-partner, Miguel, came home in a rage. He slammed the front door so hard the frame splintered. He made a cutting remark about her mother's cooking, then struck her across the face, knocking her to the floor. She lay there frozen, her body twisted at an odd angle, the shame of being powerless searing through her. That moment-the door, the comment about family, the violation of closeness-became etched in her mind as a series of vivid snapshots: the doorframe, Miguel's face, the pattern on the linoleum. Now, decades later, Carmen works part-time at a small community pharmacy. Whenever the automatic door glides open with a soft thud, her body stiffens. Her shoulders lock, her breathing shortens, and she finds herself scanning the entrance for danger. That same auditory cue brings the snapshot memory rushing back-the slam, the floor, the shame. A customer making an offhand comment about their own family-\"My mother never could cook either\"-sends a jolt through her. She feels her face heat, not with anger but with a familiar weakness. She has lost faith that people can be trusted; she is certain she is no longer capable of the quick, confident decisions that once defined her as a pharmacist. The comment, innocent as it is, reignites the appraisal: I am a weak person. Having concluded that she was fundamentally weak, she began to shut down emotions before they could surface, believing that any feeling might expose her vulnerability. And then the memory returns, her body reenacting the position on the floor, her legs trembling under the counter. After the memory had surfaced, even the sound of a customer's voice or the sight of a man approaching the counter felt like warnings she couldn't afford to ignore. Carmen's body stays on alert even inside her own home. She listens constantly for the sound of Eduardo's key in the lock, or worse, a sudden slam. On nights when that threat felt highest, the memory was hardest to keep at bay - it would surface in the dark, vivid and unwelcome. That hypervigilance feeds the shame. Why can't I feel safe? she asks herself. The threat makes her avoid-she no longer allows herself to feel strong emotions; she has learned to clamp down before a tear or a flash of anger can surface. Living at that pitch of alertness, she found the world had become dense with reminders she couldn't stop reading - the way a customer closed a drawer, the click of a handbag clasp, the scrape of a chair. She also avoids other people, declining invitations from coworkers and keeping conversations brief. And she avoids looking at her own body in the mirror, because when she sees herself, she feels the shame again, the memory of being small and helpless. That conviction of her own weakness drew her straight back into the snapshot of Miguel's face and the linoleum floor, as if the memory existed only to confirm it. These strategies, in turn, strengthen her negative appraisals: by avoiding feelings and people, she confirms to herself that she is weak and incapable. The belief that she was weak made her view ordinary interactions as potential confirmations of her failure, so that a simple request from a customer could feel like a spotlight on her inadequacy. And the avoidance creates more triggers-by staying isolated, she becomes hyper-focused on sounds in the pharmacy, and any door movement catches her attention, re-igniting the cycle. What brought Carmen to therapy was a moment of crisis at work. A new technician, a warm young woman, tried to befriend her, asking about her grandchildren. Carmen felt a wave of panic-emotional closeness always felt like a trap-and she snapped at the woman. Later, ashamed, she could not stop the snapshot of Miguel's face from intruding, and her body ached with the old reenactment. She realized she had been pushing everyone away, even Eduardo. Now she sits in my office, her hands clasped tightly, hoping that perhaps she can finally stop feeling like a burden to everyone she loves.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-02 20:24:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 635,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2874,
+    "output": 786,
+    "total": 3660
+  },
+  "vignette": "Ethan is a 29-year-old jeweler, single, who lives and works in a quiet suburb. Three years ago, he returned from a six-month deployment as a relief worker in a conflict zone in the Middle East. His most vivid memory is of a market square where he had been distributing supplies. A mortar round struck a nearby stall, and in the chaos that followed, he found himself pinned beneath debris, the air filled with the screams of children and the smell of burning metal. He had been sure he was going to die. For weeks afterward, he could not stop replaying the sound of those screams.\n\nNow, back in his workshop, Ethan's life has narrowed. The sound of a child crying in the street outside his store-a trigger he cannot predict or control-can instantly drop him back into that market square, the memory arriving with a visceral, disorienting clarity. The memory feels more real than the present, more vivid than any ordinary recollection of his day. In response, he has developed a set of strategies to manage these intrusions. He forces himself to think only positive thoughts, repeating phrases like \"I am safe now\" until his jaw aches. He also reminds himself that it could have been worse, that he survived, that others did not. But these efforts often backfire: pushing the image away only makes it return with greater force, and the act of comparing his trauma to a worse, imagined fate somehow makes the memory feel even more present and menacing.\n\nThe memory itself has become a trigger. The sheer intensity of the emotional flashback-the terror without a clear image-can set his heart racing, and that pounding in his chest, in turn, feels like a new threat, one that pulls him back to the memory of his heart hammering against the rubble. This cycle has made him hypervigilant. He now scans every environment for potential weapons or dangerous objects, a habit that is exhausting in his own shop, where tools and heavy equipment are everywhere. He feels unsafe unless his back is against a wall, a posture he has adopted at his workbench, which his colleagues have begun to notice. Even when his boss or his mother tells him he is safe, he finds it impossible to believe. This pervasive sense of threat primes him for a reaction: a colleague touching his shoulder unexpectedly sends a jolt of pure adrenaline through him, instantly triggering the full memory of being pinned and helpless. The scanning itself also triggers the memory, as his eyes catch on a pair of shears or a heavy mallet, and his mind supplies a flash of shrapnel or a gun barrel.\n\nThe downward comparisons and forced positive thinking are meant to reduce his distress, but they have instead cemented a new, painful logic: the only way to control the memory is to never be caught off guard. This means he is always watching, always bracing, and the constant vigilance has worn him down. He has stopped going out to dinner with friends because restaurants are too unpredictable-a child's laugh, a hand on his shoulder. His relationship with his family has become strained; they see him as distant and jumpy, and he cannot explain why he flinches when his sister hugs him. What finally brought him to therapy was a moment last week when a customer's toddler began to cry. Ethan felt the full emotional force of the explosion hit him without any visual memory-just pure, disembodied terror-and he had to excuse himself to the back room, shaking. He is terrified that his mind is breaking, that the memories are becoming more real than his actual life. More than anything, he is hoping to learn how to stop the cycle, to find a way to feel safe in his own skin again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

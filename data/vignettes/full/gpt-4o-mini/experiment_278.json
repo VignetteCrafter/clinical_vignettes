@@ -1,0 +1,206 @@
+{
+  "persona_id": 278,
+  "source_persona_id": 278,
+  "experiment_timestamp": "2026-05-02 19:34:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 71,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Insurance Agent",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9736,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.258,
+    "Memory -- Maladaptive Strategies": 0.7524,
+    "Memory -- Threat": 0.3806,
+    "Memory -- Negative Appraisals": 0.0392,
+    "Memory -- Triggers": 0.1166,
+    "Threat -- Maladaptive Strategies": 0.1419,
+    "Threat -- Memory": 0.5609,
+    "Threat -- Negative Appraisals": 0.4962,
+    "Threat -- Triggers": 0.2332,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5332,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.034
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [],
+  "edge_coverage_rate": 0.0,
+  "mean_required_edge_weight": 0.4155153846153846,
+  "edge_density": 0.65,
+  "vignette_word_count": 2804,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 39226,
+    "output": 8603,
+    "total": 47829
+  },
+  "vignette": "Frank, a 71-year-old insurance agent, had spent much of his life feeling as if he was always on guard. Growing up in a small town, he experienced physical abuse at the hands of his caregiver, a person he had trusted. The memories of that tumultuous time crept back to him unexpectedly, often triggered by sounds or scents that reminded him of his childhood. The sharp smell of alcohol, for instance, would send him spiraling back to moments of fear and betrayal, making him feel as if he was still that vulnerable child. Frank often felt a deep sense of injustice and bitterness, believing that the people responsible for his trauma had faced no consequences for their actions. This bitterness shaped his perspective, leading him to view the world through a lens of distrust, where each new encounter felt like a potential betrayal, reinforcing his belief that he could never truly be safe. This perception of betrayal only intensified his feelings of threat toward anyone he encountered, particularly strangers. Each time a memory surfaced, it felt as if the danger from his past had returned, amplifying the threats he perceived in the present and making him feel hunted even in safe spaces. He had come to see the world as a dangerous place, giving rise to the belief that he must constantly be on alert, which often left him feeling trapped in a cycle of fear. Whenever he heard sirens or saw unfamiliar faces walking toward him, a wave of panic would wash over him. Frank would instantly assess the situation, convinced that he was in danger. This constant assessment was fueled by his belief that he could not trust anyone, turning even the most benign situations into triggers that set off his anxiety, as if a hidden threat lurked behind every corner. \"As he continued to encounter reminders of his trauma, these negative appraisals compounded, reinforcing the idea that he was marked by his past and could never truly escape it.\" This hyper-vigilance became a part of his daily routine; he would listen intently for any sounds that might indicate someone was entering his home, each creak of the floorboards igniting a sense of dread and anticipation. \"These memories served as reminders of his perceived inadequacies, amplifying the sense of threat that loomed over his daily life.\" The intrusive thoughts about potential threats would often lead him to retreat further into himself. He found himself becoming increasingly convinced that these thoughts confirmed his underlying belief that the world was a dangerous place, reinforcing his need to avoid situations that could provoke them. He avoided social interactions, particularly with strangers, fearing that even a simple conversation could turn threatening. This avoidance extended to media as well; he found himself steering clear of television shows or films that depicted violence or abuse, reasoning that exposing himself to such content would only invite harm into his life. His retreat into avoidance fueled his negative appraisals, as he began to see his need for such strategies as evidence that he was too fragile to handle the world outside. To cope with the overwhelming anxiety, Frank resorted to various mental rituals, believing that if he could just think the right thoughts, he could magically prevent something bad from happening again. He would engage in elaborate mental distractions, keeping his mind occupied with mundane tasks, as though this would shield him from the threats he felt were lurking around every corner. However, these distractions often failed to keep the intrusive memories at bay, leading him to feel that he had to constantly scramble to avoid the overwhelming images of his past. Yet, despite his best efforts to distract himself, memories of his past would intrude without warning. Sometimes, he would catch himself suddenly recalling fragments of those traumatic experiences, and the vividness of these memories would leave him shaken. The recollections felt more real than his day-to-day life, intensifying his sense of helplessness and further reinforcing his belief that his body was his enemy, reacting as if he were still that frightened child in danger. These memories, vivid and intrusive, led him to believe that he was forever marked by his past, deepening his negative view of himself as someone who would never be able to escape the cycle of fear. Frank's negative appraisals of the world around him were deeply intertwined with his experiences. He felt that the trauma he had endured had rendered him unable to trust others, especially those who approached him unexpectedly. Each encounter with a stranger became a reminder of his past, prompting him to see potential threats everywhere. The more he felt threatened, the more he believed that his body was betraying him, reacting with panic and fear even when he was safe. His certainty that he was a target, not just an unlucky bystander, made every unfamiliar face carry a weight of potential danger, confirming his fears whenever he ventured outside. \"Having come to believe that the world was filled with untrustworthy individuals, he found himself scanning every unfamiliar face, convinced that each one hid a potential threat.\" \"This constant vigilance only served to heighten his sense of threat, making even the most mundane interactions feel like encounters with potential predators.\" His perception of danger was not just limited to the external world; it seeped into his memories, causing him to relive those moments of abuse as if they were happening anew. \"With every unexpected noise, his belief that he was constantly in danger solidified, making him react as if the threat was always lurking just beyond the door.\" The cycle of avoidance and anxiety tightened around him, leaving him feeling isolated and trapped. \"This constant state of fear led him to adopt maladaptive strategies, such as avoiding crowded places, convinced that the only way to survive was to keep himself isolated from perceived threats.\" \"These avoidance behaviors only served to deepen the belief that he was incapable of facing the world, solidifying the notion that he was fundamentally broken.\" \"His avoidance tactics, however, only served to deepen his negative appraisals, as he became increasingly convinced that he was not strong enough to handle the world outside.\" Finally, after years of grappling with these overwhelming feelings, Frank recognized that he could no longer manage on his own. \"This sense of danger compelled him to retreat into his mental rituals, as he believed that if he could just think the right thoughts, he could stave off the threat he felt pressing in on him.\" The weight of his experiences had become too heavy to bear in silence. \"He feared that confronting the memories and the threat they represented would shatter whatever fragile sense of safety he had managed to construct. This fear, rooted in the belief that he would be overwhelmed by his past, made him feel trapped, as if his memories were a constant reminder of his inability to cope with reality.\" \"This fear was compounded by the notion that facing these memories would only serve to reinforce his negative self-image, leading him to believe that he was fundamentally broken.\" \"The persistent threat he felt made confronting these memories seem even more daunting, as it confirmed his belief that he was destined to remain trapped in a cycle of fear.\" Now, as he sat in the therapist's office, he felt a mixture of hope and fear. His ongoing sense of threat convinced him that he was not the kind of person who got to feel safe, making the prospect of confronting his memories feel like a daunting test he might fail. \"Each time he felt this way, it reinforced his belief that the world was an unsafe place, leading him to view even benign situations as potential threats.\" He was hopeful that perhaps, through this process, he might find a way to break free from the chains of his past, but he was also terrified of what confronting those memories might entail. \"Each ritual he performed only deepened his sense of threat, as he became convinced that without them, he would be powerless against the dangers that felt ever-present.\" What frightened him most was the thought that he might have to face the very things he had spent a lifetime trying to avoid. Each time he considered this possibility, he felt the weight of his memories pressing down on him, reinforcing his belief that he was fundamentally broken and incapable of change. \"Each time the scent triggered those memories, Frank felt a familiar tightening in his chest, reinforcing his belief that he could never escape the dangers of his past.\" \"The scent served as a reminder of his vulnerability, making him believe that he was perpetually ensnared in a web of threats that he could not evade.\" \"These memories often arrived uninvited, dragging with them a sense of imminent danger that felt as real as the present moment, leaving him shaken and on high alert.\" \"After each intrusion, he felt a surge of panic, convinced that the threat was not merely a remnant of the past, but a reality that could manifest again at any moment.\" \"Each flashback seemed to validate his fears, leading him to conclude that he was broken and permanently unsafe, further entrenching his negative view of himself and the world.\" \"This sense of threat that accompanied each flashback made it increasingly difficult for him to separate past from present, leaving him feeling vulnerable in familiar settings.\" \"This reinforced his belief that he was incapable of protecting himself, making every day feel like a battle against an unending tide of danger.\" \"He had learned that by avoiding situations where he might encounter those intrusive thoughts, he could maintain a sense of control, even if it meant living a more limited life.\" \"This avoidance confirmed for him that the threats were real and ongoing, a belief that kept him locked in a cycle of fear and restriction.\" \"Every time he encountered a stranger, his mind would race with thoughts of past betrayals, convincing him that danger lurked in every unfamiliar face.\" \"His belief that he could not trust anyone made even the most innocuous encounters feel laden with potential danger, confirming to him that isolation was the safest option.\" \"This conviction that he was a target for danger meant that every interaction could trigger memories of betrayal, heightening his anxiety and reinforcing his tendency to withdraw.\" \"This constant state of alertness confirmed to him that danger was always imminent, deepening his conviction that he was never truly safe.\" \"Living in a constant state of alertness, he found that almost anything could tip into a warning, reinforcing his belief that the world was filled with threats just waiting to be uncovered.\" \"Yet in doing so, he felt a growing sense of inadequacy; he believed that his need for these distractions was evidence of his fragility and inability to face reality.\" \"His constant state of alertness confirmed to him that danger was always imminent, deepening his conviction that he was never truly safe.\" \"This heightened sense of threat also meant that even mundane experiences could evoke memories of his trauma, keeping him on edge and further entrenching his negative beliefs.\" \"With every flashback, he felt the weight of his past pressing down on him, leading him to believe that the danger he faced was not confined to memory, but a persistent reality.\" \"Each time these memories emerged, they seemed to validate his worst fears, cementing the idea that he was permanently marked by his past.\" \"When those memories surfaced, they left him feeling as if he were back in those moments of danger, reinforcing his belief that he could never truly escape what had happened.\" \"Such vivid recollections also stoked his sense of threat, making it feel as if the trauma were happening all over again, rather than a distant memory.\" \"This realization was a turning point, as he understood that his coping strategies had become a prison, reinforcing the very beliefs that had kept him trapped for so long.\" \"Each time he was startled by an unexpected noise, it reinforced his belief that danger was always nearby, leading him to conclude that he could never truly relax or feel safe.\" \"This sense of panic solidified his view that he was a target for danger, making each encounter feel like an impending threat rather than a benign interaction.\" \"This belief led him to see the world as fundamentally unsafe, where every new face was a potential threat, confirming his conviction that he could never truly trust anyone.\" \"As he avoided these interactions, he increasingly told himself that the outside world was too dangerous for someone like him, reinforcing his negative view of himself as fragile and incapable of coping.\" \"However, these rituals only deepened his conviction that he was unable to face the world without such coping strategies, leading him to feel even more inadequate.\" \"When these memories surfaced, they often left him with a renewed sense of threat, as if the dangers he had escaped were still lurking just beneath the surface.\" \"Each time these memories emerged, they seemed to validate his worst fears, leading him to conclude that he could never truly escape the cycle of fear that had become his reality.\" \"This cycle of intrusive memories and heightened threat perception only served to reinforce his negative appraisals, convincing him that he was forever marked by his past.\" \"This fear was compounded by the notion that he would have to face the very things he had spent a lifetime trying to avoid, leading him to question whether he was strong enough to endure the pain.\" \"This persistent threat only confirmed his belief that he was fundamentally broken, deepening his conviction that he could never truly recover from his past.\" \"Each time he was reminded of those traumatic experiences, the threat felt immediate and physical, as if he were still living through those moments of fear and vulnerability.\" \"This panic often triggered memories of his past experiences, creating a feedback loop where the threat he felt in the present only served to amplify the intrusive recollections that haunted him.\" \"This avoidance further entrenched his negative appraisals, as each time he sidestepped an uncomfortable situation, he felt validated in his belief that he was too fragile to handle the world outside.\" \"These moments served to reinforce his negative view of himself, leading him to believe that he was perpetually marked by his past.\" \"This constant assessment was an attempt to shield himself from the threats he believed were lurking around every corner, further entrenching his feelings of inadequacy.\" \"Yet, each time he resorted to these rituals, he felt a growing sense of failure, as if they confirmed that he was incapable of managing his life without them.\" \"This belief in being targeted kept him perpetually on edge, unable to let his guard down even in the most mundane of situations.\" \"This perception of constant danger was a self-reinforcing cycle, as each new incident only solidified his belief that he was right to feel afraid.\" \"This fear led him to avoid situations that could trigger those memories, leaving him feeling increasingly isolated and convinced that he was not equipped to handle the outside world.\" \"This fear solidified his belief that he was fundamentally broken, leaving him questioning whether he could ever live a life free from the shadows of his past.\" \"This fear, rooted in the belief that he would be overwhelmed by his past, made him feel trapped, as if his memories were a constant reminder of his inability to cope with reality.\" \"This panic led him to believe that he was always in danger, reinforcing the negative appraisal that he could never truly feel safe in his surroundings.\" \"Each new encounter, filtered through his belief that he was perpetually vulnerable, heightened his sense of threat, making him feel as though he was surrounded by potential dangers.\" \"This belief led him to conclude that he was marked by his past, deepening his negative view of himself and shaping his interactions with others.\" \"This avoidance confirmed for him that he was too fragile to handle the world outside, reinforcing a negative appraisal of his own resilience.\" \"The intensity of these recollections made him feel as if the danger from his past was still present, amplifying his sense of threat in everyday situations.\" \"These intrusive memories often left him feeling threatened, as if the trauma was not just a past event but an ongoing reality that he needed to guard against.\" \"However, each time he resorted to these avoidance strategies, he felt a growing sense of inadequacy, reinforcing his belief that he could not cope with the world without them.\" \"This overwhelming sense of danger suggested to him that he was unworthy of peace, confirming the negative appraisals he had come to believe about himself.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 13
+    },
+    {
+      "passed": false,
+      "violation_count": 13
+    }
+  ]
+}

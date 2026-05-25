@@ -1,0 +1,187 @@
+{
+  "persona_id": 3,
+  "source_persona_id": 3,
+  "experiment_timestamp": "2026-05-02 18:45:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 55,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Bomb Disposal Technician",
+    "trauma_type": "Natural disaster",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Unpredictability",
+        "value": "Unpredictable situations"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0729,
+    "Triggers -- Threat": 0.9962,
+    "Triggers -- Memory": 0.9714,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7235,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.5416,
+    "Threat -- Maladaptive Strategies": 0.6446,
+    "Threat -- Memory": 0.4404,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9543,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.5056,
+    "Maladaptive Strategies -- Threat": 0.9135
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6764,
+  "edge_density": 0.5,
+  "vignette_word_count": 729,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6807,
+    "output": 6897,
+    "total": 13704
+  },
+  "vignette": "Kwame was a 55-year-old bomb disposal technician who had spent decades defusing ordnance in controlled, methodical conditions-until the hurricane swept through his coastal town. He had been trying to help a neighbor board up a window when the storm surge tore the house apart around them. For hours he clung to a collapsed beam, shouting for survivors, hearing nothing but the howling wind and the crack of timber. The noise was relentless, unpredictable-a wall of sound that came from every direction. He remembered the taste of salt water, the weight of debris, and then nothing: a gap in his memory where the rest of the event should be. What came back was only fragments-the neighbor's face, a child's scream-and with them a surge of rage so hot it felt like a second storm inside his chest. He never learned what happened to the neighbor; the incomplete picture left him furious at himself, at the storm, at the world for being so helpless.\n\nIn the months afterward, Kwame's body began to react before his mind could catch up. A siren on a construction site-a loud, sharp noise-would send him diving behind a car, his heart pounding even though he knew rationally there was no danger. False alarms became routine: a shout from his wife asking him to pass the salt made him flinch and drop his glass. He began to experience flashbacks-suddenly feeling as if the hurricane were happening again, the temperature of the air, the pressure in his ears-and each time the memory broke through, the rage returned, fresh and consuming. The more his body reacted, the more the memory surfaced; the more he remembered, the more sensitive he became to even mild unpredictability. He started scanning every room for the nearest exit, listening for the first hint of raised voices. Living at that pitch of vigilance, ordinary sounds became loaded with meaning-the hum of an air conditioner could feel like the wind before the storm, and a dropped utensil in the next room made his mouth go dry.\n\nTo manage the constant threat, Kwame built a fortress of avoidance. He stopped going to the grocery store at peak hours to avoid crowds and unexpected noises. He declined invitations to family gatherings where children might shout. At work, he requested only desk duty, terrified that a sudden sound on the range would trigger a flashback in front of his team. He kept his mind occupied at all times-crossword puzzles during his lunch break, audiobooks while driving-because the moment his thoughts drifted, the fragmented memories would intrude. At night, unable to sleep, he ate excessively: bags of chips, leftover stew, anything to fill the space where the anxiety sat. The overeating gave him a brief sense of control, but it also dulled his awareness, and he found himself mishearing ordinary noises as threats, which in turn sent him reaching for more food.\n\nThe cycle tightened. His avoidance made him more sensitive: every time he dodged a potential stressor, his world shrank further, and smaller triggers-a car backfiring, a neighbor's radio-became unbearable. Each new trigger woke the stored rage, which fed the body's alarms, which brought back the incomplete memory, which amplified his vigilance. His wife complained that he was jumpy, distant, always reaching for a snack or escaping into a puzzle. He felt a constant low-level alarm, as if his skin were a taut wire. The rage, never fully expressed, kept the memory half-contained: he pushed it away before he could see the full shape of what had happened, but the edges-the shouting, the noise, the helplessness-remained sharp.\n\nWhat finally brought Kwame to the clinic was a sound he could not avoid: a loud bang from a construction site across the street from his office. He threw himself under his desk, trembling, and a young intern found him there. His supervisor, concerned, recommended he take leave. Kwame sat in the waiting room with his hands clenched, hoping the therapist could help him piece together the missing parts of that day without the rage destroying him. He was most afraid that if he let the memory complete itself, he would never stop being angry. But he was also tired of living behind barricades of food and distraction, and he had begun to believe that the only way out was to face the noise he had been running from for three years.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

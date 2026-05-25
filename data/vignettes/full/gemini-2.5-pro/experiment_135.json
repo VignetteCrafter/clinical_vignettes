@@ -1,0 +1,191 @@
+{
+  "persona_id": 135,
+  "source_persona_id": 135,
+  "experiment_timestamp": "2026-05-02 17:46:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Natural disaster",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2041,
+    "Negative Appraisals -- Threat": 0.7383,
+    "Negative Appraisals -- Memory": 0.0809,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9249,
+    "Memory -- Negative Appraisals": 0.675,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3548,
+    "Threat -- Memory": 0.5979,
+    "Threat -- Negative Appraisals": 0.3118,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9903,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1544
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50324,
+  "edge_density": 0.5,
+  "vignette_word_count": 773,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6904,
+    "output": 6836,
+    "total": 13740
+  },
+  "vignette": "Kofi, a 65-year-old man with a gentle demeanor, had worked at the same large hardware store for nearly two decades. Six months ago, that familiar space became the site of the most terrifying hours of his life. He was on shift when the hurricane made landfall, much faster and more violently than forecast. The power failed, plunging the vast, windowless building into near-total darkness, punctuated only by the shriek of the wind and the percussive slam of debris against the metal roof. For three hours, Kofi and a handful of others huddled in a stockroom, listening to the structure groan and buckle, certain the roof would collapse. The emergency exits were blocked by fallen shelving, and the sound of twisting metal convinced him there was no way out.\n\nIn the months that followed, Kofi came to a set of grim conclusions that now govern his life. He had come to believe that the world is an irredeemably dangerous place, and that the man he was before the storm-calm, easygoing, trusting-had been permanently broken. This core belief that he is irreparably damaged has hollowed out his sense of self. This conviction that he is permanently broken seems to act as a magnet for the memories of the storm, as if his mind is constantly seeking the moment the damage was done. When the intrusive memories of the hurricane strike, they feel less like recollections and more like fresh evidence of his own brokenness, a sign that his mind is no longer his own. Each time he feels the phantom vibration of the collapsing shelves, it serves as another verdict on his condition: permanently changed for the worse.\n\nThis conviction that the world is hostile and that he must always be on guard means Kofi can never truly rest. At night, he finds it nearly impossible to fall asleep, convinced that he needs to remain alert for some unseen danger. During the day, this feeling of pervasive threat manifests as a constant, exhausting watchfulness. The feeling of being on edge is so persistent that it seems to summon the traumatic memories; the more anxious and unsafe he feels, the more vividly the images of the darkened, groaning stockroom flash in his mind, pulling him back into the past. His sense of constant threat reinforces his darkest beliefs, creating a feedback loop where the feeling of danger confirms his appraisal that the world is unsafe, which in turn heightens his feeling of danger.\n\nThe memories themselves are the most tormenting aspect of his experience. They are not distant or faded; when they arrive, they are overwhelmingly present. He describes them as a film that plays over and over, and when he remembers the sound of the roof groaning, he feels he is right back in the stockroom, the metallic taste of fear in his mouth. These moments of reliving the event trigger an immediate and powerful sense of threat, making his heart pound as if the danger were happening right now rather than six months ago. The sheer \"nowness\" of the memory convinces him that the trauma is not over and that he is still in mortal peril.\n\nHis attempts to manage this overwhelming fear have shrunk his world. Because he is certain he must always be on guard, his every action is now dictated by a need for control and escape. When he enters any room, his first act is to locate all the exits. Back at the hardware store, a job he once enjoyed, he now insists on working only near the main entrance, constantly checking his surroundings and keeping the automatic doors in his line of sight. He believes these strategies keep him safe, but they only serve to amplify his sense of ambient threat, teaching his nervous system that even a familiar workplace is a potential death trap. This constant scanning provides daily confirmation for his belief that he is a changed man living in a hostile world, a belief which then fuels his need for these very strategies. His wife, Amina, notes that he distracts himself constantly with the television, unable to sit in silence, as if quiet would allow the memories to rush in.\n\nIt was after a severe panic attack during a simple thunderstorm, which left him crouched and shaking in the hallway of his own home, that Kofi finally agreed to seek help. He is exhausted by the constant vigilance and terrified by the feeling that he is losing himself. He fears he has been permanently ruined by what happened, but he holds onto a fragile hope that he might one day feel safe in the world again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 20,
+  "source_persona_id": 20,
+  "experiment_timestamp": "2026-05-04 03:54:30",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      },
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8707,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0637,
+    "Memory -- Threat": 0.6264,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4476,
+    "Threat -- Maladaptive Strategies": 0.2744,
+    "Threat -- Memory": 0.2951,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0386,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8013,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.427225,
+  "edge_density": 0.4,
+  "vignette_word_count": 589,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2656,
+    "output": 740,
+    "total": 3396
+  },
+  "vignette": "Sima, a 44-year-old South Asian woman married to her high school sweetheart and working at a local retail store, has been struggling with the aftermath of witnessing a violent assault on a coworker last year. The event left an indelible mark on her psyche, manifesting in a myriad of symptoms that have gradually eroded her sense of safety and well-being. The day of the traumatic incident was a typical Wednesday at work when she witnessed a man aggressively confront her colleague, pushing him against the wall and striking him repeatedly. Sima's vivid memory of this event is fragmented, making it difficult for her to reconstruct the sequence of events clearly. When she recalls the assault, Sima feels overwhelmed by intense grief and emotional turmoil that forces her to pause whatever she is doing. This confusion around the event's timeline (Confused Sequence) often triggers memories and a flood of emotions, particularly when she hears crying or sees someone feeling dizzy or lightheaded (Affective Expression: Crying, Somatic (Dizziness): Feeling dizzy or lightheaded). The recurrence of these symptoms intensifies her distress, as the overwhelming grief and emotional overload compel her to disengage from the situation. To cope with this intense emotional burden, Sima has adopted several maladaptive strategies. She constantly scans her surroundings for any signs of danger (Checking Surroundings), always on high alert in case a similar incident might occur again. This hypervigilance leads her to think deeply about why such an event happened to her (Meaning Seeking) and often makes her go along with whatever others want to feel safe (People Pleasing). The constant scanning for danger (Threat: Scanning for Danger) exacerbates her startle response, making her feel jumpy or easily startled. This heightened state of alertness is a direct result of the intense memories she experiences when triggered by certain sights or sounds at work. For instance, if someone is crying in the store, Sima becomes acutely aware and on edge, triggering her memory of the assault. Sima's relentless scanning for danger also leads her to engage in more maladaptive strategies like meaning seeking and people pleasing. She believes that understanding why such a terrible event occurred will help alleviate some of her anxiety. Additionally, she conforms to others' wishes as a way to ensure her own safety, even if it means sacrificing her needs or preferences. The cycle has become increasingly self-reinforcing: when Sima is triggered by events or sensations reminiscent of the assault, her memory is flooded with overwhelming grief and emotional turmoil. This triggers further hypervigilance and an increased startle response. Her maladaptive strategies, such as scanning for danger and meaning seeking, exacerbate these feelings, making it difficult to break out of this cycle. The weight of these symptoms has taken a toll on Sima's work life and her relationships. She finds herself avoiding conversations about the event at work, which has led to some tension with colleagues who are unaware of the depth of her trauma. At home, she tries to avoid discussions that might lead to emotional triggers but has noticed that her husband sometimes feels distant because of it. Finally seeking help after months of struggling, Sima hopes to regain a sense of stability and control over her life. She is most afraid of the day when she might be triggered again in public, unable to manage her emotions or find solace in familiar surroundings. Despite these fears, she is determined to understand why this event has affected her so profoundly and seeks support in breaking free from the grip of her trauma.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

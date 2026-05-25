@@ -1,0 +1,173 @@
+{
+  "persona_id": 256,
+  "source_persona_id": 256,
+  "experiment_timestamp": "2026-05-03 19:04:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Special Education Teacher",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Comparison",
+        "value": "Somebody else would not have gotten into this situation"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0632,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9637,
+    "Negative Appraisals -- Memory": 0.2066,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5402,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.9135,
+    "Threat -- Negative Appraisals": 0.8248,
+    "Threat -- Triggers": 0.8948,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6295428571428571,
+  "edge_density": 0.35,
+  "vignette_word_count": 591,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2633,
+    "output": 723,
+    "total": 3356
+  },
+  "vignette": "The rain had been heavy the night Julian Vance was cornered behind a row of parked cars, the mugger's voice cracking into a sudden, piercing shout that froze him mid-step. Before Julian could react, the man's hand clamped around the side of his neck, twisting just enough to send a sharp, lingering pain through his muscles that never quite faded. When the responding officers arrived, their radios crackled and their voices rose in urgent commands, compounding the disorientation until Julian's hands shook on the steering wheel. That single afternoon left behind a constellation of alarms: the specific timbre of raised voices, the phantom tension in his throat, and the sight of uniformed authority figures. Over the following months, Julian found that any sudden shout-whether from a barking dog or a child's tantrum down the street-did not simply startle him; it instantly pulled the night behind his eyes. He saw the encounter not as a fading dream, but as a series of still, high-definition frames locked in his mind. Looking at those silent images always brought a hot, crushing weight of rage for his own helplessness, followed immediately by a cold knot of guilt, as if the violence had somehow been his fault. Julian had come to believe that a competent adult would have de-escalated the situation or slipped away unnoticed, and this conviction that he was fundamentally inadequate seeped into how he processed every flashback, ensuring the guilt and rage only multiplied. At his Special Education classroom, where he spent his days mediating meltdowns and decoding nonverbal cues, this belief made it impossible for his shoulders to drop or his breathing to settle. Even when he locked his apartment door in the evening, the certainty that he was somehow defective kept his nervous system in a state of quiet emergency. He paced the perimeter of every room he entered, his eyes darting toward doorways and windows before he could even hang his coat, convinced that another attack would find him unprepared. The inability to relax soon began to rewrite his own perception. Because his body never truly disengaged from the perceived danger, the mind's threat alarm grew overly sensitive, pulling the night's memories into the present with startling frequency. When the photographic images flashed during a staff meeting or a grocery store aisle, the sudden physiological spike of threat forced him to scan the ceiling for exits, which in turn made him hyper-aware of any nearby shout or the distant wail of a patrol car siren. Each time his body braced for impact, the memories grew sharper, and the guilt and rage attached to them deepened. Julian's constant hypervigilance and inability to unwind had convinced him that the world remained fundamentally hostile and that his own inadequacy was the reason he could never keep himself safe, which only kept him scanning for threats and waiting for the next trigger to strike. By spring, Julian's classroom was quiet not because of better student management, but because he had stopped attending after-school programs to avoid the chaos of leaving groups and the occasional raised voice from the hallway. The exhaustion had become so profound that he finally sat in the intake room, his hands still resting lightly near the doorframe, and confessed that he was only there because he could no longer ignore the way his own mind had turned into a locked room. He hoped a therapist might help him quiet the permanent state of alert, though he feared that stopping his vigilance would mean failing to protect himself all over again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 238,
+  "source_persona_id": 238,
+  "experiment_timestamp": "2026-05-02 19:46:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "City Council Member",
+    "trauma_type": "Combat",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Sensory Distraction",
+        "value": "I put on loud music or TV"
+      },
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2768,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.445,
+    "Memory -- Threat": 0.7496,
+    "Memory -- Negative Appraisals": 0.8847,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2921,
+    "Threat -- Negative Appraisals": 0.4268,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0413,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9489,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50815,
+  "edge_density": 0.4,
+  "vignette_word_count": 738,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2985,
+    "output": 884,
+    "total": 3869
+  },
+  "vignette": "David is a forty-nine-year-old city council member, married for over twenty years, who served a single deployment in a combat zone nearly two decades ago. The event that haunts him happened on a routine patrol: an improvised explosive device detonated beneath the lead vehicle in his convoy. He remembers the shockwave, the heat, the screaming-but only in fragments. When he tries to describe it to anyone, he loses the thread, unable to hold the sequence together, and the terror of that moment floods back as if he were still standing in the smoke. He has never been able to piece together a full account, and that incompleteness has come to feel like a personal failure.\n\nIn the years since returning home, David has come to believe that the world is fundamentally dangerous, a conviction that hardened quietly over time. Even when his wife tells him they are safe in their own home, he finds it impossible to trust that reassurance. His body remains on alert, as though it has decided he is still in danger no matter what his mind knows. He feels betrayed by his own physical reactions-his heart racing, his muscles tensing-because they never seem to get the message that the war is over. This sense of the body as an enemy has made him hypervigilant; he scans every room he enters, every face in a crowd, convinced that threat is hiding just out of sight. He has to be on guard all the time, because relaxing even for a moment feels like an invitation to catastrophe.\n\nThe hypervigilance feeds directly into his sleep problems. He lies awake most nights, his mind cycling through imagined scenarios of what could go wrong, and when he finally drifts off, fragments of the explosion surface in nightmares that jolt him back awake. The lack of rest only sharpens his sense that the world is hostile, and that he cannot let his guard down. On the rare occasions his wife touches him unexpectedly-a hand on his shoulder, a gentle nudge in bed-he reacts with alarm, flinching or pulling away before he can stop himself. This startle response has become a source of shame and distance between them, though he cannot seem to override it.\n\nTo manage the constant pressure of his own vigilance, David has developed strategies that he knows are not healthy but that feel necessary. He puts on loud music or the television at high volume whenever he is alone, using the noise to drown out the intrusive images and the internal monitoring of his own thoughts. He spends a great deal of mental energy checking his own mind for signs that he is losing control, that he is going crazy, because the intensity of his fear sometimes feels like it must be a precursor to something worse. He has also begun to avoid all forms of physical contact with others, steering clear of handshakes at council meetings and sitting with his chair angled away from colleagues. These strategies provide a thin layer of control, but they also keep him isolated and exhausted.\n\nThe more he avoids being touched, the more his memory of the explosion feels fragmented and incomplete-as if the act of pulling away from contact reinforces the sense that the past is something he cannot fully hold. And the more he monitors his thoughts and fills his environment with noise, the more he convinces himself that he is fragile, barely holding it together, which deepens his appraisal of the world as dangerous and his body as untrustworthy. The terror he feels when remembering the event is so vivid that it loops back and strengthens his need to distract himself, creating a cycle he cannot break on his own.\n\nWhat finally brought David to seek help was a moment at a public town hall meeting last month. A constituent touched his arm to get his attention, and he wheeled around with such force that the room went silent. He saw the shock on the woman's face, and later that night, lying awake, he realized he could not remember the rest of the meeting at all-only the flash of heat and the sound of the explosion, as if the two moments had merged. He is afraid that he is losing his grip, that his work and his marriage are slipping away, but he is equally afraid that if he stops being vigilant, something terrible will finally happen.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

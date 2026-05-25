@@ -1,0 +1,202 @@
+{
+  "persona_id": 14,
+  "source_persona_id": 14,
+  "experiment_timestamp": "2026-05-02 18:48:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Combat Engineer",
+    "trauma_type": "Military",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Fire/Flames)",
+        "value": "Fire or flames"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9517,
+    "Triggers -- Memory": 0.8366,
+    "Triggers -- Negative Appraisals": 0.7515,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9524,
+    "Negative Appraisals -- Threat": 0.0779,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0407,
+    "Memory -- Maladaptive Strategies": 0.8408,
+    "Memory -- Threat": 0.2462,
+    "Memory -- Negative Appraisals": 0.1232,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2637,
+    "Threat -- Memory": 0.6098,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3179,
+    "Maladaptive Strategies -- Triggers": 0.9296,
+    "Maladaptive Strategies -- Threat": 0.9089
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5607785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 586,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2967,
+    "output": 728,
+    "total": 3695
+  },
+  "vignette": "Elena was fifty-four years old, a combat engineer who had served two tours in Iraq. The incident that reshaped her life happened on a convoy escort mission outside Mosul. An IED detonated beneath the lead vehicle, and in the chaos that followed, a fuel line ruptured, spraying burning diesel across the road. Elena had been in the second vehicle, and as she scrambled out to help, she felt the heat on her skin-a specific, searing temperature that she would later recognize instantly whenever she stood too close to a stove or felt the sun through a car window. Shouting erupted from all sides, orders and screams blending together, and she remembers the flames climbing the side of the overturned Humvee. But she cannot tell a clear story of what happened, even to herself; the memory exists as fragments-the sound of a voice calling her name, the crackling, the sensation of heat-rather than a coherent sequence. Something in her surroundings can instantly bring back the full memory without warning: a flicker of a lighter, a sudden rise in temperature, someone raising their voice in anger. When those memories come, she sometimes hears things in her head that she heard during the frightening event-the shouting, the metallic clang of the blast-and her body feels constantly tense and ready to react to danger. She has come to believe that there is something wrong with her as a person, that she should have been able to prevent the attack, that she should have been more prepared. What happened to her was deeply unfair, she thinks, and nothing has been done about it; the military investigated and closed the case, but she carries the heat and the noise every day.\n\nIn the years since, Elena has built her life around avoiding anything that could be stressful. She works as a combat engineer supervisor on a base, but she has requested desk duty, away from the training ranges where fuel and fire are present. She has learned to numb her feelings, because when she lets herself feel, the memory rushes back-the heat, the shouting, the helplessness. She constantly scans her environment for signs of threat, her eyes moving across rooms, checking exits, watching people's hands. This vigilance has become exhausting; she has difficulty concentrating on paperwork, on conversations, on her husband's stories about his day. Unusual silence makes her feel something dangerous is about to happen, so she keeps the television on at home, or music playing, because quiet feels like a trap. She has become certain that the world is a dangerous place, and that she cannot let her guard down for a single moment. This belief feeds her avoidance: if she stops scanning, something bad will happen; if she lets herself feel, she will fall apart. The more she avoids, the more she confirms to herself that she cannot handle normal life, that something is fundamentally defective in her. The scanning also brings the triggers closer-she notices every flicker of light, every raised voice, every shift in temperature, and each one pulls her back into the memory. The memory itself makes her scan more, makes her numb harder, makes her feel more defective, and makes the world feel more dangerous.\n\nShe sought help because her husband told her he felt like he was living with a stranger. What frightened Elena most was that she agreed with him. She is hoping that someone can help her stop feeling like she is still in that convoy, still waiting for the next explosion.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

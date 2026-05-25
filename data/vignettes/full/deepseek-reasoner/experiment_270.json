@@ -1,0 +1,177 @@
+{
+  "persona_id": 270,
+  "source_persona_id": 270,
+  "experiment_timestamp": "2026-05-03 00:29:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Potter",
+    "trauma_type": "Refugee",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2136,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2951,
+    "Negative Appraisals -- Triggers": 0.7365,
+    "Memory -- Maladaptive Strategies": 0.5082,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3123,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.322,
+    "Maladaptive Strategies -- Triggers": 0.1955,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36902857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 780,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6889,
+    "output": 8783,
+    "total": 15672
+  },
+  "vignette": "Ravi is a 75-year-old potter, a South Asian man who fled his home country during a period of ethnic cleansing decades ago. The memory of the journey refuses to settle into language. What he carries is not a story but a series of fragments-the wet dirt of a mass grave he was forced to help dig, the sudden crack of gunfire that sounded like a car backfiring, the sight of soldiers' boots approaching as he pressed his face into the earth. These pieces do not connect; they arrive without sequence, and when they come, they feel more real than the present moment. Because the fragments arrived so vividly and without warning, they left him scanning his environment afterward, ready to catch any resemblance-a sound, a smell, a uniform-that might trigger the next one. He cannot describe them in sentences. When his wife asks what is wrong, he shakes his head. The words will not come.\n\nNow he lives in a small American city, working clay in a studio behind his house. For years the wheel was his refuge. But after a nephew's funeral two months ago-his first visit to a cemetery since the trauma-Ravi felt something shift. Standing before the grave, the smell of turned earth and the sight of headstones collapsed into that old pit. His legs gave way. He had to be helped to the car. Since then, he has avoided any situation that might remind him of grief or endings. When an invitation to a community art show arrives, he throws it out; the thought of being praised, of feeling hopeful, frightens him in a way he cannot explain. He tells himself that hoping is dangerous, that it invites disaster. He has come to believe he is no longer capable of the steady, joyful work that once defined him. Even the slightest upset-a dish that cracks in the kiln-makes him put down his tools and walk away, certain he cannot cope with one more thing going wrong. Because he had come to believe that hope invited disaster and that he could not handle any more loss, he now registered every small hitch in his day as a warning sign-a crack in a pot, a neighbor's raised voice, a shift in light-each one confirming the world was unsafe.\n\nThe connection between his constant vigilance and the intrusions is tight. Ravi scans his environment without meaning to. When he hears a car backfire, his body seizes before his mind can catch up; the sound becomes a gunshot, and for a long moment he is back in that field. The police cruiser that parks down the street sends him into the kitchen, pulse racing. He now avoids any potential confrontation with his wife or neighbors; if a disagreement begins, he leaves the room, because arguing feels like the first step toward violence. These avoidances, however, only deepen his conviction that he is fragile, that the world is saturated with risk. His scanning makes him more sensitive; he notices a car idling, a uniformed figure, a patch of freshly turned earth, and each such perception triggers another wave of appraisal-I cannot handle this, I must be on guard-which in turn summons a fragment of memory: the taste of mud, the sound of boots.\n\nThe memories, especially the fragmented ones, dictate his behavior. He refuses to listen to the radio because news reports might mention funerals or war. He will not drive with his wife past the cemetery. The check of his surroundings has become second nature; before he steps into the hardware store, he peers through the window for any man in dark clothing. This vigilance once helped him survive the escape, but now it makes every walk feel like a patrol. And each time he avoids a positive event-an invitation to dinner, a chance to show his pottery-he reinforces the belief that he has lost himself. The old Ravi, the one who laughed and threw pots for hours, seems gone.\n\nWhat finally brought him to the clinic was a morning last week when he could not bring himself to enter his studio. The clay was waiting, but the thought of facing the wheel, of feeling any pleasure, felt like a betrayal. He sat in the backyard, watching a car drive past, and he wept. His wife found him there, and for the first time in months, he let her hold his hand. He came to the appointment because he is terrified he will never work again, and because he is equally terrified that working might bring the memories roaring back. He wants to know if there is a way to be safe without hiding for the rest of his life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

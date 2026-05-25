@@ -1,0 +1,187 @@
+{
+  "persona_id": 458,
+  "source_persona_id": 458,
+  "experiment_timestamp": "2026-05-03 04:22:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "School Counselor",
+    "trauma_type": "Police",
+    "pcl5": 63
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Tired",
+        "value": "Feeling very tired or exhausted"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7176,
+    "Negative Appraisals -- Threat": 0.3927,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5499,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8949,
+    "Maladaptive Strategies -- Triggers": 0.2372,
+    "Maladaptive Strategies -- Threat": 0.0454
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47295,
+  "edge_density": 0.3,
+  "vignette_word_count": 874,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11163,
+    "output": 8050,
+    "total": 19213
+  },
+  "vignette": "Aisha, a thirty-year-old school counselor, had always prided herself on her calm presence in the hallways of the urban high school where she worked. That changed one afternoon when a domestic violence call brought two officers to the building. One of them, a large man with alcohol on his breath, mistook Aisha for a parent who had been reported as aggressive. He shouted at her to get on the ground, his voice deafening in the quiet corridor, then grabbed her arm and pushed her against the lockers. Aisha froze, certain that any movement would make things worse. The smell of cheap whiskey clung to the officer's uniform, and she could still hear the crack of his radio and the slam of a metal door long after the misunderstanding was cleared. She was released without charges, but the incident had lodged itself in her body.\n\nIn the weeks that followed, Aisha could not shake the feeling that the event happened because of the way she acted-she should have spoken louder, stood taller, or said the right thing to defuse the situation before it escalated. This self-blame deepened into a pervasive sense that there was something fundamentally wrong with her, that she was defective for not handling the moment better. She began to feel isolated and set apart from others, as if a transparent wall separated her from her husband, her colleagues, and the students she once easily connected with. These negative appraisals drove her to avoid any situation that carried emotional weight. Having convinced herself that she was fundamentally flawed and unable to handle any confrontation, Aisha now saw every unexpected encounter as a potential danger-a vulnerability that made the world feel far more threatening than it had before. She stopped attending staff meetings where sensitive topics might come up, and when a student arrived in her office in tears, Aisha found herself handing the child off to the school psychologist, claiming she had a migraine. She also began avoiding positive events-when her husband planned a dinner with friends, she said she was too tired, and on the rare occasions she agreed to go, she sat silent, certain she did not deserve to feel happy. She pulled away from people altogether, declining phone calls and eating lunch alone in her office.\n\nThe avoidance, however, only tightened the cycle. By steering clear of emotional stress, Aisha spared herself immediate discomfort, but she also denied herself any chance to test her belief that she was fundamentally broken. Never having stayed in a situation long enough to discover it was safe, her body had never received the evidence it needed - the threat remained as high as the day it was set. Her isolation confirmed her sense of being set apart, and skipping positive events reinforced the idea that joy was not for someone like her. The constant effort of avoidance left her feeling exhausted, and this tiredness became a trigger: when she was fatigued, intrusive thoughts and images of the police encounter surfaced more easily. Loud noises in the school-a slammed locker, a shout in the gym-sent her heart racing, and the faintest whiff of alcohol on a visitor's breath made her freeze for several seconds. These triggers fed directly into her hypervigilance. She could not relax even in the safety of her own home; her husband's sudden movement toward her in the kitchen put her immediately on guard, and she found herself scanning every room for exits. Her hyperalert state, in turn, confirmed her worst appraisal: something was wrong with her, and she was permanently unsafe. The more she jumped at a sudden noise, the more she believed she was broken, and the more she withdrew to avoid the next triggering event.\n\nAt work, Aisha's avoidance became professionally costly. She stopped walking through the main hallway during class changes because the cacophony of voices and footsteps was too much. She asked her supervisor to move her office to a quieter wing, but even there, the sound of a door slamming down the corridor could ruin her concentration. She began taking sick days after her more challenging counseling sessions, and her student caseload was quietly reduced. At home, her husband grew frustrated with her refusal to attend his family's holiday gatherings, and they argued more often. Aisha knew her strategies were not working, but she could not imagine an alternative-every attempt to push through only intensified her alertness and her self-loathing.\n\nWhat finally brought her to seek help was a single moment in the school cafeteria. A janitor accidentally dropped a metal tray, and the sound sent Aisha bolting from her seat, heart pounding, eyes wide. A teacher touched her arm to ask if she was okay, and Aisha flinched so violently that she knocked over a chair. The humiliation was unbearable. She sat in her car afterward, thinking, I can't keep living like this. She made an appointment with a trauma specialist, afraid that the therapy itself would force her to relive the event, but even more afraid of what her life would become if she continued to shrink from everything. She hopes, more than anything, to feel connected again-to her husband, to her work, to a version of herself that is not perpetually on watch.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

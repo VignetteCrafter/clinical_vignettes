@@ -1,0 +1,200 @@
+{
+  "persona_id": 278,
+  "source_persona_id": 278,
+  "experiment_timestamp": "2026-05-04 04:48:19",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 71,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Insurance Agent",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9736,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.258,
+    "Memory -- Maladaptive Strategies": 0.7524,
+    "Memory -- Threat": 0.3806,
+    "Memory -- Negative Appraisals": 0.0392,
+    "Memory -- Triggers": 0.1166,
+    "Threat -- Maladaptive Strategies": 0.1419,
+    "Threat -- Memory": 0.5609,
+    "Threat -- Negative Appraisals": 0.4962,
+    "Threat -- Triggers": 0.2332,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5332,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.034
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4155153846153846,
+  "edge_density": 0.65,
+  "vignette_word_count": 597,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2816,
+    "output": 714,
+    "total": 3530
+  },
+  "vignette": "John, a 71-year-old insurance agent of North American ethnicity, has spent much of his life trying to navigate the shadows cast by childhood physical abuse inflicted upon him by a caregiver. John's traumatic experiences have woven themselves deeply into the fabric of his daily existence, manifesting in complex ways that continue to affect his mental health and interpersonal relationships. John's triggers are particularly potent, often activated by seemingly innocuous stimuli like talking to strangers or hearing sirens. The mere smell of alcohol can transport him back to those harrowing moments from his childhood, evoking vivid and distressing memories. These triggers have become so intertwined with his daily life that he has come to believe the people responsible for his trauma have faced no consequences, further intensifying his sense of betrayal and mistrust. When John encounters strangers in his line of work or even in casual settings, he feels an overwhelming sense of threat and unease, convinced that their approach is a harbinger of danger. This constant vigilance has led him to develop intrusive monitoring behaviors; he listens intently for any sounds that might indicate someone entering his home, constantly on edge as if expecting another attack. John's memories of the traumatic event are fragmented but deeply real. They appear suddenly and vividly, often triggered by sensory cues like olfactory sensations reminiscent of those dark days. These memories feel more real than his ordinary experiences, which has led him to engage in various maladaptive strategies such as performing mental rituals to prevent bad things from happening again. He keeps his mind occupied all the time, avoiding watching TV programs or reading books that might remind him of similar events. The vividness and realism of these memories have contributed to John's heightened threat monitoring. When he feels threatened, it is not just by strangers; even false alarms-reacting as if in danger when nothing is actually wrong-add to his constant state of anxiety. This cycle has become a self-reinforcing loop where his negative appraisals exacerbate the triggers and vice versa. John's body reacts as if he were still in danger, even though he knows logically that he is safe. He experiences this physiological response acutely, further fueling his sense of betrayal and mistrust. The constant need to monitor for threats has led him to avoid situations where he might encounter strangers or hear sirens, creating a cycle of avoidance and heightened anxiety. The maladaptive strategies John employs have also contributed significantly to his negative appraisals and ongoing threat monitoring. His efforts to distract himself mentally and perform rituals have only reinforced his belief that the world is inherently dangerous and unpredictable. This has led him to isolate himself further from social interactions, which once brought joy but now seem fraught with potential triggers. The interplay between these elements has taken a significant toll on John's life. He has found it increasingly difficult to maintain relationships and perform his job as an insurance agent without the constant fear of encountering something that might trigger a traumatic memory or feeling of danger. It was this cumulative impact, coupled with growing isolation and a sense of hopelessness, that finally brought him to seek help. John is most afraid of not being able to control these overwhelming feelings and memories, but he also hopes for a way to break the cycle of fear and mistrust that has defined so much of his life. He seeks understanding and support in finding strategies that can alleviate the constant sense of threat and allow him to regain a sense of safety and normalcy in his daily experiences.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

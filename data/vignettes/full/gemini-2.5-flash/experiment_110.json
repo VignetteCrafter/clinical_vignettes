@@ -1,0 +1,214 @@
+{
+  "persona_id": 110,
+  "source_persona_id": 110,
+  "experiment_timestamp": "2026-05-02 16:44:14",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6746,
+    "Triggers -- Memory": 0.2923,
+    "Triggers -- Negative Appraisals": 0.2016,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3351,
+    "Negative Appraisals -- Threat": 0.6965,
+    "Negative Appraisals -- Memory": 0.5712,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3201,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2839,
+    "Threat -- Memory": 0.6828,
+    "Threat -- Negative Appraisals": 0.4852,
+    "Threat -- Triggers": 0.777,
+    "Maladaptive Strategies -- Memory": 0.1177,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0912,
+    "Maladaptive Strategies -- Triggers": 0.8282,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4541,
+  "edge_density": 0.7,
+  "vignette_word_count": 671,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6773,
+    "output": 13361,
+    "total": 20134
+  },
+  "vignette": "Brenda, at 60, carried the weight of a moment that had irrevocably altered her life and public persona. It had been five years since the accident, a moment of inattention at an intersection that led to a collision, leaving another driver with a severe neck injury. The image of the crumpled vehicle, the immediate, piercing shouting of the injured man, and the subsequent sight of his hand clutching his neck in excruciating pain, were burned into her mind. She had come to believe that the event happened because of the way she acted, a deep-seated self-blame that festered into a profound sense of humiliation, convinced she would never forgive herself for not doing more to stop what happened.\n\nNow, even a sudden, loud noise in the halls of the city council chambers, reminiscent of that dreadful shouting, could instantly send her into a state of intense physical reactivity. Her heart would pound, her breath would quicken, and a surge of fear and shame would wash over her. Such moments were potent triggers, not only sparking these immediate threat responses but also forcing fragmented, painful memories of the crash to the forefront of her mind. She would suddenly feel the physical pain in her own neck, mirroring the victim's agony, and hear the man's cries as if they were happening again. These intrusive memories, imbued with the physical sensations and sounds of the accident, intensified her sense of threat, making her constantly vigilant and easily startled. Moreover, these triggers brought her right back to her core conviction that she was permanently humiliated by what happened, reinforcing her self-blame.\n\nHer pervasive negative appraisals-the conviction that she was permanently humiliated and unforgivable-became a powerful engine driving her coping mechanisms. Believing herself irredeemably flawed, she began to avoid anything that could be stressful, including the contentious debates inherent to her role as a politician. This profound sense of self-blame and inaction guilt also made it incredibly difficult for her to deliberately recall what happened, as if her mind protected her from the full weight of her perceived culpability, yet the memories still found ways to intrude, bringing with them a fresh wave of threat. The constant, gnawing negative emotions of guilt and shame, fueled by her appraisals, made her feel perpetually on edge, further exacerbating her difficulty concentrating on her legislative duties.\n\nTo cope with this overwhelming threat, Brenda began to systematically avoid anything that could cause negative or positive feelings, creating an emotional numbness that alienated her from her colleagues and even her adult children. The sheer intensity of this internal alarm further cemented her belief that she was fundamentally flawed and unforgivable, deepening her self-blame. She also developed a strong aversion to driving or being a passenger in a vehicle, relying on aides for transportation, which significantly hampered her ability to campaign and meet constituents in her sprawling district. These maladaptive strategies were her attempt to manage the relentless cycle of anxiety, but they only served to reinforce her negative appraisals, as her withdrawal confirmed her belief in her own worthlessness. By constantly avoiding thinking about the event, she found it even harder to deliberately access the memory, keeping it unprocessed and painful. This avoidance also made her more sensitive to any mention of vehicles or accidents, effectively lowering her threshold for triggers.\n\nThe constant state of threat Brenda lived in, always bracing for the next reminder, made her even more susceptible to triggers. A simple conversation about traffic could suddenly ignite the crash imagery, plunging her back into the horror. Her heightened state of threat also meant that when memories did intrude, they were more fragmented and painful, keeping the cycle of alarm going. This constant, draining cycle of threat and avoidance left her exhausted, and her inability to escape her own mind finally led her to seek help. She felt trapped, a respected politician publicly, but privately consumed by the accident, desperately hoping for a way to quiet the relentless internal accusations and the terror that had become her constant companion.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

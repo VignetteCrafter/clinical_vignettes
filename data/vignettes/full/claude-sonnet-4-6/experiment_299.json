@@ -1,0 +1,208 @@
+{
+  "persona_id": 299,
+  "source_persona_id": 299,
+  "experiment_timestamp": "2026-05-02 15:44:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Shopowner",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0229,
+    "Triggers -- Negative Appraisals": 0.6507,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4043,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0667,
+    "Memory -- Maladaptive Strategies": 0.0401,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6115,
+    "Memory -- Triggers": 0.182,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5501,
+    "Threat -- Negative Appraisals": 0.3758,
+    "Threat -- Triggers": 0.7162,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8524,
+    "Maladaptive Strategies -- Triggers": 0.8357,
+    "Maladaptive Strategies -- Threat": 0.4489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44286923076923074,
+  "edge_density": 0.65,
+  "vignette_word_count": 790,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4186,
+    "output": 1070,
+    "total": 5256
+  },
+  "vignette": "Linh is a 57-year-old Vietnamese American woman, married and the owner of a small convenience store in a mid-sized city. She was referred for psychological assessment following a conversation with her primary care physician, who noted that she had been avoiding routine blood tests for nearly three years and had become visibly distressed during a recent examination. Her PCL-5 score of 33 places her in the clinically significant range, and what follows is a portrait of how a single, devastating period in her life has quietly reorganised the architecture of her daily existence.\n\nApproximately four years ago, Linh's youngest daughter, then nineteen, was admitted to hospital with a rapidly progressing infection that within forty-eight hours became life-threatening. Linh was present for much of it: the IV drips threading into her daughter's arms, the nurses drawing blood at intervals, the monitors, the smell of antiseptic, the particular quality of fluorescent light in a paediatric intensive care unit. Her daughter survived, but the weeks that followed the discharge were not relief so much as a delayed collapse. Linh found herself unable to account for what had happened in any language she trusted. She knew the sequence of events, but when she tried to reach for it deliberately, the memory seemed to dissolve - she could feel the weight of those days without being able to reconstruct them clearly, and sometimes the full emotional force of the crisis would arrive without any accompanying image, a grief with no picture attached. This fragmented quality of the memory meant that it never felt finished, never felt survivable in the way that a coherent story might.\n\nThe incompleteness of the memory fed directly into her interpretation of what had happened. Linh had come to believe, with a quiet but consuming certainty, that the hospital had not acted quickly enough in those first hours - that the people responsible for protecting her daughter had failed, and that nothing had been done to acknowledge this. She felt the injustice of it as a physical weight. And because the memory surfaced not as narrative but as sensation, the appraisals it generated were correspondingly raw: she had been there, she had not insisted loudly enough, she had failed to protect her own child. These beliefs, once formed, made the triggers she encountered all the more unbearable. When a customer at the store paid for bandages and she caught sight of blood on their hand, or when a pharmaceutical supplier delivered a box containing syringes, the sight alone was enough to pull her back into the ward - not into a clear memory, but into the emotional core of it, the helplessness and the terror.\n\nThe hypervigilance that developed in the months after her daughter's discharge further tightened this pattern. Linh found she could not relax even in the back room of her own shop, scanning customers and the street outside as though danger were always imminent. This constant state of alert made her body exquisitely sensitive to any reminder, so that a routine physical examination at her GP became almost unbearable, her heart rate spiking the moment the doctor reached for the blood pressure cuff. The physical reactivity reinforced her sense that something was still fundamentally wrong - which in turn reactivated the appraisals of institutional failure and personal culpability, and sharpened her attention to anything that might signal a new threat.\n\nTo manage this, Linh developed a set of strategies that brought short-term relief but gradually narrowed her world. She began asking her husband repeatedly whether she seemed well, whether he thought she was coping - reassurance that satisfied her for minutes before the doubt returned. She tried actively to suppress the memory, to push it away whenever it approached, though this effort paradoxically left her more sensitised to the triggers that might summon it. She began avoiding not only medical settings but anything that might produce strong feeling of any kind, withdrawing from family celebrations and the small pleasures of her shop. This emotional blunting meant she was less equipped to process what had happened, which kept the appraisals of injustice and failure alive and unresolved, and left her body in a state of readiness that no amount of scanning ever resolved.\n\nWhat finally brought her to seek help was a missed appointment for a mammogram - the third consecutive year she had cancelled it. Her husband, who had watched the slow contraction of her life with increasing worry, sat with her one evening and said, quietly, that he was frightened for her. Linh told the clinician she did not expect to feel better. What she hoped for, she said, was to be able to take care of herself without it feeling like walking back into the ward.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

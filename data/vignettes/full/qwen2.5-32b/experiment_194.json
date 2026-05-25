@@ -1,0 +1,183 @@
+{
+  "persona_id": 194,
+  "source_persona_id": 194,
+  "experiment_timestamp": "2026-05-04 04:30:48",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Counselor",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7776,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5421,
+    "Memory -- Threat": 0.7217,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5454,
+    "Threat -- Memory": 0.5166,
+    "Threat -- Negative Appraisals": 0.3473,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0332,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2661
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.46875,
+  "edge_density": 0.4,
+  "vignette_word_count": 590,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2639,
+    "output": 699,
+    "total": 3338
+  },
+  "vignette": "Maria, a 35-year-old European-American counselor, has been struggling with significant distress since an incident at work where she accidentally caused serious injury to another person. The trauma of that day still haunts her, manifesting in fragmented memories and intense emotional responses that have significantly impacted her daily life. On the day of the accident, Maria was working as a counselor in a community health center when a patient slipped on a wet floor, resulting in severe injuries. Since then, she has been plagued by disconnected pieces of memory that do not fit together into a coherent narrative. When she tries to recall the event, she feels overwhelming grief, and she is unable to tell a clear story about what happened. This fragmented recollection leads her to avoid eye contact with others, as they remind her of the patient whose injury was partly due to her actions. The guilt and shame Maria experiences are compounded by her belief that nothing in her life feels meaningful anymore. She blames herself for the event, convinced that it happened because she failed to protect someone who needed help. This self-blame has made her hypervigilant; she is always on guard, constantly scanning her environment for signs of danger or potential harm. Her sleep is disturbed by these persistent fears and negative emotions. Maria's hypervigilance and strong negative feelings have also led her to suppress thoughts about the trauma. She tries hard not to think about what happened, but this avoidance only intensifies her fragmented memories and further disrupts her ability to form a coherent story of the event. As she avoids medical cues such as hospitals or ambulances, she finds herself increasingly isolated from her clients and colleagues, leading to strained relationships at work. The intensity of Maria's negative emotions and hypervigilance often leaves her feeling exhausted and disconnected. She has come to believe that nothing in her life feels meaningful anymore because the event has overshadowed everything else. This belief reinforces her threat perception, making her even more vigilant and anxious. Her fear of potential harm and guilt over her role in the accident drive her to avoid eye contact and suppress thoughts about what happened. Maria's avoidance behaviors have further fragmented her memories and increased her sense of threat. She avoids medical settings because they trigger painful recollections of the patient's injuries, leading to a cycle where she is both fearful and emotionally numb. Her attempts to control her thoughts only exacerbate her grief on recall and her inability to form a coherent story. Maria's hypervigilance has also led to significant sleep disturbances, further weakening her emotional resilience and making it harder for her to manage the overwhelming sense of loss and failure she feels. The constant fear that another incident could happen again has left her feeling drained and disconnected from her work as a counselor. The cumulative effect of these symptoms has taken a toll on Maria's relationships with her husband and colleagues. She finds herself withdrawing more and more, avoiding social gatherings and professional interactions that once gave her meaning and purpose. Her marriage has been strained by her emotional distance, and she feels increasingly isolated in both personal and professional spheres. What finally brought Maria to seek help was the realization that she could no longer function effectively as a counselor or maintain meaningful connections with others. She is most afraid of failing again and causing more harm but hopes for a way to regain control over her thoughts and emotions so she can reconnect with her life's purpose.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

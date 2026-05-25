@@ -1,0 +1,185 @@
+{
+  "persona_id": 168,
+  "source_persona_id": 168,
+  "experiment_timestamp": "2026-05-04 04:25:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Chef",
+    "trauma_type": "Assault",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7933,
+    "Triggers -- Negative Appraisals": 0.3072,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6402,
+    "Negative Appraisals -- Memory": 0.6693,
+    "Negative Appraisals -- Triggers": 0.1876,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0382,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.9709,
+    "Threat -- Negative Appraisals": 0.3681,
+    "Threat -- Triggers": 0.4417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4907222222222222,
+  "edge_density": 0.45,
+  "vignette_word_count": 548,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2640,
+    "output": 674,
+    "total": 3314
+  },
+  "vignette": "Sara is a 54-year-old European American chef who recently experienced an assault that has left her struggling with a profound sense of insecurity and fragmented memories. The traumatic event occurred one evening when she was alone in the kitchen at work. An acquaintance, someone she had known for years, unexpectedly appeared and attacked her, leaving her shaken and unsure of how to process what happened. Since the assault, Sara's symptoms have been pervasive and distressing. Certain conversation topics, particularly those related to safety or relationships, trigger intense recollections of the event. When confronted with these topics, she finds herself flooded by nonverbal memories that are difficult to articulate but vividly reenact her physical sensations during the attack. The memory fragments often feel disjointed, leaving her feeling as though she cannot fully grasp what happened. Emotional closeness and being alone with men have become particularly challenging for Sara. She avoids these situations at all costs because they reignite intense feelings of betrayal and mistrust. Her husband has noticed a marked change in her behavior, noting how she becomes anxious when he attempts to engage in intimate conversations or even casual chats about their past together. The assault has reinforced her belief that you can never know who will harm you, and this fear extends beyond just men; it encompasses all strangers. Sara's hypervigilance is a constant state of being. She feels superalert at all times, reacting strongly to unexpected movements or the approach of any individual. This hyperarousal often leads her back into fragmented memories of the assault. Her body reenacts the physical posture she was in during the attack, and these intrusive images exacerbate her fear of harm. The more frequently Sara experiences these triggers, the stronger her negative appraisals become, creating a cycle where her sense of mistrust deepens. Sara's occupation as a chef has been significantly impacted by her symptoms. She finds herself avoiding certain conversations with colleagues about past work-related incidents or safety protocols. Her anxiety around being alone with men extends to interactions in the kitchen, leading her to frequently request shifts without male coworkers present. This behavior has strained relationships at work and made her feel increasingly isolated. The assault has fundamentally altered Sara's perception of trust and safety. She believes she was betrayed by someone she trusted, and this belief colors all of her current social interactions. As a result, she often feels threatened even in ordinary situations, such as when strangers approach her in the street or at work. These feelings of threat are reinforced by fragmented memories that do not fit together, leaving her feeling disoriented and constantly on guard. What frightens Sara most is the unpredictability of her symptoms and the fear that she will never truly feel safe again. Her husband has been supportive but recognizes the toll this experience is taking on their relationship. It was his encouragement that finally brought her to seek help, hoping to break the cycle of avoidance and hypervigilance that has overtaken her life. Sara's current state reflects a complex interplay between her triggers, memories, negative appraisals, and heightened sense of threat. She is acutely aware of how her perceptions have changed since the assault, and she hopes for a return to a sense of normalcy and trust in her daily interactions.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "persona_id": 91,
+  "source_persona_id": 91,
+  "experiment_timestamp": "2026-05-02 20:44:19",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 71
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Feeling Ill",
+        "value": "Feeling physically unwell"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Stop Enjoyment",
+        "value": "give up pleasant activities"
+      },
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4805,
+    "Triggers -- Threat": 0.3787,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.7957,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8444,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9728,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3075,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7315,
+    "Maladaptive Strategies -- Triggers": 0.0984,
+    "Maladaptive Strategies -- Threat": 0.9143
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6137555555555555,
+  "edge_density": 0.45,
+  "vignette_word_count": 695,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6689,
+    "output": 8885,
+    "total": 15574
+  },
+  "vignette": "Marcus, a 56-year-old combat pilot with a 27-year career, had always trusted his body and his aircraft with absolute certainty. That changed two years ago during a low-altitude combat mission when an uncontained engine failure sent his plane into a violent spin. He remembers the sudden, crushing dizziness-the horizon spinning so fast he couldn't tell up from down-a wave of nausea that made him feel physically eviscerated, and then the deafening explosion as the aircraft struck the ground. He survived with minor injuries, but the internal architecture of his confidence had been demolished. In the months after the accident, Marcus found himself avoiding anything medical. He skipped follow-up appointments at the flight clinic, refused a routine physical, and could not bear the sight of an ambulance. Eating became another arena of control: he began restricting his food intake with rigid precision, believing that careful management of what entered his body might ward off another catastrophic loss of control. He also stopped his few pleasures-no more weekend flights in his private plane, no more poker nights with fellow pilots-because enjoyment felt reckless when danger could strike at any moment. The physical sensations that triggered the accident began surfacing in everyday life. When a mild head cold left him lightheaded, Marcus's muscles would clench, his heartbeat accelerate, and a hypervigilant scan of the room would overtake him-his body convinced that threat was imminent. That feeling of constant tension never lifted. He started to movement: a sudden turn by his wife, a colleague stepping into his peripheral vision, and he flinched as if under fire. The world, he had come to believe, was fundamentally a dangerous place, and his earlier faith in order and safety had been shattered. Once he was convinced the world was unsafe, almost anything could confirm it - a car door slamming, a child's sudden shout, even a change in the light across a room - and so ordinary moments now landed like triggers, each one tightening the knot of fear. He described feeling dead inside, as if the emotional circuits had been burned out, leaving only a hollow vigilance. This emotional numbness paradoxically made him more sensitive to triggers. Because he felt nothing, he was hyperaware of any change in his physical state-a slight dizziness now felt like a warning signal, and the nausea that accompanied anxiety looped back into the very sensations he dreaded. When an explosion sound-a truck backfiring, a firework-punched through his day, Marcus would freeze, and in that frozen moment his appraisal of the world as dangerous hardened into certainty. To manage the overwhelming threat, he retreated further into avoidance: he stopped driving after he startled at a pedestrian's movement, and he cancelled family dinners because the unpredictability of conversation felt exhausting. His wife grew frustrated with his emotional distance, and with his refusal to see a doctor for the persistent headaches and dizzy spells he was now experiencing. Ironically, that avoidance worsened the triggers: the untreated vertigo episodes became more frequent, and each one reaffirmed his conviction that his body was untrustworthy and the world full of traps. The restrictive eating left him fatigued, amplifying his sense of numbness and reinforcing the belief that he was already dying inside. His hypervigilant scanning meant he never fully relaxed, and that constant state of threat drove him to abandon even more activities-first his hobby, then long walks, then any public outing. But every time he avoided a situation, his nervous system took it as proof that the danger was real and imminent, so the sense of threat never diminished - it only grew, sealed in place by the very strategies he used to survive. Only when his wife told him she could no longer live with a man who had already become a ghost did Marcus finally reach out for help. What frightened him most was not the flashbacks or the startle-it was the possibility that feeling nothing might be permanent, and that the man who once commanded the sky had been replaced by a creature of fear and control. He hoped, against the evidence of his own body, that somewhere beneath the numbness there was still something worth rescuing.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 116,
+  "source_persona_id": 116,
+  "experiment_timestamp": "2026-05-03 15:56:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Navy Officer",
+    "trauma_type": "Natural disaster",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Spatial Triggers",
+        "value": "Physical locations"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      },
+      {
+        "key": "Avoid Circumstances",
+        "value": "Being in circumstances that remind me of the event (eg, being in the dark)."
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5895,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.5407,
+    "Triggers -- Negative Appraisals": 0.6158,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2117,
+    "Negative Appraisals -- Triggers": 0.562,
+    "Memory -- Maladaptive Strategies": 0.5635,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9886,
+    "Memory -- Triggers": 0.7765,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.1467,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2375,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.52325,
+  "edge_density": 0.5,
+  "vignette_word_count": 595,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2721,
+    "output": 732,
+    "total": 3453
+  },
+  "vignette": "The storm had hit the coastal naval base with terrifying speed, turning familiar concrete corridors into rising channels of black water. Elias Vance, a thirty-four-year-old Navy Officer, had been trapped on the third-level command deck when the surge breached the bulkheads. What frightened him most was the sudden collapse of order: the deafening roar of wind, the frantic press of men shoulder-to-shoulder in the narrow escape stairwells, and the way the rising water swallowed the emergency lights, plunging everything into absolute darkness. He had been pinned against a railing, his body locked in the exact posture he had held for hours while waiting for rescue, while his mind replayed the disaster as a series of stark, unblinking photographs. Even now, months later, the memory retains such extreme visual clarity that he sometimes struggles to believe it actually happened to him, as if the event were a film rather than a lived catastrophe. When Elias steps onto the base today, the cognitive cycle begins almost immediately. Navigating the crowded briefing rooms or walking past the old waterfront docks acts as a potent trigger, pulling those stark visual memories and bodily reenactments directly into his present awareness. The mere scent of alcohol wafting from the mess hall storage or the press of a crowded deck settles into a quiet certainty that he has lost his happiness entirely and no longer belongs anywhere. This sudden surge of physical and visual recall does not stay isolated; it directly fuels his avoidance. He stops seeing his friends, cancels weekend gatherings, and refuses to enter dimly lit hangars or darkened corridors. The sheer intensity of the reenactment makes him believe he deserves to suffer for surviving when others did not, pushing him to construct punishments and retreat from the world. His avoidance of friends and refusal to be in circumstances that remind him of the event, however, do not break the cycle. By isolating himself from normal social rhythms and refusing to face the dark, Elias inadvertently keeps the memories fresh and unprocessed. This avoidance feeds directly back into the triggers, making every crowded deck or unfamiliar location feel newly urgent. At the same time, the persistent recurrence of the bodily reenactment and visual fragments warps his view of himself, convincing him that he is fundamentally isolated and set apart from others. His negative appraisal that he belongs nowhere then warps the memories themselves, making the visual fragments sharper and the bodily sensations more inescapable. The persistent recurrence of the bodily reenactment and visual fragments makes him hyper-vigilant, so that familiar physical locations and crowded spaces instantly register as threats. His negative appraisal that he belongs nowhere then amplifies the original triggers; the feeling of isolation makes crowded spaces feel suddenly hostile, and the belief that he is set apart turns familiar physical locations into potential traps. Over months, this loop has tightened into an inescapable architecture. His punishment thinking-the quiet, relentless voice telling him he deserves to suffer-feeds directly back into the triggers, so that familiar physical locations and crowded spaces instantly register as threats. The memory of the flood becomes sharper because his avoidance starves him of corrective experiences, which reinforces the negative appraisal that he no longer belongs anywhere. Elias finally came to therapy seeking help because the punishment thinking has become exhausting, and the belief that he belongs nowhere has begun to fracture his marriage. He is most afraid of sinking back into the water, but he hopes, finally, to stop telling himself he deserves to suffer and to reclaim the man he was before the storm.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

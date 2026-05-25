@@ -1,0 +1,204 @@
+{
+  "persona_id": 366,
+  "source_persona_id": 366,
+  "experiment_timestamp": "2026-05-02 21:24:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Call Center Agent",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Babies)",
+        "value": "Babies"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9167,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3135,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2172,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.952,
+    "Maladaptive Strategies -- Memory": 0.0261,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.215,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.4400833333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 1363,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 26098,
+    "output": 3411,
+    "total": 29509
+  },
+  "vignette": "Maya, a 60-year-old call center agent, had always been the backbone of her family, providing unwavering support and care for her loved ones. Her life took an unexpected turn when her younger sister, whom she adored, passed away suddenly from a heart attack. The news shattered Maya's world, leaving her grappling with an overwhelming wave of disbelief and sorrow. In the months that followed, she found herself replaying fragments of that fateful day over and over in her mind-how she had received the call, the frantic rush to the hospital, and the chilling moment when she realized her sister was gone. These memories, while vivid, were often jagged and incomplete, with some moments crystal clear while others faded into a blur. The emotional weight of these recollections began to manifest as intense feelings of fear and guilt, as if her mind was punishing her for not being there to prevent the tragedy. Once the memory had surfaced, she couldn't shake the sense that the danger was still present - as if the loss were not just a past event but a lingering threat that haunted her every moment. Each time she replayed those memories, the emotional intensity reinforced her perception of ongoing danger, making her feel as though the threat was still very real and immediate, rather than something that had happened in the past. Each time she recalled the event, the memories would flood back with an intensity that felt immediate and physical, as if the danger was still happening rather than something in her past. Once the memory had surfaced, she couldn't shake the sense that the danger was still present - as if the loss were not just a past event but a lingering threat that haunted her every moment. Once the memory had surfaced, she couldn't shake the sense that the danger was still present - as if the loss were not just a past event but a lingering threat that haunted her every moment. Maya's memories of her sister's last moments were not just painful; they ignited a persistent sense of threat that loomed over her daily life. She often felt as though she were reliving the horror of that day, caught in a cycle of flashbacks that paralyzed her with anxiety. That constant sense of threat made her memories more vivid, as if the danger required her to stay alert and keep reviewing the event, each recollection bringing back the same intense feelings of loss and helplessness. Her heightened sense of threat meant that she interpreted even the most mundane cues as confirmations of danger; sounds like laughter or gatherings would trigger an acute sense of fear about her sister's absence, as if each reminder was a warning that something terrible could happen again. The persistent anxiety kept her locked in a cycle of revisiting those memories, where the adrenaline of her alertness pulled the events from her mind, making them feel as if they were happening all over again. The persistent sense of threat kept her close to the event in her mind, as if she needed to keep reviewing it to stay one step ahead of whatever came next. Living at that pitch of alertness, she found the world had become dense with reminders she couldn't stop reading, each ordinary cue an echo of the threat she carried inside. The sound of a baby crying, reminiscent of her sister's laughter and warmth, would trigger a tidal wave of grief that left her breathless. Funerals and gravesites, once places of solace and remembrance, now became sources of dread. Even the thought of attending such events filled her with trepidation, driving her to avoid them altogether. Maya came to believe that confronting these memories would only lead to more pain, so she crafted a life around them, meticulously sidestepping anything that reminded her of her sister. Yet the persistent sense of danger kept her hyper-aware of her surroundings, leading to specific triggers like the sound of laughter or the sight of a family gathering, each evoking the acute fear of her sister's absence. Her safety behaviors had drawn a map of the event around her: everything she couldn't do, everywhere she couldn't go, every person she kept at arm's length, all reinforcing the triggers she faced daily. Her attempts to navigate around her grief led to a web of avoidance that transformed everyday situations into reminders of her loss, where each place she avoided became a constant acknowledgment of what had happened, reinforcing her emotional turmoil. Her safety behaviors had drawn a map of the event around her: everything she couldn't do, everywhere she couldn't go, every person she kept at arm's length, all reinforcing the triggers she faced daily. In her attempts to navigate this grief, Maya adopted a series of maladaptive strategies that further entrenched her suffering. Avoiding conversations about her sister became a necessary shield; she found it easier to remain silent than to risk the deluge of emotions that would pour forth. However, her avoidance strategies only entrenched the memories further, as the more she sidestepped discussing her sister, the sharper and more vivid those memories became, as if they were waiting to be unleashed with even greater force. She had been avoiding any mention of it for so long that when the memory finally surfaced, it was louder than it had ever been - all that suppression had kept it fresh. However, her avoidance strategies only reinforced the triggers she faced, as each conversation she sidestepped created a reminder of her sister's absence and deepened the emotional weight of the memories she kept hidden. Not talking about it meant the memory had never been put anywhere; it remained in her, undisturbed and intact, exactly where she had left it. However, each place she avoided became a reminder in itself - the long way she walked to work was a daily acknowledgement of her sister's absence, reinforcing her desire to escape the pain rather than confront it. Social gatherings, once a source of joy, now felt like a minefield, and she withdrew from friends and family, fearing that any mention of her loss would shatter her fragile composure. Each time she deflected questions about her sister, she felt a sense of relief wash over her, but this relief was short-lived. The memories she suppressed only grew heavier, looming like a storm cloud over her consciousness, threatening to break free at the most inopportune moments. As weeks turned into months, Maya's strategies to avoid triggers led to a deepening sense of isolation. Her careful navigation around these reminders only served to amplify her sense of threat, each detour reinforcing the memory of loss and the fear that she could not escape the emotional turmoil. The once-vibrant connections she enjoyed with her colleagues and friends faded into shadows, as she convinced herself that distancing from others would protect her from further heartache. Yet, the irony was not lost on her; the more she withdrew, the more her memories haunted her. The fragmented flashes of her sister's laughter and the unbearable weight of her absence crept in uninvited, often at night when the world was still, leaving Maya with sleepless hours filled with guilt and despair. Each night, she wrestled with the anguish of not being able to protect her sister, which spiraled into feelings of anger at herself and the unfairness of life. Maya's struggle came to a head when she found herself crying uncontrollably in the middle of a shift at the call center, surrounded by colleagues who were oblivious to her internal turmoil. It was a breaking point for her, a moment that made her realize that she could no longer bear the burden of her memories alone. The fear of facing her grief head-on, coupled with the ever-present threat of reliving her sister's loss, compelled her to seek help. Deep down, she hoped to reclaim a sense of normalcy in her life, to find a way to remember her sister without the suffocating weight of grief overshadowing her every thought and action. What frightened her most was the possibility that she might remain trapped in this cycle of avoidance and pain forever.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    }
+  ]
+}

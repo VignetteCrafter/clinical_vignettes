@@ -1,0 +1,175 @@
+{
+  "persona_id": 442,
+  "source_persona_id": 442,
+  "experiment_timestamp": "2026-05-02 20:34:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 64,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 45
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Military Topics",
+        "value": "Talks about military"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Overworking",
+        "value": "I throw myself into work or tasks to keep my mind occupied"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9691,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9703,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.2075,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.1231,
+    "Threat -- Maladaptive Strategies": 0.0273,
+    "Threat -- Memory": 0.3554,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4524,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5012
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4507875,
+  "edge_density": 0.4,
+  "vignette_word_count": 610,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2829,
+    "output": 766,
+    "total": 3595
+  },
+  "vignette": "Amir is a 64-year-old divorced Middle Eastern man who spent years working as a relief coordinator in a war-torn region. His most traumatic memory is of a night when an airstrike hit a school he had converted into a shelter. He had been distributing food when the building collapsed around him. He remembers the smell-burnt wiring, dust, and flesh-before he even heard the screams. Now, decades later, he is a politician in a Midwestern city, and that smell still finds him. A passing car's exhaust, a neighbor's grill, the faint tang of smoke from a distant fire-each one can send him back to that moment. When that happens, the memory returns in fragmented pieces: the sound of a wall groaning, a child's shoe in the rubble, the heat on his face. He feels the same terror he felt then, so overwhelming that he has to stop whatever he is doing.\n\nAmir has learned to manage these intrusions. When he talks to strangers at fundraising dinners or town halls, he notices his heart racing. He tells himself to stay calm, to control his emotions, and he distracts himself by focusing on the next person in line. But the effort is exhausting. He has thrown himself into work, taking on extra committees and late-night meetings, because keeping his mind occupied keeps the memories at bay. Yet the silence of an empty office after hours feels dangerous to him. He has come to believe that unusual silence means something terrible is about to happen. He constantly scans his surroundings for signs of danger-a door left ajar, a shadow in the hallway, a car idling too long outside the building. Before leaving his house each morning, he repeatedly checks that the doors and windows are locked, sometimes three or four times.\n\nThe causal loops have tightened over the years. When a trigger-like a stranger's comment about military action-brings the memory rushing back, Amir's sense of threat spikes. He becomes hypervigilant, scanning the room for exits, and his need to control his emotions intensifies. He will excuse himself, go to the bathroom, and breathe slowly until the feeling passes. But the very act of controlling his emotions, of pushing the memory down, seems to make the next intrusion more vivid. The more he distracts himself, the more the memory returns in disconnected, terrifying pieces. And each time he checks a lock or scans a crowd, he is reminded of the fragility of safety, which in turn makes the memory feel more present and more dangerous.\n\nHis divorce, years ago, was partly a casualty of this cycle. His wife could not understand why he would freeze during a dinner party when someone mentioned the news, or why he insisted on checking the locks before they went to bed. He could not explain it to her-he barely understood it himself. Now he lives alone, and his adult children worry about him. He has told them he is fine, but he knows he is not. What finally brought him to seek help was a moment at a city council meeting last month. A colleague made a joke about the smell of burnt coffee in the break room, and Amir had to leave the room, shaking, his heart pounding so hard he thought he might collapse. He sat in his car for twenty minutes, trying to breathe, certain that something terrible was about to happen. He is afraid that if he does not get control of this, he will lose his career the way he lost his marriage. But what he is most afraid of is that the memory will never stop feeling like it is happening right now.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

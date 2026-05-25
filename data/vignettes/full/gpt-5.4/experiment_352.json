@@ -1,0 +1,192 @@
+{
+  "persona_id": 352,
+  "source_persona_id": 352,
+  "experiment_timestamp": "2026-05-02 01:11:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Auditor",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0894,
+    "Triggers -- Negative Appraisals": 0.1393,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7373,
+    "Negative Appraisals -- Memory": 0.3869,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0456,
+    "Memory -- Threat": 0.6999,
+    "Memory -- Negative Appraisals": 0.8051,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3487,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9142,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6696
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48453636363636365,
+  "edge_density": 0.55,
+  "vignette_word_count": 907,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3287,
+    "output": 1060,
+    "total": 4347
+  },
+  "vignette": "Mele had spent most of her adult life building a reputation as a careful, exacting auditor, someone who could sit with ledgers and discrepancies for hours without losing the thread. Now, at seventy-five, she still worked part-time, preferring the order of her office to the looser rhythms of retirement. She was a married woman from a Pacific Island family who had lived in the United States for many years, but the event that divided her life had happened much earlier, when she was a civilian in a war zone. She rarely managed to tell it straight through. What came instead were fragments: a cramped room packed with frightened people, the sour press of sweat and unwashed bodies, the sense that danger was moving just outside, and sudden still images of faces and walls as if the worst moments had been stored as photographs rather than a story. When she tried to describe what happened, she would stop, shake her head, and say she knew exactly what had happened but could not find words for it.\n\nOver the years, certain moments began to pull those fragments back with unusual force. The smell of body odour on a crowded elevator or in the hallway outside her office could make her feel as if the air had changed and the war had returned with it; when that happened, she did not merely remember in an ordinary way but could actually smell again what she had smelled then. The workplace itself had become charged. If a colleague passed too close after hurrying up the stairs, or if she caught the mixed scent of wool, old paper, and perspiration in a conference room, the images came at her as stark visual flashes. Strangest to her, feeling briefly happy or relaxed could do the same. A quiet dinner with her husband or an easy afternoon balancing accounts might be interrupted by the thought that calm was dangerous, and in that instant the old images broke in. Those moments also carried a stab of meaning: she had come to believe that if she could be jolted out of peace so quickly, then something about the war was still visible on her, as though other people could look at her and see exactly what had happened.\n\nThat belief deepened each time the memories forced themselves forward. The more vividly she smelled the bodies and saw those frozen scenes, the more convinced she became that the damage was permanent. What frightened her most was not only the memory itself but what it seemed to prove-that she would never feel normal emotions again, that even happiness was suspect, and that a life like this might not be worth much. At times she sat in session looking composed and professionally dressed, yet speaking in the flat, resigned way of someone who had begun to take these conclusions as facts.\n\nOnce she had come to see herself in that way, she moved through the world as if exposed and unsafe. In restaurants and at work she insisted on taking the chair with her back to the wall so she could see the room. Walking from the parking lot into the office, she repeatedly checked behind her to make sure no one was following. There were also moments of reckless indifference that unsettled her husband-crossing a street too quickly, driving when overtired, acting as if harm no longer mattered much. These habits were not random to her; if people could see what had happened to her, and if normal feeling was gone for good, then vigilance felt like the only sensible position.\n\nThe vigilance fed the problem it was trying to contain. Scanning every room, keeping her body braced, and looking over her shoulder sharpened her sense of danger until the old scenes arrived again with photographic clarity. A stranger's sweat on the train into work, noticed because she was already on alert, could bring back the smell of that room in the war within seconds. Afterward she would spend hours ruminating: going over how the event might have been prevented, turning repeatedly to why it had happened to her, as if enough mental effort could finally produce an explanation that would settle her. Before even ordinary interactions with coworkers, she rehearsed what she would say, determined not to betray herself. Yet these efforts left her more entangled in the trauma. The repeated mental review made the sensory fragments more available, not less, and the more she searched for meaning the more she landed on the same punishing conclusions-that she was marked, emptied out, beyond repair. From there she became still more guarded and watchful.\n\nBy the time she sought help, the loop had tightened around daily life. Her office, once a place of competence, had become one of the main places she felt ambushed by smell, by proximity, by brief moments of ease that turned instantly into alarm. Her husband had urged her to come after noticing how often she positioned herself to monitor a room and how little pleasure she seemed able to trust. Mele said she was not coming because she believed talking would be easy; she still could not find words for much of what happened. She came because she was tired of living as if danger were always one breath away, and because part of her, despite everything, still hoped it might be possible to feel something other than dread without being punished for it.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

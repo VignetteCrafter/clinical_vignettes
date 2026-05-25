@@ -1,0 +1,177 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-03 21:55:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 493,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2558,
+    "output": 578,
+    "total": 3136
+  },
+  "vignette": "When Thomas was twelve, his stepfather's sudden, iron-clad grip around his torso during a heated argument pressed a sharp, freezing cold through his shirt against the linoleum floor. That exact temperature on his skin still arrives without warning decades later, instantly pulling his own heart into a frantic pound. Each time the phantom chill hits, a memory of the event coming to mind suddenly strips away his present reality, cementing his conviction that he was permanently an outsider. Thomas had come to believe that the world was fundamentally hostile, a conviction that first took root in that kitchen and now dictates how he moves through his days. What frightened him most was how his entrenched sense of alienation made a simple draft or a cold coffee mug feel like a direct prelude to danger. Working as a software engineer in a glass-walled open floor plan meant Thomas spent his days navigating a landscape that constantly fed his hyperarousal. When a server room fan kicked on and dropped the ambient temperature near his workstation, his body reacted to danger before he had even time to think. That physiological surge immediately pulled another sudden memory to the forefront of his mind, causing his physiological alarm to dictate the frequency of his intrusive recollections. He found himself constantly noticing potential weapons or dangerous objects in any environment, a habit that turned a routine office tour into a tactical exercise. The relentless mental tally of exits and heavy office furniture only made his nervous system hypersensitive to the next subtle temperature shift on his skin, ensuring that these sensory cues continuously amplified his sense of imminent threat. Believing people could not be trusted, Thomas gradually stopped attending team lunches and began declining invitations to social contacts he used to enjoy. His wife, a graphic designer who worked from home, had long noticed his growing withdrawal, yet she could not penetrate the wall of his preparedness. Every avoided conversation and every cancelled weekend outing only deepened his conviction that proximity to others invited unpredictability, cementing his mistrust as an absolute truth. His refusal to allow casual contact also meant his mind had no alternative narrative to counter his worst fears, so his belief that he had to be especially careful became a relentless engine for his constant vigilance. Paying attention to or looking at his own body in the mirror or checking his posture only heightened his awareness of a specific temperature on his skin, which in turn made his heart race before his mind could ground him. When his wife finally placed a hand on his arm during their anniversary dinner, the sudden physical contact startled him so violently he knocked his water glass over. That concrete breaking point forced him to finally schedule an intake session. He came seeking a way to quiet the constant vigilance that had turned his life into a perimeter defense, hoping instead to simply feel safe in his own skin again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

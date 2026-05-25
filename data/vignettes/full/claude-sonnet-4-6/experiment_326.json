@@ -1,0 +1,202 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 15:57:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 815,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4140,
+    "output": 1073,
+    "total": 5213
+  },
+  "vignette": "Thanh is a 46-year-old Vietnamese-American firefighter, divorced, who presented for psychological assessment following a referral from his department's employee assistance program. He served for two years as a volunteer relief worker attached to an international humanitarian organization operating in an active conflict zone in the Middle East, returning to the United States approximately three years ago. His PCL-5 score of 44 places him in the moderate-to-severe range, and the picture that emerged across the intake and first two sessions was one of a man whose interior life has been reorganizing itself, quietly and catastrophically, around what he witnessed and failed to prevent.\n\nDuring his deployment, Thanh was stationed at a field clinic when a mortar strike hit a civilian shelter adjacent to the compound. He described running toward the structure and finding survivors, including women and children who had been subjected to sexual violence before the attack. The details he encountered in those hours - the particular silence that had preceded the blast, the sounds of the explosion itself, the things people said about what had been done to the women - lodged in him in ways he did not immediately recognize as injury. He worked for eleven more months after that day before being rotated home.\n\nThe memories do not come to him as a coherent story. Thanh has said, more than once, that he knows what happened but cannot find the words to explain it - that when he tries to speak, the account breaks apart in his hands. The sequence is wrong; he cannot reliably place events before or after one another. What does arrive with terrible fidelity is the physical dimension: a pressure across his chest and a burning in his forearms that he recognizes, in retrospect, as the sensation of pulling debris away from bodies. When a trigger breaks through - a car backfiring in the station yard, a colleague making a careless comment about sexual violence during a news discussion, or a moment when someone behaves in a way that strikes him as morally contemptible - the memory surges forward not as recollection but as reinstatement, and with it comes the physical pain. These triggers do not merely recall the past; they activate the full appraisal structure he has built around it, and he finds himself flooded immediately with shame and the conviction that he acted in ways that go against who he is. He had made decisions that day - which survivors to reach first, what to prioritize - and he has come to believe those decisions were a form of moral failure that defines him permanently.\n\nThat belief - that he is a man whose values collapsed under pressure - has become the organizing principle of his current distress. He is certain that his life has been destroyed by what happened, and he experiences a pervasive sense of belonging nowhere: not among his firefighter colleagues, who he feels cannot understand, and not among his family, from whom he has grown distant since his divorce. These appraisals do not remain static. They feed back into his perceptual world, so that ordinary stimuli become charged with menace - an unusual quiet in the firehouse, the kind of silence that preceded the blast, now reliably produces a sense that something catastrophic is imminent. The shame and the sense of permanent damage amplify his irritability, and he has had two formal complaints filed against him for aggressive outbursts at the station, which has only deepened his conviction that he is fundamentally altered.\n\nTo manage the threat he feels almost constantly, Thanh has developed a set of private rituals - sequences of counting and mental repetition that he performs when he senses danger, believing they may prevent another catastrophe. He also works hard to suppress any conscious engagement with the traumatic material, pushing the memories down whenever they surface. But both strategies have compounded his difficulty: the suppression keeps the memories fragmented and wordless, preventing any coherent processing, and the effort of constant vigilance and ritual sustains the physiological arousal that makes the threat feel perpetually real. On nights when the rituals fail and the memories break through fully, he has hurt himself physically - pressing his forearms against the edge of his locker, he said, because the sharp sensation is the only thing that interrupts the loop.\n\nWhat brought him to seek help was not the outbursts or the self-harm, which he had concealed successfully, but a moment three weeks ago when he froze completely during a residential fire call - stood outside the building in full gear and could not move. He is afraid, he said quietly at the end of the second session, that he has become someone who cannot do the one thing he knows how to do. What he hopes for, though he struggles to believe it is possible, is to find some way back to himself.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

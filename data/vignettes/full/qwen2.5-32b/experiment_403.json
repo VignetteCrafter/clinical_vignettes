@@ -1,0 +1,204 @@
+{
+  "persona_id": 403,
+  "source_persona_id": 403,
+  "experiment_timestamp": "2026-05-04 05:14:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Auditor",
+    "trauma_type": "Combat",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Dream Residue",
+        "value": "Waking up from a nightmare"
+      },
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Counterfactual Thinking",
+        "value": "I think about how life would have been different if the event had not occurred"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Gaps",
+        "value": "There are parts of the event that I simply cannot remember no matter how hard I try"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7401,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.217,
+    "Triggers -- Negative Appraisals": 0.4662,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2334,
+    "Negative Appraisals -- Threat": 0.1267,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6309,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6899,
+    "Memory -- Negative Appraisals": 0.0726,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0175,
+    "Threat -- Memory": 0.5377,
+    "Threat -- Negative Appraisals": 0.894,
+    "Threat -- Triggers": 0.7668,
+    "Maladaptive Strategies -- Memory": 0.1622,
+    "Maladaptive Strategies -- Negative Appraisals": 0.237,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5251
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42114,
+  "edge_density": 0.75,
+  "vignette_word_count": 560,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2866,
+    "output": 712,
+    "total": 3578
+  },
+  "vignette": "Sahar, a 45-year-old Middle Eastern woman and divorced auditor, has been grappling with the aftermath of her traumatic combat experience. The event left an indelible mark on her psyche, manifesting in recurring nightmares that leave her gasping for air when she wakes up from vivid scenes of explosions and gunfire. These nightmares are particularly distressing because they trigger a cascade of other symptoms. Sahar's sense of safety has been profoundly compromised since the incident. She finds herself scanning crowded streets or open spaces with an intensity that feels almost obsessive. Every bang, even a distant firecracker, sends her heart racing and compels her to check if someone is following behind her. The specific scent of cologne she encountered during the combat event now evokes intense flashbacks whenever she comes across it in public places. These triggers not only lead to heightened anxiety but also reinforce her belief that she is perpetually vulnerable. Sahar's coping mechanisms, such as constantly checking her surroundings and avoiding open spaces, are deeply rooted in these triggers. She frequently contemplates how life would have been different if the event had never occurred, a form of counterfactual thinking that adds to her distress. This tendency to think about alternatives is intertwined with her feeling that she failed to protect others during the combat situation, which is a significant negative appraisal. These negative appraisals exacerbate Sahar's feelings of vulnerability and contribute to her heightened threat perceptions. She believes that the event happened because of who she is, making it difficult for her to trust her own judgment in stressful situations. Her body's reactions-racing heart, sweating, hypervigilance-are perceived as betrayals by her own physiology, further deepening her sense of being trapped. The fragmented nature of Sahar's memories also plays a crucial role in perpetuating her anxiety and negative appraisals. There are significant gaps in her recollection of the traumatic event, and she feels like she is only remembering parts of what happened, leaving an incomplete picture that she cannot reconcile. This incompleteness fuels her suspicion and fear, as each trigger can suddenly bring back disconnected pieces of the memory, often without warning. Sahar's avoidance behaviors have seeped into her daily life as an auditor. She finds it increasingly difficult to attend meetings in open conference rooms or to travel for work-related reasons, feeling exposed and unsafe. Her tendency to identify escape routes before she feels comfortable anywhere has become a habit that limits her ability to engage fully with her professional responsibilities. The cycle of triggers leading to maladaptive strategies and negative appraisals is relentless. Each trigger reawakens the traumatic memories and heightens her threat perception, further reinforcing her sense of vulnerability. Her belief in her own failure compounds this, creating a self-reinforcing loop that she finds almost impossible to break free from. What finally brought Sahar to seek help was an incident where her hypervigilance led her to miss a critical detail in a financial audit report, nearly compromising her professional integrity. She is most afraid of losing control and feeling like the trauma will continue to dictate every aspect of her life. At the same time, she hopes that through therapy, she can regain some sense of normalcy and peace. Sahar's story illustrates the intricate interplay between triggers, negative appraisals, maladaptive strategies, threat perceptions, and memory fragmentation, all contributing to a pervasive sense of vulnerability and fear.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

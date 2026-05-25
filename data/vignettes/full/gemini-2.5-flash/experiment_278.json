@@ -1,0 +1,208 @@
+{
+  "persona_id": 278,
+  "source_persona_id": 278,
+  "experiment_timestamp": "2026-05-02 18:49:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 71,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Insurance Agent",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9736,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.258,
+    "Memory -- Maladaptive Strategies": 0.7524,
+    "Memory -- Threat": 0.3806,
+    "Memory -- Negative Appraisals": 0.0392,
+    "Memory -- Triggers": 0.1166,
+    "Threat -- Maladaptive Strategies": 0.1419,
+    "Threat -- Memory": 0.5609,
+    "Threat -- Negative Appraisals": 0.4962,
+    "Threat -- Triggers": 0.2332,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5332,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.034
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4155153846153846,
+  "edge_density": 0.65,
+  "vignette_word_count": 809,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10839,
+    "output": 17149,
+    "total": 27988
+  },
+  "vignette": "Robert, a 71-year-old single man, presented with a quiet demeanor, a lifetime of guardedness etched into his features. His earliest memories were clouded by fear, stemming from the physical abuse he endured as a child at the hands of a caregiver. He recalled the metallic tang of cheap whiskey on his breath, the sudden, unpredictable blows, and the terrifying wail of emergency sirens in the distance - sounds that never brought help, only amplified his terror. This profound sense of being utterly alone and unprotected had solidified into a deep-seated conviction that he was betrayed by someone he trusted, a wound that never truly healed. This conviction meant that his perception of everyday interactions was fundamentally altered; he approached new encounters with a vigilant suspicion, interpreting ambiguous cues from strangers as confirmation of his belief that danger lurked, effectively making them potent triggers.\n\nFor decades, Robert had developed a meticulous internal world to cope. When sudden pieces of the memory would appear without warning, fragments of the past like the harsh smell of alcohol or the feeling of being cornered, he would immediately resort to mental distraction, forcing his mind to focus on mundane tasks or elaborate mental rituals. He had come to believe in a form of magical prevention, performing these mental exercises as if they could prevent bad things from happening again, a desperate attempt to regain control over a world that had once felt so chaotic. This constant effort to keep his mind occupied all the time, however, meant he rarely processed the underlying pain, unwittingly reinforcing the belief that his body keeps reacting as if he is still in danger even when he is safe.\n\nIn his work as an insurance agent, Robert found himself frequently interacting with strangers, a task that became increasingly fraught with peril in his mind. Any casual conversation or unexpected question could become a trigger, not because of the interaction itself, but because it would instantly ignite his long-held negative appraisals. He would feel a surge of indignation, convinced that the people responsible had faced no consequences, and this thought would deepen his sense of threat from strangers, making him feel profoundly vulnerable even in ordinary situations. This internal conviction that he was still unsafe, despite decades passing, meant that his body would often react as if he was in danger even when nothing was actually wrong, leaving him in a constant state of false alarms. The persistent physiological alerts, despite the absence of overt danger, only solidified his belief that his body itself was an enemy, constantly betraying him by signaling threat where none existed.\n\nThese pervasive feelings of threat only intensified the intrusion of his memories. When he felt threatened by strangers approaching him, it often caused fragments of the past to surface, sometimes with an olfactory recall so vivid he could almost smell the alcohol from his childhood abuser, making his memories of the event feel more real and vivid than memories of ordinary things. This heightened sense of present danger, fueled by these intrusive memories, made him even more sensitive to potential triggers. A distant siren, for instance, would no longer be just a sound but a direct echo of his childhood helplessness, almost instantly plunging him back into that state of threat. His hypervigilance had become so ingrained that he would listen for sounds that might mean someone is entering his home, even in his quiet, secure apartment, his nervous system perpetually on alert.\n\nTo manage this relentless internal alarm, Robert doubled down on his maladaptive strategies. The constant state of threat made him withdraw further, avoiding media about similar events, not wanting to risk any further activation of his traumatic memories. Yet, this avoidance, while offering temporary relief, also inadvertently maintained his sense of threat, leaving him without opportunities to challenge his perceptions of danger. His mental distraction, meant to protect him, also prevented him from confronting his negative appraisals, particularly the deeply ingrained sense of betrayal and the feeling that his body was an enemy, always on the verge of reactivating past trauma.\n\nOver time, this intricate web of avoidance and hyper-vigilance had taken its toll. His reluctance to engage with new clients, a core part of his job, had led to a noticeable decline in his business, and his social life had dwindled to almost nothing. He sought help after a particularly distressing incident at work, when a new client, a man who smelled faintly of beer, triggered such a strong olfactory recall and a subsequent false alarm that Robert had to abruptly end the meeting, shaking and convinced he was in immediate danger. He now fears that these reactions are becoming uncontrollable, leaving him with a profound sense of exhaustion and a desperate hope that, even at 71, there might be a way to finally feel safe in his own skin.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

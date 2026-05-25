@@ -1,0 +1,202 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-01 22:43:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 887,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3255,
+    "output": 1030,
+    "total": 4285
+  },
+  "vignette": "Moana Te Rangi is a 58-year-old psychiatrist who came to treatment months after a life-threatening car accident, speaking in the careful, controlled way she uses with patients and colleagues when she is trying not to let anything show. She had been driving home after an evening clinic when another car came through an intersection and struck the side of her vehicle hard enough to spin it. What remains sharp is not a neat sequence but flashes: headlights cutting across her field of vision, the violent metal-on-metal impact, the sense that other cars were still coming, that more vehicles might slam into her before she could get out. Even now, when she tries to describe it, she loses the order of events and says she cannot tell a clear story of what happened, even to herself. A car braking suddenly nearby, discussion of trauma-related events at work, or an unwanted thought she cannot stop can bring the whole thing back without warning, especially the image of cars smashed by an accident, as if the crash is happening in the present rather than in the past.\n\nIn the weeks afterward, Moana had come to believe the accident had changed her permanently for the worse. She was shaken by the fact that she had not anticipated the danger and became increasingly doubtful that she could trust herself to do the right thing when it mattered. The world, which she once moved through with seasoned professional confidence, now felt fundamentally dangerous and liable to turn life-threatening without notice. Those meanings attached themselves quickly to her triggers. Passing a wreck on the freeway or hearing patients recount traumatic events did not just remind her of the crash; each reminder seemed to confirm that disaster is everywhere and that she is no longer the person she was. Over time, the expectation of danger made the cues broader. Unwanted thoughts appeared more readily, and the crash imagery of cars colliding seemed to be waiting just beneath the surface of ordinary moments.\n\nAs those beliefs hardened, Moana began organizing her life around not letting herself feel too much. She tried hard to control her emotions, tightening her face and voice even when she was alone. At night she delayed going to sleep, dreading the dark and the loss of vigilance, and in her personal life she avoided sex altogether, describing it as a state of vulnerability she no longer felt able to tolerate. These habits made sense to her because she was convinced something in her had been damaged and that letting down control would expose how unsafe she really was. Yet the more effort she put into keeping herself composed, the less integrated the memory seemed to become. She could recite facts about the accident like a case summary, but the felt memory remained disjointed, erupting in fragments rather than settling into a coherent narrative.\n\nHer threat response soon spread through her days. In her office at the hospital, she started choosing the chair placement so that her back was against the wall and she could see the whole room, even with long-term patients she knew well. A dropped chart at the nurses' station or a sudden knock at her door made her jolt violently. She woke in the night and checked the house, fully alert, as if safety had to be re-established again and again. Because she felt so persistently on edge, she clamped down even harder on her emotions and resisted sleep more fiercely, telling herself that vigilance was the only thing keeping her safe. That same state of alarm also seemed to keep the trauma memory raw: when she was jumpy and scanning, small details in her surroundings were more likely to pull her instantly back into the crash.\n\nThe memory, in turn, fed everything else. Because it arrived without warning and in the wrong order, Moana took its force as evidence that she was not recovering properly, that she really had been altered in some enduring way. Not being able to place events in sequence left her unsure of her own judgment, and that uncertainty deepened her self-doubt. The more fragmented the memory felt, the more she watched for danger, and the more she watched for danger, the more often the world presented her with reminders-an intersection outside the clinic, a patient describing an accident, a fleeting image of one car striking another. By trying so hard to master her reactions, she seemed to make the recollections more abrupt and invasive; by staying alert, she seemed to multiply the moments that could trigger them.\n\nWhat finally brought her in was the recognition that this was beginning to narrow her life in ways she could not hide. She noticed herself structuring her workday around where she could sit and how quickly she could leave a room, and she dreaded evenings because she knew the battle over sleep was coming. Divorced and living alone, she had begun to feel that there was no place she ever fully relaxed. She is seeking help now because she is frightened that this state of permanent vigilance means the accident has already done irreversible damage, and because a quieter hope remains that if she can finally make sense of what happened, she might not have to live as if the next impact is always seconds away.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "persona_id": 278,
+  "source_persona_id": 278,
+  "experiment_timestamp": "2026-05-03 19:35:55",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 71,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Insurance Agent",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9736,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.258,
+    "Memory -- Maladaptive Strategies": 0.7524,
+    "Memory -- Threat": 0.3806,
+    "Memory -- Negative Appraisals": 0.0392,
+    "Memory -- Triggers": 0.1166,
+    "Threat -- Maladaptive Strategies": 0.1419,
+    "Threat -- Memory": 0.5609,
+    "Threat -- Negative Appraisals": 0.4962,
+    "Threat -- Triggers": 0.2332,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5332,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.034
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4155153846153846,
+  "edge_density": 0.65,
+  "vignette_word_count": 697,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2932,
+    "output": 830,
+    "total": 3762
+  },
+  "vignette": "At seventy-one, Arthur's life was still anchored to the locked bedroom of his childhood, where his mother's partner used his larger frame to enforce a cruel, unpredictable order. The abuser's heavy boots and the sharp, sweet-stale smell of alcohol became the anchors of that terror. When Arthur finally revisited those years, he described how the sudden pieces of the event would materialize in his mind without warning, only to vanish as quickly as they arrived. Those fragments felt more real than the ordinary days he was trying to live, and their visceral immediacy directly sharpened his threat perception, turning ordinary quiet into a tense waiting game. The vivid, more-real-than-normal memories of that locked room meant that the sharp whiff of that old alcohol or the wail of a passing siren instantly primed his nervous system to scan for that same sensory signature years later. Because the man who hurt him had been trusted to provide safety, Arthur had come to believe he had been betrayed by someone he trusted, with the fact that the people responsible had faced no consequences hardening his conviction that the world was fundamentally unsafe. The sheer weight of these memories directly drove him to construct mental barriers, prompting him to keep his mind occupied all the time and to strictly avoid television programmes or films that echoed his childhood trauma. The specific sensory anchors of that era now governed his daily existence. When a colleague's voice grew slightly sharp during a routine insurance claims review inside his downtown cubicle, or when a delivery driver's car idled too long at the curb outside the building, Arthur felt threatened by strangers approaching him even in ordinary situations. These encounters with strangers instantly reinforced his negative appraisal that ordinary conversations were thinly veiled threats, which in turn sharpened his threat perception into a constant state of hyper-vigilance. Believing the world was inherently hostile made him hyper-aware of triggers he once would have ignored; the wail of a siren now commanded his immediate attention, just as it had decades ago. He would listen for sounds that might mean someone was entering his home, treating every settling floorboard as a potential intrusion, and his body kept reacting as if he were still in danger even when he was safe. When he would wake up startled, convinced someone was in the room, his body's frantic response only reinforced his appraisal that his own nervous system had become an enemy he couldn't control. Feeling threatened by strangers approaching him, even in ordinary situations, meant that every knock at the door or unfamiliar car window rolling down became a new activation point, while his mind constantly scavenged earlier fragments to validate the current alarm. The exhausting cycle of false alarms and perceived hostility directly pushed him to perform mental rituals to prevent bad things from happening again, ensuring his mind never settled. Performing mental rituals to prevent bad things from happening again, while simultaneously keeping his mind occupied all the time to block out the past, only taught him that he was fundamentally incapable of staying safe without constant effort, deepening his sense of vulnerability. Avoiding TV programmes or films that echoed his childhood trauma left no alternative frameworks for safety, which directly pushed his threat perception to scan his insurance office cubicle and his suburban driveway for familiar cues of danger. This relentless internal management only amplified his threat perception, turning a neighbor's casual wave into a potential intrusion that demanded a calculated, cautious response. Over the decades, his insurance office became the primary stage for his avoidance behaviours; he began routing all client paperwork through digital portals to prevent face-to-face interactions, and he strictly avoided the regional newsstand that featured stories about domestic violence. The tight feedback loop of avoidance, hyper-vigilance, and sensory recall had narrowed his world to a single, exhausting purpose: surviving the next moment. It was this mounting isolation and the fear that his own nervous system would betray him at any second that finally brought Arthur to seek help, hoping not to erase the past, but to reclaim the ability to walk through a room without bracing for a blow that was long over.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

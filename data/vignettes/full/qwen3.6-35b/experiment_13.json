@@ -1,0 +1,169 @@
+{
+  "persona_id": 13,
+  "source_persona_id": 13,
+  "experiment_timestamp": "2026-05-03 13:39:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 32,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Tutor",
+    "trauma_type": "Stalking",
+    "pcl5": 59
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      },
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      },
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4822,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3961,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7373,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2802
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5555399999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 605,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2620,
+    "output": 731,
+    "total": 3351
+  },
+  "vignette": "Three years ago, Julian Vance was stalked by a man who had meticulously mapped his routes. The harasser waited outside his apartment, rode a heavy touring motorcycle to circle his block, and would shout aggressively over the phone before cutting the line. The violation wasn't just the surveillance; it was the certainty that someone was always watching, always waiting to turn hostile. Julian had come to believe that stepping outside meant walking into another trap, so he stopped sleeping through the night. He couldn't trust his own judgment anymore-he had missed the signs, and he was certain he deserved to suffer for his carelessness. People, he decided, were fundamentally unpredictable masks. Now, at thirty-two, Julian works as a mathematics tutor at a downtown community college. His daily environment is a sunlit study hall where he sits across from students struggling with calculus, but the space no longer feels neutral. When a student sighs in frustration and their voice tightens with anger, or when the low rumble of a passing motorcycle vibrates through the glass doors, Julian's chest locks. These moments do not merely startle him; they confirm his shifting conviction that people are not what they seem and cannot be trusted. Because he is certain others are hiding hostile intentions, his attention instantly locks onto shadows and footsteps, making him hypersensitive to feeling followed once he leaves the building. His deep self-doubt and belief that strangers are dangerous drive him to pull away from his wife, Clara, whenever she tries to share her day or reach for his hand. He refuses to relax in their home, pacing or staying rigidly alert, because letting his guard down feels like an invitation for another violation. This cycle tightened relentlessly over the past months. His baseline sense of imminent danger and tendency to react as if an attack is seconds away turn ordinary campus sounds into immediate alarms, amplifying his sensitivity to expressions of anger and motorcycle engines to near-painful levels. To survive the constant false alarms, Julian adopts a rigid routine of isolation. But by constantly avoiding intimacy and refusing to relax, he denies his nervous system the chance to downshift, which in turn fuels his sleep problems and keeps his false alarms burning bright. The more he pushes Clara away and punishes himself with relentless self-criticism, the more exhausted and hyperalert he becomes. He has started canceling advanced students, claiming scheduling conflicts, when in truth he cannot tolerate the vulnerability of explaining concepts to a new face without scanning for exits. Each waking hour hardens his conviction that he can't trust himself to stay safe, which in turn makes every unfamiliar street and every raised voice feel like a prelude to another attack. The loop closes before he even notices he has walked it: his self-reproach and withdrawal keep the threat response wired on, which makes the world feel more dangerous, which makes him distrust others even more. Last week, Julian nearly missed a critical tutoring appointment because he could not bring himself to walk past a parked delivery van. He sat in his car for forty minutes, gripping the steering wheel, convinced the engine noise signaled another tail. Clara found him trembling, her quiet concern finally pushing him past his limits. He is here now because the isolation is fracturing his marriage, and he is terrified he will lose her entirely if he does not learn how to quiet the alarm. He hopes, desperately, to remember what it feels like to walk down a street without checking over his shoulder, to sleep through the night, and to believe that not every stranger is a threat.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

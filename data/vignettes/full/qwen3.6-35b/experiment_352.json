@@ -1,0 +1,192 @@
+{
+  "persona_id": 352,
+  "source_persona_id": 352,
+  "experiment_timestamp": "2026-05-03 21:17:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Auditor",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0894,
+    "Triggers -- Negative Appraisals": 0.1393,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7373,
+    "Negative Appraisals -- Memory": 0.3869,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0456,
+    "Memory -- Threat": 0.6999,
+    "Memory -- Negative Appraisals": 0.8051,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3487,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9142,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6696
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48453636363636365,
+  "edge_density": 0.55,
+  "vignette_word_count": 876,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3139,
+    "output": 1053,
+    "total": 4192
+  },
+  "vignette": "Thirty years ago, during a humanitarian mission in a conflict-torn region, Rangi was caught in a sudden artillery barrage that shattered a temporary supply depot. She had spent weeks preparing logistical reports, but when the roof groaned and the corridors filled with smoke, the language she relied on simply abandoned her. Trapped among panicked workers in a stifling, overcrowded space, she remembered the heavy, cloying scent of exertion and fear that hung in the air. She survived the collapse, but the memory never softened; it remained a rigid, unedited sequence of images and sensations that refused to integrate into her past. Now working as an auditor in her late seventies, the depot's silence returns without warning. When the climate-controlled office hums and a junior colleague leans over her desk to cross-check a ledger, a faint trace of their perspiration drifts across the partition. What frightened her most was how instantly that specific odor unspooled the siege, pulling her mind back to the exact frames of the collapsing shelves and the choked corridor. The workplace, once a place of meticulous order, had become a trigger that locked her in a photographic recall so vivid she could still see the dust motes dancing in the fractured light. Whenever she thought about the frightening event, the scent of burnt rubber and damp concrete would sometimes flood her senses, unbidden and precise. The moment the scent registered, Rangi was certain that the people around her could see what happened to her just by looking at her, as if the trauma were written across her skin. She had come to believe that this exposure was permanent. The feeling of safety she once took for granted evaporated, replaced by a deep conviction that she would never be able to feel normal emotions again. Even when a rare moment of joy surfaced-a genuine smile from a coworker or her husband's quiet chuckle-her chest would tighten, and she would mentally flee the relaxation, treating peace as a dangerous vulnerability. Because she believed she was so visibly wounded, she stopped trusting the open-plan office entirely. She began to habitually position her chair against the back wall, needing the physical barrier to feel secure enough to scan the room. Her hyperawareness spilled beyond her desk; she found herself constantly checking behind her, whirling slightly to ensure no one was following her down the corridor, a nervous compulsion that left her shoulders locked and breath shallow. Every time she checked behind her and the corridor seemed empty, the sudden drop in adrenaline triggered another intrusive flash of the depot, pulling the traumatic imagery back into the forefront of her mind before she could blink. When the photographs resurfaced in her mind, she knew exactly what happened but was utterly unable to find words to describe it. Instead, she retreated into silence and began to rehearse what to say before any interaction, mentally pacing every greeting and email response for hours. The unbidden images also forced her into endless rumination, where she went over and over why the event happened to her and pored over how it could have been prevented. These looping images steadily corroded her sense of self. Each time the depot returned, the memory reinforced the terrifying appraisal that her life was not worth living anymore, a quiet despair that deepened with every unspoken recurrence. The intrusive recall itself heightened her sense of immediate danger. The longer the photographs played, the more her body believed the threat was active, driving her to take too many risks or do things that could cause harm, like leaving her car in unsafe lots or ignoring warning signs of her own health, as a frantic attempt to reclaim control over an internal panic. Her mental rehearsals and relentless rumination, intended to prepare her, only acted as fuel. Poring over what she should have said pulled her straight back into the photographic recall, reopening the exact visual frames of the siege she had tried to compartmentalize. The exhausting preparation for every interaction deepened her conviction that she was irreparably damaged. Because she had to manually construct every social exchange in her head, she became certain that she would never be able to feel normal emotions again, viewing her own detachment as a permanent sentence. This mental exhaustion left her physically depleted, which in turn pushed her toward riskier behavior. The cognitive load of rehearsing conversations drained the energy she needed to stay vigilant, leaving her unable to navigate daily routines without exhaustion. Her belief that her life had lost its value and that she was visibly wounded to others only sharpened the trauma's grip. The more she accepted this appraisal, the more easily the photographic and olfactory memories bypassed her defenses, returning with intensified clarity. Rangi's husband finally urged her to seek help when he noticed she stopped driving altogether, leaving the house only after mentally preparing for the day for hours. Now, at 75, she sits in her therapist's office hoping to silence the photographs that dictate her days. She fears the office walls will close in like the depot, but she is desperately hoping to reclaim the ability to sit without checking behind her, and to live without the constant, suffocating certainty that her life has become meaningless.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

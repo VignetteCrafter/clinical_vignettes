@@ -1,0 +1,173 @@
+{
+  "persona_id": 21,
+  "source_persona_id": 21,
+  "experiment_timestamp": "2026-05-02 18:49:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 63,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Widowed",
+    "occupation": "Construction Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Body Parts)",
+        "value": "Specific body parts associated with the event"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Event Involvement",
+        "value": "People who are related to the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7749,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.7898,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0125,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6633,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4895,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7652,
+    "Maladaptive Strategies -- Triggers": 0.9335,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6326714285714286,
+  "edge_density": 0.35,
+  "vignette_word_count": 775,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3072,
+    "output": 994,
+    "total": 4066
+  },
+  "vignette": "Makani, a sixty-three-year-old construction worker from the islands, had spent his life building things-houses, roads, a family. He had been widowed for eight years, and for most of that time, he had lived alone in a small apartment he'd bought with his wife's life insurance. What he had never told anyone was that for the last three years of their marriage, his wife had hit him. It had started as a slap during an argument about money, then escalated to closed fists, a lamp thrown at his back, and once, a kitchen knife held to his throat while she screamed that he was useless. He had never fought back. He had stood there, frozen, telling himself he deserved it because he couldn't keep a steady job, because he drank too much, because he was a weak man. The night she died-a car accident, not his fault-he had felt nothing but relief. Then the guilt came, and with it, something worse.\n\nThe first trigger had been a woman at the hardware store. She had raised her arm to point at a shelf, and Makani saw the curve of her bicep, the same shape as his wife's. His chest tightened, and he felt a wave of shame so strong he had to lean against a pallet of cement bags. He left without buying anything. Soon, other triggers crept in: a coworker named Leilani who had the same laugh as his wife, the sound of a raised voice on a jobsite, a man talking about a domestic dispute he'd seen on the news. Every time someone mentioned the event-even in passing, even about someone else-Makani felt his stomach drop and a voice inside him whisper, You let it happen. You're a weak person. He had come to believe that he could not rely on himself to handle anything difficult, that he was fundamentally broken. The emotional numbness he felt, the deadness inside, only confirmed it. If he could not even feel sorrow for his own wife, what kind of man was he?\n\nMakani began to avoid conflict at all costs. On the construction site, when a foreman barked at him, he simply nodded and walked away, even when he was right. He stopped going to the bar after work because someone might start an argument. He also started spending money he didn't have-buying a new drill he didn't need, ordering takeout every night-because the act of buying something, of clicking \"confirm,\" drowned out the voice for a few minutes. But the spending itself made him feel weaker, more out of control, and that only deepened his belief that he could not trust himself. The cycle tightened: the triggers made him feel weak, the weakness drove him to avoid and spend, and the avoidance and spending proved he was weak.\n\nHis threat monitoring had become constant. He startled at the sound of a dropped hammer, a car backfiring, a door slamming. He woke at 3 a.m. every night to check the locks, to make sure no one was in the apartment. And as soon as he entered any room-the grocery store, the doctor's waiting room, the construction trailer-his eyes would find the exits before he even knew he was looking. This hypervigilance made him more sensitive to triggers: scanning the exits meant he noticed every person, every raised hand, every potential threat, and each one brought the memory back. The threat also drove his maladaptive strategies directly. When he startled, he would immediately check the nearest exit and then, if he was in a store, buy something-anything-to calm down. He stayed near the door at all times, even at his own kitchen table, and he never sat with his back to the room.\n\nOver the months, the consequences accumulated. He had been passed over for a promotion because he never spoke up in meetings. His daughter, who lived in another state, called less often because every conversation felt like a minefield of triggers. He was spending nearly a third of his paycheck on things he didn't need, and his savings were gone. What finally brought him to the clinic was a panic attack in the hardware store aisle, triggered by a woman's forearm. He had dropped to his knees, gasping, and a store manager had called an ambulance. Now, sitting in the waiting room, Makani was most afraid that the therapist would tell him he was too old to change, that this was just who he was now. But beneath that, what he really hoped was that someone might finally tell him he wasn't weak-that he had survived something terrible, and that surviving was not the same as failing.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

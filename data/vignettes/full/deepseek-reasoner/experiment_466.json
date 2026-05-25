@@ -1,0 +1,179 @@
+{
+  "persona_id": 466,
+  "source_persona_id": 466,
+  "experiment_timestamp": "2026-05-03 04:36:08",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Terrorism",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Ill",
+        "value": "Feeling physically unwell"
+      },
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Enclosed Spaces",
+        "value": "Enclosed or confined spaces"
+      },
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2274,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2824,
+    "Negative Appraisals -- Maladaptive Strategies": 0.18,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8659,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.9203,
+    "Threat -- Triggers": 0.8885,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0678,
+    "Maladaptive Strategies -- Threat": 0.6554
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5109625,
+  "edge_density": 0.4,
+  "vignette_word_count": 806,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7056,
+    "output": 9208,
+    "total": 16264
+  },
+  "vignette": "Captain Sarah Jensen, a 45-year-old combat pilot with the Air Force, was on her third deployment when a terrorist suicide bomber detonated an improvised explosive device inside the base mess tent. The blast flattened the structure; Sarah was thrown against a serving table, pinned under crumpled metal and bodies. She remembered the deafening roar, the dust choking her lungs, the crush of people around her. For what felt like an eternity, she could not move, certain she would suffocate or be burned. She felt violently ill, her stomach heaving, as screams filled the air. Medics extracted her with a concussion and a fractured rib, but the psychological injuries took longer to surface.\n\nIn the weeks that followed, Sarah found herself reacting to any loud noise-a truck backfiring, a helicopter overhead-with a racing heart and a jolt of nausea. Crowded briefing rooms made her skin crawl; she would scan for exits and feel trapped. When she felt physically unwell, even a mild headache, her thoughts would spiral into a conviction that something terrible was about to happen. These triggers directly fed her belief that the world was fundamentally dangerous and that she could not handle even small setbacks. She started to doubt her ability to cope, telling herself that if she could not manage a simple drill, she would fail in combat. Once she had concluded that the world was fundamentally dangerous and that she could not handle even small setbacks, almost any unexpected sound or physical sensation became a sign that disaster was imminent.\n\nTo manage the distress, Sarah fell into habits that once seemed harmless. She began smoking heavily, lighting a cigarette whenever a loud noise startled her or when she felt ill. The smoke gave her a momentary pause, but it also made her more aware of her body's sensations-the scratch in her throat, the slight dizziness-which in turn became new triggers for feeling physically unwell. She also started avoiding enclosed spaces. The cockpit, once her sanctuary, now felt like a coffin; she would preflight check the canopy multiple times, and during missions she kept the canopy cracked whenever possible. This avoidance meant that when she did have to fly in a closed cockpit, the sense of confinement was even more intense, amplifying her panic. In quieter moments, she would tell herself, \"It could have been worse,\" a downward comparison that briefly steadied her but also kept the traumatic scene vivid in her mind, making her more alert to any sound that might signal another attack.\n\nSarah's hypervigilance became constant. She slept poorly, waking at every creak and groan of the base, and she found herself looking over her shoulder even in secure areas, checking if someone was following her. Already running on that constant threat, she found that even the normal sounds of base life-the hum of an engine, the clatter of a tray-could feel like the beginning of another attack. The relentless sense of danger she carried with her made it impossible to imagine that she could ever feel safe again, reinforcing her belief that the world was fundamentally unsafe. This watchfulness reinforced her belief that the world was unsafe and that she was helpless to prevent the next catastrophe. Every glance behind her confirmed that danger lurked, and each intrusive thought about being trapped or sickened made her more convinced she could not stop bad things from happening. The sense of helplessness, in turn, drove her to smoke more and to avoid any place that felt confining. Her downward comparison became a reflexive thought, but it always circled back to the blast, leaving her on edge.\n\nOver months, the cycle tightened. Sarah's smoking irritated her throat and caused occasional nausea, which she interpreted as a sign of impending disaster. Feeling ill would then trigger her helplessness-\"See, even my body is failing me\"-and she would light another cigarette to calm down, only to feel worse. The more she avoided enclosed spaces, the more she dreaded entering the mess hall or the supply container, and that dread made her hyperalert to any change in noise or temperature. She began checking behind her so often during flight briefings that colleagues asked if she was okay. She brushed them off, but inside she was certain that she could not handle the next deployment.\n\nEventually, a routine annual physical revealed elevated blood pressure and a persistent cough, and her flight surgeon recommended she see a mental health provider. Sarah agreed reluctantly. What frightened her most was the idea that she might be grounded permanently-but what she hoped for, beneath the fear, was to stop feeling so trapped inside her own skin, to find a way to breathe without scanning the air for the next explosion. She came to the clinic hoping to salvage her career, but she was also desperate for a night of uninterrupted sleep.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

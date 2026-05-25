@@ -1,0 +1,173 @@
+{
+  "persona_id": 270,
+  "source_persona_id": 270,
+  "experiment_timestamp": "2026-05-02 11:44:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Potter",
+    "trauma_type": "Refugee",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2136,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2951,
+    "Negative Appraisals -- Triggers": 0.7365,
+    "Memory -- Maladaptive Strategies": 0.5082,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3123,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.322,
+    "Maladaptive Strategies -- Triggers": 0.1955,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36902857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 835,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3066,
+    "output": 987,
+    "total": 4053
+  },
+  "vignette": "Rafiq was 75 when he finally agreed to come in, a married South Asian man who had spent most of his life making pottery with his hands and, until recently, prided himself on still being able to shape clay at his wheel with a steady eye. He had fled as a refugee decades earlier, after a night he still could not lay out in a straight line. When he tried to speak of it, the story broke apart: police in the street, the sound of cars surging and braking, shouting, bodies moving, then a graveyard later, or perhaps a funeral, he was never sure where one piece ended and the next began. He would say only that he could not put the frightening event into words, and that the memory came back more real than ordinary life, not like recalling a past day but like being pulled back into it. Even now, certain moments could bring it roaring close: the sight of a funeral procession, the gate of a cemetery, the solemn drift of grief-related gatherings, the sudden engine of a car passing too near, or a police cruiser idling at the curb. Each of these jolted him into the conviction that he was no longer capable of the life that had once defined him, that he could not deal with even the slightest upset, and that he had to be especially careful because you never know what can happen next.\n\nOver the years, those appraisals narrowed his world. Rafiq began to judge every unsettling encounter as proof that he was no longer the man who had once worked through hardship without flinching. When a neighbor mentioned a memorial service, he felt a familiar sinking certainty that any brush with mourning or authority might overwhelm him. The same fear rose around the sounds of cars outside his home or shop; a backfiring engine could seem like the start of something dangerous. Because he believed he was too fragile to tolerate even minor conflict, he steered away from disagreement with customers, relatives, and even his wife, swallowing irritation rather than risking an argument. He also avoided positive events that might make him feel happy or hopeful, as if letting himself enjoy anything would make the next blow harder to bear. Those careful efforts to keep life smooth and emotionally contained offered brief relief, but they left him watching every street corner and doorway, constantly scanning for signs of threat, and that constant vigilance fed back into the same belief that he could not cope. The more he organized his days around avoiding upset, the more he came to see himself as diminished, less and less capable of the work and steadiness that had once given him dignity.\n\nThe memory itself seemed to live inside those patterns. Because the event remained in disconnected pieces, Rafiq relied on scanning and staying guarded to keep the fragments from taking over; if he noticed police before they noticed him, if he could hear car sounds early, if he could step away from funerals or any public grief, he felt he might stay one step ahead of the terror. But the effort never fully settled him. Instead, each avoided street, each declined invitation, each quiet yielding in the face of possible disagreement reinforced his sense that he was in danger and not up to meeting it. That made the memory return with even greater force, vivid and bodily, and in turn the old scenes became more potent triggers. A funeral passing his route to the pottery district could leave him shaking for hours. A police presence near the shop made him leave the wheel unfinished, palms damp with the sense that something terrible was about to happen. Even a hopeful family celebration could unsettle him, because he had come to believe that feeling glad was itself risky, an opening for loss.\n\nRafiq's days had gradually become smaller. He kept working, but only with great effort, and he had started turning down events that might have brought him pleasure or family closeness. He avoided any situation that might involve disagreement or confrontation, even when a customer overstepped or a relative asked a hard question. His wife noticed that he sat near the door, eyes moving from window to window, as if a threat might appear between one breath and the next. He did not describe nightmares or anything dramatic; what stood out in session was how little room he felt he had for ordinary disturbance, and how quickly any sign of danger, loss, or conflict collapsed into the same old certainty that he was finished. By the time he sought help, it was not because the memory had become clearer, but because it had become harder to live around. He feared that if he stayed this guarded much longer, he would lose the last pieces of the life and craft that still mattered to him, yet he was also afraid that letting his guard down would let the past flood back in.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

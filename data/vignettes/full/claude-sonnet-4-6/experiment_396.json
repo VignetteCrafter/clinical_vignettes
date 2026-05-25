@@ -1,0 +1,177 @@
+{
+  "persona_id": 396,
+  "source_persona_id": 396,
+  "experiment_timestamp": "2026-05-02 16:30:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 41,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Police",
+    "pcl5": 40
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Authority Figures",
+        "value": "People in uniform"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Avoid Future Plans",
+        "value": "Making any plans for the future"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.5459,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.5816,
+    "Negative Appraisals -- Triggers": 0.3042,
+    "Memory -- Maladaptive Strategies": 0.3046,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9196,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6613,
+    "Maladaptive Strategies -- Triggers": 0.0615,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4826714285714286,
+  "edge_density": 0.35,
+  "vignette_word_count": 774,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3904,
+    "output": 1053,
+    "total": 4957
+  },
+  "vignette": "Rajan is a 41-year-old South Asian man, married and working as a graphic designer at a mid-sized creative agency in the city. He was referred for psychological assessment following a disclosure to his GP of persistent sleep difficulties and what he described, haltingly, as \"not being able to trust anything anymore.\" His PCL-5 score of 40 places him in the clinical range for PTSD, and the picture that emerged across the intake sessions points to a traumatic encounter with law enforcement approximately fourteen months ago that has quietly restructured the architecture of his daily life.\n\nThe incident occurred when Rajan was stopped and detained by police officers outside his office building late one evening. What began as a stop-and-search escalated into a prolonged detention during which he was held against a wall, questioned aggressively, and ultimately handcuffed in view of passing colleagues. A colleague - someone Rajan had considered a friend and confidant - had called the police after misidentifying him in a security alert, a fact Rajan learned only afterward. The smell of burnt rubber from a nearby vehicle exhaust hung in the cold air throughout. He was released without charge, but not before the officers' uniforms, their authority, and that acrid smell had been pressed into him in a way that would not easily lift.\n\nIn the weeks following, Rajan found that certain things would pull him back without warning. The smell of something burning - a toaster in the office kitchen, a colleague's scorched coffee - would arrive first in the body before the mind caught up, a sudden constriction in the chest, a sense of imminent threat. Seeing a police officer on the street, or anyone in uniform - a security guard at the shopping centre, a postal worker - would produce the same effect, the present moment dissolving and the night of the detention reasserting itself with visceral immediacy. These triggers did not merely remind him of what happened; they seemed to confirm his now-settled belief that the world is a dangerous place and that people, even those he has known for years, cannot be trusted. That conviction, in turn, made the triggers feel more potent still - ordinary encounters became threat-laden, and the threshold for alarm fell steadily lower.\n\nWhen the memories do come, they are not orderly. Rajan describes knowing, in some general sense, what happened, but when he tries to put it into words - to his wife, to his GP, in the intake session - he loses the thread. He will begin a sentence and find it dissolving, the sequence slipping from him. What arrives most reliably is not narrative but feeling: a wave of intense guilt, as though he had done something wrong, as though the detention were a verdict on his character rather than an error. That guilt is bound up with the sense of betrayal - that someone he trusted handed him to a system that treated him as a suspect - and this appraisal of the world as hostile and people as unreliable floods back every time the memory surfaces, deepening it, making it harder to metabolise.\n\nIn response, Rajan has built a set of habits that feel like protection but have become their own kind of confinement. Before any interaction at work - with a manager, with a client, with a security guard in the lobby - he rehearses what he will say, running through scenarios in his mind to ensure nothing can be misread or used against him. This rehearsal, however, keeps the threat logic active, confirming to himself that interactions are dangerous and that the world requires this level of vigilance, which in turn makes uniform-wearers and authority figures more alarming, not less. He has stopped making plans for the future - holidays, career moves, even weekend arrangements - because planning feels futile when danger can arrive without warning. He scans rooms, monitors strangers, and has become, by his own account, exhausting to be around. His wife has noticed the withdrawal. A collaborative project at the agency, one that would have required client-facing presentations, was quietly declined. The rehearsing and the avoidance have not softened the memories; if anything, the vigilance keeps him primed, so that when the smell of something burnt drifts through the office, the memory returns as raw as it ever was.\n\nWhat brought Rajan to seek help, finally, was his wife telling him she felt she was living with a stranger. What he most fears is that she is right. What he most hopes is that he can find a way to explain what happened - to himself as much as to anyone else.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

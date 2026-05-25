@@ -1,0 +1,169 @@
+{
+  "persona_id": 140,
+  "source_persona_id": 140,
+  "experiment_timestamp": "2026-05-02 17:52:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Widowed",
+    "occupation": "Interior Designer",
+    "trauma_type": "Captivity",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Feeling Vulnerable",
+        "value": "Feeling emotionally vulnerable"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Avoid Enclosed Spaces",
+        "value": "Enclosed or confined spaces"
+      },
+      {
+        "key": "Avoid Work or Study",
+        "value": "Going to work or study"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2772,
+    "Triggers -- Threat": 0.7449,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9278,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3316,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2543,
+    "Maladaptive Strategies -- Memory": 0.0514,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3198
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4152857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 638,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2878,
+    "output": 4486,
+    "total": 7364
+  },
+  "vignette": "Keanu, a 67-year-old interior designer known for his elegant, minimalist aesthetic, presented for therapy eight months after a traumatic event. He reported being unable to work, feeling constantly on edge, and a profound sense of alienation from his own life. The ordeal occurred during a consulting trip to the Middle East, where he was taken hostage from his hotel and held for three weeks in a dark, windowless basement. His primary contact with his captors consisted of harsh, guttural shouts in Arabic, a language he did not understand, which punctuated long periods of silence and uncertainty. He was eventually released, but as he described it, \"I came home, but I never really got out of that room.\"\n\nIn the months following his return, Keanu's world began to shrink. At first, it was the sudden, unbidden memories of the event that were most distressing. These were not coherent narratives, but sensory fragments that would ambush him during the day. This experience of the memory itself felt profoundly threatening; the auditory recall of shouting in his head felt so real that his body would react before his mind could catch up, flooding him with a jolt of adrenaline as if the danger were present all over again. He came to believe that these strong negative feelings were dangerous in themselves, a sign that he was losing his mind. This constant state of threat, of feeling his body was betraying him, seemed to pull the memories closer, making the intrusive auditory fragments more frequent and intense. The more he felt unsafe, the more his mind returned to the basement, which in turn served as a fresh trigger for the terror.\n\nAny reminder could set off this cycle. Hearing Arabic spoken on the news, or even just feeling emotionally vulnerable after a conversation about his late wife, would act as a trigger, plunging him back into a state of high alert. This pervasive sense of threat reshaped his behaviour entirely. He began to avoid any situation that might provoke an intrusion. He stopped taking on new clients, knowing he couldn't visit their homes if they had small, enclosed spaces like basements or powder rooms. This avoidance of work, a core part of his identity, only amplified his feeling of being unsafe and adrift in the world. He developed a rule that he must always have his back to a wall, allowing him to survey any room he was in-a strategy that made him feel marginally safer but reinforced the belief that danger was imminent.\n\nThe strategies he adopted to manage the threat began to erode his memory and sense of self. He would rehearse what to say before any interaction, even a simple phone call, which left him feeling exhausted and disconnected. This constant mental effort seemed to make it even harder to organize his thoughts about the trauma. When he tried to explain what had happened to his daughter, he would lose the thread and trail off, unable to form a clear narrative. At other times, he could recall the facts of his captivity but felt completely numb, as if it had happened to a stranger. This emotionless recall was just as frightening as the intrusive sounds; it made him feel broken and inhuman, further cementing the appraisal that he was permanently damaged by his experience.\n\nKeanu finally sought therapy after losing a long-term client due to his inability to commit to a project. The professional and financial consequences of his avoidance had become undeniable. He described feeling trapped in a maze inside his own head, where every path led back to terror. He is deeply afraid that he will never feel safe again, not even in his own home, but holds onto a fragile hope of one day being able to sit in a room without constantly scanning for exits.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

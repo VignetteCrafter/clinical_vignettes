@@ -1,0 +1,200 @@
+{
+  "persona_id": 6,
+  "source_persona_id": 6,
+  "experiment_timestamp": "2026-05-02 15:34:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Animator",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Photos)",
+        "value": "Related photos"
+      },
+      {
+        "key": "Auditory (Sounds)",
+        "value": "Related sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Future Plans",
+        "value": "Making any plans for the future"
+      },
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.924,
+    "Triggers -- Threat": 0.8627,
+    "Triggers -- Memory": 0.0601,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4908,
+    "Memory -- Threat": 0.407,
+    "Memory -- Negative Appraisals": 0.3852,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7862,
+    "Threat -- Memory": 0.4288,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7212,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3037,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5468
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5378636363636363,
+  "edge_density": 0.55,
+  "vignette_word_count": 789,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7031,
+    "output": 11617,
+    "total": 18648
+  },
+  "vignette": "Isabella Rodriguez was just seven years old when her world fractured, leaving an indelible mark on her sense of safety. She vividly recalled the evening her father, in a fit of rage, began smashing kitchen plates against the wall, the ceramic shrapnel flying past her mother's head. The sharp crack of breaking dishes, the frantic shouting, and the acrid smell of burnt food from a forgotten pot on the stove combined to etch the scene into her memory. This visceral experience of witnessing her mother's terror, followed by her father facing no legal consequences, cemented a profound belief in Isabella: she was utterly helpless to stop bad things from happening, and the people responsible would never be held accountable.\n\nAs Isabella grew, the echoes of that night began to shape her daily existence. Any sudden, loud noise, like the unexpected clatter of a pan in a busy restaurant or the sharp slam of a door, could trigger an immediate rush of alarm. These auditory triggers, alongside the sight of any object being thrown, even playfully, would instantly plunge Isabella back into a terrifyingly real re-experience of the past event. The sheer distress these triggers provoked quickly led her to develop specific maladaptive strategies, such as meticulously filtering social media and altering her walking routes to avoid potential reminders. Her memories of that night felt more real than normal, not like recollections, but as if they were happening again, sometimes accompanied by the phantom olfactory recall of that burning smell. When these vivid images flooded her mind, they inevitably threw her into a state of intense threat. She would become overwhelmingly hypervigilant, scanning her surroundings for danger, and any unexpected movement nearby would cause her to startle as if in mortal peril. This pervasive sense of present danger, in turn, seemed to keep the traumatic memories themselves feeling raw and unfinished, as if the past was constantly on the verge of breaking into the present with renewed force.\n\nThe constant state of alert and the intrusion of these intense memories began to drive Isabella's coping mechanisms. The sheer terror of reliving the event, coupled with the exhausting physiological threat response, led her to develop maladaptive strategies to regain a semblance of control. She found herself actively avoiding perpetrator cues, meticulously filtering social media and even altering her walking routes to avoid any place that might remind her of her estranged father. When a memory began to surface, she would often find herself pushing it away before she could fully recall it, a desperate attempt to block the overwhelming sensations. This deliberate suppression was one of her primary ways of dealing with the distress.\n\nHowever, these strategies, while offering fleeting relief, only tightened the grip of her symptoms. The more she tried to block the memory before it was complete, the more it seemed to lurk just beneath the surface, making her feel even more vulnerable to its sudden intrusion. Her constant state of threat, marked by hypervigilance and quick startle responses, made her increasingly irritable. This meant she would snap at colleagues in the open-plan animation studio where she worked, or lash out at friends who, to her, seemed oblivious to the dangers she constantly perceived. Her animation career, which required creative foresight and long-term planning, began to suffer as she found herself increasingly unable to make any plans for the future. The very idea of committing to a project beyond a few days felt terrifying, reinforcing her belief that she couldn't deal with even the slightest upset. This avoidance of future plans, a direct result of her overwhelming helplessness and belief in her low coping ability, led to missed deadlines and strained professional relationships.\n\nTo combat the pervasive sense of helplessness that her maladaptive strategies seemed to reinforce, Isabella began to restrict her eating strictly to feel in control. This rigid discipline was one of the few areas where she felt she could exert absolute power, a stark contrast to the chaos of her inner world. Yet, this attempt at control only added to her exhaustion, making her more susceptible to the constant threat response. The effort to maintain her avoidance and control her environment meant that she was perpetually on edge, caught in a self-reinforcing loop where her threat response made her withdraw, and her withdrawal, in turn, intensified her sense of vulnerability and alarm.\n\nNow 21, Isabella felt trapped. The constant battle with her memories, the pervasive sense of threat, and the escalating impact on her work and social life had brought her to a breaking point. She came seeking help, exhausted and desperate, still certain that she couldn't stop bad things from happening to her, but perhaps, just perhaps, hoping someone else might be able to.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

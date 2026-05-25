@@ -1,0 +1,177 @@
+{
+  "persona_id": 270,
+  "source_persona_id": 270,
+  "experiment_timestamp": "2026-05-02 18:42:18",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Potter",
+    "trauma_type": "Refugee",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2136,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2951,
+    "Negative Appraisals -- Triggers": 0.7365,
+    "Memory -- Maladaptive Strategies": 0.5082,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3123,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.322,
+    "Maladaptive Strategies -- Triggers": 0.1955,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36902857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 854,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7209,
+    "output": 11625,
+    "total": 18834
+  },
+  "vignette": "Raj, a 75-year-old potter, had always found solace in the tactile rhythm of clay, a comfort that had once steadied him through the tumultuous years following his family's flight from their homeland decades ago. He carried the indelible imprint of that time, a period of violent upheaval where survival meant constant flight. He remembered the desperate scramble into overloaded vehicles, the terrifying sounds of engines pursuing them, and the stark, unfeeling presence of armed authorities blocking roads. He distinctly recalled the makeshift graves by the roadside, where he'd seen loved ones buried, the grief a raw, open wound in his memory. These memories, however, rarely came to him as a coherent story; instead, they were a collection of \"fragmented pieces\" that didn't fit together, yet felt \"more real and vivid than memories of ordinary things.\" He often found himself unable to articulate the full horror of what he had witnessed, thinking, \"I can't seem to put the frightening event into words.\"\n\nIn recent years, these echoes of the past had intensified, tightening their grip on Raj's present. A distant siren, the rumble of a heavy truck passing his workshop, or even the sight of a police car on the street would instantly make his heart race. These \"car sounds\" or the \"authority presence\" were potent triggers, immediately flooding him with the chilling thought, \"I have to be especially careful because you never know what can happen next.\" This deep-seated belief in \"constant vigilance\" became a pervasive lens through which he viewed the world, making him acutely sensitive to any potential threat. This constant state of alert, paradoxically, made him even more prone to perceiving innocuous daily occurrences as triggers, turning his ordinary street into a minefield of potential dangers.\n\nHis struggle to verbally process his past, combined with the vivid, \"more real than normal\" quality of his traumatic memories, significantly impacted his daily life. The inability to make sense of these \"disconnected pieces\" of his past often led him to \"constantly scan his environment for signs of threat,\" a maladaptive strategy he believed kept him safe. This pervasive \"checking surroundings\" reinforced his conviction that he lived in a perpetually unsafe world, solidifying his \"constant vigilance.\" It also meant he was more likely to notice and react to every passing car or distant wail, effectively increasing the frequency and intensity of his triggers.\n\nRaj's appraisals of himself also shifted dramatically. He began to feel \"I am no longer capable of doing the things that defined me,\" a sentiment that deepened whenever he encountered a funeral procession or heard about a local death. This profound sense of personal failure made it even harder for him to articulate the fragmented pieces of his past, as if finding the words would only confirm his current diminished state and the loss of what once defined him. These \"funerals/graves\" triggers would bring a wave of despair, reinforcing his belief that his best years were behind him. His wife, Meena, noticed his increasing withdrawal. He had started to \"avoid positive events,\" such as family gatherings or social outings with friends, fearing that any situation that might make him feel happy or hopeful would inevitably be followed by a crushing upset. This avoidance, in turn, deepened his conviction that \"I can't deal with even the slightest upset,\" further eroding his self-efficacy. This belief made him increasingly sensitive to any potential disagreement, causing him to \"avoid conflict\" even in trivial matters, which he felt was a necessary step to protect his fragile emotional state. But this strategy only served to isolate him further and reinforce his fear of his own emotional fragility.\n\nThe fragmented nature of his memories, combined with his constant state of apprehension, meant that even a subtle reminder of the past, perhaps the scent of exhaust fumes, could leave him feeling profoundly unsettled and more vulnerable to perceiving everyday occurrences as triggers. He tried to piece together the events, driven by his \"constant vigilance,\" but the memory remained elusive and fragmented. This perpetual cycle left him feeling exhausted and trapped. His pottery work, once a source of pride, suffered. He found himself unable to focus, his hands shaking at sudden noises, and he began to \"avoid positive events\" like selling his wares at local markets, convinced he couldn't handle the social interactions or the potential for even minor disagreements. This further entrenched his belief that he was \"no longer capable\" and contributed to his growing sense of helplessness.\n\nRaj finally sought help after a particularly distressing incident. While working on a delicate vase, the distant wail of a police siren sent him into a panic, causing him to smash the piece. He spent the rest of the day \"checking his surroundings,\" unable to shake the feeling that something terrible was about to happen. He felt the tightening grip of his anxieties, the sense that his life was shrinking, and he was terrified of what he might lose next. He came to therapy hoping to find a way to quiet the constant alarm bells in his mind, to reclaim some of the peace he once knew, and to feel capable again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

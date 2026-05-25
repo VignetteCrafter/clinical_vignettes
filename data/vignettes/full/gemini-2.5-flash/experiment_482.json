@@ -1,0 +1,193 @@
+{
+  "persona_id": 482,
+  "source_persona_id": 482,
+  "experiment_timestamp": "2026-05-02 21:12:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Carpenter",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0803,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1703,
+    "Triggers -- Negative Appraisals": 0.4216,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7449,
+    "Negative Appraisals -- Triggers": 0.3843,
+    "Memory -- Maladaptive Strategies": 0.862,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7516,
+    "Memory -- Triggers": 0.1281,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8437,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4874222222222222,
+  "edge_density": 0.45,
+  "vignette_word_count": 847,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10955,
+    "output": 17995,
+    "total": 28950
+  },
+  "vignette": "Ethan, a 30-year-old carpenter, remembers the day everything changed with a clarity that still unnerves him. He had been on a high-rise construction site when a section of scaffolding gave way, sending a colleague, Marco, plummeting. Ethan had rushed over, the acrid smell of fresh concrete dust filling his lungs, only to find Marco severely injured, a deep, jagged gash on his head exposing bone. He'd instinctively tried to staunch the bleeding with his bare hands, the slick warmth of Marco's blood mixing with the gritty dust of the construction site, a sensation that had seared itself into his memory. In the chaos, he'd bitten his lip so hard he tasted blood - a metallic, coppery tang that mingled with the dust and the unfolding horror. The sight of Marco's visible injuries, particularly the raw, exposed wound, was burned into his mind.\n\nIn the weeks and months that followed, Ethan found that his world had become a minefield of unexpected threats. A stray touch from his wife, Sarah, a gentle hand on his arm, could suddenly transport him back, making his skin crawl with the phantom sensation of blood and grit. The taste of certain foods, particularly anything metallic or earthy, would instantly trigger a full sensory reliving of the accident, complete with the dust, the sounds, and the horrifying sight of Marco. These unpredictable intrusions, where his own environment betrayed him, solidified his terrifying conviction that he was permanently damaged and fundamentally different from who he used to be. These moments, where something in his surroundings could instantly bring back the full memory without warning, were terrifying. Once he was convinced that something fundamental had broken inside him, almost any unexpected sensation or shift in his environment could become a potent reminder of his perceived brokenness, adding to his ever-growing list of things to dread. He found himself struggling to put the frightening event into words, often feeling a blankness when asked about it, as if the experience was stored in a nonverbal part of his mind. The vividness and terror of these involuntary reliving experiences made him acutely sensitive to anything that might provoke them again, leading him to identify an ever-expanding list of potential triggers he had to avoid. Because the full sensory memory of Marco's fall and injuries could return with such terrifying force and immediacy, Ethan began to perceive countless seemingly innocuous details in his daily life-a specific texture, a particular smell, a fleeting shadow-as potent harbingers of that horror.\n\nThese intense, unwarned memories only reinforced Ethan's growing conviction that his life had been destroyed by the trauma and that he had permanently changed for the worse. He found himself increasingly unable to rely on himself, questioning his judgment and competence even in simple tasks. This deep-seated belief that he was broken often made the memories themselves feel even more overwhelming and unmanageable, as if his damaged mind couldn't properly process or contain them. When these vivid, full sensory reliving experiences hit, the distress was overwhelming, and he would often find himself overeating, mindlessly consuming whatever was at hand to try and numb the intensity. At other times, he would deliberately try to leave his body or blank out, mentally disengaging from the present moment as a desperate attempt to escape the internal torment.\n\nWorking as a carpenter, Ethan's occupation, which once brought him immense satisfaction, now presented daily challenges. The feel of rough lumber or the metallic tang of sawdust could become a tactile trigger, instantly bringing back the entire memory with a terrifying immediacy. When these triggers struck, he would often find himself reaching for food, attempting to overeat to manage the sudden surge of anxiety. He'd also developed a habit of deliberately trying to dissociate, to mentally check out, especially if he caught sight of a minor cut or scrape on a co-worker's hand - a visual trigger that instantly reminded him of Marco's injuries. These maladaptive strategies, while offering fleeting relief, ultimately reinforced his belief that he couldn't rely on himself and that he was permanently damaged, constantly needing to escape his own mind. He had also begun to avoid thinking about the event altogether, pushing away any thoughts that threatened to bring the horror back.\n\nThe constant vigilance for potential triggers, fueled by his belief that he was permanently damaged, made him jumpier and more withdrawn. He often felt that his life, once stable and predictable, had been irrevocably altered. He could feel the loops tightening, the way a specific taste would bring back the full sensory reliving, leading him to overeat until he felt physically sick, which in turn deepened his sense of self-loathing and confirmed his belief that he was fundamentally broken. Sarah, his wife, had noticed his increasing distance and his unusual eating habits. It was her quiet, persistent concern, coupled with his own mounting fear that he was losing himself entirely, that finally brought Ethan to seek help. He was terrified that his life truly was destroyed, and he desperately wanted to find a way back to the man he used to be.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

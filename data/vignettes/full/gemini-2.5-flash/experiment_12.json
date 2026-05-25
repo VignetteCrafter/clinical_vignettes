@@ -1,0 +1,175 @@
+{
+  "persona_id": 12,
+  "source_persona_id": 12,
+  "experiment_timestamp": "2026-05-02 15:37:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 59,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Project Manager",
+    "trauma_type": "Captivity",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Entrapment",
+        "value": "Having no options"
+      },
+      {
+        "key": "Locked Spaces",
+        "value": "Being in a locked or confined room"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      },
+      {
+        "key": "Self-Blame Rumination",
+        "value": "I dwell on what I have done wrong"
+      },
+      {
+        "key": "Overanalysing",
+        "value": "I go over and over the details of the event trying to make sense of it"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.988,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.9505,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7221,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8323,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8982,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2666,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6413,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6305
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.7411875,
+  "edge_density": 0.4,
+  "vignette_word_count": 788,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6957,
+    "output": 10997,
+    "total": 17954
+  },
+  "vignette": "Elena, at 59, had always prided herself on her resilience and sharp mind, qualities that served her well as a project manager, navigating complex schedules and demanding clients. That was before the work trip abroad, before the kidnapping. She had been taken from her hotel, forced into a small, windowless room, and kept there for days, tied to a chair, her neck aching from the restraints. The constant feeling of being utterly helpless, having no options, combined with the claustrophobia of the locked space, seared itself into her memory. The physical pain in her neck became a constant reminder of the ordeal.\n\nBack home, divorced and living alone, Elena found her world shrinking. The slightest provocation could send her spiralling. A closed office door during a meeting, the feeling of a tight deadline leaving her with no options, or even a simple crick in her neck after sleeping awkwardly, would instantly become a potent trigger. When these triggers struck, Elena would feel a jolt of raw panic, her heart hammering, her breath catching. She would become instantly alert at home, her senses on high alert, convinced that danger was lurking just beyond her perception, even when she knew rationally she was safe. This constant state of vigilance meant she was plagued by false alarms, reacting as if under threat when nothing was actually wrong, and found herself completely unable to relax, even in the quiet sanctuary of her own living room.\n\nThis pervasive sense of threat, the inability to ever truly let her guard down, led Elena to develop a series of coping mechanisms that, over time, only tightened the grip of her distress. She found herself overanalysing every detail of her captivity, replaying scenarios, trying to piece together what she could have done differently, obsessively going over the event trying to make sense of it. Sometimes, in a desperate attempt to escape the overwhelming fear, she would engage in magical thinking, telling herself the event did not really happen, or was not that bad, a fleeting mental escape from the reality of her terror. Other times, she would fall into self-blame rumination, dwelling on what she believed she had done wrong, convinced that if only she had been smarter, faster, or more aware, she could have avoided the trauma altogether. By constantly re-engaging with the memory and trying to mentally 'fix' the past, she inadvertently kept her nervous system primed for danger, as if the threat was still active and required her constant mental vigilance.\n\nThese maladaptive strategies, rather than providing relief, deepened Elena's despair and altered her core beliefs about herself and the world. The constant rumination and the futile attempts at denial solidified her conviction that she had lost happiness; she mourned the vibrant, joyful woman she used to be, now always miserable, feeling dead inside, an emotional numbness that permeated her existence. This internal landscape of despair and emptiness also cemented a profound fear of harm, a deep-seated belief that you can never know who will harm you, rendering the world an unpredictable and dangerous place.\n\nHer negative appraisals, in turn, intensified her state of hypervigilance. Her profound sense of lost happiness and the belief that harm could strike at any moment kept her perpetually on edge, making it impossible to truly relax, even within the supposed safety of her own home. This pervasive fear and sense of hopelessness made her exquisitely sensitive to anything that even remotely resembled her trauma. A door clicking shut in the hallway, the slight ache in her neck after a long day at the computer, or feeling cornered by a demanding client in her project management role, would instantly plunge her back into that state of terror and helplessness. Each time these triggers struck, they hammered home her conviction that her happiness was truly lost, that she was fundamentally broken, and that the world was an inherently dangerous place where harm could come from anywhere. The constant state of feeling on guard and the frequent false alarms meant that Elena was primed to interpret any innocuous stimulus - a shadow, a sound, a sensation - as a sign of danger, thus creating new triggers or intensifying existing ones.\n\nThe cumulative effect of this unrelenting cycle had begun to take a significant toll on Elena's life. Her once-exemplary performance as a project manager suffered; her inability to concentrate, the constant feeling of being on guard, and her avoidance of small, enclosed conference rooms for team meetings meant she was missing deadlines and alienating colleagues. She felt increasingly isolated, recognizing the tightening grip of her internal prison, and it was this profound exhaustion and the fear that she would never escape this misery that finally led her to seek help.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

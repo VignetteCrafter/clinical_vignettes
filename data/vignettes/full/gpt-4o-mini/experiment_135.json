@@ -1,0 +1,204 @@
+{
+  "persona_id": 135,
+  "source_persona_id": 135,
+  "experiment_timestamp": "2026-05-02 16:03:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Natural disaster",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2041,
+    "Negative Appraisals -- Threat": 0.7383,
+    "Negative Appraisals -- Memory": 0.0809,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9249,
+    "Memory -- Negative Appraisals": 0.675,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3548,
+    "Threat -- Memory": 0.5979,
+    "Threat -- Negative Appraisals": 0.3118,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9903,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1544
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.7,
+  "mean_required_edge_weight": 0.50324,
+  "edge_density": 0.5,
+  "vignette_word_count": 1345,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 26384,
+    "output": 3255,
+    "total": 29639
+  },
+  "vignette": "At 65, Samuel, an African-American retail worker, carries the weight of a devastating natural disaster that struck his town three years ago. When the hurricane hit, Samuel was home with his wife, Martha. They were forced to evacuate as floodwaters rose rapidly, engulfing their neighborhood and leaving destruction in their wake. Samuel vividly remembers the deafening roar of the wind and the sound of debris crashing against their house. That night, as they huddled in a shelter, the terror of uncertainty gripped him; he feared not just for their safety, but also for the future of their lives and home. Since then, Samuel has been unable to shake the memories of that night. They replay in his mind like an endless film loop, each scene as vivid as the last. This reliving of the event feels so real that it often leads him to believe he is still in that moment of chaos, heightening his sense of vulnerability.\n\nIn the aftermath of the storm, Samuel found himself increasingly convinced that the world has become a dangerous place. This belief that he was permanently changed fed into his memories of the hurricane, making them feel more vivid and immediate as he replayed the chaos in his mind, emphasizing his sense of vulnerability. This negative appraisal led Samuel to rely on maladaptive strategies, believing that if he stayed alert and prepared, he could somehow protect himself from the dangers he imagined were always lurking just around the corner. This constant sense of danger was the most convincing proof he had that his life had changed beyond repair, shaping his belief that he was permanently altered by the hurricane. This belief that the world is perilous shaped his perception of reality, leading him to see threats in everyday situations and reinforcing the idea that he had to be constantly vigilant. This belief that the world is perilous kept bringing him back to the memories of the hurricane, as if he needed to locate the moment when his sense of safety had shattered. This belief has altered the way he navigates his daily life. He feels that he has permanently changed for the worse, forever marked by fear and anxiety. Every time he enters a room or a building, his instinct is to scan for exits, a habit that feels more like a necessity than a choice. When the threat of danger felt this close, planning his escape routes became a rational response, a way to cope with the overwhelming fear that gripped him. He stays close to exits, ensuring he can escape should another disaster strike. This hyper-vigilance is not just confined to his environment; it seeps into his sleep, making it difficult for him to fall asleep as he feels the need to remain alert, as though danger could emerge from the shadows at any moment. The constant need to monitor his surroundings and plan his escape routes perpetuated his sense of threat, as he never allowed himself to experience any situation long enough to discover it was safe, leaving him in a perpetual state of alarm. The constant sense of threat made him feel as though he had to take protective measures, prompting his maladaptive strategies of scanning the environment and planning escape routes. The result is a cycle of tension and exhaustion that drains both his body and spirit.\n\nSamuel's maladaptive strategies, such as frequent distraction and constant environmental scanning, stem directly from his negative appraisals of the world. He believes that by staying alert and prepared, he can protect himself and his loved ones from harm. However, this vigilance often leads him to perceive threats where there may be none, reinforcing his belief that the world is indeed a perilous place. This constant monitoring of his surroundings became a necessary response to the perceived threat, as he believed that by staying alert, he could prevent something terrible from happening again. Each time he relied on these safety behaviors to navigate his day, Samuel felt a quiet accumulation of evidence that he was more fragile than he wished to admit, confirming his fear that he wasn't getting better. Three years of relying on these strategies had sent him a message he couldn't easily shake: that he must be weaker than others, or he would have been able to overcome this by now. Each time he resorted to his safety behaviors, Samuel felt a quiet accumulation of evidence that confirmed his belief he was unable to cope without them, further solidifying his negative view of himself and the world around him. The reliance on these maladaptive strategies only deepened his negative appraisals, as he became convinced that his inability to navigate life without them meant he was weaker than others, reinforcing the notion that he was permanently damaged. Each time he checks his surroundings or retreats to a corner of a room, he feels a mix of safety and anxiety, as if his actions could somehow shield him from the memories that haunt him. He has come to view this hyper-awareness as a necessary burden; it feels like the only way to prevent the past from repeating itself.\n\nThe memories of the hurricane not only haunt his thoughts but also intensify his feelings of threat. The belief that he was permanently changed kept bringing him back to the moment it had happened, as if he needed to locate exactly where he had been lost in that chaos. Each time the vivid recollections of the storm surfaced, Samuel's thoughts spiraled into the conviction that he must remain vigilant, as if the past was a sign that something terrible was bound to happen again. After each memory replayed, he caught himself thinking that if he couldn't escape those feelings of terror, it must mean there was something fundamentally wrong with him. Samuel tries to cope by distracting himself with television or chores, but even these activities are often interrupted by intrusive thoughts of the disaster. The memories evoke a sense of immediate danger, causing his heart to race and his palms to sweat, as if he is once again facing the storm. Once these memories surfaced, they intensified his sense of threat, creating an overwhelming feeling that he was still trapped in that moment of chaos, unable to escape the danger that seemed ever-present. This sense of threat only deepened his negative appraisal of the world around him, leading him to believe that safety was an illusion he could no longer afford. Each time these memories surfaced, they led him to conclude that he was incapable of protecting himself, deepening his negative appraisal of the world around him. This constant state of alarm, in turn, reinforces his negative view of the world. With each replay of the event in his mind, he becomes more convinced that he must remain on guard, as if the past were a harbinger of future calamities.\n\nAs Samuel navigates his life, he is aware of the toll these experiences have taken on his marriage. Martha often expresses concern for his well-being, but Samuel finds it difficult to articulate the depth of his feelings. He fears that sharing his turmoil might burden her further. This sense of isolation compounds his belief that he is permanently damaged, unable to return to the man he once was. He yearns to break free from this cycle but feels trapped in a world that seems fraught with danger.\n\nRecently, Samuel's friends encouraged him to seek help. They noticed his increasing withdrawal and the way he clings to routines shaped by his fears. As he sits in the waiting room, heart racing and palms sweating, he hopes for relief, terrified of what confronting these memories might entail. The thought of healing brings both hope and dread; he longs to reclaim the life he once had, yet fears the pain that may come with revisiting the past. Samuel is at a crossroads, yearning to find a way to dampen the echoes of that night, to discover a renewed sense of safety in a world that now feels anything but secure.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    }
+  ]
+}

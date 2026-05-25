@@ -1,0 +1,177 @@
+{
+  "persona_id": 36,
+  "source_persona_id": 36,
+  "experiment_timestamp": "2026-05-04 03:57:55",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.3707,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7549,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2468,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.6815,
+    "Maladaptive Strategies -- Threat": 0.4462
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5000199999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 603,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2597,
+    "output": 726,
+    "total": 3323
+  },
+  "vignette": "Martha, a 65-year-old widow and former military medic, has been struggling with intense distress following a life-threatening car accident that occurred several months ago. The event left her shaken not only by its immediate physical impact but also by the psychological toll it took on her daily life. On the day of the accident, Martha was driving home from a routine errand when another vehicle lost control and crashed into hers. She vividly remembers the screeching tires, the sickening crunch as metal collided with metal, and the overwhelming sense of helplessness as she waited for rescue. Since then, any similar sounds or sights-such as hearing the screech of brakes or seeing a car that resembles the one involved in the accident-trigger intense distress. When Martha hears unexpected loud noises, her body goes on high alert, tense and ready to react to danger. This heightened state is exacerbated by flashbacks where she suddenly feels or acts as if the stressful experience were happening again. The memory of the crash feels so vivid that it's as though she can't distinguish between past and present. When these memories return, Martha often finds herself overwhelmed by emotion, unable to find words to describe her feelings. This emotional overwhelm further reinforces her sense of threat. Martha has developed several maladaptive strategies to cope with this distress. She tends to overeat excessively to manage the overwhelming emotions that arise from her triggers and flashbacks. Additionally, she distracts herself with other activities to avoid dwelling on the trauma. Sometimes, she tries hard not to think about it at all, but these efforts often backfire, leaving her feeling more anxious. The cycle begins when Martha encounters a trigger, such as seeing a car that resembles the one in the accident or hearing a loud noise. This immediately puts her body on high alert and triggers flashbacks and intense memories of the event. As she feels overwhelmed by these intrusive thoughts and emotions, she resorts to overeating or distracting herself to cope with the distress. However, this only temporarily alleviates her anxiety; it often leads to an increase in negative feelings and reinforces her sense of threat. For example, one day while driving, Martha saw a car similar to the one involved in her accident. The mere sight triggered a vivid flashback where she relived the sound of screeching tires and the panic of waiting for help. Her body tensed up immediately, and she felt as though she were back at the scene of the crash. This heightened state of alertness left her so distressed that she overate later to soothe herself. Despite these efforts, the intrusive memories returned, making her feel even more anxious. Over time, this cycle has led Martha to avoid driving altogether and limit her social outings. The constant tension and fear have also strained her relationship with her children, who worry about her but struggle to understand why she avoids going out or even discussing what happened. Recently, the combination of her avoidance behaviors and growing distress finally prompted Martha to seek help. She is most afraid that she will never be able to leave her house without feeling terrified and overwhelmed by memories of the accident. At the same time, she hopes that therapy can provide tools to manage these overwhelming feelings and allow her to reclaim some sense of normalcy in her daily life. Martha's story illustrates how her triggers, maladaptive coping strategies, and heightened threat perceptions have formed a self-reinforcing cycle that has significantly impacted her quality of life. She is eager for support to break this pattern and regain control over her experiences.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

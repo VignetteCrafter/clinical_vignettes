@@ -1,0 +1,169 @@
+{
+  "persona_id": 320,
+  "source_persona_id": 320,
+  "experiment_timestamp": "2026-05-02 19:23:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Ship Captain",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Gambling",
+        "value": "I gamble to distract myself or feel excitement"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5783,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4439,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5511,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5611,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1491,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4567,
+  "edge_density": 0.25,
+  "vignette_word_count": 771,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3036,
+    "output": 7274,
+    "total": 10310
+  },
+  "vignette": "David, a seasoned ship captain of 42, had always prided himself on his unwavering composure and keen judgment at sea. That all shattered two years ago when his cargo vessel, the Atlantic Voyager, was rocked by a sudden, violent explosion in the Suez Canal. What was later described as a sophisticated act of maritime sabotage, felt to David like a descent into hell. Debris flew everywhere, the deafening explosion tore through the hull, and he watched helplessly as several crew members were lost. Emergency response teams arrived hours later, their uniforms a blur of authority that offered little comfort in the chaos. The perpetrators were never caught, and the incident remained shrouded in bureaucratic investigations, leaving David with a gnawing sense that the people responsible have faced no consequences.\n\nIn the months that followed, David found himself adrift on land, the ocean no longer feeling like a sanctuary. He developed a deep-seated conviction that he couldn't rely on other people, not after the failure of security and the slow, inadequate response to his distress calls. This pervasive belief that the world was an unpredictable and dangerous place meant David began to feel constantly on edge, like a target waiting for the next strike. He found himself avoiding familiar routes and increasingly wary of new environments, feeling compelled to avoid going to unfamiliar places because he couldn't assess the danger. When he did venture out, even for a family dinner with his wife, he would meticulously scan the room, always choosing to sit based on how safe or protected he felt, often with his back to a wall or near an exit. This heightened state of alert bled into every aspect of his life, making him feel perpetually threatened.\n\nThe constant vigilance born from this pervasive sense of threat began to manifest in increasingly problematic ways. David's mind, always racing with potential dangers, made it nearly impossible to relax, and he experienced profound difficulty falling asleep because he felt he needed to stay alert. To cope with the relentless anxiety, he started withdrawing from his professional duties. He began to drop important responsibilities at the shipping company, finding excuses to avoid meetings or delegate crucial planning, terrified that any lapse in his personal vigilance would put him or his family at risk. This avoidance extended to his emotional landscape too; David had come to believe that if he thought about the event, he would not be able to handle it, and so he pushed memories away with fierce determination.\n\nHowever, David's attempts to manage his fear only deepened his distress. His consistent avoidance of work and the growing distance from his professional duties started to gnaw at his self-worth, reinforcing his underlying belief that he was becoming incompetent and further solidifying his appraisal that he couldn't even rely on himself anymore. To numb the gnawing anxiety and the shame of his declining performance, David started gambling, initially online, then at local casinos. He found that the rush of the game was a powerful distraction, allowing him to momentarily forget the constant dread and the feeling that he was always under threat. Yet, this new habit only created more problems, leaving him with significant financial strain and intensifying his feelings of inadequacy, further cementing his belief that he was a failure. He also developed an almost obsessive hypervigilance towards people, constantly scanning faces in crowds, convinced that danger lurked in plain sight.\n\nHis negative appraisals about the unreliability of others and the inherent danger of the world also made him incredibly sensitive to cues. Even innocuous incidents could send him spiraling. A sudden bang, like a car backfiring, would instantly trigger his fight-or-flight response, reminding him of the explosion and the chaos. At home, his young son's playful habit of throwing objects would send a jolt of terror through him, echoing the flying debris from the disaster. These moments of intense fear, though brief, were profoundly unsettling, further solidifying his belief that the world was a dangerous place and that he had to be constantly on guard.\n\nThe relentless demands of his job as a ship captain became unbearable. The need to navigate unfamiliar ports, to deal with diverse crews, and to take decisive action felt impossible when his mind was consumed by threat. The mounting pressure and the widening gap between his actual responsibilities and his ability to perform them, coupled with his growing gambling debts, finally brought David to seek help. He arrived at the clinic, exhausted and desperate, still meticulously choosing the seat closest to the door, deeply afraid that his life, once so steady and purposeful, was irrevocably lost.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

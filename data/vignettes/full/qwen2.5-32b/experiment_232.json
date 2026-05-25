@@ -1,0 +1,156 @@
+{
+  "persona_id": 232,
+  "source_persona_id": 232,
+  "experiment_timestamp": "2026-05-04 04:38:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 28,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Prison Guard",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Dissociative Feeling",
+        "value": "Beginning to feel detached or unreal"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Seeking Conflict",
+        "value": "I pick arguments or create drama to distract myself from the trauma"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3784,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8223,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4255,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9925,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0357,
+    "Maladaptive Strategies -- Triggers": 0.0867,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.45685,
+  "edge_density": 0.3,
+  "vignette_word_count": 553,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2540,
+    "output": 676,
+    "total": 3216
+  },
+  "vignette": "Juan, a 28-year-old Latin American man married to Maria, has been grappling with profound emotional distress since the unexpected death of his younger brother last year. A prison guard by occupation, Juan had always prided himself on being strong and reliable. However, the traumatic event shattered that self-image, leaving him feeling detached from reality and overwhelmed by a sense of unreality. The loss hit Juan hard, particularly when he encountered reminders in everyday life. News reports or media coverage about similar tragedies would instantly plunge him into a dissociative state, where he felt disconnected from his surroundings. Any conversation about losing loved ones would trigger intense emotional pain, causing him to withdraw and cover his face with his hands, as if trying to shield himself from the harsh realities of grief. In response to these triggers, Juan began picking arguments at home and creating unnecessary drama. This behavior was both a way to distract himself from the overwhelming memories and an attempt to deflect attention away from his own pain. He also started avoiding anything that reminded him of his brother-places they visited together, songs they enjoyed listening to, even certain foods he associated with shared moments. Juan had come to believe that he used to be a happy person but now found himself perpetually miserable. His future felt bleak and hopeless; he could not envision a path forward without the persistent weight of his brother's death hanging over him. He was also haunted by the belief that he should have done more to protect his brother, which fueled feelings of guilt and self-blame. These negative appraisals often intensified when triggers were present, making it difficult for Juan to find any solace or comfort in his daily life. The cycle became increasingly vicious: whenever he encountered a trigger, such as media coverage of a similar tragedy, the overwhelming sense of failure and hopelessness would surge, leading him to pick more arguments with Maria and hide from grief reminders. Maria noticed that her once jovial husband had become distant and argumentative, creating an environment filled with tension. His behavior at work also began to change; he became irritable and short-tempered, often lashing out at minor infractions or misunderstandings. This pattern of maladaptive strategies not only deepened his negative appraisals but also exacerbated the triggers, setting up a self-reinforcing cycle. The weight of these experiences has taken a toll on Juan's relationships and professional life. He had started to withdraw from friends and colleagues, further isolating himself. His work performance deteriorated as he struggled to focus and maintain composure during his shifts. It was Maria who finally urged him to seek help when she saw the severity of his withdrawal and how it was affecting their marriage. Juan's fear is that he will never find a way to cope with his grief and regain his sense of self, but at the same time, he hopes that therapy might offer a path forward-a chance to reclaim some semblance of happiness and control over his life. The combination of triggers, negative appraisals, and maladaptive strategies has left Juan feeling trapped in an endless loop. The memories of his brother's death still haunt him daily, and the fear of losing himself completely propels him towards seeking help, hoping that with support, he can break free from this cycle.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "persona_id": 466,
+  "source_persona_id": 466,
+  "experiment_timestamp": "2026-05-02 20:39:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Terrorism",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Ill",
+        "value": "Feeling physically unwell"
+      },
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Enclosed Spaces",
+        "value": "Enclosed or confined spaces"
+      },
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2274,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2824,
+    "Negative Appraisals -- Maladaptive Strategies": 0.18,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8659,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.9203,
+    "Threat -- Triggers": 0.8885,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0678,
+    "Maladaptive Strategies -- Threat": 0.6554
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5109625,
+  "edge_density": 0.4,
+  "vignette_word_count": 680,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2922,
+    "output": 858,
+    "total": 3780
+  },
+  "vignette": "The event that shattered Elena's life occurred on a clear morning in Kandahar, during what should have been a routine pre-flight check. As she crossed the tarmac toward her F-16, a deafening blast from a concealed IED threw her sideways into the fuselage. The next few minutes were a blur of ringing ears, acrid smoke, and the sight of her crew chief's blood soaking through his flight suit. She dragged him to cover, but the image of his face-and the noise-never left her. Now, five years later, Elena is a 45-year-old single woman still flying combat missions, but the cockpit has become a cage.\n\nThe most immediate triggers are physical. When Elena feels ill-a headache, a queasy stomach-she is flooded with the visceral memory of that morning, the nausea of shock and the taste of jet fuel. This feeling of being unwell instantly reinforces her belief that she cannot cope with even the slightest upset. She has come to believe that any bodily discomfort signals impending collapse, that the world is a dangerous place and she is helpless to stop bad things from happening. A simple cold can spiral into hours of catastrophic thinking: I can't deal with this. It's only a matter of time before something worse happens.\n\nCrowded places are another potent trigger. Walking through the base exchange or a busy market, Elena's chest tightens as the press of bodies replicates the crush of personnel after the blast. She scans every face, certain that someone is following her, and checks behind her constantly. These environments make her feel the world is inherently threatening, and she has come to believe she can't stop bad things from happening-that she is a target. To manage this, she avoids enclosed or confined spaces entirely, taking stairs instead of elevators and sitting near exits. She also smokes more, lighting one cigarette after another as a way to steady her hands and quiet the hypervigilance. The smoking, however, keeps her alert and on guard, which in turn makes her more sensitive to loud noises-the crack of a backfiring truck or a slammed door-and these sounds then send her back into the loop of feeling ill and crowded by memory.\n\nHer hypervigilance is constant. Elena sleeps poorly, waking at every creak of her apartment, and during the day she is superalert, cataloging threats. This watchfulness feeds directly into her negative appraisals: the more she scans for danger, the more evidence she finds that the world is dangerous and she cannot cope. She tells herself that at least it could have been worse-a downward comparison that offers brief relief but never lasts. The threat monitoring also amplifies her triggers: being on guard makes her more likely to notice the press of a crowd or the onset of nausea, and these sensations then confirm her helplessness. After a particularly bad week, she found herself looking behind her so often on the flight line that a fellow pilot asked if she was okay. She laughed it off, but inside she was certain she was falling apart.\n\nThe cycle has tightened over months. Her avoidance of enclosed spaces means she no longer attends squadron briefings in the small conference room, citing paperwork. The smoking, meant to calm her, keeps her wired and exacerbates her sleep problems. Each time she feels ill, she interprets it as proof that she cannot handle the next mission, which makes her more vigilant, which makes her more sensitive to triggers, which drives more avoidance. What finally brought Elena to seek help was a moment in the cockpit last week: a sudden stomach cramp during pre-flight, and she froze, unable to even reach for the checklist. She sat there for five minutes, heart pounding, convinced she was about to die. She is most afraid that this fear will ground her permanently, but she is also terrified of what might happen if she stops being watchful. She hopes, quietly, that someone can help her find a way to live without the constant scanning-without feeling that the next loud noise will be the last thing she hears.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

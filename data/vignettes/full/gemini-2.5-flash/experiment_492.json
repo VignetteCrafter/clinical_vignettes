@@ -1,0 +1,183 @@
+{
+  "persona_id": 492,
+  "source_persona_id": 492,
+  "experiment_timestamp": "2026-05-02 21:19:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 18,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Project Manager",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Substance Use",
+        "value": "I drink alcohol, take medication or use drugs"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1007,
+    "Triggers -- Threat": 0.9764,
+    "Triggers -- Memory": 0.1956,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.79,
+    "Memory -- Threat": 0.5106,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.855,
+    "Threat -- Maladaptive Strategies": 0.1077,
+    "Threat -- Memory": 0.1644,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6484,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9631
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5311899999999999,
+  "edge_density": 0.5,
+  "vignette_word_count": 690,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6710,
+    "output": 11114,
+    "total": 17824
+  },
+  "vignette": "Koa, at eighteen, carried the weight of a childhood memory that felt less like a story and more like a series of disjointed, terrifying snapshots. He was only seven when the incident happened, a night etched in his mind not as a coherent narrative, but as a collection of fragmented pieces-the distinct smell of stale alcohol filling their small living room, the thud of his own new bicycle being violently kicked against the wall, and the sheer, overwhelming male presence of his father, whose anger had erupted into violence against his mother. Remembering the event, even now, brought back the same terror he felt at the time, a visceral dread that seized him completely, despite the years that had passed. The full picture of what happened remained elusive, an incomplete picture that gnawed at him.\n\nThis persistent terror on recall and the fragmented nature of his memories made Koa acutely sensitive to anything that even remotely echoed that past. He found that these intense memories, when they surfaced, primed him to perceive certain elements of his daily life as potent triggers. For instance, the sight of a bicycle leaning against a wall, or the lingering smell of alcohol on a stranger's breath, would instantly transport him back, flooding him with a profound sense of threat. These triggers, in turn, directly fed into his feeling that danger was ever-present, making him constantly wary.\n\nAs Koa grew into adolescence and started his demanding role as a Project Manager, this pervasive sense of threat only intensified. He found himself perpetually on edge, watching other people closely for signs they might harm him, especially in the office where he often had to be alone with men for meetings or late-night work sessions. This constant vigilance, stemming from his feeling of being in danger, meant he was always on high alert, scanning his environment for anything that might confirm his fears, which in turn made him more likely to perceive benign stimuli as threatening triggers. The slightest unexpected noise would make him jump or startle at ordinary sounds that others barely noticed, and he developed a habit of compulsively checking that doors and windows were locked at home, sometimes returning multiple times to ensure the latch was secure, convinced that his safety depended on it. Indeed, the more acutely he felt this omnipresent threat, the more vivid and intrusive the fragmented memory of that night would become, replaying in his mind as a constant reminder of potential harm.\n\nThis overwhelming and constant sense of threat directly led Koa to engage in behaviours that offered temporary relief or a false sense of security. He found himself increasingly avoiding other people, especially after work, preferring to isolate himself rather than risk encountering a perceived threat. He also started to smoke regularly, finding a fleeting calm in the ritual, and would often drink alcohol or take over-the-counter medication to dull the constant anxiety. While these maladaptive strategies provided a brief respite, they often left him feeling more vulnerable afterwards. He noticed that the hangovers or the nicotine withdrawal made him feel more irritable and less capable of managing his internal state, which paradoxically heightened his overall sense of threat and made him even more jumpy and vigilant.\n\nThe self-reinforcing cycle tightened. When Koa encountered his triggers-a colleague smelling faintly of alcohol after lunch, or seeing a bicycle propped outside the office building-his body and mind would immediately flood with that profound sense of threat. He would then retreat, perhaps taking an extended smoke break or excusing himself to avoid the interaction, further cementing his maladaptive strategies. The fragmented, terrifying memories of the event, with their terror on recall, also drove his reliance on these coping mechanisms, as he desperately sought to escape the emotional pain they brought. Now, at eighteen, Koa's relationship with his girlfriend was strained by his avoidance and his increasing reliance on substances. He felt trapped, exhausted by the constant vigilance and the fear that he was losing control, which finally brought him to seek help, desperately hoping to find a way out of the terrifying loop that had defined his life for so long.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

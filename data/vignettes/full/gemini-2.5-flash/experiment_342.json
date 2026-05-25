@@ -1,0 +1,181 @@
+{
+  "persona_id": 342,
+  "source_persona_id": 342,
+  "experiment_timestamp": "2026-05-02 19:35:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Bartender",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Worst Case Rehearsal",
+        "value": "mentally rehearse worst case scenarios to feel prepared"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      },
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7961,
+    "Negative Appraisals -- Memory": 0.068,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.8452,
+    "Memory -- Negative Appraisals": 0.7571,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8493,
+    "Threat -- Memory": 0.6583,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7052,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7594,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2897
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6364777777777778,
+  "edge_density": 0.45,
+  "vignette_word_count": 594,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2916,
+    "output": 5905,
+    "total": 8821
+  },
+  "vignette": "Layla, a 30-year-old Middle Eastern woman, presented for therapy following her divorce, feeling trapped in a cycle of fear and isolation. Her life had been shaped by a childhood marked by witnessing severe domestic violence. She recalled a specific night, vivid in its terror, where her father's sudden, furious movements across the living room, culminating in a thrown object and her mother's sharp cry, instilled in her a profound sense of helplessness. The chaotic sounds and images from that night were never something she could fully articulate; she knew what had happened, but she was unable to find words to describe it, leaving a silent, internal wound. This early experience cemented a deep-seated mistrust that people couldn't be trusted, along with a gnawing self-doubt that she couldn't rely on herself in moments of crisis.\n\nThese negative appraisals about herself and others fueled a pervasive sense of threat that permeated Layla's adult life. Her deeply ingrained conviction that people couldn't be trusted meant she was perpetually on high alert; any sudden movement by a patron at the bustling bar where she worked immediately put her on guard, her eyes darting to assess the perceived danger. This constant vigilance, the feeling that she was only safe in a very limited number of places, meant her mind was perpetually primed for danger, often making her susceptible to intrusive memories.\n\nWhen these fragmented, wordless memories returned, she was immediately plunged into a visceral state of threat, feeling as if the danger was unfolding in the present moment, overwhelming her with emotion to the point where she had to stop whatever she was doing. The overwhelming, nonverbal nature of these recollections deeply reinforced Layla's self-doubt, making her feel she couldn't rely on herself to process or articulate her own experiences. This made her dread any conscious engagement with her past; the thought of revisiting those memories felt like confronting her own inadequacy.\n\nThis pervasive sense of threat drove Layla to develop elaborate maladaptive strategies to cope. During her shifts, she found herself mentally rehearsing worst-case scenarios, imagining potential conflicts or aggressive customers, hoping to feel prepared for the inevitable. She also actively avoided open spaces within the bar, preferring the perceived safety behind the counter or in a corner booth, where she felt less exposed and vulnerable. Paradoxically, these very strategies intensified her sense of threat. Her incessant door and lock checking each night, a ritual that could consume an hour, rather than reassuring her, only reinforced the pervasive belief that danger was always lurking, needing to be guarded against.\n\nHer attempts at strict emotion control, while intended to protect her, only solidified her belief that people couldn't be trusted with her true vulnerability, deepening her sense of self-doubt. Even as she tried to suppress them, her mental rehearsal of worst-case scenarios often inadvertently triggered blurry, nonverbal fragments of the original trauma, making the memories feel even more overwhelming and unmanageable, as if she was constantly being reminded of her inability to cope.\n\nLayla's marriage crumbled under the weight of her constant vigilance and withdrawal, a direct consequence of her escalating symptoms. She rarely socialized outside of work, and when she did, she found herself constantly scanning her surroundings, only truly feeling safe in her small, meticulously secured apartment. Exhausted by the relentless internal battle and the tightening grip of her fear, Layla finally sought help. She was tired of feeling like she couldn't rely on herself and that people couldn't be trusted, but the prospect of letting down her guard, even for a moment, remained her deepest fear.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

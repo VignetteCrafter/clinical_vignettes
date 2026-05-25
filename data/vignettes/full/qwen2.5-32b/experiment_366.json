@@ -1,0 +1,187 @@
+{
+  "persona_id": 366,
+  "source_persona_id": 366,
+  "experiment_timestamp": "2026-05-04 05:07:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Call Center Agent",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Babies)",
+        "value": "Babies"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9167,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3135,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2172,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.952,
+    "Maladaptive Strategies -- Memory": 0.0261,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.215,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4400833333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 687,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2719,
+    "output": 812,
+    "total": 3531
+  },
+  "vignette": "Mrs. Lin, a 60-year-old South Eastern Asian woman, has been deeply troubled by the unexpected death of her husband six months ago. Since that fateful day, she has struggled to cope with the suddenness and finality of his passing. Mrs. Lin works as a call center agent, a job that once provided her with a sense of routine and purpose but now feels overwhelming due to the constant reminders of loss. The trauma began when she received an urgent phone call from the hospital one evening. The news was devastating: her husband had suffered a sudden heart attack and passed away in the ambulance on the way to the hospital. The fragmented nature of this memory haunts her, as some moments are crystal clear-the sound of the operator's voice, the coldness of her hands-but others are completely blank, leaving her with only fragments of what happened that night. Mrs. Lin often finds herself pushing these painful memories away before she can fully recall them. However, the effort to suppress such thoughts leads to flashbacks where she suddenly feels and acts as if the event were happening again. These episodes are particularly distressing because they trigger strong negative emotions like fear, horror, and guilt, leaving her feeling overwhelmed. Her sleep has also been severely affected by these memories and flashbacks. She frequently wakes up in the middle of the night with vivid images of her husband's passing, which exacerbate her sense of vulnerability. This disrupted sleep further intensifies her emotional distress, making it difficult for her to function during the day at work or interact normally with others. To cope with this overwhelming anxiety, Mrs. Lin has adopted several maladaptive strategies. She avoids anything that reminds her of her husband, including places they used to visit together and funerals she might attend out of obligation. This avoidance extends to social contacts as well; seeing people who knew her husband makes her feel uncomfortable and anxious about having to talk about his death. These avoidance behaviors have led to a noticeable change in her daily life. At work, she tries to avoid conversations that might touch on personal matters or even mundane topics related to home life, fearing it will lead to painful memories. Her colleagues have noticed her withdrawal but are unsure how to approach her. Mrs. Lin's tendency to block out certain parts of the memory before fully recalling them has made it difficult for her to process what happened. She often feels that by not confronting these memories directly, she is somehow protecting herself from further pain. However, this coping mechanism only serves to reinforce her avoidance and makes it harder for her to move forward. One particularly distressing trigger is hearing babies cry. The sound is eerily similar to the beeping of hospital machines on that tragic night, which now evokes a visceral response in Mrs. Lin. She avoids places where she might encounter crying infants, like playgrounds or malls with family areas, further isolating herself from social activities. The cycle of her symptoms has tightened over time. Her efforts to avoid reminders and memories have only made it more difficult for her to deal with the trauma directly. The flashbacks and negative emotions that arise from these fragmented memories create a self-reinforcing loop where she becomes increasingly anxious, further avoiding any situation that might trigger these feelings. Despite her best efforts to cope, Mrs. Lin has come to realize that her life is becoming unmanageable. Her work performance has declined, and her relationships with family members have suffered as well. She is most afraid of never finding a way to reconcile the painful memories and the persistent fear they evoke. Yet, she also hopes for relief from these overwhelming symptoms and a chance to find some peace and normalcy in her daily life. Her decision to seek help came after a particularly intense episode at work where she experienced a flashback during a customer call, causing her to break down. It was this moment that finally convinced her that professional assistance might provide the support she needs to navigate through her grief and trauma.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

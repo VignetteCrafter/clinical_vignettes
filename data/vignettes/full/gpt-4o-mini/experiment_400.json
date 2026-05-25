@@ -1,0 +1,190 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-02 22:05:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.375,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 1801,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 31098,
+    "output": 4768,
+    "total": 35866
+  },
+  "vignette": "Isaac, a 29-year-old jeweler, had always been drawn to intricate details, whether in his craft or the world around him. However, his perceptiveness had taken an unsettling turn since his time as a relief worker in a war zone, a harrowing experience that had planted deep seeds of trauma within him. On that fateful day, he had been stationed in a small town, distributing food and medical supplies when an explosion shattered the relative calm, sending a wave of panic through the crowded streets. He could still hear the chaotic cries of children, their wails piercing through the smoke and dust. Every time he heard a child cry, the memory of the explosion would flood back to him, as if the sound itself had the power to transport him to that moment of chaos. In those moments, the sound of a child's cry would not just trigger a memory; it would pull him directly into the vivid recollection of that day, as though he were reliving it all over again, with every detail sharp and overwhelming. Whenever he heard children laughing or crying in the distance, the memory of that day would surge forward, pushing him back to the moment of the explosion with a clarity that left him breathless. This memory struck him with visceral clarity, often catching him off guard when he least expected it, such as when he heard children crying nearby or felt an unexpected touch on his shoulder, igniting his heart racing in a way that felt both familiar and foreign.\n\nSince returning home, Isaac found himself navigating life through a fog of heightened alertness. He often scanned his surroundings for potential threats, an instinct honed by the constant danger he faced overseas. Even in the safety of his workshop, he couldn't shake the feeling of vulnerability. This pervasive sense of threat kept the memories of that day close to the surface, making it difficult for him to escape the echoes of the past. The constant feeling of danger seemed to tether him to those memories, as if he needed to keep reliving them in order to navigate the world safely. As he walked through his daily life, that persistent feeling of danger often pulled the memories back into his consciousness, making them feel more immediate and unavoidable. In moments when he felt particularly vulnerable, memories of the explosion would surge to the forefront of his mind, flooding him with the chaos and panic of that day, reinforcing his sense that danger was ever-present. To cope with these overwhelming memories, he began to adopt maladaptive strategies, convincing himself that if he focused on the positives or repeated mantras about how much worse it could have been, he could keep the chaos at bay. The tools he used to create beautiful jewelry now seemed like potential weapons, and he often positioned himself with his back against the wall, a habit that made him feel slightly more secure in a world that had become so unpredictable. This heightened sense of threat also caused him to be hyperaware of his environment, leading to new triggers that could pull him back into the turmoil he was trying to escape. Whenever he heard children laughing or crying in the distance, the memory of the explosion would surge forward, pushing him back to the moment of chaos with a vividness that was both terrifying and overwhelming. He told himself he was being cautious, but deep down, he understood that this vigilance stemmed from a place of fear - a fear that lingered long after he had left the chaos behind.\n\nIsaac's memories of that day in the war zone had become inextricably linked to his daily life. He often felt the emotional weight of what he had witnessed without being able to access the specific images in his mind. The memories surged back at the most inconvenient moments, imbuing his surroundings with an intensity that felt more vivid than ordinary life. These memories often made him feel anxious and unsettled, leading him to adopt coping strategies like forcing himself to focus on the positives or repeating mantras about how much worse it could have been, hoping to shield himself from the emotional pain they stirred. These memories became a catalyst for his avoidance behaviors; the more he tried to suppress them, the more he felt compelled to stay away from places and situations that might remind him of that chaos. Because these memories came flooding back unexpectedly, he found himself scanning the environment constantly, interpreting the most mundane sounds as potential threats, as if every laughter or cheer might pull him back to the chaos he had tried so hard to leave behind. When he heard the sound of children laughing or saw a group of people gathered in a park, it would trigger a flood of emotions, reminding him of the chaos that had once enveloped him. These triggers often pulled him back to the vivid memory of the explosion, as if the laughter of children echoed the cries he had heard, making it impossible for him to separate the two experiences. This unpredictable emotional response left him feeling trapped, as if every corner of his day held the potential for a reminder of his past. In turn, the memories that surfaced during these moments led him to devise strategies to cope, often convincing himself to focus on how much worse things could have been, a thought that felt like a flimsy lifeline against the tide of his emotions.\n\nTo cope, Isaac had developed various maladaptive strategies. He often forced himself to focus on the positives, repeating mantras about how much worse it could have been. However, this act of suppressing his memories only made them louder and more intrusive, reinforcing the chaos each time he tried to push them away. However, these memories were so overwhelming that he would resort to these coping strategies, trying to silence their demands for acknowledgment, yet they only amplified the emotional turmoil he felt inside. In his attempts to suppress the memories, he found they became louder and more intrusive, as if the very act of avoidance was keeping them fresh in his mind, refusing to let him forget. Yet, as he attempted to suppress the memories through these strategies, he found that they only became louder, demanding acknowledgment and intensifying the emotional turmoil he faced. But this positive reframing felt hollow, a flimsy shield against the emotional storms that raged within him. He also found himself comparing his experiences to those of others, convincing himself that he should feel grateful for having emerged from such a dire situation relatively unscathed. This comparison often heightened his sense of threat, as he felt the weight of his memories pressing down on him, making it seem as though acknowledging them would only invite more danger. Yet, these thoughts only served to deepen his sense of isolation, as he felt increasingly disconnected from those around him who had not shared in his trauma. Each time he avoided a crowded place or a loud environment, he reinforced the belief that the outside world was full of dangers, further entrenching his sense of threat and confirming his avoidance as a necessary response. The more he engaged in these avoidance behaviors, the more convinced he became that there were real threats lurking everywhere, and he felt unable to test whether his fears were justified. This cycle of avoidance only served to heighten his sense of threat, as he never allowed himself the opportunity to prove that the world was not as dangerous as he believed it to be. The effort to maintain a facade of gratitude for survival kept his memories at bay, but the more he suppressed them, the louder and more intrusive they became, as if he were denying a part of himself that demanded to be acknowledged.\n\nDespite his best efforts, he found it impossible to trust that he was safe, even when friends assured him of their concern. This pervasive sense of danger colored his interactions, creating a distance between him and the world he once enjoyed. His attempts to manage the weight of his memories through avoidance only deepened the sense of threat, as he felt justified in staying away from anything that could trigger the traumatic recollections. When he entered a crowded café or a bustling street, the sound of clattering dishes or laughter would trigger a visceral response; he would jump at unexpected touches, as if every moment bore the potential for violence. This avoidance of crowds and loud environments became a way to shield himself from the triggers that would inevitably bring forth the memories he was unwilling to face. Each time he avoided a crowded place, he reinforced the belief that he was in constant danger, a belief that further solidified his need to stay away from anything that might remind him of the trauma he had experienced. The memories of the war zone were never far from his mind, and the emotional intensity he felt often left him feeling drained and on edge.\n\nIt had been weeks since he had begun to notice a growing sense of despair. His struggle to manage the weight of his memories through positive reframing only heightened his sense of threat, leaving him feeling as though he were perpetually walking on a tightrope, with each memory threatening to pull him from the fragile balance he had managed to maintain. The combination of his memories and the constant state of alertness began to chip away at his passion for jewelry making, leaving him feeling listless as he pushed through the motions of daily life. His maladaptive strategies, while intended to help him cope, only deepened the feeling of threat he experienced, as he became trapped in a cycle of avoidance that left him feeling more vulnerable and disconnected from the world. He was aware that he needed help; his friends had expressed concern, but he brushed their worries aside, believing he could manage it alone. Yet, as the weight of his trauma became increasingly unbearable, he finally decided to seek professional support, hoping to find a way to reclaim the life he had lost. What frightened him most was the fear that these memories would continue to shape his reality, trapping him in a cycle of threat and avoidance that would render his hopes for a brighter future forever out of reach. What frightened him most was the fear that he might never be able to escape the shadows of his past, and he worried that the vibrant world he had once known would remain forever out of reach. This need for security stemmed from a deep-seated belief that danger lurked around every corner, a belief that was only reinforced by the memories that haunted him.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

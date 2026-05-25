@@ -1,0 +1,216 @@
+{
+  "persona_id": 186,
+  "source_persona_id": 186,
+  "experiment_timestamp": "2026-05-02 17:23:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 25,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Journalist",
+    "trauma_type": "Police",
+    "pcl5": 76
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Auditory (Footsteps)",
+        "value": "Footsteps behind or nearby"
+      },
+      {
+        "key": "Certain Songs",
+        "value": "Certain songs"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Concealing Clothing",
+        "value": "wear concealing clothing to avoid being noticed"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3942,
+    "Triggers -- Threat": 0.6043,
+    "Triggers -- Memory": 0.4283,
+    "Triggers -- Negative Appraisals": 0.1945,
+    "Negative Appraisals -- Maladaptive Strategies": 0.102,
+    "Negative Appraisals -- Threat": 0.9735,
+    "Negative Appraisals -- Memory": 0.6511,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6508,
+    "Memory -- Negative Appraisals": 0.4735,
+    "Memory -- Triggers": 0.8035,
+    "Threat -- Maladaptive Strategies": 0.9843,
+    "Threat -- Memory": 0.3074,
+    "Threat -- Negative Appraisals": 0.4335,
+    "Threat -- Triggers": 0.5555,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5155,
+    "Maladaptive Strategies -- Triggers": 0.47,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.625,
+  "mean_required_edge_weight": 0.53386875,
+  "edge_density": 0.8,
+  "vignette_word_count": 1619,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 29857,
+    "output": 4388,
+    "total": 34245
+  },
+  "vignette": "Lamine, a 25-year-old journalist, sat quietly in his therapist's office, his fingers nervously fidgeting with the hem of his shirt. The echoes of the traumatic encounter he experienced last year loomed large in his mind. As he recounted that harrowing night when he was pulled over by police while covering a protest, the vivid memories flooded back. He could still hear the sharp command of the officer's voice and feel the weight of fear pressing down on him like a physical presence. Since that night, Lamine had been haunted by the sound of footsteps - whether in a crowded street or the quiet hallway of his apartment. Each time he heard someone approach, the memory of that night would rush back, the officer's voice echoing in his mind, making the past feel alarmingly present. These intrusive memories compelled Lamine to adopt maladaptive strategies, leading him to avoid scenarios where he might hear footsteps or encounter unfamiliar situations that could trigger those vivid recollections. This heightened sense of threat compelled Lamine to avoid public spaces altogether, believing that staying home was the only way to keep himself safe from the dangers he felt lurking just outside. Each time he heard someone approach, he could not shake the feeling of being watched or pursued, a sensation that would trigger waves of anxiety and compel him to wear concealing clothing, hoping to blend into the background and avoid unwanted attention. The anxiety that surged with each trigger pushed Lamine to avoid public spaces altogether, believing that staying home was the only way to keep himself safe from the threats that loomed large in his mind. The anxiety surged with each trigger, leading Lamine to withdraw further from social gatherings and skip events he otherwise would have attended, convinced that exposing himself would only invite danger. The belief that exposing himself to others would only amplify his vulnerability became a self-fulfilling prophecy, as he increasingly chose to stay home rather than face the uncertainties of social interactions. His conviction that he was permanently vulnerable fed into a constant sense of threat, as he feared that any interaction could lead to danger or further trauma, reinforcing his need to withdraw from the world. The trauma had irrevocably altered Lamine's perception of the world around him. He found that this constant sense of danger confirmed his belief that he was fragile, leading him to feel increasingly incapable of managing the challenges of life and deepening his despair. He found himself avoiding unfamiliar places, convinced that he could not adequately assess the danger lurking there. This belief only heightened his sense of threat, as he felt a lurking danger in every uncharted territory; it was as if he carried the weight of potential harm with him, even in the most mundane situations. Lamine's negative appraisals of his own capacity to handle life's challenges made all memories of the traumatic event feel more vivid and immediate, as if they were reminders of his failure to protect himself. His conviction that he was always in danger fed into his heightened sense of threat, making him hyper-aware of any potential risks that seemed to lurk in the corners of his life. This overwhelming sense of threat led him to develop maladaptive strategies, such as avoiding public spaces entirely, which he believed were fraught with hidden dangers that he could not navigate safely. This overwhelming sense of threat had led Lamine to confine himself to familiar, safe environments, convinced that venturing beyond them would only expose him to additional risks he was not prepared to face. His ability to concentrate had been compromised, often leaving him staring blankly at his computer screen, unable to focus on the articles he once wrote with ease. Each instance of avoidance reinforced the notion that he was incapable of facing the world, leading him to believe he was more fragile than he had ever thought possible. Each trigger heightened his vigilance, forcing him into a constant state of threat monitoring. These feelings would only intensify when certain songs played, as they brought back memories of friends he had lost to violence, intertwining grief with his trauma and deepening his despair. Once the memory surfaced, the danger felt immediate and insistent, as if it was not merely a recollection but a threat that still loomed large in his life. The haunting memories of loss brought with them an immediate sense of threat, as if the violence that took his friends was still an active force in his life, ready to strike again at any moment. Consequently, Lamine found himself gravitating towards smaller, predictable social circles, as the perceived threat of encountering something unfamiliar felt insurmountable and left him feeling unprepared. Lamine's memories of the event had taken on a haunting quality, feeling more vivid and real than any of the mundane experiences in his life. When he tried to articulate what had happened, he often lost the thread of the narrative, his words failing to capture the complexity of his emotions. Instead, he would hear the echoes of commands and sirens replaying in his mind, leaving him with a sense of helplessness that he could not shake. The belief that he was permanently vulnerable made the memories of that night feel even more vivid, as if he was constantly reminded of how easily things could spiral out of control. Once these memories surfaced, they twisted through his consciousness, amplifying the belief that he was perpetually vulnerable and that danger lingered just out of sight. The vividness of these memories transformed ordinary moments into triggers for anxiety, causing Lamine to feel as though he was once again in the midst of the traumatic event whenever he encountered reminders of that night. It was as if the past had merged with the present, and he felt trapped in this cycle of recollection, with memories acting as triggers that would send him spiraling into distress. The aftermath of the trauma had shattered Lamine's sense of self. He lamented that he used to be a happy person, but now he felt lost and miserable, as if his very existence had been destroyed by the fear and anxiety that consumed him. He had come to believe that he was no longer capable of doing the things that once defined his vibrant personality - the thrill of reporting, the joy of storytelling - all felt distant and unattainable. This pervasive sense of loss prompted him to avoid feelings altogether, whether positive or negative, as he feared being overwhelmed by any emotional response. In believing that he could no longer handle the emotional weight of his experiences, he began to withdraw from even the most supportive relationships, reinforcing his isolation and sense of incapacity. As he navigated through daily life, Lamine's maladaptive strategies became increasingly pronounced. He found solace in avoidance, steering clear of anything that reminded him of his lost friends, or the tragic events of that night. With every instance of avoidance, he felt a quiet confirmation that he could not cope, reinforcing the sense that he was defined by his trauma and could no longer navigate life freely. Each choice to retreat further into himself only deepened Lamine's belief that he was incapable of managing the challenges of life, creating a cycle where avoidance only served to validate his growing sense of fragility. Every time he resorted to avoidance tactics, he felt a quiet confirmation that his negative beliefs about himself were true, further entrenching the notion that he could not cope with the world around him. Each choice to avoid a place or a person only added to the map of his restrictions, further solidifying the belief that he was defined by his trauma and could no longer navigate life freely. But these strategies only reinforced his negative appraisals, creating a vicious cycle that deepened his despair. Each choice to avoid a place or a person confirmed his belief that he was more fragile than he once thought, leading him to feel increasingly incapable of facing the world. With every instance of avoidance, Lamine felt a quiet confirmation that he was fragile, leading him to believe more strongly that he could not cope with the world around him. The more he concealed his feelings and experiences, the more isolated he felt, reinforcing the belief that he was incapable of coping with life's challenges. In his mind, the world had morphed into a dangerous landscape, where each unfamiliar corner held the potential for another traumatic encounter. Memories of the police incident and the sounds of the protest became intertwined with his daily experiences, feeding into a narrative that he could not escape. The sense of threat loomed large, pushing him further into avoidance, and compounding the belief that his life was irrevocably altered. His conviction that he was always in danger drove him further into avoidance, as he concluded that limiting his world was the only rational response to a reality he believed was fraught with peril. Each day felt like a struggle to hold on to the remnants of joy and purpose, but the shadows of the past loomed over him, casting doubt on his ability to regain control. It was this overwhelming sense of entrapment that ultimately led Lamine to seek help. He longed to reclaim his life, to break free from the chains of fear that had bound him for too long. Yet, deep down, he was terrified of the prospect of confronting his memories and emotions, fearing that the journey to healing might lead him deeper into despair. As he sat in the therapist's office, Lamine hoped for a way out of the darkness, yearning for the chance to rediscover the happiness he once knew.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

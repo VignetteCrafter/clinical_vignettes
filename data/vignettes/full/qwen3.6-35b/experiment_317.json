@@ -1,0 +1,200 @@
+{
+  "persona_id": 317,
+  "source_persona_id": 317,
+  "experiment_timestamp": "2026-05-03 20:33:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Police",
+    "pcl5": 65
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6415,
+    "Triggers -- Memory": 0.1908,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5068,
+    "Negative Appraisals -- Memory": 0.5351,
+    "Negative Appraisals -- Triggers": 0.3071,
+    "Memory -- Maladaptive Strategies": 0.5753,
+    "Memory -- Threat": 0.1648,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1656,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7909,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.9335,
+    "Maladaptive Strategies -- Threat": 0.8577
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5153727272727273,
+  "edge_density": 0.55,
+  "vignette_word_count": 667,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2845,
+    "output": 808,
+    "total": 3653
+  },
+  "vignette": "Elias had never considered the night the city's patrol car boxed him in until the tactical lights cut through his studio. He was forty-two, a graphic designer accustomed to quiet hours, when the siren's wail shattered his routine. Two officers had approached with aggressive posture, their hands hovering near their duty belts. When a fleeing suspect stumbled against Elias's porch railing, the encounter escalated into a forceful takedown. Elias watched, paralyzed, as the suspect's jacket tore open, revealing a deep, weeping laceration across his shoulder and a split lip that bled freely onto the concrete. Over the following weeks, the sight of similar wounds on television or on the street would instantly pull him back, forcing the memory of the takedown to resurface with full intensity. Each sudden recall brought such overwhelming emotion that Elias would have to physically stop what he was doing, his breath catching in his throat. When his wife tried to gently ask what was wrong, he would lose the thread of his story, unable to explain clearly how a routine evening had fractured into chaos. His negative appraisals began to color every subsequent experience. He was certain the system had failed to deliver justice, leaving a deep sense of injustice that festered, and he believed nothing in his life felt meaningful anymore. This bitter belief warped his perception of everyday encounters, making ordinary police patrols or authority figures feel like immediate provocations rather than background noise. Whenever a patrol car rolled past or a uniformed officer came into view, that direct trigger immediately flooded his nervous system, leaving his body constantly tense and ready to react to danger. His deep sense of injustice and belief that his life was destroyed directly intensified his threat system, ensuring his body remained unable to relax even in the safety of his own bed. His conviction that his world had been destroyed made the trauma feel more immediate, which in turn made the original memories feel more vivid and inescapable. As the memories returned with greater frequency, they directly amplified his hypervigilance, flooding his nervous system before he could escape. To manage the crushing weight of these returning memories, Elias developed habits that slowly isolated him. The intrusive thoughts and sudden flashbacks drove him to spend long hours on his phone, playing games or scrolling through websites to keep his mind occupied. He avoided people, canceling dinner plans with his wife and steering clear of crowded spaces. These maladaptive strategies, initially meant to shield him, soon reinforced his fear network. By constantly distracting himself, he never allowed his brain to process the event, which meant the unprocessed memories only grew sharper and more frequent. His screen escape and mental distraction actually amplified his triggers; the silence left by his avoidance made any sudden noise or sight of authority feel like an invasion. This avoidance also fed his threat system, keeping his body on high alert and preventing him from ever relaxing. Conversely, his escalating threat state-his constant physical tension and exit-planning-made the memories feel more urgent, pulling him further into the cycle. He would catch himself scanning every room for escape routes before sitting down, his anxiety spiking whenever a police cruiser passed, only to retreat to his study and dive back into digital noise, trapping himself in a self-reinforcing loop that left him exhausted and disconnected. At forty-six, Elias sat in his darkened studio, the glow of his monitor reflecting in his tired eyes. His design deadlines piled up, but he found himself staring at blank canvases, his work suffering as his mind fixated on the unfairness of it all. What finally brought him to seek help was the morning he realized he could no longer look at his wife without fearing he would collapse under the weight of his own dread. He hoped for relief from the suffocating tension, but he feared that stepping out of his carefully constructed avoidance would leave him exposed to a world that had already taken everything from him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

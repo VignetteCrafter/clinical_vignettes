@@ -1,0 +1,202 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-02 00:13:19",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 1016,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7649,
+    "output": 1324,
+    "total": 8973
+  },
+  "vignette": "For most of his career, Arun Vong had been the surgeon other people trusted when a case became chaotic. At seventy-seven, he still worked part-time in a Boston hospital, moving more slowly than he once had but with the same exacting standards. The event he describes happened during an emergency operation several months before he sought help. A young man had come in after a house fire with massive injuries, and the operating room filled with the faint, sickening smell of burned material that clung even after the patient was draped. Arun remembers the abrupt cold against his hands and forearms from prep solution and the overcooled operating room, the burst of alarms and shouted requests, and the terrible sense that the team was trying to catch up to damage that had already outrun them. The patient died on the table. What Arun recalls now is not a clean sequence but fragments that refuse to stay in order: the smell, the cold on his skin, a monitor sounding, someone calling for more blood. At times there is no image at all, only a sudden wave of the same dread and helplessness he felt then. He says the memory can feel strangely detached, \"as if it happened to another surgeon,\" yet the emotion arrives in full force.\n\nIn the weeks that followed, those fragments began forcing themselves into ordinary moments. A whiff of something burnt from a toaster in the hospital lounge, the particular chill of scrub room air on his arms, or simply the pressure of a stressful case would set off a reaction before he had consciously placed why. His shoulders would jerk, his body tightening at a dropped instrument or a slammed door, and he became acutely alert to unexpected sounds in the OR and at home. He had come to believe that his body had become an enemy, reacting as if danger were present even when he knew, intellectually, that he was safe. That frightened him almost as much as the death itself. When a burnt smell drifted through the lounge or cold air hit his forearms before a case, he began managing the danger the only way he felt he could: he would clamp down on the memory at once, keep his mind moving, and avoid anything later in the day that might bring the feeling back. If his own body could betray him like this, he thought, then something in him must be fundamentally wrong. He grew convinced that a person had to stay constantly careful because disaster could erupt without warning, and this conviction kept him scanning the room, listening for sudden noise, bracing for the next shock.\n\nThose appraisals changed how he understood his memory of the case. Because the recollection was disordered and oddly alien, Arun took that as evidence of defect rather than injury; a competent surgeon, he felt, should be able to account for what happened in proper sequence. When only raw emotion came without pictures, he interpreted that surge as proof that his body was still out of control. The more he judged himself in this way, the less ownership he felt over the memory, and the more the event seemed to break apart into disconnected sensory pieces rather than a story he could place in the past.\n\nHe responded by trying to master it privately. When stress at work or the smell of something scorched brought the case close, he would push the thoughts down immediately and refuse to let himself dwell on them. He stopped watching medical dramas, news coverage of fires, and even documentaries that might contain emergency scenes. More surprisingly to his wife, he also began pushing away moments of pleasure. If a dinner out felt warm and easy, or a grandchild's joke made him laugh, he would abruptly go quiet, as though positive feeling itself were unsafe. He explained that letting his guard down felt reckless. When he was already jumpy from a loud sound or keyed up during a difficult procedure, suppressing the memory seemed like the only way to keep functioning.\n\nOver time these habits narrowed his life and fed the problem he was trying to control. By cutting off reminders in media and forcing away thoughts whenever they arose, he never arrived at a settled account of the operating-room death; the memory remained fractured, heavy with feeling but thin on order, and stress could summon the emotion without warning. Pushing away good moments left him tense even at home, which made him more sensitive to small triggers: the heat clicking on and then cold air across his skin, a charred smell from cooking, the ambient strain of a busy surgical morning. Once triggered, he became more watchful and easily startled, and in that keyed-up state the fragments of the case felt closer, not farther away. At work this took a dangerous form. Arun began taking unnecessary risks in surgery-standing longer than was wise, refusing relief, pressing through fatigue with a grim determination that sounded to him like discipline but worried younger colleagues. He told himself he had to prove he was still reliable, yet the same urgency came from his conviction that one could never be too careful and from a body that seemed perpetually prepared for catastrophe.\n\nHis marriage has grown quieter around all this. His wife sees him recoil at the smell of burnt food, fall silent during tense television commercials, and start hard at noises he once ignored. He finally agreed to seek help after freezing briefly in the operating room when cold prep solution touched his wrist and an instrument clattered to the floor; for a moment he felt the old terror with no picture attached, only certainty that something awful was about to happen. What he fears most is not simply remembering the patient's death, but discovering that he has become the kind of surgeon-and the kind of man-who can no longer trust his own mind or body. What he hopes, though he says it cautiously, is to feel that the event belongs in his past rather than erupting into his present.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

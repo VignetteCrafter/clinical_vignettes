@@ -1,0 +1,210 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-02 15:51:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 923,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11579,
+    "output": 15545,
+    "total": 27124
+  },
+  "vignette": "Keilani, a respected psychiatrist of 58 years, described the six months since her accident as living in a \"shattered snow globe.\" The event itself was a chaotic blur of metal, rain, and the percussive sound of impact after impact. She had been driving home from a conference on a slick highway when a truck jackknifed ahead of her, triggering a multi-car pile-up. Her own memory of it was not a story but a collection of sensory fragments: the screech of tires, the jolt of her car being hit from behind, the sight of a red sedan spinning into the median, the smell of burnt rubber. She cannot put these memories in the right order, and trying to construct a coherent narrative of what happened feels impossible, like assembling a puzzle with half the pieces missing.\n\nIn the weeks that followed, the world outside her home began to feel menacing and unpredictable. A news report showing footage of a freeway collision would send a jolt through her, instantly bringing back the full, disorienting horror of her own experience without any warning. These moments, triggered by something as simple as an image on TV or an unwanted thought of the crash, would leave her breathless and convinced that she had been fundamentally broken by the event. Because these memories could ambush her so completely, she found herself constantly scanning her environment for anything that might contain a similar sensory signature-the glint of wet pavement, the sound of a distant siren, the particular shade of red on another car-turning her daily commute into a minefield of potential threats. The fragmented, looping quality of the memories cemented her belief that she had permanently changed for the worse. This wasn't just a bad memory; it felt like a flaw now etched into her very neurology, a sign that she couldn't trust her own mind or actions. This conviction that her own judgment was fundamentally broken meant she could no longer trust her instincts to filter out danger. As a result, she found herself constantly scanning her environment for anything that might contain a similar sensory signature-the glint of wet pavement, the sound of a distant siren, the particular shade of red on another car-turning her daily commute into a minefield of potential threats.\n\nThis profound self-doubt and the conviction that the world was a deeply dangerous place began to govern her life. At her practice, a space where she had always felt competent and in control, she found herself constantly on edge. She rearranged the furniture in her office so that her chair was always against a solid wall, giving her an unobstructed view of the door. The thought that someone could enter unexpectedly was intolerable. This constant monitoring for threat extended to her own internal world; she came to see her own fear and grief not as normal reactions but as evidence of her damage, and she began to work tirelessly to control her emotions, believing any display of vulnerability was a failure. She felt like an imposter, counselling others on emotional regulation while her own was a frantic, white-knuckled effort.\n\nThe night became another landscape of threat. Lying in the dark felt like surrendering to the chaos, and the simple act of trying to sleep was fraught with anxiety. Her heightened sense of danger would often jolt her awake multiple times a night, her heart pounding as she checked the locks and windows. This exhaustion, born from her hypervigilance, only made the intrusive memories more potent. The sleep deprivation and constant state of alert seemed to prime her mind for danger, so that the fragmented images of the crash felt less like memories and more like imminent threats re-emerging from the shadows. To manage this terror, she began avoiding sleep, staying up late reading medical journals until she passed out from sheer exhaustion, a strategy that only deepened her fatigue and heightened her startle response during the day.\n\nThe fragmented nature of the memories themselves became a source of ongoing terror. Because there was no clear story-no beginning, middle, or end-the sensory snapshots felt timeless and ever-present, fuelling her sense of immediate danger. The memory of the red sedan spinning felt as if it could happen again at any moment. This feeling of helplessness led her to withdraw from her partner, eventually ending the relationship. The vulnerability of physical intimacy felt too similar to the powerlessness she'd felt in the wreck, and she couldn't bear it. Her attempts to suppress her emotions and avoid sleep only served to keep the memories fragmented and raw, preventing any natural processing. This, in turn, fed her hypervigilance, making her even jumpier and more attuned to potential triggers in her environment, tightening the vicious cycle. Her negative beliefs acted as a lens, colouring her perception so that any sudden noise or unexpected event was interpreted as a threat, which would then trigger the fragmented memories all over again.\n\nIt was after an incident at work, when a dropped file in the hallway caused her to flinch so violently she knocked a water glass off her desk, that Keilani knew she could no longer manage alone. The look on her patient's face-a mixture of surprise and concern-reflected her own deepest fear: that the damage was visible, that her professional facade was cracking, and that she, a healer of minds, had lost control of her own. She sought therapy not with hope, but with a quiet desperation, terrified that the shattered pieces of herself could never be reassembled into a coherent whole.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

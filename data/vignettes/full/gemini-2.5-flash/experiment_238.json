@@ -1,0 +1,187 @@
+{
+  "persona_id": 238,
+  "source_persona_id": 238,
+  "experiment_timestamp": "2026-05-02 18:21:28",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "City Council Member",
+    "trauma_type": "Combat",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Sensory Distraction",
+        "value": "I put on loud music or TV"
+      },
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2768,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.445,
+    "Memory -- Threat": 0.7496,
+    "Memory -- Negative Appraisals": 0.8847,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2921,
+    "Threat -- Negative Appraisals": 0.4268,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0413,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9489,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50815,
+  "edge_density": 0.4,
+  "vignette_word_count": 704,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6487,
+    "output": 10631,
+    "total": 17118
+  },
+  "vignette": "Robert, a 49-year-old City Council Member, presented with a quiet intensity, his movements precise and his gaze perpetually scanning the room. Twenty-five years had passed since his deployment, but the memories of a sudden, brutal ambush during his combat tour felt as fresh and terrifying as if they had happened yesterday. He recalled a deafening explosion, the acrid smell of dust and cordite, and the horrifying sight of his unit scattered, followed by the terrifying sensation of being pinned down, unable to see or understand the chaos around him. This fragmented experience left him with an incomplete picture of what truly transpired, a jumble of sensory details and raw emotion that made it impossible to explain clearly what had happened, even to himself. He had come to believe that this very fragmentation was proof of his own failure to cope, reinforcing a pervasive sense that the world was an unpredictable and dangerous place where safety was an illusion.\n\nIn the years that followed, this inability to form a coherent narrative of the event meant that remembering the event brought back the same terror he had felt at the time, particularly when unexpected stimuli triggered a flashback. This vivid, unbidden terror became a potent driver for his coping strategies; he would immediately put on loud music or TV, anything to drown out the intrusive images and sounds, a form of sensory distraction to escape his mind. Yet, while the loud music offered a temporary reprieve, this constant sensory distraction also meant the traumatic memories remained unprocessed, an incomplete picture he could never truly grasp, leaving him feeling perpetually stuck. This avoidance, in turn, fed into a growing belief that his body was an enemy, constantly betraying him with its involuntary reactions, solidifying a broader conviction that the world itself was a dangerous place.\n\nThis deep-seated conviction that the world was inherently dangerous kept his nervous system on high alert, meaning he was perpetually on guard, hypervigilant to any potential threat. Robert found himself unable to trust safety, even when others explicitly told him there was no danger, his internal alarm bells ringing louder than any reassurance. This constant state of physiological threat response manifested in various ways; he would react with alarm when someone touched him unexpectedly, a simple tap on the shoulder from a colleague in the council chambers sending a jolt of panic through him. This persistent inability to trust his safety, coupled with the frequent startling, only deepened his conviction that the world was an inherently dangerous place and that his own body was a treacherous vessel, constantly poised for disaster.\n\nThe constant state of hypervigilance and inability to feel safe made it impossible for him to piece together a coherent narrative of the past, as his mind was always focused on the present threat, further reinforcing the incomplete picture of his trauma. His sleep was profoundly disturbed; he had trouble falling or staying asleep, lying awake for hours, scrutinizing every shadow and sound. This exhaustion, combined with his pervasive sense of threat, made him even more prone to monitoring his own thoughts, constantly checking for signs of 'going crazy,' a desperate attempt to maintain control. This constant mental vigilance, while intended to protect him, only reinforced his underlying belief that his body was betraying him and that he was fundamentally flawed, making him even more certain that his body was an enemy.\n\nOver time, Robert's coping mechanisms and symptoms began to exact a toll on his life as a City Council Member and his marriage. He began to avoid any form of physical contact with others, a subtle but noticeable shift that strained his relationship with his wife, Maria, who felt increasingly distant. In his professional life, while he remained diligent, his hypervigilance made it difficult to fully engage, always half-listening for an unexpected noise or scanning for an unfamiliar face. He sought help after Maria gently confronted him, expressing her concern about his withdrawal and the palpable tension that permeated their home. Robert admitted he was tired of feeling like a prisoner in his own body, tired of the constant alarm, and desperately hoped to find a way to quiet the relentless inner battle that defined his every waking moment.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

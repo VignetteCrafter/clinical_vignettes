@@ -1,0 +1,162 @@
+{
+  "persona_id": 62,
+  "source_persona_id": 62,
+  "experiment_timestamp": "2026-05-02 16:33:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Agricultural Worker",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Never Alone",
+        "value": "make sure never to be alone with another person"
+      },
+      {
+        "key": "Rumination: Revenge",
+        "value": "ruminate about how to get even with assailant"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1155,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3152,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2771,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1955,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5592
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.29250000000000004,
+  "edge_density": 0.25,
+  "vignette_word_count": 654,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2824,
+    "output": 4114,
+    "total": 6938
+  },
+  "vignette": "Joseph is a forty-five-year-old agricultural worker whose hands, though calloused from years of labour, tremble slightly when he speaks about the past. He remembers his childhood home not by its layout or its colour, but by its sounds: the low rumble of his father's anger, the sharp crack of a slammed door, and the silence that followed a muffled cry. He was six years old the night he hid in the linen closet, listening to the sounds of his father's rage against his mother. He remembers the feeling of the rough towels against his cheek and the paralysis in his small limbs, a profound helplessness that has shadowed him for four decades. He did nothing, and he has never forgotten it.\n\nThat memory of inaction has become the foundation of his worldview. Joseph has come to believe that he fundamentally failed in his duty to protect his mother, a conviction that has calcified into a deep and unforgiving guilt. This belief that he was not strong enough has destroyed his faith in people, whom he now sees as unpredictable and capable of sudden violence. Because he is certain that he is a failed protector and that others are inherently dangerous, he experiences the world as a place of constant threat. This feeling follows him from the open fields where he works to the small home he shares with his partner, manifesting as a state of being perpetually \"superalert,\" scanning every room and conversation for the first sign of danger.\n\nThis pervasive sense of threat has forced Joseph to build a fortress of rules around his life. The exhaustion of being constantly on guard is immense, and his primary strategy for managing it is to ensure he is never alone with another person. At work, he forgoes lunch in the small break cabin if it means being with a single colleague, preferring to eat by himself in the noise of the packing shed. He tries to forcefully suppress the memories of his childhood, pushing them down whenever they surface. The nights are the most difficult; the darkness erases the distractions of the day, and he finds it almost impossible to feel safe, his ears straining for any sound from outside. During these long hours, he often finds himself lost in detailed ruminations, imagining violent confrontations with his long-deceased father, plotting a revenge that brings no relief.\n\nLiving this way has cemented Joseph's belief that he is irrevocably damaged. The fact that he cannot relax even when his partner holds him and tells him he is safe serves as nightly proof that he is broken beyond repair. This constant state of alert has convinced him that the happy person he once was is gone forever, replaced by this miserable, watchful man. His own coping strategies only deepen this despair. His rigid refusal to be alone has created a painful chasm in his relationship, making him feel like a burden and compounding his sense of failure. The hours he loses to vengeful fantasies leave him feeling toxic and bitter, confirming his belief that he is no longer a good man. His attempts to suppress the traumatic thoughts are also a fraught battle; trying so hard to push them away often just makes them feel more present, which in turn spikes his sense of being under siege.\n\nJoseph finally sought therapy after his partner, her voice gentle but firm, told him she felt she was living with a ghost. He is bone-weary from the decades of vigilance and the crushing weight of his guilt. He is terrified of what will happen if he lets his guard down, but even more terrified of a future where he remains this isolated and afraid. What he hopes for, more than anything, is to one day believe his partner when she says he is safe, and to find a way to forgive the small, frightened boy who could do nothing but hide.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

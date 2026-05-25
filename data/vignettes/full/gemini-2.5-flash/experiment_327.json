@@ -1,0 +1,179 @@
+{
+  "persona_id": 327,
+  "source_persona_id": 327,
+  "experiment_timestamp": "2026-05-02 19:25:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 28,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Financial Analyst",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 75
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Weather Similarity",
+        "value": "Similar weather conditions to when the event happened"
+      },
+      {
+        "key": "Children Present",
+        "value": "Being around children"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6291,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3279,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8899,
+    "Negative Appraisals -- Triggers": 0.8733,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3833,
+    "Memory -- Triggers": 0.53,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0248,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9883,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.580825,
+  "edge_density": 0.4,
+  "vignette_word_count": 690,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2965,
+    "output": 5608,
+    "total": 8573
+  },
+  "vignette": "Noah, a 28-year-old financial analyst, first sought help after nearly two years of struggling in silence, driven by the profound changes he saw in himself. The turning point had been the brutal winter of his son Leo's second birthday. A sudden, unseasonal storm had swept through their region, trapping them at home just as Leo developed a frighteningly high fever and struggled for breath. For a day, Noah and his wife were isolated, the roads impassable, watching news reports about overwhelmed hospitals and feeling utterly helpless as their child fought for air. The images of Leo's tiny chest heaving, the frantic calls to emergency services, and the agonizing wait for the storm to clear were seared into Noah's mind as vivid, visual memories. Even after Leo made a full recovery, the terrifying ordeal left an indelible mark.\n\nIn the months that followed, Noah found himself increasingly burdened by the conviction that he should have protected Leo, that he had failed his son in that critical moment. This deep-seated belief that he had failed to protect others led to a profound sense of identity loss; he felt like he didn't know himself anymore, and the person he had become was unrecognisable to him. This internal struggle heavily influenced his relationship with his memories; he found himself pushing the memory away before he could fully recall it, as if trying to avoid the painful specifics that only reinforced his perceived failure. What was worse, this persistent negative appraisal of himself made him acutely sensitive to anything that might signal a repeat of the horror. His own sense of failure increasingly acted as an internal amplifier, making him acutely vulnerable to external triggers.\n\nNow, whenever similar weather conditions to when the event happened arose - a heavy downpour or a sudden drop in temperature - or when he encountered related news stories about childhood illnesses or medical crises, Noah would experience an immediate surge of anxiety. These triggers would instantly plunge him into a state of heightened threat, where he often reacted as if he was in danger even when nothing is actually wrong. He'd find himself scanning his surroundings, impulsively identifying escape routes before he felt comfortable anywhere, whether in a restaurant or in his own office during a client meeting. Furthermore, these triggering moments served to painfully confirm his conviction that he had failed to protect others, deepening his sense of identity loss.\n\nThis constant state of vigilance, this pervasive feeling of threat, made it nearly impossible to relax, especially at night. Noah struggled with sleep vigilance, needing to stay alert, which often meant lying awake for hours, monitoring every sound. This exhausting alertness, in turn, subtly distorted his recollections; the fear and hyperarousal made it difficult to fully process the event, contributing to his tendency to block the memory before he could complete it. Moreover, the very act of feeling threatened made him even more attuned to potential dangers, further sensitizing him to new triggers, creating a tightening loop of anxiety.\n\nThe vivid memory of Leo's illness itself continued to exert a powerful pull. When those clear, detailed pictures of Leo's struggle resurfaced, they reignited his conviction that he had failed to protect him, deepening his negative appraisals. These intrusive memories also acted as powerful internal triggers, making him even more reactive to external cues like the presence of children, which now filled him with an almost unbearable dread rather than joy.\n\nOver time, this relentless cycle began to take a significant toll on Noah's life. His performance at the financial firm, which demanded sharp focus and composure, suffered as his mind was constantly preoccupied with identifying escape routes or battling intrusive thoughts. His marriage, too, felt the strain of his pervasive sleep vigilance and emotional distance. He knew he needed help when he found himself avoiding his own son's playdates, the joyful chaos of children present now a source of intense distress. He came to therapy hoping to escape the prison of his mind, desperate to feel like himself again, and most of all, to be truly present for his family without the constant shadow of fear and self-reproach.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

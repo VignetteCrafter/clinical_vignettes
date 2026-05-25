@@ -1,0 +1,187 @@
+{
+  "persona_id": 10,
+  "source_persona_id": 10,
+  "experiment_timestamp": "2026-05-02 15:36:10",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Plumber",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5143,
+    "Triggers -- Threat": 0.8452,
+    "Triggers -- Memory": 0.0373,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5848,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6006,
+    "Threat -- Memory": 0.7886,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9844,
+    "Maladaptive Strategies -- Memory": 0.9005,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0539,
+    "Maladaptive Strategies -- Threat": 0.5247
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.58343,
+  "edge_density": 0.5,
+  "vignette_word_count": 739,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3044,
+    "output": 4678,
+    "total": 7722
+  },
+  "vignette": "Leilani, a 30-year-old plumber of Oceanian descent, carried a history that often felt more like a collection of disjointed sensations than a clear narrative. Her childhood was marked by a caregiver's unpredictable and often violent outbursts. She recalled flashes: the terrifying sound of shouting echoing through the small house, the chilling sensation of being watched intently before a punishment, and the subtle, tightening grip of fear when she sensed another person's anger, even if it wasn't directed at her. These memories often felt alien, as if they belonged to someone else, and she knew she was only remembering parts of what happened, the rest a blank, incomplete picture.\n\nAs Leilani grew, these fragmented memories continued to cast a long shadow. Now, as a married woman navigating the demanding world of plumbing, her daily life was punctuated by moments of intense distress. A sudden, sharp shout from a construction foreman would immediately send her body into a state of intense readiness, her muscles clenching, and her heart racing as if danger were imminent. This hyper-alertness meant that even an unexpected movement nearby, like a coworker abruptly turning a corner in a cramped pipe crawl space, would cause her to startle violently, reacting as if she were in grave danger. These jolts of fear were so disruptive that she often found herself struggling to concentrate on intricate pipework, her focus fragmented. The pervasive sense that her body was constantly tense and ready to react to danger further compounded her difficulties.\n\nTo cope with these overwhelming feelings, Leilani had developed a series of strategies. When a trigger, like the foreman's raised voice or the feeling of being observed by a client, hit, she would immediately try hard not to think about the trauma, pushing the intrusive memories and sensations away. This suppression of thoughts, while offering momentary relief, meant that the memory of the abuse remained fragmented and unsettling, continuing to feel like a hazy, incomplete picture that didn't quite fit into her life story. She also found herself keeping her mind occupied all the time, constantly planning her next plumbing job or mentally reviewing her tool list, a relentless mental distraction that left little room for processing. This constant mental effort, however, often maintained her body's heightened state of alert, making her perpetually tense and ready to react to perceived threats. In moments of particular stress, she would restrict her food intake, finding a perverse sense of control in undereating as a way of coping.\n\nThese maladaptive strategies, rather than alleviating her distress, created a self-reinforcing cycle. Her efforts to suppress thoughts about the trauma and keep her mind constantly distracted actually prevented her from integrating the fragmented memories, leaving them feeling more alien and incomplete. The constant mental distraction also left her physically and emotionally depleted, making her far more susceptible to triggers. Because she was so often in a state of heightened threat, her system became exquisitely sensitive; even a calm expression of anger from her husband, which she knew intellectually wasn't a threat, would immediately register as danger, making her more vulnerable to the very triggers she sought to avoid. Similarly, her undereating left her drained, reducing her resilience and making her more reactive to everyday stressors that, in turn, intensified her threat response. This constant state of vigilance, fueled by her unresolved memories and coping mechanisms, made her concentration at work increasingly difficult, leading to mistakes and frustrated clients.\n\nThe fragmented nature of her memories, the way they felt like an incomplete picture, also contributed significantly to her current state. Because the abuse remained so disjointed and alien, Leilani was left with a persistent sense of unease, making her body feel constantly on edge, ready for danger, as if something unresolved was always lurking just beneath the surface. This meant that any attempt to recall the past, particularly when she was already feeling threatened, would only yield a jumble of disconnected images, reinforcing the sense of an incomplete picture rather than offering clarity. The toll on her work and her marriage had become undeniable. Her husband had noticed her withdrawal, her perpetual tension, and her struggles to focus. It was the realization that her life felt increasingly defined by these unseen battles, by the constant need to escape her own mind, that finally brought Leilani to seek help, hoping to piece together the fragments and find a way out of the tightening loop of fear and avoidance.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

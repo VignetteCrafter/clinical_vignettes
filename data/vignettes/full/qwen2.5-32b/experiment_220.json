@@ -1,0 +1,198 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-04 04:36:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 555,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2748,
+    "output": 672,
+    "total": 3420
+  },
+  "vignette": "Mr. Tran was a 77-year-old surgeon who had experienced significant distress following a traumatic event during his tenure at the hospital. While performing surgery one morning, he witnessed a colleague's patient suffer from a severe complication that ultimately led to their death. The smell of burnt skin and the sudden drop in room temperature when the air conditioning malfunctioned were seared into his memory as potent triggers. Since that day, Mr. Tran had become increasingly jumpy and easily startled. Even small stressors at work triggered his startle response, making it difficult for him to focus on patient care. The burnt smell of sterilizing equipment in the operating room would often transport him back to that traumatic moment, leaving him feeling overwhelmed by intense emotions but without a clear visual memory. Mr. Tran had come to believe that his body was an enemy, constantly reacting as if he were still in danger despite being safe. This perception led to a pervasive sense of vigilance, making it difficult for him to relax or trust his surroundings. He felt there was something fundamentally wrong with him, which further fueled his constant need to be on high alert. To cope with these distressing feelings, Mr. Tran began to push away positive emotions, finding them unsafe and destabilizing. He also tried hard not to think about the traumatic event, avoiding TV programs or films that reminded him of similar situations. The more he suppressed thoughts and avoided reminders, the more his memory fragmented into confusing sequences without clear images. The experience was so alienating that the memories felt as if they belonged to someone else rather than himself. This confusion exacerbated his negative appraisals, reinforcing the belief that something was wrong with him. He found it increasingly difficult to maintain a coherent narrative of what had happened, which in turn made him more prone to intrusive thoughts and physical reactions. Mr. Tran's constant vigilance led to risky behavior at work. His jumpy nature sometimes caused him to be too hasty or careless during surgeries, leading to several near-misses that deeply troubled him. The fear of making a mistake increased his stress levels, which further triggered the startle response and heightened sense of danger. The more he avoided positive feelings and tried not to think about the trauma, the more his memory became disordered. This cycle reinforced his negative appraisals and made it harder for him to distinguish between past and present dangers. The burnt smell in the operating room would trigger a cascade of emotions and physical reactions that left him feeling vulnerable and unsafe. What finally brought Mr. Tran to seek help was a recent incident where he almost made a critical error during surgery, driven by his heightened startle response and constant stress. He was most afraid of becoming a liability at work and hurting someone else due to his own emotional instability. Despite the deep sense of shame and inadequacy, he also harbored hope that therapy could help him regain control over his reactions and allow him to continue practicing medicine without endangering others. Mr. Tran's current state reflected a complex interplay between his traumatic triggers, maladaptive coping strategies, negative self-appraisals, fragmented memory, and heightened threat response. Each component reinforced the other in a vicious cycle that had significantly impacted both his professional life and personal well-being.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

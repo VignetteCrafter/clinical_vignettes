@@ -1,0 +1,185 @@
+{
+  "persona_id": 482,
+  "source_persona_id": 482,
+  "experiment_timestamp": "2026-05-04 05:31:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Carpenter",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0803,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1703,
+    "Triggers -- Negative Appraisals": 0.4216,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7449,
+    "Negative Appraisals -- Triggers": 0.3843,
+    "Memory -- Maladaptive Strategies": 0.862,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7516,
+    "Memory -- Triggers": 0.1281,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8437,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4874222222222222,
+  "edge_density": 0.45,
+  "vignette_word_count": 560,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2640,
+    "output": 674,
+    "total": 3314
+  },
+  "vignette": "John is a 30-year-old North American male who works as a carpenter and is married. The traumatic event that has profoundly affected him occurred about six months ago when he witnessed his friend's brutal attack at the construction site where they both worked. John had been standing near a pile of lumber, hammer in hand, when he heard the sudden commotion nearby. His eyes immediately locked onto the sight of blood and visible injuries as another worker was violently assaulted by multiple assailants. The incident left him shaken to his core. Since then, John's life has been marked by distressing triggers that often arise unexpectedly. The mere taste of a specific snack he had eaten just before witnessing the attack can transport him back to that moment with startling clarity. He finds himself consumed by vivid and full sensory reliving of the event, so real it feels as if he is there again, unable to escape the horror. This type of intrusive memory has left John struggling to put what happened into words, leading to a profound sense of isolation. John's maladaptive strategies have become habitual responses to this distress. He often overeats, using food as a way to numb his emotions and distract himself from the trauma. On other occasions, he deliberately tries to dissociate or blank out entirely when confronted with triggers like physical touch or seeing visible injuries on others. These behaviors are driven by his fear that any reminder of the event could reignite the overwhelming sensations he experienced. John has come to believe that his life has been irrevocably destroyed by this trauma, and he can't rely on himself anymore. He feels permanently changed for the worse, a sentiment that only deepens when intrusive memories surface unexpectedly. The more he experiences these traumatic memories, the more intensely he engages in maladaptive strategies like overeating or dissociation to cope. The cycle has become self-reinforcing: every time John is triggered by a taste or touch, it sends him spiraling into intense distress. This triggers his memory, which feels as real and visceral as if the event were happening again, further reinforcing his negative appraisals about himself and life. He believes that he can no longer trust his own reactions or coping mechanisms, leading to more avoidance behaviors and heightened sensitivity to triggers. At work, John finds it increasingly difficult to focus on his tasks. The sight of blood on a job site where he once felt confident now causes him severe anxiety, often leaving him unable to continue working effectively. This has strained his relationship with colleagues and supervisors, who have noticed his growing disengagement and avoidance behaviors. John's marriage is also affected; he has become distant from his wife, spending more time alone or in isolation when triggers arise. The fear of being overwhelmed by memories drives much of this behavior, but it has left a significant gap between them that neither can ignore. It was the culmination of these issues-his inability to work effectively, the strain on his marriage, and an increasingly isolated life-that finally pushed John to seek help. He is most afraid of never being able to reclaim his former self or feel safe again. Yet, he also harbors a glimmer of hope that through therapy, he might find ways to manage his symptoms and start rebuilding his sense of self and security.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

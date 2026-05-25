@@ -1,0 +1,156 @@
+{
+  "persona_id": 232,
+  "source_persona_id": 232,
+  "experiment_timestamp": "2026-05-02 19:34:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 28,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Prison Guard",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Dissociative Feeling",
+        "value": "Beginning to feel detached or unreal"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Seeking Conflict",
+        "value": "I pick arguments or create drama to distract myself from the trauma"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3784,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8223,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4255,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9925,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0357,
+    "Maladaptive Strategies -- Triggers": 0.0867,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.45685,
+  "edge_density": 0.3,
+  "vignette_word_count": 742,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2960,
+    "output": 4124,
+    "total": 7084
+  },
+  "vignette": "Mateo, a 28-year-old prison guard, described his life as having been split in two. There was the \"before,\" a time he remembered with a hazy sense of warmth, and the \"after,\" the last eight months of grinding, gray existence. The event that cleaved his life was the rainy Tuesday night he was driving his younger brother, Javier, home from a concert. One moment they were laughing, the radio loud, and the next, there was the sickening screech of tires on wet asphalt as another car ran a red light. Mateo remembers the feeling of the world tilting, the horrifying crunch of metal, and then a profound, floating sense of unreality as he looked over and saw Javier. That feeling of detachment, of watching a terrible movie he couldn't stop, was the first thing to haunt him.\n\nIn the weeks that followed, Mateo found that the world was filled with landmines. A news report on a local traffic accident would send a jolt through him, and he would have to cover his face with his hands, pressing his palms into his eyes to block out the image of the mangled cars. His wife, Sofia, would try to talk about her day, and if a coworker's family troubles involved illness or loss, Mateo would feel an internal switch flip. The conversation became a direct commentary on his own failure. These moments would trigger an immediate, crushing certainty: he should have protected Javier. He had been the older brother, the one driving, the one in charge, and he had failed. To escape the thought, he would retreat into himself, making it clear through his silence that the topic was closed, effectively avoiding any reminder of his grief.\n\nThis sense of personal failure began to metastasize, poisoning his view of himself and his future. He came to believe he was fundamentally broken, that the happy, easygoing man he used to be was gone forever, replaced by someone miserable. This conviction that he had no future made him hyper-attuned to any hint of loss, creating a state of constant, low-grade threat monitoring. A casual mention of a funeral by one of the other guards at the prison felt like a personal accusation, a fresh piece of evidence confirming his status as a failure. It was during his shifts that the most unsettling trigger emerged: that sense of detachment he first felt in the wreck. During a tense lockdown or a chaotic cell search, the world would suddenly seem muffled and distant, as if he were watching it on a screen. This feeling of unreality was terrifying because it was a direct echo of the crash, and it would instantly activate the searing thought, \"I failed to protect him.\"\n\nThe weight of these beliefs-that he was a failure, that he had no future, that he was doomed to be miserable-became unbearable. He found that the only way to silence the internal accusations was with external noise. He started picking arguments with Sofia over nothing, escalating minor disagreements into shouting matches. In the heat of the conflict, the raw adrenaline of anger would temporarily drown out the guilt and the terrifying sense of detachment. He did the same at work, interpreting ambiguous comments from inmates as direct challenges, seeking the physical confrontation that would ground him in the present. But the relief was fleeting. The aftermath of these conflicts only served to reinforce his darkest appraisals of himself. After a fight, seeing Sofia's hurt and exhausted face, he would be filled with a fresh wave of self-loathing. \"I used to be a happy person,\" he thought, \"but now I am always miserable. I'm destroying everything.\" The tense silence in their apartment after an argument became its own trigger, a quiet space that screamed of loss and confirmed his hopelessness.\n\nMateo sought therapy after Sofia told him she couldn't live like this anymore. The thought of losing her, of failing to protect another person he loved, was paralyzing. He feels trapped in a vicious cycle he cannot escape. The strategies he uses to survive the moments of intense distress-the avoidance, the conflict-are the very things cementing his belief that he is a lost cause, a man with no future. He is terrified of the dissociative feelings, certain they are a sign he is losing his mind, and even more terrified that the misery he now radiates will eventually drive everyone he loves away, leaving him utterly alone with his failure.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

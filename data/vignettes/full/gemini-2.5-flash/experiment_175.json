@@ -1,0 +1,160 @@
+{
+  "persona_id": 175,
+  "source_persona_id": 175,
+  "experiment_timestamp": "2026-05-02 17:30:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Paramedic",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      },
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Constant Socialising",
+        "value": "I keep myself constantly surrounded by people so I am never alone with my thoughts"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3868,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.992,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0659,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2423,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0941,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8703,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44189999999999996,
+  "edge_density": 0.3,
+  "vignette_word_count": 665,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2867,
+    "output": 5725,
+    "total": 8592
+  },
+  "vignette": "Ravi Sharma, a 61-year-old married paramedic, had always prided himself on his calm under pressure. But lately, the pressure felt internal, relentless, and suffocating, leading him to seek help with a PCL-5 score of 35. It had been nearly two years since the incident that shattered his composure: a late-night call to an industrial accident involving a ruptured chemical tank. The scene was plunged into near darkness, lit only by the flashing emergency lights and Ravi's flashlight beam. The air was thick with a pungent, sickly sweet odour, reminiscent of industrial-strength alcohol, that burned his nostrils and throat. He'd seen the immediate effects on the workers, their desperate gasps, the rapid onset of disorientation. He had narrowly escaped significant exposure himself, but the memory had clung to him like the chemical residue on his uniform.\n\nNow, any dark space could instantly transport Ravi back to that night. Just last week, while navigating a dimly lit stairwell at his station, the familiar gloom instantly brought back the full memory of the chemical spill without warning. He could feel the acrid burning in his throat, the metallic taste in his mouth, and the same terror he felt at the time, his heart hammering in his chest. When the memory returned, he felt so overwhelmed by emotion that he had to stop, leaning against the cold concrete wall, struggling to catch his breath. This visceral re-experiencing made him desperately seek ways to avoid such moments.\n\nIn an attempt to manage these overwhelming intrusions, Ravi found himself constantly surrounded by people, needing to be active and engaged so he was never alone with his thoughts. He'd pick up extra shifts, volunteer for community events, anything to keep his mind occupied. He also began to ruminate endlessly about how the event could have been prevented, replaying every detail in his head, searching for a different outcome. This constant rumination, far from offering resolution, kept the memory active and vivid, making it harder to process and leaving it raw and easily triggered. The act of constantly socialising, while providing a temporary distraction, meant he never truly confronted the core distress, leaving the memory potent and unaddressed.\n\nThe persistent and terrifying memory of the chemical spill, particularly the burning smell and the darkness, made Ravi hyper-vigilant for anything that might bring it back. He found himself scanning every dark corner, subtly flinching at the faintest whiff of alcohol - even the hand sanitizer in the ambulance - making these everyday environmental cues more readily perceived as threats and thus more potent triggers. This vigilance extended to his work environment. His paramedic occupation, once a source of pride, now felt fraught with danger. The ambulance itself, and the hospitals he frequented, became increasingly associated with the trauma. He started to avoid medical cues, declining routine physical examinations and feeling deeply uncomfortable when around other ambulances or in hospital waiting rooms, even when off duty. This avoidance, intended to protect him, paradoxically made his workplace itself a more potent trigger for distress.\n\nWhen he encountered a trigger, like the distinct smell of alcohol from a patient's breath or a dark stretch of road on a night call, the immediate rush of anxiety and the certainty that the memory would return pushed him further into his maladaptive strategies. He would immediately launch into a new round of rumination, trying to exert some control over the uncontrollable, or make an urgent phone call to a colleague, ensuring he wasn't alone with his thoughts. Ravi's wife, Priya, had noticed the change; he was rarely home, always \"busy,\" and his once-boisterous laugh had become brittle. He knew he was pulling away, but the thought of facing the darkness in his own mind, alone, was what frightened him most. He was tired, perpetually exhausted by the effort of avoidance, and it was this exhaustion, coupled with Priya's gentle urging, that finally brought him to seek help, hoping to find a way out of the tightening grip of his past.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

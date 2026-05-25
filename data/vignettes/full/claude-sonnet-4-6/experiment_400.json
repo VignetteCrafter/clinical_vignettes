@@ -1,0 +1,175 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-02 16:32:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 824,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3967,
+    "output": 1096,
+    "total": 5063
+  },
+  "vignette": "Caleb Hartwell is a 29-year-old single man of North American descent who works as a jeweler in a small independent shop in his hometown. He came to the intake appointment wearing a jacket despite the warm weather, choosing a chair in the far corner of the waiting room with his back pressed firmly against the wall - a posture that, as he would later explain, had become as automatic as breathing. He was referred for assessment following a period of escalating distress that had begun roughly eighteen months earlier, after returning from a fourteen-month deployment as a relief worker in an active conflict zone in the Middle East.\n\nDuring his deployment, Caleb had worked in a field distribution center providing medical supplies and food to displaced families. In the final weeks of his posting, the compound came under sustained mortar fire during a distribution event. He remembers the moment the first shell landed: the concussive thud that travelled through the ground and into his chest, the sudden cacophony of children screaming in the crowd, the press of panicked bodies against him as people surged in every direction. A colleague grabbed his arm without warning to pull him toward cover, and the unexpected contact sent a bolt of pure terror through him before he understood what was happening. He spent the next several hours pinned behind a concrete barrier, his heart hammering so violently he was certain he was dying, listening to the cries of injured children he could not reach. Three children in the crowd were killed. Caleb was physically unharmed.\n\nSince returning, his body has retained the event in ways that ambush him without permission. The sound of a child crying - in a supermarket, on the street outside the jewelry shop - can instantly collapse the distance between present and past, delivering the full sensory weight of that afternoon without any transitional warning. The memories that surface are not dim or dreamlike; they carry a vividness and physical immediacy that makes his ordinary recollections of childhood or last week feel pale and insubstantial by comparison. Sometimes there is no image at all, only the dread - a wave of grief and terror arriving from nowhere, sourceless, which he finds in some ways more disorienting than the full flashback. His own heart racing, whether from climbing stairs or drinking too much coffee, is among the most reliable of these portals: the moment he feels that familiar pounding, his nervous system interprets it as evidence that something is already wrong, and the memories crowd in before he can stop them.\n\nBecause the memories arrive with such force, Caleb has developed a set of strategies he believes are keeping him functional. He forces himself to think only positive thoughts when distress rises, and reminds himself - repeatedly, almost ritually - that it could have been worse, that he survived, that others suffered more. These efforts at reframing do briefly interrupt the emotional intensity, but they also require him to actively suppress the content of what he lived through, which means the memories never settle or integrate; they remain pressurised, and the next trigger finds them just as raw. The suppression itself seems to prime the system: after a session of forced positivity, he finds his mind scanning more urgently for the next threat, as though the effort of containment has heightened his vigilance rather than reduced it. That vigilance - the constant environmental scanning, the cataloguing of every potentially dangerous object within reach, the inability to sit with his back exposed - keeps him in a state of sustained physiological readiness that makes his heart race, which in turn reopens the memory, completing a circuit he cannot find the exit from. When others tell him he is safe, he recognises intellectually that they mean well, but he cannot make himself believe it; the threat feels too structurally present to be dismissed by reassurance.\n\nIn his daily work at the jewelry shop, the layout of the workspace has quietly reorganised itself around his needs. He rearranged the back workbench so that it faces the door, and he has asked his employer not to approach him from behind. Customers who reach across the counter unexpectedly sometimes trigger a visible startle response that he finds humiliating to explain. He has stopped attending the monthly jewelers' guild meetings because the crowded room, with its unpredictable movement and noise, is unmanageable.\n\nWhat finally brought Caleb to seek help was a moment last month when a child in the shop began crying after dropping a bracelet, and he found himself crouched behind the display case, shaking, unable to stand. He is most afraid that what happened to him has permanently altered something fundamental - that the person who left for that deployment no longer exists. What he is hoping for, quietly and with some embarrassment, is simply to be able to do his job without bracing for the world to end.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

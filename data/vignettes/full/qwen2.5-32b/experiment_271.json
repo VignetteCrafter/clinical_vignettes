@@ -1,0 +1,189 @@
+{
+  "persona_id": 271,
+  "source_persona_id": 271,
+  "experiment_timestamp": "2026-05-04 04:46:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Policy Analyst",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Smoke)",
+        "value": "Smoke or fire smell"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1756,
+    "Negative Appraisals -- Maladaptive Strategies": 0.103,
+    "Negative Appraisals -- Threat": 0.7388,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.7375,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4916,
+    "Threat -- Triggers": 0.0234,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7131,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42614285714285716,
+  "edge_density": 0.35,
+  "vignette_word_count": 625,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": false
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2713,
+    "output": 765,
+    "total": 3478
+  },
+  "vignette": "Maria, a 61-year-old policy analyst, has been experiencing intense distress following her exposure to toxic chemicals at work nearly six months ago. The event was sudden and overwhelming; she remembers the burning smell filling the air, and despite evacuating quickly, the lingering effects of that day have haunted her ever since. The first sign of Maria's struggle appeared through her heightened sensitivity to smells-particularly smoke or burnt odors. These olfactory triggers are potent reminders of the toxic environment she experienced. Whenever she encounters such a scent, it immediately floods her with feelings of fear and vulnerability. \"It feels like I'm back there again,\" she often says, recounting how these smells trigger memories that leave her feeling helpless and overwhelmed. Maria has come to believe that she can't rely on herself to handle these situations effectively, which has led to significant self-doubt about her ability to make the right decisions. This belief is particularly evident in her workplace, where she avoids watching any news or media related to similar events. \"I just can't bear to see anything that might remind me of what happened,\" she explains, highlighting how these reminders reinforce her feelings of helplessness and inability to protect herself. In response to these negative appraisals, Maria has developed a range of maladaptive strategies. She constantly ruminates about how the event could have been prevented, which only deepens her self-doubt. This rumination often leads to sleepless nights, where she questions her judgment and capabilities endlessly. \"I can't shake off these thoughts,\" she admits, feeling that this constant mental loop reinforces her belief in her own inadequacy. Additionally, Maria's heightened sense of threat is evident in how she navigates daily life. She always chooses seats based on perceived safety, often opting for spots near exits or windows where she feels more secure. \"I can't relax if I don't know there's a clear escape route,\" she says, emphasizing the importance of being prepared to leave quickly at any moment. This constant need for security and readiness has also influenced how she perceives her surroundings. She frequently scans rooms for exits upon entering any new space, which is a direct response to her fear that another such event could happen again without warning. This behavior not only consumes her mental energy but also impacts her social interactions. Friends have noticed how distracted Maria seems at gatherings and events, as she's always looking around to ensure her safety. Maria's experiences of strong physical reactions when reminded of the traumatic event further exacerbate her negative appraisals. The intense anxiety and panic attacks she endures only reinforce her belief that she can't trust herself or handle similar situations in the future. \"I'm scared I'll never feel normal again,\" she confesses, expressing deep concerns about whether she will ever be able to regain emotional stability. These cycles of negative appraisals and maladaptive strategies have taken a toll on Maria's personal life as well. Her husband has observed how she avoids certain places or activities for fear of encountering triggers. This avoidance has strained their relationship, with both partners feeling frustrated by the limits it imposes on their shared experiences. What finally brought Maria to seek help was a particularly intense episode triggered by the smell of alcohol at a social event. The overwhelming fear and physical symptoms left her unable to function normally for several days afterward. \"I know I need support,\" she admits, hoping that therapy will provide her with tools to manage her fears and regain control over her life. Maria is most afraid of losing herself completely to these fears and doubts. She is hopeful that through treatment, she can rebuild confidence in her abilities and find a way to cope more effectively with the reminders of her traumatic experience.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

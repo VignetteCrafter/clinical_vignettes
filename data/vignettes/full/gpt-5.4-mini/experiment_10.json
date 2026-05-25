@@ -1,0 +1,187 @@
+{
+  "persona_id": 10,
+  "source_persona_id": 10,
+  "experiment_timestamp": "2026-05-02 11:02:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Plumber",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5143,
+    "Triggers -- Threat": 0.8452,
+    "Triggers -- Memory": 0.0373,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5848,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6006,
+    "Threat -- Memory": 0.7886,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9844,
+    "Maladaptive Strategies -- Memory": 0.9005,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0539,
+    "Maladaptive Strategies -- Threat": 0.5247
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.58343,
+  "edge_density": 0.5,
+  "vignette_word_count": 878,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3121,
+    "output": 1034,
+    "total": 4155
+  },
+  "vignette": "Mere began to make sense of her symptoms only when she described the house she grew up in on the edge of a small coastal town, where her mother's partner had ruled the rooms with his voice and his hands. At 30, married and working as a plumber, she could still picture a narrow hallway, a kitchen table, and the particular way her body had learned to brace when footsteps stopped behind her. The abuse itself did not come to her as one whole story. Some moments were searingly clear - the pattern on the linoleum, the smell of beer, the sound of a belt hitting the back of a chair - while other stretches were blank, as if the middle of the day had been cut out. She said parts of it felt like they belonged to someone else, a girl she could observe but not quite inhabit, and what was missing seemed as important as what she could still see.\n\nAs an adult, Mere found that shouting pulled her back toward that house with alarming force. Even a neighbor raising his voice across a fence, or a client speaking sharply over the noise of a job site, could make her shoulders lock and her thoughts scatter. Being watched had a similar effect: if a foreman stood too long at her elbow while she worked under a sink, she felt exposed and wrong, as if she were waiting for correction. She noticed that other people's anger, even when delivered calmly, was enough to make her stomach tighten and her attention narrow to the nearest exit. In those moments, her body felt constantly tense and ready to react to danger, and an unexpected movement nearby - a coworker dropping a wrench, a door swinging open behind her - could make her jerk as though she were about to be struck. Those same moments also dragged up fragments of the past, and because the memories came in shards, the terror felt freshly unfinished.\n\nMere responded by trying hard not to think about any of it. She kept her mind occupied all the time, filling every quiet interval with podcasts, scrolling, lists, or extra work calls, and she began restricting food in a way that gave her a small sense of control over her body. On the job, she would skip breakfast before an early plumbing call and tell herself she was too busy to eat, though by midday her concentration was worse and her hands felt less steady. The more she tried to push the memories away, the more jagged they became, surfacing in brief flashes that she could not place in sequence. At times, a shout in the street or the look of irritation on a customer's face would arrive before she was ready, and she would feel watched all over again. That sense of being observed made her keep busy and keep moving, which left little room for the memories to settle, but it also meant they came back in disjointed pieces whenever she finally stopped.\n\nOver months, the strain tightened. Because her body stayed on alert, she had trouble concentrating on measurements, estimates, and small repairs that used to come easily. She began arranging her workday so she could stay in motion and avoid long, exposed conversations with clients, yet the effort of constant distraction left her more keyed up, not less. The food restriction seemed to blunt the feeling of vulnerability for a while, but it also deepened the sense that her body was not fully her own, and when hunger sharpened her nerves she became even more reactive to sudden movement and tone. Her memories, already incomplete, felt increasingly alien under that pressure: the more she fought them, the more they returned as isolated images and sensations rather than a coherent account. That incompleteness fed her fear that something worse was hidden in the missing parts, and that fear made every raised voice or watchful glance feel loaded with threat.\n\nAt home, Mere's husband noticed that she flinched when he called her name from another room and that she kept herself busy well past exhaustion. She had also started declining shared meals, saying she was not hungry, and then standing at the counter with a glass of water while he ate alone. She did not tell him that the simplest things - a customer's impatient sigh, a supervisor folding his arms and watching her work, a sudden movement at her shoulder - could send her body into instant readiness. She had come to believe that if she let herself slow down, the memories would come back all at once and she would lose control, so she used activity, food restriction, and deliberate mental suppression to keep them sealed away. Yet those same strategies left her more tense, more jumpy, and more liable to interpret ordinary moments as dangerous, which meant she was constantly being pulled back toward the very reactions she feared. By the time she sought help, she was exhausted by the loop of bracing, avoiding, and fragmentary remembering, and what frightened her most was that she could not tell whether the missing pieces would ever make sense - or whether they would finally force her to feel the whole thing at once.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

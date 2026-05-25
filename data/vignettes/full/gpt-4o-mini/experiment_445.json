@@ -1,0 +1,211 @@
+{
+  "persona_id": 445,
+  "source_persona_id": 445,
+  "experiment_timestamp": "2026-05-02 23:05:34",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Chef",
+    "trauma_type": "Refugee",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Emergency Contexts",
+        "value": "Ambulances"
+      },
+      {
+        "key": "Crash Discussions",
+        "value": "Talk about accidents"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Survival Guilt",
+        "value": "I feel guilty for surviving when others did not"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1825,
+    "Triggers -- Threat": 0.1912,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5992,
+    "Negative Appraisals -- Threat": 0.9128,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0245,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4365,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.036,
+    "Threat -- Memory": 0.5204,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1798,
+    "Maladaptive Strategies -- Memory": 0.0644,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6687,
+    "Maladaptive Strategies -- Triggers": 0.8052,
+    "Maladaptive Strategies -- Threat": 0.1041
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.6153846153846154,
+  "mean_required_edge_weight": 0.36348461538461535,
+  "edge_density": 0.65,
+  "vignette_word_count": 1802,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 32309,
+    "output": 4932,
+    "total": 37241
+  },
+  "vignette": "Arjun, a 44-year-old South Asian chef, had spent years building a life in America after fleeing the violence of his homeland. The memories of the traumatic events he witnessed as a refugee were etched into his mind, creating a heavy burden he couldn't shake. Every day, he navigated the bustling environment of the kitchen, where the scents of spices and the sounds of sizzling pans provided comfort but could not drown out the echoes of his past. The trauma had left him with a persistent sense of hypervigilance. His conviction that he was perpetually vulnerable heightened his senses to potential dangers, making every unfamiliar sound or presence feel like a looming threat that demanded his attention. With this persistent sense of threat, he found himself avoiding public spaces and situations that could expose him to unexpected encounters, convinced that the only way to protect himself was to stay within the confines of his home or familiar surroundings. Each time the sirens blared or a conversation about car accidents arose, he instinctively retreated further into his shell, believing that avoiding these triggers was the only means to stave off the anxiety they stirred within him. He felt uneasy in open spaces and always scanned for escape routes, as though ready to flee at a moment's notice. This constant state of alertness made it difficult for him to concentrate on his work, leading to mistakes that he would later berate himself for. When a mistake occurred, it only deepened his belief that he was vulnerable and fragile, leading him to retreat further into avoidance strategies, convinced that any misstep was evidence of his inadequacy. Specific triggers haunted Arjun daily. The blaring sirens of ambulances sent him spiraling back to moments of chaos and loss, igniting a profound sense of vulnerability. In those moments, the overwhelming reminder of his past made him instinctively withdraw from the world, leading him to avoid situations where he might hear those sirens again, as if shielding himself could keep the memories at bay. Each time the sirens blared, he found himself retreating further, convinced that his only option was to isolate himself to feel safe, which only reinforced his sense of vulnerability and the belief that the world was inherently dangerous. Each time he turned away from those sounds, he reinforced his belief that the world was a dangerous place, convincing himself it was better to isolate than to risk facing the trauma again. Each time the sirens blared, he felt an urgent need to escape, convincing himself that avoiding those sounds was the only way to protect himself from reliving the trauma, which only deepened his reliance on avoidance strategies. Discussions among colleagues about car accidents made him feel as though he was trapped in a loop of despair, and he found it increasingly challenging to engage in conversations without feeling overwhelmed. Visual reminders of injuries on others, even in the context of a cooking show on television, would seize him with a wave of nausea and grief. Each time he encountered these reminders, he would instinctively withdraw to the safety of the kitchen, avoiding interactions and suppressing his emotions, which only compounded his feelings of isolation. His maladaptive strategies took root as he began to avoid anything that reminded him of authority or violence. The mere sight of military or police uniforms would trigger a deep-seated anxiety, prompting him to change his route if he spotted officers in the vicinity. Open spaces became a no-go zone; he would find excuses to stay indoors, fearing that the openness would expose him to threats he couldn't control. While working, he often resorted to a fawning response, trying to please his coworkers and avoid conflict, convinced that being compliant would protect him from further harm. Yet, this compulsion left him feeling even more trapped, as he struggled to voice his own needs and opinions. Each time he complied to avoid conflict, he reinforced the belief that he was inadequate and fragile, leading him to distrust his ability to assert himself in the future. Arjun's internal dialogue was steeped in negative appraisals that reinforced his maladaptive behaviors. He grappled with inaction guilt, believing he should have done more to help those he left behind. This conviction that he had failed others left him feeling perpetually exposed, as if every encounter was a chance for another misstep, heightening his sense of threat in everyday situations. This belief that he had failed others made him hyper-aware of any reminder of his past, causing even benign discussions about accidents to feel like a personal indictment, further fueling his desire to avoid such conversations. Each time he felt the weight of that belief, it sharpened his focus on triggers, where any mention of injury or chaos became a painful reminder of his perceived inadequacies. The weight of this guilt drove him to suppress his own feelings and opinions, leading him to use compliance as a maladaptive strategy to navigate conversations, fearing that expressing himself would only highlight his perceived failures. This belief that he was inadequate fueled his need to please others, reinforcing a cycle where he felt unable to voice his thoughts, as if staying quiet was the only way to avoid further judgment. The mere thought of surviving when others did not felt like a betrayal, intensifying his feelings of guilt and shame. These thoughts would often revisit him when he was alone, leading him to relive his trauma in a disjointed and emotionless manner. He had come to believe that his survival was a betrayal of those he lost, which deepened his resolve to avoid anything that might force him to confront these haunting thoughts, reinforcing the cycle of his avoidance. He could picture the events vividly yet felt as if they belonged to someone else. When these memories surfaced, they were accompanied by a harsh self-judgment, leading him to conclude that he must be weak for not having acted differently, reinforcing a negative appraisal of himself that felt undeniable. Every time he relived his trauma, it fueled a negative appraisal of himself, making him feel like a coward for not having acted differently during those moments of chaos. This disconnection from his own memories led him to believe that he was irreparably damaged, which made each trigger feel like a confirmation of his worst fears, reinforcing the negative appraisals that haunted him. This numbness was followed by overwhelming grief, which would wash over him like a tidal wave whenever he allowed himself to remember. As he pushed these memories away, he felt a permanent change within himself-a belief that he had been irreparably damaged by his experiences. The cycle of threat and maladaptive coping strategies tightened around him. His continued avoidance only strengthened the belief that he was still in danger, as he never allowed himself to confront his memories or test the safety of the present, perpetuating his feelings of threat. This avoidance solidified his sense of threat, as he never stayed long enough in situations to gather evidence that they were safe, leaving him convinced that danger lurked around every corner. This avoidance of confrontation meant that he never had the chance to challenge his fears, leading him to remain convinced that danger lurked around every corner, even in the most innocuous situations. As he continued to avoid triggers and isolate himself, he found that his perception of danger only intensified, as if each act of avoidance validated the belief that the world was indeed unsafe. His constant vigilance meant that even minor interactions felt charged with danger, as if every new situation could lead to another painful reminder of his past, keeping him on high alert. By steering clear of reminders, he inadvertently kept the memories fresh, as the effort to suppress them meant they remained unprocessed, waiting to resurface more vividly whenever he encountered a trigger. His awareness of potential threats heightened his hypervigilance, making every minor inconvenience feel like an impending disaster. This constant state of alertness drained his energy and left him feeling detached from his own life, fueling the very memories he tried to escape. Each encounter with a trigger would send him into a spiral of anxiety, reinforcing his avoidance behaviors. The more he avoided, the more entrenched his negative beliefs became, as he felt he could never truly escape the pain of his past. Each act of avoidance seemed to solidify his conviction that he was fundamentally broken, reinforcing the belief that he was incapable of confronting his memories-making him feel trapped in a cycle of fear and regret. Months turned into years, and Arjun found himself increasingly isolated. His avoidance of situations that reminded him of the past had created a landscape of fear, where even the most mundane experiences felt charged with potential danger, trapping him in a cycle of heightened alertness that left little room for healing. His colleagues noticed his withdrawn demeanor, but he brushed off their concerns, believing he could manage on his own. However, deep down, the weight of his experiences had become unbearable. Yet, the more he avoided confronting his trauma, the more he felt the burden of his memories, as if suppressing them only ensured they remained in the forefront of his mind, demanding attention he was too frightened to give. By not allowing himself to process these memories, he only deepened his feelings of inadequacy, as each moment of avoidance served as a reminder that he was still haunted by his past, reinforcing his negative self-view. This avoidance reinforced his perception of himself as powerless, leading him to believe that he was incapable of facing his past and thus deepening the negative appraisals that haunted him. Each time he repressed a memory, he inadvertently kept it fresh, as if the very act of avoidance drew it closer, ensuring that the memories would return in a more intense and intrusive manner. It was a fleeting moment-a chance encounter with a former colleague discussing mental health support-that finally prompted him to seek help. He realized he could no longer ignore the toll his past had taken on his present. What frightened him most was the thought of facing his memories, and yet, he was hopeful that perhaps, with guidance, he could begin to unravel the tightly woven threads of his trauma and reclaim a sense of normalcy in his life. This strategy had become a way to cope with his belief that he was powerless, yet each time he suppressed his own needs for the sake of others, he felt an increasing sense of inadequacy, as if he was proving his own fears correct. With each instance of silence, he felt a growing conviction that he was inherently flawed and fragile, as if choosing to remain compliant only confirmed his fears about his own inadequacy.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 11
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

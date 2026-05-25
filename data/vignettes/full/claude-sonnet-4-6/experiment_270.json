@@ -1,0 +1,173 @@
+{
+  "persona_id": 270,
+  "source_persona_id": 270,
+  "experiment_timestamp": "2026-05-02 15:30:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Potter",
+    "trauma_type": "Refugee",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2136,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2951,
+    "Negative Appraisals -- Triggers": 0.7365,
+    "Memory -- Maladaptive Strategies": 0.5082,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3123,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.322,
+    "Maladaptive Strategies -- Triggers": 0.1955,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36902857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 736,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3907,
+    "output": 1008,
+    "total": 4915
+  },
+  "vignette": "Rajan is a 75-year-old South Asian man who came to the United States as a refugee decades ago, carrying with him a history that had never fully resolved into the past. He is married, soft-spoken, and has spent the better part of his adult life in America as a potter - a craft he brought from his homeland, one that once gave his days both structure and meaning. He presented for treatment with a PCL-5 score of 50, describing a constellation of symptoms that had worsened quietly over recent years until they could no longer be managed in silence.\n\nThe events that fractured Rajan's sense of safety occurred during the violence and forced displacement of his early life. He witnessed the deaths of people he loved - bodies carried past him, makeshift burials in disturbed earth, the sounds of vehicles and shouting that preceded raids on his village. Police and soldiers moved through his community with authority that meant terror rather than protection. The chaos was not a single event but an accumulated season of loss, and much of what Rajan experienced during that time has never organized itself into a coherent narrative. He reports that his memories of the period come in disconnected pieces that do not fit together - sensory fragments, images without context, a feeling of cold ground beneath his feet that arrives without any story attached. What he experienced was so overwhelming that he cannot seem to put it into words even now, though the memories themselves feel more real and vivid than anything from his ordinary life since.\n\nIt is precisely this quality of his memory - raw, wordless, and fragmented - that keeps the past so close to the surface. When a memory intrudes, it does not arrive as a recollection but as a reliving, and in its wake Rajan finds himself scanning his surroundings compulsively, reading every doorway and parking lot for signs of threat. This hypervigilant checking, which has become a near-constant feature of his daily life, reinforces his deepest fear: that he is no longer capable of being safe, that the world remains fundamentally dangerous, and that he lacks the inner resources to cope with even minor disturbances. His belief that he must be especially careful because you never know what can happen next is not an abstract worry but a felt certainty, one the fragmentary memories keep renewing.\n\nThese negative appraisals, in turn, make the memories harder to bear and easier to trigger. When Rajan believes he is incapable and perpetually at risk, any sensory echo of the original violence lands with amplified force. A car engine revving in the street outside his pottery studio is enough - the sound pulls him back before he can orient himself, his hands going still over the clay. Police cars, even parked ones he passes on his walk from the parking lot, send a current of alarm through him that takes hours to subside. Funerals are perhaps the most destabilizing: a neighbor's bereavement gathering last spring, with its gathering of dark-clothed figures and its proximity to a cemetery, left him unable to work for several days. The triggers, fed by the appraisals that have settled into his thinking like sediment, arrive with a frequency that exhausts him.\n\nOver the years, Rajan has organized his life around avoidance in ways that have quietly narrowed it. He steers away from any situation that might involve disagreement or confrontation, which has meant withdrawing from community organizations he once valued. More painfully, he has begun avoiding situations that might make him feel happy or hopeful - celebrations, his grandchildren's recitals - because he has come to believe that positive feeling is a kind of exposure, a lowering of the guard that something terrible will punish. These avoidances have not brought relief; instead, they have deepened his conviction that he is fragile and diminished, that the man who once shaped vessels with steady hands is gone. The avoidance itself becomes a trigger for new intrusions, each retreat confirming that the world outside is as dangerous as he fears.\n\nWhat finally brought Rajan to seek help was a conversation with his wife, who told him gently that she was losing him - not to death, but to disappearance. He arrived at intake hoping, tentatively, that some part of what he had been might still be recoverable. What he fears most is that it cannot be.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

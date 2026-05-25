@@ -1,0 +1,175 @@
+{
+  "persona_id": 124,
+  "source_persona_id": 124,
+  "experiment_timestamp": "2026-05-02 11:20:19",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Single",
+    "occupation": "Pharmacist",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2371,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1351,
+    "Negative Appraisals -- Memory": 0.1789,
+    "Negative Appraisals -- Triggers": 0.3633,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.8722,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1438,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32173333333333337,
+  "edge_density": 0.3,
+  "vignette_word_count": 698,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2905,
+    "output": 842,
+    "total": 3747
+  },
+  "vignette": "Aroha was 24, a single pharmacist in Auckland, the sort of young man colleagues had once described as easygoing and light with patients, until his older brother died after a drunken fight outside a family member's funeral. Aroha had not seen the blow itself clearly; what stayed with him was the chaos afterward, the crushed flowers by the cemetery path, the heavy smell of alcohol on the man who staggered nearby, and the feeling that something basic and decent had been ruined in front of everyone. In the months that followed, he found he could not tell the story in a clean line even to himself. When he tried, it broke into fragments: the wake, the black clothes, the sound of someone shouting, his brother on the ground, his own hands trembling. At times he could recall these pieces only with a strange numbness, as if it had happened to somebody else; at other moments the memory hit with such sharp guilt that he felt he should have done more, should have stopped it, should have somehow known what was coming.\n\nThe trouble did not stay in the past. Aroha noticed that people misbehaving-patients snapping at staff, a customer pushing past the queue, someone drinking too much at a gathering-could bring the whole thing back without warning. The same happened around funerals, cemeteries, and other grief-related events, which now felt loaded with danger rather than mourning. Even the smell of alcohol could tighten his chest before he had a chance to think, because it carried him straight back to that evening and the version of the story he still could not assemble properly. In those moments his body reacted first: his shoulders locked, his heart raced, and he felt already in danger while his mind was still trying to catch up. He knew these reactions were false alarms, yet he could not stop them, and the constant readiness in his body made him feel as if he were bracing for another blow at any moment.\n\nAs the weeks became months, the way he made sense of what had happened grew harsher. Aroha had come to believe that his life had been destroyed by the trauma, that nothing in it felt meaningful anymore, and that the happy person he used to be was gone for good. Those thoughts did not just color his mood; they changed what he noticed. He became more watchful for signs of disrespect, intoxication, or tension in public places, scanning faces and voices for the next thing that might go wrong. A slight smell of alcohol from a customer near the pharmacy entrance, or a family member mentioning an upcoming funeral, could pull his attention into a narrow, anxious tunnel. Because he had already concluded that disaster had taken over his life, he read these cues as proof that more loss was always close by. The more he expected danger, the more clearly he seemed to find it, and the more his mind returned to the same broken fragments of memory, each time with the same guilt and the same sense that the story could never be made whole.\n\nAt work this has become hard to hide. In the pharmacy, when a client comes in smelling of liquor or behaving rudely, Aroha's body stiffens before he can decide how to respond, and he often finds himself overchecking, holding himself rigid at the counter, or pulling back from casual conversation for the rest of the shift. He has started declining family events if there is any chance of a memorial or a cemetery visit, and he avoids places where he might smell alcohol and be forced into that flood of feeling. The avoidance has reduced the immediate jolts, but it has also made his world smaller and his days feel more empty, which only confirms his belief that nothing meaningful is left. By the time he came for help, he was exhausted by living as though danger were always about to break in, frightened that his body would betray him in front of clients or loved ones, and more than anything hoping to find a way to remember his brother without the guilt swallowing everything else.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

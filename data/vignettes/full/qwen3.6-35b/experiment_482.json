@@ -1,0 +1,185 @@
+{
+  "persona_id": 482,
+  "source_persona_id": 482,
+  "experiment_timestamp": "2026-05-04 00:11:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Carpenter",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0803,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1703,
+    "Triggers -- Negative Appraisals": 0.4216,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7449,
+    "Negative Appraisals -- Triggers": 0.3843,
+    "Memory -- Maladaptive Strategies": 0.862,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7516,
+    "Memory -- Triggers": 0.1281,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8437,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4874222222222222,
+  "edge_density": 0.45,
+  "vignette_word_count": 601,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2705,
+    "output": 739,
+    "total": 3444
+  },
+  "vignette": "At thirty, Elias Vance still feels the phantom pressure of his coworker's blood on his palms whenever the scaffolding shifts. The trauma occurred months ago on a commercial site when a support beam buckled; Elias rushed to the fallen worker, his hands pressing against the neck while a metallic taste of spilled coffee and copper filled his mouth. He remembered the gash splitting the man's forearm, a visual that now anchors his distress. When a client places a heavy hand on his shoulder, or the lunch break smells faintly of the same diner coffee, or a news segment shows a bandaged wrist, those exact tactile, gustatory, and visual cues instantly drag the event out of the past and flood his nervous system. These sensory intrusions do not merely recall the accident; they actively convince Elias that his life has been fundamentally ruined and that he is permanently altered, hardened by helplessness in ways that cannot be undone. Because the memories strike without warning, often while he is measuring lumber, they arrive as total sensory relivings rather than fragments. The past washes over him with full physical immediacy, yet he finds he cannot put the frightening event into words to anyone, leaving the experience locked in sensation and defying narrative. When those tactile, gustatory, and visual cues strike, they directly push Elias toward his only available escapes. He deliberately tries to leave his body, focusing on a single grain of wood until his mind goes blank. When the blanks are insufficient, he turns to his kitchen counter, eating excessively until physical fullness drowns out the panic. He also avoids thinking about the event entirely, steering his thoughts toward blueprints. The intensity of these relivings also sharpens his threat detection, causing ordinary touches and tastes to register as immediate dangers. Each reliving confirms his worst fears, cementing the conviction that his judgment is unreliable and that his psychological foundation has permanently cracked. That conviction has since become the structural load of his daily existence. Elias's belief that he cannot rely on himself now acts as a constant amplifier, ensuring that ordinary workplace gestures-a foreman clapping his back or a homeowner showing a scraped palm-register as immediate threats rather than passing encounters. His negative self-view does not just warp his perception of the present; it actively dictates how the past is reconstructed. Approaching the trauma with the certainty that he is broken, his mind automatically shapes the memory into an unending catastrophe, erasing any context that might soften the impact. The cycle tightens daily. When he deliberately blanks out or stuffs himself into a numbed state to survive the surge, he gathers immediate proof that he is incapable of tolerating distress on his own. This manufactured helplessness feeds directly back into his core fears, deepening the conviction that his life is destroyed and that he has permanently changed for the worse. The pattern has seeped into his craft and his marriage. At the job site, he now avoids tasks requiring close physical coordination or working near exposed materials, leaving him hesitant on ladders and constantly second-guessing his own measurements. His wife notices the distance when he zones out mid-conversation, mistaking his survival tactics for emotional withdrawal. What finally drove Elias to schedule an intake was the realization that he had stopped recognizing the man in the mirror. He was exhausted by the sudden blanks and the constant vigilance in a workshop he once loved. He hopes to find a way to ground himself without losing control, terrified that if he does not intervene now, the permanent damage he fears will become an inescapable reality.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

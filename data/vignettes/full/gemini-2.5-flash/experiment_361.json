@@ -1,0 +1,179 @@
+{
+  "persona_id": 361,
+  "source_persona_id": 361,
+  "experiment_timestamp": "2026-05-02 19:50:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 62,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Torture",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Authority Figures",
+        "value": "People in uniform"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Community",
+        "value": "I have lost my connection to my community and culture"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2207,
+    "Triggers -- Negative Appraisals": 0.916,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.5607,
+    "Negative Appraisals -- Triggers": 0.1683,
+    "Memory -- Maladaptive Strategies": 0.6115,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3338,
+    "Memory -- Triggers": 0.128,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0385,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6549,
+    "Maladaptive Strategies -- Triggers": 0.4116,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.40440000000000004,
+  "edge_density": 0.5,
+  "vignette_word_count": 635,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2940,
+    "output": 5116,
+    "total": 8056
+  },
+  "vignette": "Dr. Ricardo Morales, a psychiatrist in his early sixties, had built a life of quiet competence in the decades since he left his home country, but the shadows of his past remained profoundly present. He still vividly recalled the harrowing days during a political purge, when he, along with others, was rounded up and subjected to sustained torture. The suffocating darkness, the metallic tang of fear, the chilling indifference of the uniformed men, and especially the cacophony of his captors' shouted, incomprehensible commands, became a terrifying, indelible soundtrack. When the memory comes back, it feels completely real across all his senses at once, a full sensory reliving that leaves him gasping for air. Some moments of the event are extremely clear, like the glint of a guard's buckle, while others are completely blank, leaving him with an unsettling sense of fragmentation.\n\nEven now, decades later, something in his surroundings can instantly bring back the full memory without warning. A sudden burst of incomprehensible chatter in a busy hospital corridor, for instance, can trigger him, instantly transporting him back to that dark room, the sounds overwhelming him. These intrusive, full-sensory relivings became so unbearable that Ricardo began to develop strategies to cope. He found himself increasingly avoiding going out to places where such overwhelming sensory input was likely, shrinking his world significantly. Initially, thinking of something else, a redirection technique, offered a brief, fleeting respite, but he noticed that this redirection only seemed to make the memories surface with greater force later, or emerge in unexpected, more distressing ways.\n\nRicardo had also come to believe deeply that the people or institutions that should have protected him-the government, the international community-had let him down entirely, an institutional failure that colored his present. This pervasive sense of betrayal often intensified the emotional pain of his memories, making them feel even more agonizing and hopeless. Moreover, this belief that no one had faced accountability for what happened fueled a simmering rage and a constant vigilance, making him particularly susceptible to triggers. The sight of people in uniform, for example, would instantly ignite his anger and fear, not just because of the past, but because he saw them as symbols of the unpunished perpetrators. The vividness of his memories, especially the full sensory reliving, heightened his sensitivity to potential cues, making him hyper-aware of anything that even vaguely resembled elements of his past torment.\n\nWhen he would hear related news about political unrest or human rights abuses, it wasn't just a news report; it confirmed his deep-seated conviction that the people responsible have faced no consequences, reinforcing his belief in institutional failure. The recurrent, unbidden nature of these memories deepened his despair and reinforced his belief that he had lost his connection to his community and culture, feeling profoundly isolated by an experience no one around him could truly understand. His increasing avoidance of going out, while intended to protect him, led to a profound sense of isolation, further confirming his painful appraisal that he had lost his connection to his community and culture. Ricardo found himself constantly rehearsing what to say before any interaction, a painstaking process that, ironically, often made him more anxious and hyper-vigilant in social settings, turning mundane conversations into potential minefields for triggers he was trying to avoid.\n\nThe toll on his professional life, once a source of immense pride, became undeniable. He cancelled more appointments, found it harder to focus during sessions, and felt a growing detachment from his patients. The constant vigilance and the exhausting dance of avoidance and reliving left him depleted. He finally sought help, weary of the relentless cycle, hoping to find a way to reclaim the life he felt had been slowly, subtly, stolen from him, but terrified that the memories were too deeply ingrained to ever truly fade.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

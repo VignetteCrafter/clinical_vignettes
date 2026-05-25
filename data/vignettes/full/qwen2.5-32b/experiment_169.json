@@ -1,0 +1,179 @@
+{
+  "persona_id": 169,
+  "source_persona_id": 169,
+  "experiment_timestamp": "2026-05-04 04:25:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 38,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Teacher",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Driving with Others",
+        "value": "Driving with people"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Faces",
+        "value": "I study people's faces and body language to detect if they are a threat"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7688,
+    "Triggers -- Negative Appraisals": 0.1036,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8737,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3081,
+    "Memory -- Negative Appraisals": 0.6915,
+    "Memory -- Triggers": 0.5842,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.523,
+    "Threat -- Triggers": 0.4901,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.542875,
+  "edge_density": 0.4,
+  "vignette_word_count": 583,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2639,
+    "output": 687,
+    "total": 3326
+  },
+  "vignette": "John, a 38-year-old European-American married teacher, has been struggling with symptoms following a traumatic mugging that occurred six months ago. On a routine evening drive home from work, he was ambushed and violently attacked by two men in a parking garage. The intensity of the attack and the sheer randomness of it left John shaken to his core. Since then, John's life has been a cascade of triggers that keep him on high alert. Crowded places, such as school events or social gatherings with colleagues, often set off memories so vivid they feel like re-living the trauma. The loud noises he hears in these environments can be especially distressing, transporting him back to the sounds of his attackers and the fear he felt then. In a recent PTA meeting at school, when the room was filled with parents and teachers discussing upcoming events, John found himself scanning every face for signs of threat, and the sudden burst of applause caused an immediate surge of adrenaline. The memory of the event is so vivid that it intrudes into his daily life without warning. The taste of the cold sweat on his lips during the attack returns when these memories resurface, leaving him feeling disoriented and trapped in a moment he can't escape. He has come to believe that the institutions meant to protect him-such as law enforcement and even the school administration-failed him by not preventing this traumatic event from happening. This belief that justice was never served further compounds his sense of injustice and fear. The memory forces its way into John's mind at unexpected times, often while he is driving or teaching in front of a class. The memories are so intense that they feel like reliving the attack itself. He had come to believe that the world is inherently dangerous, which makes him constantly vigilant for potential threats. This heightened state has made him more sensitive to any sudden movement around him. For example, while teaching, if a student moves quickly in their seat or knocks something over, John's immediate reaction is one of extreme fear and anxiety. John's marriage has also been affected by these intrusive thoughts and reactions. He often finds himself avoiding social gatherings that he once enjoyed with his wife, leading to tension between them. His wife has noticed how easily he becomes startled by loud noises at home or in public, which sometimes leaves her feeling helpless and unable to comfort him. John's fear of being caught off guard again leads him to constantly scan for exits whenever he enters a new environment. He feels certain that the world is dangerous, and this belief only reinforces his negative appraisals about how the attack happened in the first place. The injustice he feels has made it difficult for him to trust others or feel safe, even when he's surrounded by people who care about him. The memory of the traumatic event continues to cycle through John's mind, triggered by loud noises and crowded places, which keeps his fear and vigilance heightened. This feedback loop has left John feeling increasingly isolated and anxious in situations that once seemed routine. What finally brought John to seek help was a recent incident where he panicked during a class presentation, causing him significant distress and embarrassment. He is most afraid of losing control again, both at work and in his personal life, but he also hopes for relief from the constant fear and the intrusive memories that disrupt his daily functioning.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

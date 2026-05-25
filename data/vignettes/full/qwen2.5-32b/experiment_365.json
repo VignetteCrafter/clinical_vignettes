@@ -1,0 +1,177 @@
+{
+  "persona_id": 365,
+  "source_persona_id": 365,
+  "experiment_timestamp": "2026-05-04 05:06:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Dancer",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Certain Songs",
+        "value": "Certain songs"
+      },
+      {
+        "key": "Crowding/Overstimulation",
+        "value": "Crowded spaces"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Failed Role",
+        "value": "I have failed in my most important role in life"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3482,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7473,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9775,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8252,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5244
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.68452,
+  "edge_density": 0.25,
+  "vignette_word_count": 653,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2659,
+    "output": 767,
+    "total": 3426
+  },
+  "vignette": "John is a 56-year-old European-American man who has been struggling with significant emotional distress following an incident in which he inadvertently caused serious injury to another person. John's journey into this state of chronic anxiety and guilt began on the day of his accident, when he was dancing at a local community event. While performing a routine that involved propelling himself across the stage, he accidentally collided with one of the props, which subsequently struck a spectator, causing severe injuries. Since then, John has found himself plagued by triggers such as certain songs and crowded spaces that remind him of the accident. These reminders often lead to intense feelings of guilt and failure. For instance, hearing the music from that event can immediately transport John back to the night of the incident, leaving him with overwhelming remorse. The memory of the prop's trajectory and the sudden impact still haunts him, replaying in his mind whenever he hears a similar tune or finds himself in crowded environments. John has come to believe that if only he had been more vigilant, the accident would not have happened. This belief fuels his sense of guilt, as he is certain that his failure to protect others has led to serious consequences. He frequently dwells on how different things were before the event and often suppresses thoughts about the trauma to avoid feeling overwhelmed by these negative appraisals. This pattern of self-criticism and suppression has led John to develop significant difficulties in concentration, relaxation, and sleep. He finds it nearly impossible to focus on any task at hand because his mind is preoccupied with guilt and regret. Even when he knows he is safe, he feels unable to relax, as if the threat of another accident lurks around every corner. His insomnia has worsened; staying alert throughout the night makes him feel more in control but only exacerbates his anxiety. John's avoidance behaviors have become increasingly pronounced over time. He avoids locations associated with the event and any situations that might trigger these memories. For example, he no longer attends community events or even practices dancing, which was once a central part of his life and identity. His guilt has also led him to avoid discussing the incident with anyone, including his wife, creating a rift in their relationship. One evening, while trying to relax at home after another restless night, John heard one of the songs from that event playing on the radio. The music immediately triggered memories of the accident, causing an acute sense of failure and guilt. He felt as though he could never forgive himself for what happened, leading him to dwell on his past actions more intensely than ever. The cumulative effect of these symptoms has significantly impacted John's daily life and work as a dancer. His inability to concentrate makes it difficult for him to choreograph or even participate in rehearsals. The stress and guilt have taken such a toll that he has started to avoid social interactions altogether, leading to isolation from friends and family. What finally brought John to seek help was the realization that his life had become unmanageable due to these overwhelming feelings of guilt and anxiety. He feared that if things continued this way, he would lose not only his career but also the people who mattered most to him. Despite his reservations about opening up, John hopes that therapy can provide a path toward forgiveness and healing, helping him reclaim some sense of control over his life. In summary, John's journey has been marked by intense guilt and anxiety following an accidental injury he caused. His avoidance behaviors and maladaptive coping strategies have led to significant disruptions in both his personal and professional life. Through therapy, he aims to address these issues and regain a more balanced perspective on his role and responsibilities, ultimately seeking to reintegrate into the community and restore his sense of self-worth.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

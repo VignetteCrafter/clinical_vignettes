@@ -1,0 +1,158 @@
+{
+  "persona_id": 19,
+  "source_persona_id": 19,
+  "experiment_timestamp": "2026-05-02 11:04:25",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Plumber",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 69
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Medical Care",
+        "value": "Seeking medical or psychological help"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.5238,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2854,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8161,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5417666666666667,
+  "edge_density": 0.15,
+  "vignette_word_count": 680,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2754,
+    "output": 804,
+    "total": 3558
+  },
+  "vignette": "Amina had always thought of herself as sturdy, the kind of woman who could crawl under a sink in a cramped apartment, haul a toolbox up three flights of stairs, and keep working until the job was done. That certainty was shattered two years ago, when a sudden life-threatening illness sent her to the hospital with severe breathlessness and terrifying dizziness; she remembers the antiseptic smell in the corridor, the blur of fluorescent lights, and the panicked thought that her own body was failing her in front of strangers. Even now, a whiff of hospital cleaner in a clinic lobby or the first wave of lightheadedness after bending too long can pull her straight back into that fear. When her chest feels tight on a hot afternoon or she notices herself short of breath climbing stairs at work, she does not read it as fatigue anymore; she takes it as proof that something dangerous is starting again, and she has come to believe she has to be especially careful because you never know what can happen next. What frightens her most is not only the memory of being sick, but the sense that she can no longer trust her own body to warn her in time.\n\nAfter she came home, Amina's world narrowed. She began avoiding hospitals, ambulances, and physical examinations, even when she knew she was overdue for follow-up care. She would rather sit with pain, push through dizziness, or dismiss breathlessness than walk into a clinic and smell antiseptic again. The same fear kept her from seeking medical or psychological help; she told herself she could not count on anyone to explain what was happening, and that if she let herself depend on others she might be abandoned, misunderstood, or sent back into the same panic. She also started avoiding physical stress. As a plumber, that meant refusing heavier jobs, asking to be assigned only the easier callouts when she could, and turning down work that required long climbs, crouching in tight spaces, or lifting equipment that made her heart race. At first she saw this as sensible caution, a way to keep disaster from catching her off guard, but the narrowing of her life only fed the belief that danger was everywhere and that she alone had to stay on guard.\n\nThe more Amina cut herself off from the places and situations that stirred those sensations, the more convinced she became that her body truly was fragile. Each avoided appointment left her without reassurance, and each time she backed away from a demanding job she felt momentarily safer but then more uneasy, as if she had confirmed that even ordinary exertion was something she could not survive. She watched herself closely for any hint of dizziness or breathlessness, and every small bodily shift seemed to reinforce her certainty that she was unreliable from the inside out. That distrust of her own body made her even more determined to manage everything alone, because relying on other people felt risky and exposing. In practice, though, the strategy isolated her: she stopped calling colleagues for help with difficult repairs, fell behind on the more physically demanding contracts, and began losing income because the jobs she once handled without hesitation now felt like threats. At home, the fear carried over into ordinary tasks; she moved more slowly, rested more often, and organized her days around avoiding anything that might push her body too far.\n\nBy the time she finally came in for help, Amina was exhausted by how much effort it took to keep herself safe. She had spent months pretending she was simply busy or careful, but the worry had become constant and the shrinking of her work life was no longer sustainable. What brought her to treatment was the dawning fear that if she kept going like this, she would end up unable to work at all, yet she was still most afraid that a doctor would find something serious or that trusting anyone again would leave her vulnerable in the same way her body had once betrayed her.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

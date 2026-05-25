@@ -1,0 +1,200 @@
+{
+  "persona_id": 352,
+  "source_persona_id": 352,
+  "experiment_timestamp": "2026-05-03 02:09:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Auditor",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0894,
+    "Triggers -- Negative Appraisals": 0.1393,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7373,
+    "Negative Appraisals -- Memory": 0.3869,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0456,
+    "Memory -- Threat": 0.6999,
+    "Memory -- Negative Appraisals": 0.8051,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3487,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9142,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6696
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48453636363636365,
+  "edge_density": 0.55,
+  "vignette_word_count": 846,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11292,
+    "output": 11882,
+    "total": 23174
+  },
+  "vignette": "Leilani was 28 years old when the soldiers came through her village market in the islands. She had been buying fish for her grandmother's birthday, and the morning was bright and ordinary. Then the gunfire started, and she threw herself behind a stack of crates. From that cramped space she could smell sweat-the soldiers' bodies, thick and close-and the metallic tang of fear rising from her own skin. When she dared to look, she saw a man fall a few feet away, his eyes still open, and that image burned into her mind like a photograph she could never put down. She managed to run when the soldiers moved on, but she never forgot the way the odour clung to her clothes for days afterward. Now, at 75, Leilani works as an auditor for a county office in California. She is married to a kind, quiet man named Tui, who has learned not to startle her. She sought help because the memories had become unbearable-triggered not only by the smell of heavy sweat in a crowded elevator but also by moments she once would have welcomed. When she feels genuinely happy or relaxed, even briefly, the sense of safety collapses. That pleasant feeling somehow reminds her of the morning before the attack, and then the olfactory recall swells-the sour, urgent smell of bodies pressing toward death-and she is back behind the crates, unable to find words to tell anyone what she is reliving. And after the image broke through again, she caught herself thinking: if this keeps happening, there must be something deeply wrong with me. The triggers also drag her into a spiral of negative appraisals. When a colleague's body odour reaches her in a meeting, Leilani becomes convinced that others can see what happened to her just by looking at her-that her face is a map of the horror. She has come to believe she will never feel normal emotions again, that the part of her that could laugh without reservation is dead. That belief that she was permanently changed kept bringing her back to the moment it had happened, as if she needed to locate exactly where she had been lost. Some days she wonders if her life is still worth living. She keeps these thoughts to herself, but they press harder each time she is forced into the workplace, where the fluorescent lights feel like interrogation lamps and every new face might be a threat. That feeling of exposure feeds her threat behaviours. In the office she always chooses a desk with her back to a wall, scanning the room before she sits. She frequently looks behind her when walking to the break room, checking if someone is following. And she has started taking unnecessary risks-crossing streets without looking, driving faster than she should-as if daring the world to finish what the soldiers started. These threat responses, in turn, sharpen her memory. The moment she feels her back exposed, the photographic recall flashes: the soldier's boots, the dead man's staring eyes. The olfactory memory hits again, and she is trapped. She has developed elaborate strategies to manage the chaos. She ruminates endlessly about how the event could have been prevented-if she had stayed home, if she had gone to the other end of the market. She goes over and over why it happened to her, as if finding the right answer would lift the weight. Before any interaction, even a phone call, she rehearses what to say, running the conversation in her head until it feels safe. But these strategies misfire. The rumination about prevention only brings the memory into sharper focus, making the olfactory and photographic details more vivid. To stop the memory from overwhelming her, she started going over the event again and again in her mind, searching for ways it could have been prevented-a strategy that only made the details more vivid and the sense of helplessness deeper. Rehearsing conversations reinforces her belief that she is broken, that she must script her words because her real self is too damaged to trust. And the constant mental preparation keeps her in a state of high threat arousal-she is always alert, always scanning, always ready. At home, Leilani has grown distant. Tui tries to hold her hand, but she flinches because she cannot bear the feeling of skin touching skin-it reminds her of the soldiers' bodies. She has stopped attending church, where the smell of incense and crowds used to be her comfort. Her world has shrunk to the corner of the living room where she sits with her back against the wall, watching the door. What finally brought her to seek help was a night when she stood in the kitchen, holding a knife, and whispered to herself that she was not sure her life was worth living anymore. Tui heard her and wept. She came to the clinic because she is terrified of what she might do-and because somewhere, beneath the ruin, she still hopes to find the woman who once bought fish in the morning sun without fear.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

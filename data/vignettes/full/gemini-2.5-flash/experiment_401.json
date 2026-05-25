@@ -1,0 +1,181 @@
+{
+  "persona_id": 401,
+  "source_persona_id": 401,
+  "experiment_timestamp": "2026-05-02 20:14:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Dentist",
+    "trauma_type": "Police violence",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6991,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2075,
+    "Memory -- Threat": 0.8435,
+    "Memory -- Negative Appraisals": 0.5684,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4771,
+    "Threat -- Memory": 0.2524,
+    "Threat -- Negative Appraisals": 0.3428,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2488,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2353,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43054444444444445,
+  "edge_density": 0.45,
+  "vignette_word_count": 693,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6613,
+    "output": 12459,
+    "total": 19072
+  },
+  "vignette": "Arthur, a respected 58-year-old dentist, presented with a profound sense of unease that had permeated every aspect of his life since an incident of police violence two years prior. He had been walking home late from his practice when he was caught in a chaotic street protest. Despite identifying himself as a medical professional, he was violently pushed to the ground, a knee pressed hard into his back, and held there while officers shouted over him. The sharp, searing pain in his lower back, the metallic tang of fear, and the deafening shouts of \"Get back! Don't move!\" echoed in his mind long after the physical ordeal ended.\n\nNow, those sounds often return unbidden. When memories of what happened surface, Arthur sometimes hears those very shouts in his head, a vivid auditory recall that instantly transports him back to the pavement. To prevent these disorienting intrusions from taking hold, he began to actively numb himself, avoiding anything that could stir strong feelings, positive or negative. These intrusive sensory memories immediately put Arthur on high alert, causing him to feel a pervasive threat from strangers approaching him, even in ordinary situations like a new patient entering his operatory. This constant feeling of threat, particularly when patients lean over him or approach his dental chair, has led Arthur to compulsively scan his surroundings. He finds himself checking for exits or potential threats in his own office, a habit that began subtly but has become second nature.\n\nThis hypervigilance and perceived threat have also profoundly influenced Arthur's behaviour, leading him to avoid anything that could cause negative or positive feelings, a desperate attempt to numb himself to the overwhelming anxiety. He also makes a concerted effort to avoid stressors, delegating complex procedures and shortening his work hours, which has started to impact his practice. His efforts to avoid all feelings and avoid stressors have inadvertently made the memory of the event more fragmented and alien. The less he engaged with his own emotions, the more disconnected he felt from his own past, paradoxically making the memory feel like it belongs to someone else rather than to him, rather than integrating into his life story.\n\nEach time the pain recall or auditory recall surfaced, it reinforced Arthur's conviction that his life had been destroyed by the trauma. The sheer unfairness of the event, replayed in his mind through these vivid sensory intrusions, solidified his belief that what happened to him was deeply unfair and nothing had been done about it. This profound sense of injustice, coupled with a nagging thought that there was something about him that made the event happen, made it impossible for him to process the memory. These negative appraisals kept the memory stuck, ensuring it continued to feel alien and raw, rather than allowing it to fade or integrate.\n\nAs Arthur increasingly tried to avoid stressors and avoid all feelings, he felt more isolated and less capable of living his life, which only deepened his appraisal that his life had been destroyed. He saw his avoidance as proof that he was fundamentally broken. The persistent trouble falling or staying asleep, coupled with the constant vigilance, the feeling of threat from strangers, eroded Arthur's sense of safety and normalcy. This perpetual state of alert solidified his belief that his life had been destroyed by the trauma, as he could no longer function as he once did. His constant checking surroundings and vigilance for threat would often inadvertently trigger fragmented auditory recall or pain recall, as his hyper-alert nervous system was primed to interpret any sensory input as a potential re-enactment of the trauma. He also found himself always choosing where to sit based on how safe or protected he felt, whether it was in his dental office during a lunch break or in a restaurant with his partner, always needing his back to a wall.\n\nArthur's partner eventually insisted he seek help, noticing his increasing withdrawal and the way he flinched at sudden noises. He came to therapy exhausted, his dental practice suffering, and deeply afraid that he would never feel safe or whole again, stuck forever in a loop of fear and avoidance.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

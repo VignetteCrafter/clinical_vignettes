@@ -1,0 +1,160 @@
+{
+  "persona_id": 283,
+  "source_persona_id": 283,
+  "experiment_timestamp": "2026-05-02 19:57:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 38,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Factory Worker",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overanalysing",
+        "value": "I go over and over the details of the event trying to make sense of it"
+      },
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5574,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.7277,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2428,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7666,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5736249999999999,
+  "edge_density": 0.2,
+  "vignette_word_count": 751,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6642,
+    "output": 1065,
+    "total": 7707
+  },
+  "vignette": "María is a 38-year-old Latina woman who works on an assembly line at a food-processing plant, a job she has held for over a decade. Two years ago, her younger brother, Carlos, died unexpectedly from a sudden cardiac arrest at the age of 34. He collapsed at home, and by the time the paramedics arrived, it was too late. María was the one who called 911, and she held his hand as the sirens wailed closer, certain they would save him. They did not. In the weeks that followed, she found herself unable to attend his funeral-the thought of standing near a grave made her feel as though the earth itself might swallow her-and she began avoiding any conversation where someone mentioned losing a loved one, because the words hit her like a physical blow.\n\nAt work, the plant is near a fire station, and sirens pass by several times a day. Each time one sounds, María's chest tightens, and she feels the heat of that afternoon crawl up her throat. She has come to believe that her life has been destroyed by the trauma, that she used to be a happy person but is now always miserable, and that she no longer belongs anywhere-not even in her own family, who she feels have moved on without her. When the sirens wail, these thoughts surge forward with fresh force: she is certain that her happiness is gone forever, that she is a ghost in her own life. She now finds herself scanning the factory floor for any reminder of loss-a coworker's black dress, a condolence card pinned to a bulletin board-and each sighting reinforces her sense that she is fundamentally broken and isolated from the world.\n\nTo manage this, María has developed a pattern of going over and over the details of Carlos's death, replaying the phone call, the ambulance, the hospital room, trying to make sense of why it happened, as if she might find a hidden explanation that would undo it. She also keeps asking her sister-the only person she still talks to about it-whether she is okay, whether she seems normal, whether people can tell something is wrong with her. The reassurance never lasts. Each time she hung up the phone, the very fact that she had needed to ask felt like proof that something was deeply wrong with her, confirming her belief that she was no longer the person she used to be. After a long shift where she has been triggered by a siren or a stray comment about loss, she will call her sister late at night, and the conversation will leave her feeling emptier, more convinced that her life has no purpose left. The overanalyzing itself deepens her sense of misery, because the more she turns the event over in her mind, the more she feels like a stranger to herself, someone who cannot move forward.\n\nOver the past year, María has stopped visiting her mother's house entirely, because her mother keeps a photo of Carlos on the mantel and a framed Mass card on the refrigerator. She has also stopped going to the grocery store near the cemetery, taking a longer bus route instead, and she no longer answers calls from friends who she fears might bring up grief. At work, she has asked to be moved to a quieter part of the line, away from the loading dock where the sirens are loudest, and her supervisor has accommodated her, but she knows her coworkers have noticed. One of them asked her last month if she was okay, and she snapped at them, then spent the rest of the shift ruminating about whether she had ruined the relationship. She is certain that people see her as damaged, and this belief makes her hypervigilant to any sign of pity or distance from others, which in turn sends her back into the spiral of replaying the trauma.\n\nWhat finally brought María to seek help was a moment last week when a siren passed during her lunch break and she dropped her sandwich, unable to breathe, and a coworker had to guide her to a chair. That night, she realized she could not keep living this way-she was afraid she would lose her job, or worse, that she would stop caring entirely. She hopes therapy can give her a way to stop the endless replaying of that afternoon, and she is terrified that nothing will ever make her feel like she belongs in the world again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

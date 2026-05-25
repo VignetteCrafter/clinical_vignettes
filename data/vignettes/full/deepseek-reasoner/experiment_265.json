@@ -1,0 +1,164 @@
+{
+  "persona_id": 265,
+  "source_persona_id": 265,
+  "experiment_timestamp": "2026-05-14 17:33:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "deepseek-reasoner",
+      "persona_validator": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "QA Engineer",
+    "trauma_type": "Natural disaster",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Smoke)",
+        "value": "Smoke or fire smell"
+      },
+      {
+        "key": "Visual (Fire/Flames)",
+        "value": "Fire or flames"
+      },
+      {
+        "key": "Weather Similarity",
+        "value": "Similar weather conditions to when the event happened"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Blame Rumination",
+        "value": "I dwell on what I have done wrong"
+      },
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Thought Suppression",
+        "value": "I try to push them out of my mind"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8937,
+    "Triggers -- Threat": 0.7586,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3269,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8047,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.9904,
+    "Maladaptive Strategies -- Threat": 0.1329
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6512,
+  "edge_density": 0.3,
+  "vignette_word_count": 588,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2738,
+    "output": 2618,
+    "total": 5356
+  },
+  "vignette": "Carlos is a 75-year-old married Latin American man who worked for decades as a QA engineer before retiring last year. Fifteen years ago, a fast-moving wildfire swept through his suburban neighborhood while he was late at the office, running one more diagnostic test. By the time he got home, his street was closed and his house-the one he and his wife had saved for their entire marriage-had collapsed into a smoking pile of ash and melted siding. His wife had escaped with the dog, but that was all they had left. In the months that followed, Carlos would replay that day endlessly: *If I had left work earlier, if I hadn't been so meticulous, if I had insisted we install a sprinkler system*. He came to believe that his own thoroughness-the very trait that made him a good engineer-had cost him everything.\n\nNow, years later, the smell of smoke still stops him cold. A neighbor's barbecue will send his heart hammering before he even registers the scent, and he finds himself gripping the kitchen counter, breath shallow, scanning for flames. On hot, dry, windy days-weather that mirrors the afternoon of the fire-he becomes jumpy and watchful, checking the sky for plumes. That hypervigilance makes him notice even the faintest whiff of smoke or the flicker of a candle across the restaurant, which then triggers another wave of physical reactivity: his chest tightens, his hands tremble, and he has to excuse himself from the table. The physical symptoms themselves-the racing pulse, the sense of dread-lead him right back into the same old rumination. He will sit in his parked car, thinking about how he should have pushed his wife to leave earlier, how he should have read the weather forecast more carefully, how the whole disaster could have been prevented if only he had been more attentive. He tries to push those thoughts out of his mind-telling himself *Stop, just stop*-but the more he suppresses, the more the images intrude. And the ruminations make him more alert to potential triggers: while driving home on a windy day, he catches himself scanning the roadside for smoke, bracing for a repeat of that afternoon.\n\nCarlos's wife has grown used to seeing him freeze at the sound of a smoke alarm or the sizzle of a frying pan. At a recent family picnic, someone burned a couple of hamburgers on the grill; the smell sent Carlos straight into a spiral of self-blame about the fire, and he spent the rest of the afternoon in the car, windows up, trying not to think. He knows his reactions are excessive, but he cannot shake the conviction that danger is always one careless moment away. That same logic makes him avoid the news during wildfire season and refuse to drive past the rebuilt houses in his old neighborhood. The avoidance has cost him: he turned down a consulting project because the office building had an open-flame fireplace in the lobby, and he has not been able to enjoy the retirement he and his wife planned. What finally brought him to therapy was a morning three weeks ago when a neighbor's leaf-blower sent a plume of dust into the air; Carlos smelled dirt and dry leaves, dropped to the ground, and hyperventilated for ten minutes. His wife begged him to get help. Carlos agreed because he is afraid-more afraid than he admits-that if he does not fix this, he will spend whatever years he has left trapped in the smoke of a day that already passed.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

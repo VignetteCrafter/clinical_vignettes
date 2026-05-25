@@ -1,0 +1,181 @@
+{
+  "persona_id": 418,
+  "source_persona_id": 418,
+  "experiment_timestamp": "2026-05-02 20:25:56",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Single",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Avoid New Relationships",
+        "value": "Starting new friendships or relationships"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.404,
+    "Triggers -- Negative Appraisals": 0.7662,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.4476,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.9436,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2282,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6064,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2515,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5210714285714285,
+  "edge_density": 0.35,
+  "vignette_word_count": 668,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6375,
+    "output": 8571,
+    "total": 14946
+  },
+  "vignette": "Anya, a 29-year-old combat pilot, still vividly remembers the day her wingman, Captain David Chen, was shot down. They were on a routine patrol when unexpected ground fire erupted. Anya watched in horror as David's jet took a direct hit, spiraling out of control. Her training screamed at her to intervene, to do something, anything, but the unfolding chaos and the speed of the event left her helpless, frozen in her cockpit, a mere witness to the fiery descent. In the months that followed, the memory of that day became a relentless presence, a haunting film that plays over and over in her mind, complete with photographic recall of the smoke, the explosion, and the desperate, futile calls over the radio.\n\nNow, any hint of the past can instantly bring back the full memory without warning. Just the slight discomfort of a tight space, reminiscent of her cockpit, can trigger a flood of images and sensations. The most potent triggers, however, are often verbal. Any conversation that involves talking about the event, even in a debriefing setting, inevitably sends Anya spiraling back into that moment. Similarly, hearing others talk about people losing loved ones, particularly in the line of duty, makes her stomach clench and her heart race, pulling her back into the raw grief and terror. These triggers don't just bring back the memory; they also reinforce a deep-seated belief that there is something fundamentally wrong with her as a person. She repeatedly tells herself, \"I should have protected others, and I failed,\" a relentless negative appraisal that fuels her distress. This constant self-blame isn't just a feeling; it actively distorts the memory, making her perceived failures more prominent and the images of David's jet feel even more vivid and inescapable, as if her culpability is etched into the very fabric of the event.\n\nThe intensity of these memories and the accompanying self-blame have led Anya to develop a range of strategies to cope. She tries hard not to think about the trauma, pushing away any intrusive thoughts or images, hoping they will simply disappear. However, this suppression often backfires, making the memories feel even more insistent, like a pressure building behind her eyes. The raw, vivid replay of the event, with its detailed photographic recall, is only intensified when she attempts to forcibly suppress it, making her feel even more trapped within her own mind.\n\nAs a result of these overwhelming memories, Anya has begun to avoid reminders of the event by others. She steers clear of colleagues who were on duty that day, even declining invitations to squadron gatherings where she fears the conversation might turn to past missions or fallen comrades. This avoidance, while offering temporary relief from the immediate distress of the memories, inadvertently reinforces her conviction that she can't rely on other people. She feels increasingly isolated, and this isolation, in turn, makes her believe that she is defective, unable to connect or be understood, further solidifying her negative appraisals. The continuous struggle with her memories also makes her hypersensitive to potential triggers; the very act of re-experiencing the trauma makes her more vigilant, and therefore more susceptible, to any stimulus that could reignite the cycle.\n\nHer coping strategies have extended beyond avoiding reminders to actively avoiding new friendships or relationships. She has distanced herself from her peers at the airbase, making excuses to skip social events, and has grown increasingly withdrawn. This self-imposed isolation, driven by her desire to suppress thoughts and avoid potential triggers, leaves her feeling even more alone and reinforces her belief that she is flawed and incapable of close connection, further cementing her sense of being a defective self. What frightens Anya most is the tightening grip of these cycles. She came to therapy hoping to find a way to escape the constant replay of David's last moments, to silence the critical voice in her head, and to reclaim a life that feels increasingly defined by what she lost and what she believes she failed to do.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

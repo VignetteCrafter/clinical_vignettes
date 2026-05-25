@@ -1,0 +1,179 @@
+{
+  "persona_id": 192,
+  "source_persona_id": 192,
+  "experiment_timestamp": "2026-05-01 23:59:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Natural disaster",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Name Reminders",
+        "value": "Hearing related names"
+      },
+      {
+        "key": "Visual (Water/Flooding)",
+        "value": "Water, flooding, or large bodies of water"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8718,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3701,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2099,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8365,
+    "Maladaptive Strategies -- Memory": 0.2939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2734,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4759333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 1048,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7588,
+    "output": 1564,
+    "total": 9152
+  },
+  "vignette": "Marisol Alvarez is a 57-year-old physical therapist who has lived for years in a low-lying coastal part of the United States, and she still dates her life as before and after the hurricane. During the storm, she had stayed in her house longer than she now thinks was wise, trying to bring photo albums and medications upstairs while rain came in under the doors and the street outside turned into a fast-moving brown current. What stays with her most is not a single clean picture but the sense of rising water and the sick, rolling nausea that overtook her as she stood in it, hearing neighbors shout names through the wind and darkness. By the time she was evacuated by boat, she remembers clutching the side and feeling she had crossed into something unreal. When she tries to describe it now, she often says it feels as if it happened to someone else, and yet when it comes back, it brings a crushing grief for her home, her neighborhood, and the person she believes she was before that night.\n\nIn the months afterward, Marisol found that the event did not return as a straightforward memory. More often she would be seized by the same emotional force without any clear image at all: a sudden wave of dread and sorrow in her body, accompanied by nausea, as if the storm were happening again somewhere just outside awareness. At other times, a very specific cue would pull the memory forward. Passing a flooded underpass, seeing standing water after hard rain, or even looking too long at a wide expanse of water could make her stomach turn before she fully understood why. Hearing storm names on the news during hurricane season or hearing a patient mention the name of the neighborhood she lost could do the same. Those moments seemed to unlock the memory, even when all she could grasp was the feeling of catastrophe and grief rather than a full scene.\n\nHer work has made this particularly difficult. As a physical therapist, she moves through a busy rehabilitation clinic where there are therapy pools in the larger medical complex and where patients often arrive wet on rainy days, shaking out umbrellas by the entrance. She has become acutely alert to unexpected sounds there-the slam of a heavy door, a crash from dropped equipment, the overhead weather alert on someone's phone-and once she is keyed up, she scans for signs of water, certain names, or anything that might set her off. On days when she has slept badly, which is most nights, this vigilance is worse. She describes feeling safe only at home and in one exam room at work with no windows; beyond those places, she is braced for something to break through. In that state, even minor cues can become potent, so that nausea, a glimpse of pooling rain in the parking lot, or hearing a familiar storm-related name can rapidly pull her back into the emotional memory of the hurricane. Living with that constant sense of danger made the clinic and the city feel crowded with warnings; already expecting something to break through, she noticed water, weather language, and place names faster and treated them as signs that the storm was somehow close again.\n\nWhat she does then is to try not to be there at all. When the feeling surges, Marisol deliberately goes blank. Because those bodiless returns of the hurricane felt unbearable, she had come to rely on this shutting-down the moment the memory stirred, and afterward she would avoid the hallway, conversation, or errand linked to it, as if keeping away from the reminder might stop the next wave. She fixes her gaze, lets her mind float away, and tries to leave her body until the moment passes. At home she spends long stretches dwelling on who she was before the hurricane-someone she remembers as freer, more spontaneous, willing to drive anywhere, willing to be near the ocean. These habits have narrowed her life. She declines invitations, avoids going out unless she has to, and keeps to a small circuit of places she has judged safe. Yet the more she blanks out when the grief rises, the less the memory feels like her own when it returns, as though it remains unprocessed and foreign. The more she lives in comparisons with her former self, the more sharply the loss is felt whenever the memory is touched. Her ways of coping also created new reminders: the routes she no longer drove in the rain, the parts of the medical complex she skirted to avoid water, even the ritual of checking forecasts before leaving home all kept putting the hurricane back in front of her as a live reference point.\n\nOver time this has tightened into a pattern she can now see but has not been able to interrupt. Because she avoids going out, ordinary exposure to the world has become rarer and more charged; a necessary trip in heavy rain, a water feature outside the hospital, or a stray name overheard in a waiting room can hit with disproportionate force. When triggers break through, they bring the familiar nausea and the same engulfing grief, often without pictures. That in turn makes her want to disappear inward again, to detach, to get home, to stop moving through places where anything might remind her. Her sleep has worsened, and she arrives at work already tense, listening for sudden sounds and trying to keep her day confined to the safest corners of the clinic.\n\nMarisol finally sought help after leaving work abruptly during a summer storm warning, shaken by a combination of thunder, standing water in the parking lot, and a patient mentioning a flooded street with the same name as her old block. She sat in her car, nauseated and tearful, unable to explain to a colleague why she could not go back inside. What frightens her most is that her world has become so small and that the memory still feels both distant and overpowering, as if it can seize her body without ever becoming fully knowable. What she hopes for, cautiously, is to feel present in her own life again and not be ruled by water, names, and the fear of what they will stir up.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "persona_id": 66,
+  "source_persona_id": 66,
+  "experiment_timestamp": "2026-05-04 04:04:08",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 55,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Painter",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Emergency Contexts",
+        "value": "Ambulances"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6166,
+    "Triggers -- Memory": 0.6486,
+    "Triggers -- Negative Appraisals": 0.9671,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7983,
+    "Negative Appraisals -- Memory": 0.1076,
+    "Negative Appraisals -- Triggers": 0.7494,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6908,
+    "Memory -- Negative Appraisals": 0.3804,
+    "Memory -- Triggers": 0.6828,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1592,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.3025,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5548454545454545,
+  "edge_density": 0.55,
+  "vignette_word_count": 564,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2656,
+    "output": 682,
+    "total": 3338
+  },
+  "vignette": "John, a 55-year-old African man and painter, has been struggling with intense emotional distress since his wife's unexpected death six months ago. John's life was forever altered when he received the devastating news that his beloved spouse had passed away due to sudden cardiac arrest while at work. Since then, John finds himself hyper-vigilant in various situations. The sound of an ambulance siren, a common occurrence in his neighborhood, immediately triggers a surge of anxiety and fear, making him feel as though he is back on the day when everything changed. This reaction has significantly impacted his ability to sleep peacefully at night. He often finds himself unable to relax, constantly aware that danger could lurk just beyond his home's threshold. The constant tension in his body and the feeling of being perpetually on guard have made it difficult for him to fully engage with everyday activities. John's triggers are not limited to external stimuli; they also stem from his workplace environment. As a painter, he frequently encounters conversations about accidents and loss, which invariably lead to painful recollections of his wife's passing. These discussions evoke such intense grief that he often feels overwhelmed by emotions, even without clear visual memories of the event itself. These triggers have intensified John's negative appraisals about himself and his life. He has come to believe that since losing his wife, he no longer understands who he is or what purpose he serves. This sense of identity loss exacerbates his feelings of isolation from others; he often feels as though he cannot connect with people in the same way anymore because they do not fully comprehend the depths of his grief. The intensity of these negative appraisals has created a feedback loop that further escalates John's threat perceptions and memories. His belief that life is irreparably destroyed by trauma makes him hyper-aware of potential dangers, even when he is at home. This heightened sense of alertness keeps his body in a constant state of readiness for danger, which in turn reinforces the negative appraisals about himself and his future. Conversely, John's distressing memories often bring on waves of grief that are so intense they can be experienced without any clear visual recollections. The emotional intensity of these moments is overwhelming, causing him to feel as though he is reliving the trauma all over again. This experience further isolates him from others and deepens his sense of loss. The interplay between John's memories and triggers has created a complex web of reactions that perpetuate each other. Each time he hears an ambulance siren or engages in conversations about loss, it brings back the emotional pain of losing his wife. These reminders intensify his negative appraisals and heighten his sense of threat. Over the past months, John's work performance has suffered as these symptoms have grown more severe. He often avoids social gatherings and struggles to maintain connections with colleagues due to his heightened anxiety and grief. His inability to cope effectively has strained his relationships with family members, leaving him feeling increasingly isolated. What finally brought John to seek help was the realization that he could no longer bear the burden of these overwhelming emotions alone. While he hopes for a return to some sense of normalcy, what frightens him most is the fear of never finding peace and being trapped in this cycle of grief and anxiety forever.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

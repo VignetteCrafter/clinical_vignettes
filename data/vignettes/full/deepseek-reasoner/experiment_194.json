@@ -1,0 +1,187 @@
+{
+  "persona_id": 194,
+  "source_persona_id": 194,
+  "experiment_timestamp": "2026-05-02 22:54:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Counselor",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7776,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5421,
+    "Memory -- Threat": 0.7217,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5454,
+    "Threat -- Memory": 0.5166,
+    "Threat -- Negative Appraisals": 0.3473,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0332,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2661
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.46875,
+  "edge_density": 0.4,
+  "vignette_word_count": 666,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6418,
+    "output": 6039,
+    "total": 12457
+  },
+  "vignette": "Maria, a 35-year-old counselor, had spent her career helping others hold their pain. That sense of purpose shattered on a rainy October evening when, driving home from a clients' support group, she struck a woman who stepped suddenly into the crosswalk. The impact was brutal-a fractured femur, a traumatic brain injury that left the woman in a medically induced coma for weeks. Maria was not charged; the pedestrian had been jaywalking, the light green. But from the moment she heard the thud against her windshield, she knew only one thing: she had failed to protect someone who needed protecting.\n\nIn the months that followed, the memory refused to form a coherent story. She could recall only disconnected fragments-the blur of a coat, the sound of the windshield cracking, a stranger's shoe lying in the rain-but couldn't string them into a narrative she could even tell herself. Each fragment arrived with a wave of overwhelming grief, as if the woman she had injured had already died in her mind. But grief was not all the fragments carried-once a fragment broke through, Maria was instantly flooded with the conviction that something terrible was still about to happen, that the danger that had already taken one life (or nearly one) had not finished with her, and that at any moment a second impact would land. Because the memory came in such disjointed pieces, Maria began to avoid anything that might trigger them: she stopped driving, avoided eye contact with clients and colleagues, and tried hard to suppress any thought of the accident. Yet the more she pushed the memory away, the more fractured the pieces became, as though her avoidance were scattering them further.\n\nAt work, she found herself hypervigilant-startling at the sound of a door slamming, scanning the faces of clients for any hint of accusation. Her sleep deteriorated; she would lie awake replaying the few images she had, then wake with a jolt of shame. She was certain that the accident had happened because of the way she had acted-she should have braked sooner, should have been watching more carefully. This self-blame kept her in a constant state of fear and guilt, which in turn reinforced her belief that she had failed to protect. She began avoiding medical cues entirely: she couldn't pass a hospital without her chest tightening, and she rescheduled a routine physical three times. Her hypervigilance and the shame made the memory feel even more fragmented-as if her brain were deliberately keeping the full story out of reach, to spare her something worse.\n\nThe cycles tightened insidiously. Her suppressed thoughts and avoidance of eye contact left her feeling isolated at staff meetings, which only intensified her watchfulness and her negative emotions. She told herself she wasn't fit for this work anymore-nothing in her life felt meaningful, because she had proved herself capable of harm. Her husband urged her to talk about it, but she couldn't find the words; the story was never complete in her head, and any attempt to tell it brought grief so sharp she would stop mid-sentence. On good days, she might have a few hours without the tightness in her chest, but then a siren would pass outside her office window, and the guilt would flood back, and she would be certain once more that she had failed.\n\nWhat finally brought Maria to seek help was a moment with a client who described a car accident with a level of detail that made Maria's hands tremble. She excused herself, locked the bathroom stall, and had to fight not to call an ambulance for herself. That evening she told her husband she needed to find someone who understood-a therapist who could hold the pieces without judgment. She is terrified of what a full, coherent memory might show her, but more afraid of living the rest of her life in this fractured, watchful state. She hopes, quietly, that by letting someone else see the fragments, she might finally be able to rest.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-02 20:01:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 684,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6616,
+    "output": 11073,
+    "total": 17689
+  },
+  "vignette": "Arthur, a 66-year-old software engineer, presented with a quiet demeanor, his life now overshadowed by a pervasive sense of unease that had intensified over the past few years. He spoke sparingly about his childhood, only hinting at years of unpredictable physical abuse at the hands of a caregiver. He recalled the biting cold of the unheated room where he was sometimes confined and the rough, sudden grasp that would leave his young heart pounding in his chest. Those early experiences, long buried, had laid a foundation for his current struggles.\n\nNow, even decades later, certain sensations instantly transported him back to that terrifying helplessness. A specific temperature on his skin, perhaps a cool draft in his office, could suddenly evoke a vivid, intrusive memory of the abuse, bringing with it a wave of anxiety. When these memories surged, Arthur found himself consumed by the conviction that people simply couldn't be trusted, a deep-seated belief that had been forged in his early experiences. This persistent mistrust, a core negative appraisal, made him increasingly wary of others, leading him to actively avoid social contacts, even with colleagues he once enjoyed. He had come to believe he was permanently an outsider, a belief reinforced each time he chose isolation.\n\nHis internal state further perpetuated this cycle. His own heart racing or pounding, a physiological echo of past terror, frequently acted as a potent trigger. When his body responded this way, Arthur would instantly feel a heightened sense of threat; he was certain that his body reacted to danger before his mind even had time to process it, a terrifying lack of control. This perceived bodily betrayal fueled his negative appraisals, cementing his belief that he had to be especially careful because you never knew what could happen next, leading to constant vigilance. This hyper-vigilance, in turn, primed him to notice potential weapons or dangerous objects in any environment, whether it was a sharp letter opener on a colleague's desk or a heavy stapler, further elevating his sense of impending threat. Living under this constant, elevated sense of threat, Arthur found that almost any unexpected sound or movement could suddenly morph into a new, potent trigger for his anxiety.\n\nThe insidious nature of his negative appraisals meant that his general mistrust and constant vigilance became self-fulfilling. His mind, perpetually on alert for danger, now seemed to interpret even benign tactile sensations or internal physical cues as threats, effectively broadening the range of things that could trigger his anxiety. Consequently, his fear of the unknown and his certainty that danger lurked around every corner meant he was constantly on edge, making him jump and react with alarm when someone touched him unexpectedly, even his wife. To manage this overwhelming apprehension, Arthur developed a range of maladaptive strategies. He began to avoid paying attention to or even looking at his own body, particularly when he felt his heart rate increase, hoping to escape the distressing sensations. He also rigorously avoided any form of physical contact with others, creating an emotional and physical distance that left him feeling increasingly isolated.\n\nThese avoidance strategies, however, only tightened the loop. By avoiding social contacts, he inadvertently confirmed his belief that he was an outsider and that people couldn't be trusted, deepening his negative appraisals. In his work as a software engineer, this meant he rarely participated in team meetings and stopped going to lunch with his co-workers, leading to a noticeable decline in his collaborative output and a sense of growing alienation from his team. His avoidance of his own body also meant he never learned that his racing heart was often a harmless anxiety response, thus maintaining it as a powerful trigger. Furthermore, his efforts to avoid being touched, while offering temporary relief, only served to heighten his startle response, making him even more sensitive and reactive to accidental physical contact, thus exacerbating his perception of threat. This spiraling pattern of avoidance, hyper-vigilance, and mistrust had left Arthur feeling profoundly alone and perpetually unsafe, prompting him to finally seek help, exhausted by the relentless grip of a past he could not outrun.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

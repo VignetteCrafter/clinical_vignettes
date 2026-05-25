@@ -1,0 +1,177 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-02 12:01:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 813,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3058,
+    "output": 947,
+    "total": 4005
+  },
+  "vignette": "Robert, a 66-year-old European American software engineer, came to treatment after decades of carrying memories of a childhood marked by physical abuse from a caregiver, memories that had recently become harder to keep at bay. He described growing up in a home where discipline could turn sudden and cruel, where a raised hand, a sudden grab, or the feel of being cornered could mean pain. As an adult he had built a careful life with his wife, his work, and a reputation for being steady, yet he spoke of always sensing that danger could arrive without warning. That old lesson had become especially vivid in recent months when a brief flash of a childhood beating would come into his mind while he was at his desk, or when he noticed his own heart starting to pound in the middle of an otherwise ordinary day. At those moments, the body sensations themselves became alarming: the heat or chill of a room against his skin, the sudden racing in his chest, even a passing touch on the arm could pull him back into the same fear he knew as a boy. He said that when that happened, he could not trust his body not to betray him, and he would scan his surroundings for anything that might be used as a weapon, as if staying alert might keep him from being caught off guard again.\n\nOver time Robert had come to believe that he had to be especially careful because you never knew what could happen next, and that belief shaped the way he moved through daily life. He had also come to think of himself as permanently an outsider now, someone set apart from the ease other people seemed to have, and he was increasingly convinced that people can't be trusted. Those appraisals fed into a set of habits that narrowed his world. He avoided paying attention to or looking at his own body, because checking in with himself often led him straight to the sensations he feared. He steered away from seeing people he had socialised with before the event, even old acquaintances from work or neighbors from earlier years, because being around them stirred a sense that others were too close, too readable, too likely to judge or hurt. He also avoided any form of physical contact with others, including simple greetings that might put him in someone else's reach. These habits brought short-term relief, but they also left him more alone and more certain that he did not belong among other people. The more he pulled back, the more outsider-like he felt, and the more his mistrust hardened into a rule for living.\n\nThat rule also sharpened his sense of danger. If he saw a kitchen knife on the counter, a tool in the garage, or even an unfamiliar object that could be used harmfully, his attention locked onto it. His body seemed to react before his mind had fully registered what he was seeing; his shoulders tightened and his heart started racing before he could think through whether there was any real threat. When someone at home or at work touched him unexpectedly, he reacted with alarm, sometimes jerking away before he could stop himself. Those startles reinforced his conviction that he had to stay on guard, and the fear of being caught unprepared brought back the same vivid, involuntary memories from childhood, with his caregiver's anger and the felt sense of being trapped. He would then avoid his own body even more, trying not to notice the pounding in his chest or the tension in his limbs, but the harder he tried to shut his body out, the more unfamiliar and unsafe it felt. In his office, where he spent long hours at the computer, he found himself distracted by the temperature on his skin, by the urge to monitor the room for objects that could be dangerous, and by the wish to keep his distance from colleagues who might tap his shoulder or come up behind him.\n\nBy the time he sought help, Robert could see that his life had become organized around keeping danger at bay, yet the effort was exhausting and isolating. He felt ashamed that he had withdrawn from people he once knew, and troubled that even at work he was less at ease and less available than he used to be. What finally brought him in was the realization that his vigilance was never really letting him rest; the moment he noticed his heart racing, or caught an old memory rising up, or felt a hand on his arm, he was right back in the same world of threat. He was hoping for some way to feel safe in his own body again, and for help understanding why, even now, he still lived as though the danger from childhood could appear at any moment.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

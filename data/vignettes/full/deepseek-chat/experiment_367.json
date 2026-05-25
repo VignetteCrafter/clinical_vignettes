@@ -1,0 +1,171 @@
+{
+  "persona_id": 367,
+  "source_persona_id": 367,
+  "experiment_timestamp": "2026-05-02 20:17:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4789,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.5913,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9947,
+    "Memory -- Triggers": 0.9631,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2596,
+    "Maladaptive Strategies -- Triggers": 0.2529,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5900833333333334,
+  "edge_density": 0.3,
+  "vignette_word_count": 835,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3129,
+    "output": 1049,
+    "total": 4178
+  },
+  "vignette": "Vikram was forty-two years old, a tax inspector for the state, when he came home one rainy November evening and, for a split second, looked down at his phone while waiting at a red light. He saw the pedestrian too late. The man was crossing with the walk signal, and Vikram's sedan struck him at low speed, but the impact threw the man sideways into the curb. He died of a subdural hematoma three hours later. Vikram was not charged-the investigation concluded it was a tragic accident, no impairment, no recklessness-but that conclusion meant nothing to him. What he carried was the sound: the dull thud against the bumper, and then the wet, scraping noise of fabric on asphalt. Those sounds replayed in his head without warning, often in the middle of a quiet moment at his desk. He would be reviewing a return, and suddenly he would hear it again-the thud, the scrape-with a clarity that made his hands go cold. Yet the rest of the event was fragmented. He could see the man's coat, a dark blue raincoat, but he could not picture the man's face. He could remember the exact time on the dashboard clock-7:14 PM-but not whether he had braked before or after the impact. Some moments were impossibly sharp; others were simply gone. This unevenness troubled Vikram deeply. He had come to believe that the gaps in his memory were proof that he was hiding from the truth, that his mind was protecting him from something so terrible he could not bear to see it. And if he could not bear to see it, he reasoned, then he was a coward on top of everything else. He told himself he deserved to suffer for what he had done, and he made sure he did. Whenever a pleasant moment arose-his wife laughing at a show, a colleague complimenting his work-he would silently remind himself that it could have been worse, that the man's family had it far worse, and that he had no right to feel anything but guilt. He tried to suppress the memories, pushing them down with brute force, but the suppression only made the auditory intrusions sharper when they broke through. The triggers were everywhere. Every car he saw pulling away from a crosswalk made his stomach drop. Driving became a series of small, electric jolts of fear. He started taking back roads to avoid intersections. Then a colleague mentioned a funeral, and Vikram felt his throat close-he saw the raincoat again, imagined the man's family standing at a grave, and he nearly excused himself from the room. Talking about the event itself was impossible; when his wife gently asked what had happened, he said he did not want to discuss it and left the table. The more he avoided these triggers, the more they seemed to multiply. He began to feel that the world was a place where catastrophe could arrive from a moment's distraction, and that he was permanently marked by his failure to protect a stranger. He felt humiliated, not by any public shame-no one blamed him-but by the private knowledge that he had been the one looking at his phone. That humiliation became a lens through which he saw his memory. He would replay the partial fragments and think, You are only remembering what lets you feel sorry for yourself. The real truth is worse. And so the gaps in his memory became evidence of his moral failing, and his moral failing made the gaps feel more sinister, more deliberate. He started working longer hours, staying at the office until the cleaning staff came through, because the routine of tax forms was numbing. But even there, the triggers found him. A client's file mentioned a car accident settlement, and Vikram had to excuse himself to the restroom, where he stood gripping the sink and hearing the scrape of fabric on asphalt. He would then tell himself, You deserve this. It could have been worse. You deserve every second of this. That thought loop-trigger, suppression, self-punishment, more trigger-tightened over months. He stopped driving entirely. His wife drove him to work. He stopped attending family gatherings where anyone might mention a recent death. He stopped talking about the accident, even to her, because every conversation felt like a trap that would lead back to the raincoat and the dashboard clock. What finally brought him to seek help was a single moment: he was standing in the grocery store aisle, staring at a display of rain jackets, and he could not move. He stood there for ten minutes, frozen, until a store employee asked if he needed assistance. Vikram walked out without buying anything, got into the passenger seat of his wife's car, and told her he needed to see someone. What frightened him most was the thought that this would never stop-that he would spend the rest of his life trapped in a loop of sound and silence, forever hearing a thud he could not undo.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

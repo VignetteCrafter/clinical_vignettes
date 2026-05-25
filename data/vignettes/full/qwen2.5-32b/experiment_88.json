@@ -1,0 +1,187 @@
+{
+  "persona_id": 88,
+  "source_persona_id": 88,
+  "experiment_timestamp": "2026-05-04 04:08:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "In a relationship",
+    "occupation": "Hotel Manager",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6042,
+    "Negative Appraisals -- Threat": 0.0355,
+    "Negative Appraisals -- Memory": 0.2989,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8453,
+    "Memory -- Threat": 0.4035,
+    "Memory -- Negative Appraisals": 0.6644,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5487,
+    "Threat -- Memory": 0.8866,
+    "Threat -- Negative Appraisals": 0.4513,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4704,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2759,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.7547
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.51995,
+  "edge_density": 0.6,
+  "vignette_word_count": 628,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2785,
+    "output": 752,
+    "total": 3537
+  },
+  "vignette": "Mr. Khan, a 60-year-old South Eastern Asian man, has been working as a hotel manager for over three decades. His life took a dramatic turn after an incident involving toxic chemical exposure at his workplace. The event occurred during a routine maintenance operation when a pipe burst, releasing a noxious gas into the air. Mr. Khan was in the midst of it, and despite his best efforts to escape, he found himself overwhelmed by the smell and taste of the chemicals, which left him feeling both physically ill and deeply shaken. Since that day, Mr. Khan has been plagued by vivid memories of the event. Whenever these memories intrude upon his consciousness-often unbidden-he relives the terrifying moment as if it were happening again. The intense flavor of the chemical lingers in his mouth, a constant reminder of the fear and helplessness he felt during the incident. This helplessness has become one of Mr. Khan's most pressing concerns. He feels that he cannot prevent bad things from happening to him, leading to an overwhelming sense of vulnerability. This belief fuels much of his behavior: he constantly monitors his body for signs of danger or injury, checks his surroundings for any potential threats, and avoids situations where others might remind him of the traumatic event. Mr. Khan's constant scanning of his environment is not just a reaction but has become an ingrained habit. The more he scans and feels tense, the more convinced he becomes that he cannot trust his own body to keep him safe. He believes that his body's heightened state of alertness is a sign that something bad could happen at any moment. The intrusive memories are particularly distressing for Mr. Khan because they remind him of how helpless he felt during the incident. When these memories force their way into his mind, he often reacts as if he were in immediate danger again. The memory of the taste of chemicals triggers a physical reaction that makes him feel like he is back in that moment of terror. This has led to an increase in false alarms, where he overreacts to benign situations. Mr. Khan's work as a hotel manager is now complicated by his maladaptive strategies. He avoids certain areas of the building and steers clear of conversations about safety protocols or maintenance issues. His colleagues have noticed that he seems on edge much of the time, which has affected his ability to interact effectively with staff and guests. His relationship with his partner has also been strained. Mr. Khan often finds himself lashing out in frustration when things take longer than expected, interpreting delays as signs of impending doom. This heightened state of alertness and his constant scanning for threats have made it difficult for him to relax or feel at ease in any environment. He feels that he no longer belongs anywhere and struggles with a profound sense of isolation. The more Mr. Khan engages in these maladaptive strategies, the worse his symptoms become. When he scans his surroundings and constantly checks his body for signs of danger, the memories intrude even more frequently. The intrusive memories themselves reinforce his negative appraisals about helplessness and unreliability, creating a cycle that feels impossible to break. Mr. Khan has come to believe that seeking professional help is the only way out of this downward spiral. He is most afraid of never feeling safe again, but he also hopes for a return to a sense of normalcy where his fears don't control him so completely. The incident at work has left Mr. Khan with profound anxiety and a deep-seated belief that he can no longer trust himself or the world around him. He now seeks help to regain some semblance of peace and control over his life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

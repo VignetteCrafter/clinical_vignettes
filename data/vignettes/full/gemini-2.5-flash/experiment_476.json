@@ -1,0 +1,214 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-02 21:09:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 873,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 4,
+    "passed": 1,
+    "failed": 3,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 15388,
+    "output": 25739,
+    "total": 41127
+  },
+  "vignette": "Jamal Adebayo, a 34-year-old parole officer, presented with a quiet intensity, his large frame often rigid, his eyes frequently darting. For over a year, his life had felt like a constant battle, a stark contrast to the grounded man he'd been before the night his male partner, Marcus, brutally assaulted him. The memory of the attack itself was a fragmented nightmare, yet certain elements remained chillingly vivid. He could still hear Marcus's enraged shouts echoing in his ears, a piercing sound that sometimes, even now, would suddenly rush back, making the whole event feel like it was happening right now rather than something that was truly over. He remembered a metallic, coppery taste in his mouth, the taste of his own blood, which occasionally resurfaced with startling clarity whenever the memory returned. The injuries were severe, requiring hospitalisation, and the antiseptic smell of the emergency room, cloying and sterile, became inextricably linked to the terror.\n\nNow, any hint of that hospital or antiseptic smell, even a cleaning product in his office, could instantly plunge Jamal into a state of acute alarm, his body on alert, muscles tensed and ready to react to danger. These triggers would often simultaneously yank him back to the traumatic night, bringing the shouts and the taste of blood rushing back. His deepening conviction that his life had been destroyed by the trauma meant he moved through his days as if they were mined, primed to interpret any ambiguity as a fresh signal of danger. This pervasive sense of irreparable damage made him acutely sensitive to any situation, however innocuous, that echoed the powerlessness of that night, effectively turning everyday occurrences into alarming cues. The feeling of being looked at sexually, even a fleeting glance from a stranger, could similarly ignite a profound sense of vulnerability and dread, making him feel as if the violation of that night was happening again, reinforcing the belief that what happened to him was deeply unfair and nothing had been done about it. Being alone with other men, especially in confined spaces, also became a potent trigger, immediately making him scan his surroundings for danger and watch other people closely for signs that they might harm him, his mind racing with the certainty that his life had been destroyed by the trauma.\n\nThis constant vigilance, his body perpetually on alert, left Jamal utterly exhausted. It was as if his mind, constantly braced for renewed assault, inadvertently kept the traumatic night replaying, pulling the vivid scenes and sounds back to the forefront. He found that the incessant scanning for danger often made intrusive memories more frequent and harder to control, pulling him into terrifying flashbacks. The overwhelming feeling of being in danger and the relived trauma deeply entrenched his conviction that his life had been destroyed, leading him to wonder if his life was even worth living anymore. In an effort to manage this pervasive threat, Jamal developed a series of coping strategies. He started pushing away positive emotions, finding them unsafe, a dangerous indulgence that could be snatched away at any moment, reinforcing his belief that his life was irrevocably damaged. This deliberate suppression, while intended to protect him, paradoxically kept the traumatic memory from being processed, leaving it raw and prone to erupting into his consciousness with startling intensity. He also began to avoid eye contact with other people, finding the direct gaze too intense, too revealing, and potentially threatening, a direct response to his constant state of alert.\n\nThese maladaptive strategies, while offering a fleeting sense of control, only tightened the grip of his trauma. His avoidance of eye contact, coupled with his constant vigilance, made him feel increasingly isolated, inadvertently making him more susceptible to being caught off guard by unexpected triggers. He found himself increasingly avoiding any situation that might involve disagreement or confrontation, a significant challenge in his role as a parole officer, where navigating complex and sometimes volatile interpersonal dynamics was part of his daily routine. This avoidance of conflict, born from the conviction that his life was already destroyed and he couldn't afford any more pain, often left him feeling powerless and unheard, further fueling his sense of injustice. The constant intrusion of memories, feeling so present and real, also led him to pull back from his current partner, dismissing their attempts at intimacy or joy, as if engaging with positive feelings would only make him more vulnerable to another devastating blow.\n\nThe cumulative effect of these cycles had taken a heavy toll. At work, Jamal's colleagues noticed his increasing reticence and his tendency to avoid eye contact during team meetings, which they interpreted as disengagement. His hypervigilance made him over-interpret neutral cues during client interactions, leading to unnecessary tension. His current relationship, though loving, was strained by his inability to embrace positive moments and his pervasive sense of dread. He was certain his life had been destroyed, and the constant feeling of threat, amplified by his own avoidance, only served to reinforce this bleak appraisal. The weight of it all, the feeling that his life was not worth living, finally brought him to seek help, hoping there was a way to escape the tightening loop of fear and despair that had become his daily existence.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

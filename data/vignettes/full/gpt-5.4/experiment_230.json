@@ -1,0 +1,173 @@
+{
+  "persona_id": 230,
+  "source_persona_id": 230,
+  "experiment_timestamp": "2026-05-02 00:17:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Single",
+    "occupation": "Software Engineer",
+    "trauma_type": "Sexual assault",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Emergency Contexts",
+        "value": "Ambulances"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5889,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7555,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6031,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5592,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1375,
+    "Maladaptive Strategies -- Triggers": 0.1696,
+    "Maladaptive Strategies -- Threat": 0.8529
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5238142857142857,
+  "edge_density": 0.35,
+  "vignette_word_count": 878,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3114,
+    "output": 1038,
+    "total": 4152
+  },
+  "vignette": "Nabil is a 54-year-old software engineer who lives alone and works mostly from a downtown office where glass walls look out onto a busy street. Several months before seeking treatment, he was sexually assaulted by a man after leaving work late. He had stepped into an emergency-services access corridor beside his building to take a call, a narrow space where ambulance vehicles sometimes pulled through toward the hospital entrance a block away. A man approached, spoke with the confidence of someone used to being obeyed, and trapped him there. What remains most vivid to Nabil is not a complete narrative but a few sharply charged details: the rising wail of a siren somewhere close, the flash of emergency lights on the wall, and the sickening realization that he was alone with another man and could not get out. Since then, sirens, ambulances, and being alone with men have carried an immediate sense of danger that feels to him less like remembering and more like being thrown back into that corner.\n\nIn the first weeks afterward, Nabil told himself he should have seen it coming and should never have stepped into that corridor. He had come to believe the assault happened because of the way he acted, that he had made himself vulnerable by being polite, isolated, and inattentive. Alongside that self-blame was a bitter conviction that what happened was deeply unfair and that nothing had been done about it. He did not feel rage in any full, freeing way; instead he spoke of being flattened, as though normal feeling had been switched off and might never come back. When he found himself constantly scanning doorways, listening for footsteps, and jolting as if something terrible were about to happen, those reactions seemed to prove his bleak conclusions. To Nabil, the fact that his body kept acting as though he were under threat meant something fundamental had been damaged, and it deepened his sense that he would never feel normal again.\n\nHis days gradually narrowed. At work, if an ambulance stopped outside and the siren echoed up between the buildings, he would shut his laptop, wait in the restroom until the sound passed, or leave by a back staircase to avoid the street entirely. If security staff or police officers were visible in the lobby, or if he saw uniforms near the transit entrance, he would stand frozen until he could find another route. He stopped going near the side corridor where the assault occurred, even when that was the quickest way from the parking garage to his office. When meetings ran late and he might be the only person left with another man in a conference room, he invented technical reasons to reschedule or insisted on keeping the door open. These habits made sense to him because he already felt he could be caught off guard anywhere; avoiding that block, authority figures, and situations with men was the only way he could reduce the constant sense that danger was about to break through.\n\nOver time, those efforts to manage his fear began to organize his entire life. Nabil came to feel safe only in a few tightly controlled places: his apartment, his locked car, and a small workstation in the office when colleagues were nearby and the blinds were closed. Because he kept rerouting around the area of the assault and timing his arrivals to avoid police, building security, or emergency vehicle traffic, more and more ordinary parts of downtown took on the same charge. The sight of an ambulance near any curb, the sound of sirens from several blocks away, even noticing a uniformed person across the street could set off the same immediate alarm. His world had become something to scan continuously, and the more he organized himself around escape and avoidance, the more convincing it felt that danger was everywhere.\n\nThat shrinking of his life also fed the way he thought about what had happened. Missing team lunches, declining after-hours work, and leaving abruptly when sirens sounded left him ashamed and isolated, and in that isolation his self-blame hardened. He told himself that a stronger man would have reported it differently, fought back differently, recovered differently. Each accommodation he made to fear became, in his mind, evidence of permanent damage. He could see the unfairness of the assault clearly, especially when he passed the hospital district and thought about how public and unremarked the setting had been, but because nothing in his life had widened again, the unfairness curdled into the certainty that nothing would ever be put right.\n\nBy the time he sought help, his work had started to suffer. He was asking to remain fully remote, not because coding had become difficult, but because the office required too much vigilance: listening for sirens, checking who was in the hallway, calculating how to avoid being alone with men or crossing paths with uniforms downstairs. He came to treatment exhausted by how small his safe world had become. What frightened him most was not only another assault, but the possibility that this constricted, emotionally blunted version of himself was now permanent. What he hoped, though he said it cautiously, was that he might stop living as if every siren were the start of it happening again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

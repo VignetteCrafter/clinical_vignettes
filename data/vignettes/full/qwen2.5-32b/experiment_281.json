@@ -1,0 +1,183 @@
+{
+  "persona_id": 281,
+  "source_persona_id": 281,
+  "experiment_timestamp": "2026-05-04 04:48:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Refugee",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Alcohol Use",
+        "value": "drink alcohol"
+      },
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9319,
+    "Triggers -- Memory": 0.784,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6121,
+    "Memory -- Threat": 0.6868,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4874,
+    "Threat -- Maladaptive Strategies": 0.3835,
+    "Threat -- Memory": 0.7043,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1244,
+    "Maladaptive Strategies -- Memory": 0.6195,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3497
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.56836,
+  "edge_density": 0.5,
+  "vignette_word_count": 641,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2709,
+    "output": 756,
+    "total": 3465
+  },
+  "vignette": "Elsa, a 74-year-old European woman and retired Physical Therapist, has experienced significant distress since her traumatic experience as a refugee. The trauma has left deep scars that have manifested in various psychological symptoms. Elsa's traumatic event occurred during her escape from her home country, where she was subjected to relentless violence and persecution. Her memories of the event are vivid and often intrusive; when she smells alcohol or burnt smells, they instantly transport her back to those harrowing moments. The sensory triggers not only remind her of the trauma but also intensify her sense of threat, making her feel as though she is still in danger. Talking about the event has been particularly difficult for Elsa. Whenever she discusses her experiences with others, it evokes strong auditory and visual memories that seem more present than past. She often hears sounds that echo those from her traumatic experience, and vivid images flood her mind, making her relive the frightening moments as if they were happening in real-time. Elsa's maladaptive strategies have developed over time to cope with these overwhelming experiences. Her constant scanning of the environment for signs of threat has become a daily habit. She feels compelled to check her surroundings frequently, especially when she smells alcohol or burnt smoke. The sensation that danger is imminent only exacerbates her fear and anxiety. To cope with this heightened sense of threat, Elsa often turns to alcohol as a means to numb herself from the distressing memories and intrusive thoughts. However, drinking alcohol inadvertently triggers more auditory and visual memories, which in turn reinforce her feelings of being under constant threat. This cycle has led to a pattern where her maladaptive strategies only serve to perpetuate her symptoms. Elsa also dwells on how she used to be before the traumatic event. She constantly compares herself to her past self, lamenting the loss of the person she once was. These thoughts often lead to deep distress and contribute to her avoidance behaviors. For instance, her habit of dwelling on her former life has led her to avoid social gatherings where she might encounter triggers such as alcohol smells or discussions that remind her of the trauma. The threat from strangers approaching her even in ordinary situations has become a significant part of her daily life. She often reacts with heightened anxiety and fear, perceiving innocent interactions as potential threats. This hyper-vigilance not only affects her personal relationships but also impacts her ability to engage in activities she once enjoyed. For instance, her fear of strangers has led her to avoid community events at the local church where she used to volunteer, further isolating her from social support. Elsa's intrusive memories and heightened threat monitoring have created a self-reinforcing cycle that exacerbates her distress. When she smells alcohol or burnt smoke, it triggers vivid memories, which in turn heighten her sense of threat and lead to increased maladaptive behaviors such as checking her surroundings and drinking alcohol. This pattern has become so entrenched that it affects her daily functioning. What finally brought Elsa to seek help was the realization that her quality of life had significantly diminished. She is most afraid of losing control completely and becoming unable to manage her symptoms on her own. Despite her fears, she is also hopeful for relief from the constant distress and a return to a more stable and fulfilling life. Her husband has been supportive throughout this journey, but Elsa knows that professional help might be necessary to break the cycle of fear and intrusion. Elsa's current state reflects a delicate balance between hope and anxiety. While she acknowledges her need for help, she is also deeply concerned about reliving the trauma in therapy sessions. However, her determination to reclaim her life and regain a sense of normalcy drives her forward in seeking the support she needs.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

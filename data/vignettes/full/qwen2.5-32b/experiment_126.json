@@ -1,0 +1,202 @@
+{
+  "persona_id": 126,
+  "source_persona_id": 126,
+  "experiment_timestamp": "2026-05-04 04:16:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 47,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Clergy/Pastor",
+    "trauma_type": "Torture",
+    "pcl5": 53
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.718,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1592,
+    "Triggers -- Negative Appraisals": 0.3485,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8015,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7935,
+    "Negative Appraisals -- Triggers": 0.8451,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7779,
+    "Memory -- Negative Appraisals": 0.4754,
+    "Memory -- Triggers": 0.8431,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7705,
+    "Threat -- Triggers": 0.7735,
+    "Maladaptive Strategies -- Memory": 0.7402,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4662,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9823
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6782071428571428,
+  "edge_density": 0.7,
+  "vignette_word_count": 556,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2797,
+    "output": 680,
+    "total": 3477
+  },
+  "vignette": "Sarita, a 47-year-old South Asian woman and a clergy member in her local community, has been struggling with the aftermath of an intense traumatic experience involving torture. The event occurred several years ago when she was forcibly taken into custody during a political upheaval. Sarita's trauma is deeply entrenched in the sensory details that persistently trigger her distress. One specific taste, reminiscent of something she had during her captivity, immediately sets off a chain reaction within her. Whenever this taste lingers on her tongue, it brings back fragmented memories and overwhelming emotions. The moment she tastes it, Sarita feels an intense urge to control her eating strictly. She finds that by meticulously controlling what goes into her body, she can feel somewhat in control of the chaos brewing inside her. This control extends to her hypervigilance towards people around her. Even though others reassure her of her safety, she finds it impossible to believe them. Her body reacts almost instantaneously to perceived danger, even before she has time to process what is happening. This reaction often leads her to feel intensely guilty for overreacting and doubting those who try to help. Sarita's memories of the event are disjointed; some moments are crystal clear while others remain completely blank. These fragmented pieces come rushing back when she discusses the event, causing a surge of intense guilt and anxiety. She had come to believe that if she thinks about it too much, she will not be able to handle it. This fear drives her to suppress thoughts about the trauma aggressively, which only serves to intensify the negative emotions. Her church community has always been Sarita's source of strength and purpose, but now even this environment triggers her distress. Talking about the event during pastoral counseling sessions or sharing stories that remind her of the torture causes her deep emotional turmoil. She becomes hypervigilant in these settings, constantly scanning for signs of danger from those around her. The fragmented nature of her memories exacerbates her sense of hopelessness and reinforces her belief that she is no longer capable of fulfilling her pastoral duties. This feeling of incapacity deeply affects how she views herself and her future. Sarita's negative appraisals fuel her hypervigilance, making it difficult for her to engage in daily activities without being on high alert. The cycle becomes increasingly self-reinforcing as Sarita's maladaptive strategies like strict eating control and thought suppression become habitual. By trying not to think about the trauma, she inadvertently keeps herself trapped in a vicious loop where any reminder triggers intense guilt and fear, leading her to further suppress thoughts and avoid situations that might bring them up. Despite these overwhelming challenges, what finally brought Sarita to seek help was her growing realization that her ability to minister to others had diminished significantly. She feared losing the essence of who she is as a clergy member and hoped for a way to regain control over her life without being constantly haunted by the past. In seeking therapy, Sarita expresses both fear and hope: the dread of revisiting painful memories and the hope that there might be a path toward healing and reclaiming her sense of self. Her journey ahead will involve addressing these deeply ingrained responses to trauma, finding ways to manage triggers effectively, and rebuilding her trust in herself and others.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

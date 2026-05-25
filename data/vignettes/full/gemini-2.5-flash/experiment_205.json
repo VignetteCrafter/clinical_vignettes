@@ -1,0 +1,179 @@
+{
+  "persona_id": 205,
+  "source_persona_id": 205,
+  "experiment_timestamp": "2026-05-02 17:58:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 55,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "HVAC Technician",
+    "trauma_type": "Refugee",
+    "pcl5": 63
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Visual (Water/Flooding)",
+        "value": "Water, flooding, or large bodies of water"
+      },
+      {
+        "key": "Tactile (Texture)",
+        "value": "A specific texture associated with the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Escape Route Planning",
+        "value": "always plan an escape route before entering a place"
+      },
+      {
+        "key": "Other-Blame Rumination",
+        "value": "I dwell on what other people have done to me"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7665,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5831,
+    "Memory -- Threat": 0.0701,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3201,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1363,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.3085,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0751,
+    "Maladaptive Strategies -- Threat": 0.5637
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.352925,
+  "edge_density": 0.4,
+  "vignette_word_count": 855,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7163,
+    "output": 9423,
+    "total": 16586
+  },
+  "vignette": "Fatima was 35 when the war reached her village, forcing her and her young children onto a small, overcrowded fishing boat under the cover of a moonless night. The journey was a blur of terror, the constant slap of waves against the hull, the pervasive smell of diesel and fear, and the rough, scratchy wool blanket she clutched, trying to shield her youngest from the spray. The engine sputtered, died, and restarted multiple times, each moment of uncertainty plunging her into a cold dread far deeper than the churning water around them. She remembers the frantic whispers, the desperate prayers, and the chilling, profound silence that descended when the engine failed, making her feel certain that something far worse was about to happen. This harrowing experience, culminating in their eventual arrival on foreign shores, left an indelible mark, shaping the next two decades of her life in ways she was only now beginning to confront.\n\nIn the years that followed, Fatima rebuilt her life, eventually becoming a skilled HVAC technician in a bustling American city. Yet, the past was never truly past. The memory of that journey, particularly the moments of fear and helplessness, felt profoundly unreal at times, so extreme that her mind struggled to fully process its veracity. When these memories did return, often without warning, she would be overwhelmed by a profound shame - a feeling she couldn't quite place, but which settled deep in her bones - and an intense emotional overwhelm that compelled her to stop whatever she was doing, her hands trembling. These intense recollections were often triggered by seemingly innocuous events. A sudden downpour, the sight of a large puddle in a client's basement, or even the sound of rushing water from a burst pipe could instantly transport her back, activating the vivid memory of the boat. Sometimes, it was the unexpected uncertainty of a client's vague instructions, or the feeling of a rough, tactile texture similar to that old blanket, that would suddenly bring forth these distressing images.\n\nThe constant intrusion of these memories, and the intense emotions they evoked, made Fatima feel perpetually on edge, as if the danger of the past was still lurking. She had come to believe that she needed to be constantly vigilant, and this belief fueled a pervasive sense of threat. She would find herself scanning for danger wherever she went, her eyes darting around client's homes or even while driving her work van, searching for any sign of an impending catastrophe. This heightened sense of threat would, in turn, make her more susceptible to the old memories resurfacing, creating a tightening loop. The vividness and intrusive nature of these memories also made her hyper-aware of environmental cues, effectively broadening the scope of what could become a new trigger. The memory of the boat, for instance, would often trigger a terrifying flashback, where she would suddenly feel as if she were back on that churning water, the cold spray on her face, the engine sputtering. These flashbacks were so real, so visceral, that she would sometimes physically flinch or gasp, her heart pounding.\n\nTo cope with this relentless inner turmoil, Fatima developed a set of rigid maladaptive strategies. Before entering any new building for a service call, she would meticulously plan an escape route, mentally noting all exits and potential hiding spots, a habit that had become second nature. This constant vigilance, while intended to keep her safe, ironically intensified her feeling of being in danger, making her feel a pervasive threat. She also found herself dwelling endlessly on past injustices, engaging in other-blame rumination, replaying in her mind the actions of those who had forced her family to flee. This rumination, though offering a temporary outlet for her anger, kept the traumatic memory of her displacement agonizingly fresh and vivid, preventing any sense of resolution. Furthermore, her habit of checking surroundings for threats meant that she was constantly on alert, which made her more sensitive to potential triggers in her environment. The quiet hum of an air conditioner in an empty house, for instance, could suddenly become ominous, triggering her fear of threat in silence, making her feel something dangerous was about to happen.\n\nOver time, these strategies, rather than alleviating her distress, began to solidify the very cycles she was trying to break. Her meticulous escape route planning, while offering a fleeting sense of control, subtly reinforced her belief that danger was always imminent, further amplifying her experience of threat. This constant state of alert, coupled with the vividness of her recalled memories, made her more reactive to everyday stressors. She found herself increasingly isolated, her divorce finalized years ago, and her children now grown and distant, weary of her constant anxieties. The cumulative effect of these cycles had taken a toll, making it difficult for her to focus at work, and leading to increased sick days. Exhausted by the relentless internal battle and the tightening grip of her past, Fatima finally sought help, hoping to find a way to quiet the constant echoes of that terrible journey and reclaim a sense of peace she hadn't known in decades.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

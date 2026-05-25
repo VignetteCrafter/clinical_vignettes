@@ -1,0 +1,210 @@
+{
+  "persona_id": 42,
+  "source_persona_id": 42,
+  "experiment_timestamp": "2026-05-04 03:59:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 20,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Interior Designer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Offender Cues",
+        "value": "Seeing the offender"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Circumstances",
+        "value": "Being in circumstances that remind me of the event (eg, being in the dark)."
+      },
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7383,
+    "Triggers -- Threat": 0.3931,
+    "Triggers -- Memory": 0.2692,
+    "Triggers -- Negative Appraisals": 0.4518,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9173,
+    "Negative Appraisals -- Memory": 0.1314,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8997,
+    "Memory -- Threat": 0.0969,
+    "Memory -- Negative Appraisals": 0.8471,
+    "Memory -- Triggers": 0.354,
+    "Threat -- Maladaptive Strategies": 0.5467,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7958,
+    "Maladaptive Strategies -- Triggers": 0.1301,
+    "Maladaptive Strategies -- Threat": 0.1475
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47992142857142855,
+  "edge_density": 0.7,
+  "vignette_word_count": 616,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2845,
+    "output": 740,
+    "total": 3585
+  },
+  "vignette": "Ava, a 20-year-old Oceania woman and newly married interior designer, has experienced severe trauma from physical abuse at the hands of her romantic partner. The incident, vividly etched in her memory, was marked by loud noises and moments where she felt utterly alone with her abuser. This experience continues to haunt Ava both consciously and unconsciously. Ava's life is now a series of carefully calculated avoidance behaviors driven by triggers that remind her of the traumatic event. She has come to believe that her life has been destroyed, and she no longer feels as though she belongs anywhere. These beliefs have led her to feel hypervigilant, constantly on guard for any sign of danger. Every loud noise or presence of a male figure sends her into a state of heightened alertness, reinforcing her mistrust in people and the world around her. One particular incident at work highlighted how these triggers were influencing her life. While working late one evening in an empty office building, Ava felt intense guilt as she tried to recall the traumatic event to explain it to her supervisor. The absence of clear images only intensified the emotional intensity she experienced, leading her to feel utterly alone and on guard. This moment was a turning point; she realized that being alone in such environments reminded her too much of the trauma, making it difficult for her to focus or even function effectively. The memory of the event itself is fragmented but deeply affecting. When Ava tries to explain what happened, she often loses the thread and cannot finish, leading to feelings of guilt and self-blame. This inability to articulate her experience further compounds her sense that life has been destroyed and makes it difficult for her to trust others with her pain. Ava's maladaptive strategies have become entrenched as a way to cope with these overwhelming emotions. She avoids being alone in rooms or buildings, which is particularly challenging given her work as an interior designer where she often needs to visit clients' homes late at night. This avoidance has led to increased tension and conflict within her marriage; she feels that she no longer belongs anywhere, further reinforcing her feelings of mistrust and vulnerability. The hypervigilance and constant tension in her body make it difficult for Ava to relax or engage with others without feeling as though danger is lurking around every corner. This state of hyperarousal makes even the smallest trigger, like a loud noise or seeing someone who resembles her abuser, feel overwhelming. Her body's readiness to react amplifies these triggers, leading to cycles of rumination and self-blame. The cumulative effect of these experiences has been devastating for Ava. She feels as though she is trapped in a cycle of constant fear and mistrust, unable to escape the memories that haunt her. The guilt and confusion surrounding her inability to fully articulate what happened have only deepened her sense of isolation. What finally brought Ava to seek help was an escalating series of events where she found herself increasingly isolated from friends and family due to her avoidance behaviors. She felt overwhelmed by a growing sense that life had been irrevocably altered, and her marriage was strained beyond repair unless she could find a way to break the cycle. In seeking therapy, Ava is most afraid of facing the traumatic memories head-on but also hopes for a chance at reclaiming some semblance of normalcy. She wants to be able to function without constant fear and mistrust guiding every aspect of her life. The weight of these experiences has left her desperate for relief from the relentless cycle of triggers, maladaptive strategies, and negative appraisals that have taken over her life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

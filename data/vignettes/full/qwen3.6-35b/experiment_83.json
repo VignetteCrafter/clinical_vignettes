@@ -1,0 +1,179 @@
+{
+  "persona_id": 83,
+  "source_persona_id": 83,
+  "experiment_timestamp": "2026-05-03 15:11:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Bus Driver",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0523,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1763,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8235,
+    "Negative Appraisals -- Triggers": 0.0392,
+    "Memory -- Maladaptive Strategies": 0.1811,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.1953,
+    "Memory -- Triggers": 0.8846,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3022,
+    "Maladaptive Strategies -- Triggers": 0.5552,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.38327,
+  "edge_density": 0.5,
+  "vignette_word_count": 695,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2859,
+    "output": 850,
+    "total": 3709
+  },
+  "vignette": "Elena's route on the 42 line had been routine for two decades until a rain-slicked interchange changed everything. The downpour had robbing her tires of traction just as a delivery truck jackknifed ahead. She remembered the sound first-the sickening crunch of steel, the shudder of her own bus braking too late-followed by the sight of a crushed sedan wrapped around a concrete pillar. Blood pooled across the asphalt, glowing red under the emergency lights, while she sat frozen in the driver's seat, powerless as paramedics worked frantically over tangled limbs. Every time she later saw a car pulled over on the shoulder or felt her steering wheel slip on wet pavement, that initial helplessness rushed back, hardening into a quiet conviction that she would never forgive herself for not doing more to stop what happened. She had come to believe her life was not worth living anymore, certain that she should have protected the strangers in the other vehicle and had failed. Her conviction that she should have protected others and had failed only sharpened the intensity of her recollections, making the memories return with greater force, as if her guilt demanded they stay louder. When the memories came back, they felt completely real across all her senses at once, accompanied sometimes by the full emotional intensity of the event without any clear image. These sensations never felt like history; they felt present, not past, pulling her back into the wreckage until she could no longer distinguish then from now. The more vividly the past felt present, the more she internalized the belief that her own life had been irreparably compromised by her inability to shield others. This deepened guilt, in turn, narrowed her attention, meaning she now scanned every traffic light and rearview mirror with acute vigilance, where any sudden jolt in traffic or glimpse of crimson spilled from a grocery bag instantly triggered the old panic. The vivid, full sensory reliving of the crash left her so depleted that she could no longer tolerate physical closeness, driving her to construct quiet routines that gradually reshaped her days. Before clocking in, she would silently recite numbers in her head, performing mental rituals she was certain would prevent bad things from happening again, while at home she began flinching whenever her husband, Mateo, reached for her hand. She avoided grief reminders altogether, changing her evening commute and turning down invitations to local vigils, convinced that any contact or reminder would unravel her composure. Paradoxically, these exhausting rituals and the isolation they demanded only fed the very memories they were meant to suppress; by refusing to let the past settle, the mental counting left her hyper-focused on potential catastrophe, which in turn kept the wreckage vividly alive in her mind. The more she pulled away from physical comfort, the more her mind circled back to the crash, convincing her that she deserved her isolation and that her continued existence was a burden she could no longer justify. These self-imposed boundaries also lowered her tolerance for ordinary stimuli, meaning that even a neighbor's loud argument or a sudden brake check on the interstate now sparked immediate, full-body alarm. Now sixty-one, Elena still drove her morning route through the barrio, but the cabin felt less like a workplace and more like a cockpit. The morning light filtering through her windshield caught dust motes that danced like ash, instantly triggering crash imagery, so she lowered her visor and gripped the wheel until her knuckles whitened. She kept a thick wool blanket across her lap to block accidental brush against passengers, and she meticulously avoided the downtown transit hub where the annual memorial wreaths had begun to appear. Mateo's quiet observations went unanswered, and she had quietly requested transfers away from the evening shift, fearing that darkness would strip away the last of her control. What finally brought her to the clinic was not the memories themselves, but the creeping realization that her daily rituals and self-imposed distance were eroding their marriage and leaving her exhausted. She was most afraid of losing her family entirely, yet she was hoping someone might show her how to finally let the past rest.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

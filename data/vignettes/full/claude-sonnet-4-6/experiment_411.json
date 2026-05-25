@@ -1,0 +1,167 @@
+{
+  "persona_id": 411,
+  "source_persona_id": 411,
+  "experiment_timestamp": "2026-05-02 16:37:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Product Manager",
+    "trauma_type": "Torture",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7142,
+    "Negative Appraisals -- Threat": 0.4718,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0578,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1005,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4977,
+    "Maladaptive Strategies -- Triggers": 0.6476,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4149333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 721,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3865,
+    "output": 989,
+    "total": 4854
+  },
+  "vignette": "Rajan is a 58-year-old South Asian man, married and working as a Product Manager at a mid-sized technology firm in the Pacific Northwest. He was referred for psychological assessment following a disclosure to his primary care physician of persistent sleep disturbance and what he described, quietly and with evident shame, as an inability to \"function normally\" since an experience of detention and torture he endured approximately four years ago while visiting family in his country of origin. He had been held for several days by state security forces, subjected to prolonged physical abuse, hooding, and repeated interrogations conducted in a language he could not fully follow - a disorienting blur of shouted commands, overlapping voices, and incomprehensible exchanges that left him unable to distinguish threat from procedure. The sound of sirens had accompanied his transfer between facilities. By the time he was released and eventually returned to the United States, the damage had already taken root.\n\nIn the months that followed, Rajan began to carry a belief that has since become foundational to his suffering: that something intrinsic to who he is had made him a target, that he had been identified and selected because of some flaw or quality he could not name but could not dismiss. Alongside this was a corrosive mistrust - of colleagues, of strangers, of systems he had once navigated without anxiety. He had come to believe that people, broadly, could not be trusted, and that nothing genuinely good lay ahead of him. These appraisals did not remain abstract. They drove him steadily toward a life organized around containment and avoidance: he began refusing assignments that required travel, declined team meetings he judged as unpredictable, and quietly restructured his days at work to minimize any situation he anticipated as stressful. He also found himself unable to pass a uniformed security guard in the office lobby without rerouting - a small but daily act of avoidance that his colleagues noticed without understanding.\n\nThe same convictions that shaped his avoidance also kept his nervous system in a state of unrelenting vigilance. Rajan could not relax even in environments he consciously recognized as safe. At night, he woke repeatedly to check whether the bedroom door was locked, whether his wife was still beside him, whether the sounds from the street were ordinary. He startled violently at unexpected touch - a hand on his shoulder from a well-meaning colleague during a product review had once caused him to knock over his chair. This chronic state of alert, never fully discharged, meant that the threshold for perceived danger remained perpetually low, and the world was full of things that crossed it. The sirens of emergency vehicles, audible from the open-plan office where he worked, sent a jolt through him that he could neither suppress nor explain to those nearby. Patches of incomprehensible chatter - a foreign-language phone call overheard in the corridor, a multilingual meeting where voices overlapped - pulled him back with a force that felt physical. And sometimes, without clear external cause, a wave of dizziness would rise through him, and his body would seem to be telling him something his mind had not yet registered.\n\nRajan's attempts to manage these experiences had, over time, made them worse. His constant scanning of his body for signs of injury or danger - a habit formed in detention, where physical damage had to be privately assessed - now amplified every somatic sensation into potential evidence of threat, which in turn made the dizziness and the startle responses feel more alarming and more confirming of his belief that he was fundamentally unsafe. His avoidance of stressors narrowed his world steadily, and the narrowing itself became proof, to him, that he was broken in some irreversible way - which deepened his conviction that nothing good could come. The loop had been running for years before he named it as a problem.\n\nWhat finally brought Rajan to seek help was a conversation with his wife, who told him, carefully and with evident grief, that she no longer recognized the man she had married. He had heard her. What he most fears, sitting across from a clinician for the first time, is that she is right. What he most hopes - though he holds the hope at arm's length - is that she is wrong.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

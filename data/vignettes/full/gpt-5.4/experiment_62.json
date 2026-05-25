@@ -1,0 +1,162 @@
+{
+  "persona_id": 62,
+  "source_persona_id": 62,
+  "experiment_timestamp": "2026-05-01 23:00:10",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Agricultural Worker",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Never Alone",
+        "value": "make sure never to be alone with another person"
+      },
+      {
+        "key": "Rumination: Revenge",
+        "value": "ruminate about how to get even with assailant"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1155,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3152,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2771,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1955,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5592
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.29250000000000004,
+  "edge_density": 0.25,
+  "vignette_word_count": 742,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2890,
+    "output": 873,
+    "total": 3763
+  },
+  "vignette": "Kwame is a 45-year-old agricultural worker who grew up in a household where violence could erupt behind a closed bedroom door at night. He remembers standing in the hallway as a boy, hearing his mother being hit, frozen with the conviction that he should do something and the equally overpowering knowledge that he was small and terrified. What has stayed with him most sharply is not a single image so much as the helplessness of listening, waiting, and doing nothing. In the years since, that moment has hardened into a private verdict: he will never forgive himself for not doing more to stop what happened. He says he used to be a happy person, but now he feels miserable most of the time, and he has come to believe that whatever faith he once had-in people, in life, even in anything protective beyond himself-has been stripped away.\n\nThose beliefs leave him living as if danger is always close. Because he sees the world as fundamentally unsafe and himself as someone who failed when it mattered, reassurance does not land; even when his partner tells him he is safe, he cannot believe it. He moves through his days superalert, scanning tone of voice, posture, and sudden movement in other people. Night is especially difficult. Darkness brings back the old sense that the worst things happen when others are asleep or out of sight, and he finds it much harder to feel safe after sundown than during the day.\n\nAt work in the fields, this vigilance has become woven into ordinary routines. If another worker asks him to check irrigation lines in a more isolated stretch of land or to ride out alone with a supervisor, he finds a way to avoid it. He tries to make sure he is never alone with another person, not because he can easily explain why, but because his body tells him that being by himself with someone means something can turn dangerous without warning. He watches constantly, keeps to open areas when he can, and notices exits, vehicles, and who is nearby. When he gets home in the evening, he checks locks repeatedly and stays more awake than he wants to admit, listening into the night as if alertness itself could prevent harm.\n\nHis fear also drives what he does in his own mind. When memories of childhood start to surface, he tries hard not to think about them, cutting them off before they can fully form. Yet the more threatened he feels, the more his thoughts circle back in another direction: long stretches of rumination about how he might get even with the man who hurt his mother. He knows those thoughts do not lead anywhere practical, but when he feels on guard and unsafe, imagining revenge gives him a fleeting sense of not being powerless.\n\nOver time, these habits have deepened the meanings he already gives the trauma. Avoiding being alone with others has narrowed his life and confirmed, in his mind, that people cannot be trusted. His effort to suppress thoughts has not restored any peace; instead, it has left the memory feeling unresolved and his misery more constant. The revenge rumination especially leaves him ashamed afterward, because it pulls him back to the same moral wound-that violence shaped him, and that he still has not found a way to live beyond what he failed to stop. In this way, what he does to manage the fear ends up feeding his sense that he has lost happiness, lost faith, and become a man defined by that childhood inaction.\n\nThe cycle has tightened further in recent years. The more watchful he becomes, particularly at night, the more convinced he feels that safety is an illusion and that no one truly understands the danger he senses. That conviction makes him mistrust comfort from his partner and withdraw from closeness, which has strained the relationship. At work, coworkers have noticed that he avoids certain tasks and seems tense whenever he is paired off, and he worries he is being seen as difficult. He finally sought help after his partner told him she could not keep being shut out by his constant guardedness and sleepless nights. Kwame came in afraid that this is simply who he is now-miserable, distrustful, always on guard-but also with a small hope that he might not have to keep living as though that hallway at night is still the place he is trapped.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 238,
+  "source_persona_id": 238,
+  "experiment_timestamp": "2026-05-03 18:40:47",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "City Council Member",
+    "trauma_type": "Combat",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Sensory Distraction",
+        "value": "I put on loud music or TV"
+      },
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2768,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.445,
+    "Memory -- Threat": 0.7496,
+    "Memory -- Negative Appraisals": 0.8847,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2921,
+    "Threat -- Negative Appraisals": 0.4268,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0413,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9489,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50815,
+  "edge_density": 0.4,
+  "vignette_word_count": 665,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2751,
+    "output": 793,
+    "total": 3544
+  },
+  "vignette": "The desert valley had opened up in a split second. Elias was checking his maps when the IED detonated, a wall of heat and shrapnel that turned the morning quiet into a roaring, disorienting storm. Through the smoke, he remembered the frantic grip of his sergeant hauling him behind a burning Humvee, the sudden, crushing weight of another soldier dropping beside him, the deafening cracks of incoming fire that seemed to come from everywhere at once. The chaos never resolved into a clear sequence; the blast had shattered the timeline, leaving him with only jagged fragments. Now, when he tries to walk his wife through what he survived, he loses the thread after the first minute, his voice tightening as he admits he simply cannot explain it clearly. The terror that floods back when he pieces those fragments together feels exactly as it did in the valley, a visceral wave that still stops his heart. Those fractured recollections quickly became unbearable, which is why Elias began filling his home with blaring television and thumping bass, desperate to drown out the silence before the images could return. He found himself constantly scanning his own mind for any slip toward madness, treating every stray worry like a crack in his sanity. The more he tried to outrun the memories by turning up the volume, the more his physiology stayed locked in the past. He began jolting awake the moment a hand brushed his shoulder, his breath catching in alarm whenever a colleague at the council chamber accidentally grazed his arm while passing a dossier. Even when the chamber was empty and the lights were dimmed, he could not convince himself that the danger had passed. Elias had come to believe that his own body was actively betraying him, keeping him in a state of perpetual combat readiness long after he had hung up his uniform. Because he trusted his physiology over logic, he dismissed his wife's reassurances that the city streets were secure, his skepticism hardening into a rigid inability to accept any safety. The constant feeling that the world remained an unsafe place pushed him to stand at the perimeter of every town hall, eyes darting across the crowd, scanning for threats that never materialized. The relentless startle responses and chronic inability to settle into sleep convinced him that his body was an unreliable asset and that the world outside was fundamentally hostile. Each time his nerves flared, however, the alarm only sharpened his focus on the unexplained gaps in his combat narrative, driving him back to the terrifying fragments he desperately wanted to forget. To quiet the rising dread, Elias avoided physical contact entirely, declining handshakes at public forums and pulling his sleeves down over his wrists during committee meetings. This deliberate isolation, however, only left his mind unanchored, allowing the fragmented combat scenes to surface more frequently during his lonely evenings. The constant noise and mental vigilance only hardened his belief that his body was an unreliable asset and that the world outside was fundamentally hostile. Over months, the habit of monitoring his own thoughts for impending breakdowns and keeping the television at maximum volume only widened the gaps in his recall and deepened his distrust of his own reactions. The cycle tightened relentlessly through the autumn council sessions. Every time a constituent reached out to offer support, Elias flinched and stepped back, fearing the touch would trigger the same paralysis he felt under fire. The avoidance that once protected him now left him isolated in his office, staring at blank policy briefs while his pulse raced. Constituents began noticing his withdrawn demeanor, and his reputation for steady leadership eroded into whispers of instability. He finally booked an appointment after a constituent collapsed during a public rally, the sudden rush of hands and shouts pushing him over the edge. He does not know if he can ever trust his own mind again, but he is desperate to stop the terror from dictating his days.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 86,
+  "source_persona_id": 86,
+  "experiment_timestamp": "2026-05-02 16:27:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Police violence",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.732,
+    "Triggers -- Memory": 0.0213,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6962,
+    "Memory -- Threat": 0.7891,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4438,
+    "Threat -- Memory": 0.1747,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.883,
+    "Maladaptive Strategies -- Memory": 0.3816,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5152125,
+  "edge_density": 0.4,
+  "vignette_word_count": 777,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6985,
+    "output": 9166,
+    "total": 16151
+  },
+  "vignette": "Elena, a decorated combat pilot now in her late seventies, had always prided herself on her composure under pressure. But the incident that occurred just a year ago shattered that lifelong resilience, leaving her with a profound sense of unease that permeated every aspect of her life. She had been enjoying a quiet afternoon, navigating the bustling Saturday mercado in her old neighborhood, a place she had frequented for decades. Suddenly, the shrill wail of sirens pierced the air, followed by the shouts of people and the rapid, aggressive deployment of police officers into the already crowded places. Elena found herself caught in a surging mass of bodies, overwhelmed by the chaos, the acrid smell of tear gas, and the feeling of utter helplessness as she was pushed to the ground amidst the escalating violence. It was a terrifying experience, far removed from the controlled, strategic dangers she had faced in the cockpit.\n\nIn the aftermath, the event replayed in her mind not as a coherent narrative, but as a series of disjointed snapshot memories, each a vivid, terrifying picture. Sometimes, these sudden pieces of the memory would erupt without warning, bringing with them the distinct olfactory recall of tear gas and dust, making her physically recoil. These intrusive fragments of memory quickly became potent triggers themselves, causing a profound sense of threat. She found herself increasingly unable to relax, even within the familiar walls of her own home, which once felt like a sanctuary after years of service. The pervasive feeling of threat led her to adopt new, rigid routines; she would delay sleep until the early hours, hoping that exhaustion might prevent the nightmares that often accompanied her brief attempts at rest.\n\nThe world outside her apartment soon became a minefield of potential danger. The distant wail of a siren or the sight of a crowded place would instantly trigger a cascade of physical reactivity - her heart would pound, her breath would quicken, and a cold dread would seize her. These triggers didn't just cause physical distress; they also served to violently yank her back into the trauma, flooding her with those fragmented snapshot memories and the accompanying olfactory recall. In response to this overwhelming sense of threat, Elena developed several maladaptive strategies. She began to constantly scan her environment for signs of threat, her eyes darting to every shadow, every unfamiliar face, and she developed an unnerving habit of noticing potential weapons or dangerous objects in any environment, a hypervigilance that felt like a constant, exhausting burden.\n\nHer growing sense of threat made her perceive even innocuous situations as dangerous, amplifying the power of various triggers. A police cruiser passing by, the casual gathering of people in a park she once loved - all these would immediately evoke the intense, visceral sensations of being in danger again. This constant vigilance, fueled by the conviction that danger lurked around every corner, paradoxically kept the traumatic event close in her mind, as if she needed to perpetually review its details to prepare for the next inevitable threat. The persistent intrusion of memory fragments, particularly the sudden pieces that arrived unbidden, directly influenced her maladaptive strategies. She started to avoid wearing similar clothes to what she or the police had worn that day - dark, practical garments that now symbolized vulnerability or aggression. This avoidance, she hoped, might somehow keep the painful memories at bay. However, these very maladaptive strategies, like her desperate attempts to delay sleep to avoid nightmares, inadvertently kept the memory of the event painfully active and fragmented, preventing any natural processing. The persistent intrusion of these memories, in turn, reinforced her pervasive feeling of threat, locking her in a vicious cycle. She was convinced that if she let her guard down, another terrible event would surely befall her.\n\nElena's storied career as a combat pilot, which had taught her to be perpetually aware of her surroundings, now felt twisted against her. Her trained vigilance, once a strength, had morphed into an incapacitating anxiety that made it impossible to relax. She could no longer enjoy her weekly visits to the local aviation museum, as the crowds and the presence of security personnel would invariably lead to her intense physical reactivity. Her once-active social life as a widow had dwindled to almost nothing, her friends finding her distant and perpetually on edge. The tightening grip of fear and the relentless intrusion of the past had left her feeling isolated and utterly exhausted. It was this profound sense of entrapment, this constant battle with an unseen enemy, that finally compelled Elena to seek help, desperate to reclaim some measure of peace in her remaining years.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

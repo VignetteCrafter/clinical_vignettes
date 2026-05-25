@@ -1,0 +1,204 @@
+{
+  "persona_id": 352,
+  "source_persona_id": 352,
+  "experiment_timestamp": "2026-05-05 10:55:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Auditor",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0894,
+    "Triggers -- Negative Appraisals": 0.1393,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7373,
+    "Negative Appraisals -- Memory": 0.3869,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0456,
+    "Memory -- Threat": 0.6999,
+    "Memory -- Negative Appraisals": 0.8051,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3487,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9142,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6696
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48453636363636365,
+  "edge_density": 0.55,
+  "vignette_word_count": 871,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 4,
+    "passed": 1,
+    "failed": 3,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 15074,
+    "output": 17144,
+    "total": 32218
+  },
+  "vignette": "Leilani was nineteen when the world ended for a day. She remembers the warmth of the sun on her arms at a family wedding feast, the sweet scent of frangipani, and the rare, uncomplicated feeling of happiness. Then came the sirens. They were hurried into a packed, subterranean shelter, a concrete box crammed with terrified strangers. For the next twelve hours, the only sensory input was the shudder of bombs overhead and the thick, sour smell of sweat and fear from the bodies pressed tight against hers in the dark. That day left a mark that sixty years of a quiet, orderly life as an auditor in America could not erase. The trauma never became a story she could tell; when she tries, she finds she knows what happened but is unable to find the words to describe it. Instead, it lives in her as a collection of silent, vivid snapshots.\n\nThe memories rarely announce themselves. More often, they are summoned by the mundane. Just last week, during an audit in a stuffy, windowless conference room, the scent of a nervous client's body odour caught her, and instantly, she was no longer a respected 75-year-old professional but a girl in a dark cellar, the photographic recall of terrified faces flashing behind her eyes. The intrusion was so powerful that for the rest of the afternoon, she was convinced the client could see the horror on her face, confirming her deep-seated belief that the trauma she carries is a visible stain on her character. A simple moment of joy, like laughing with her husband, can feel like a betrayal of that past, and the happiness evaporates, replaced by the conviction that she will never be able to feel normal emotions again. These triggers pull her back not just to the event, but to the devastating beliefs it left in its wake.\n\nOver the decades, these beliefs have hardened into certainties. Leilani is convinced that her trauma is a visible stain, that others can see what happened to her just by looking at her. This deep-seated feeling of being exposed governs her every move. At her firm, she is known for her peculiar habit of only sitting in chairs that are flush against a wall, a position from which she can see the entire room and, more importantly, ensure no one can stand behind her. Her walk from the train station to her office is a tense, furtive exercise in constantly checking behind her, certain that someone is following, watching, and seeing the damage she carries. Because these scanning behaviours never allow her to simply walk and arrive safely without incident, her nervous system never learns that the street is safe; instead, it concludes that her vigilance is the only thing preventing an ever-present disaster. The memory of total helplessness in the shelter fuels a present-day sense of imminent threat; if she was so vulnerable then, she must be perpetually unsafe now. This core belief that her safety is an illusion means that every unfamiliar face on the street, every unexpected noise, carries a weight of potential danger.\n\nIn the quiet of her own mind, Leilani is locked in a relentless effort to control the past. After a memory intrudes, she spends hours ruminating, going over and over why the event happened to her and meticulously replaying the moments before the sirens, searching for a different choice she could have made that would have prevented it all. This mental churning does not bring peace; instead, it keeps the photographic images sharp and accessible, ensuring they are always ready to surface. The constant rehearsal of what to say before any social interaction, an attempt to appear normal, only reinforces her belief that she is a fraud and that her life, lived behind such a careful mask, is not worth living anymore. This profound sense of worthlessness seems to call up the trauma itself, as if her mind is presenting the core evidence for her despair, flooding her again with the silent, photographic images from the shelter. The rumination and the memories feed a constant, low-grade sense of threat, which in turn makes her hypervigilant, and that feeling of being hunted often triggers the memories anew.\n\nThe cycle has grown tighter with age. Her world has shrunk to the predictable routes between home and work, places where she can manage her seating and her interactions. Even there, safety is an illusion. A colleague walking too closely behind her in the hallway can bring back the images with nauseating force. In a strange, quiet rebellion against this state of constant alert, she sometimes engages in risky behaviour, taking the long way home through a poorly lit park, as if daring the world to do its worst and prove her feelings of dread right. It was after one such evening, when her husband's frantic relief at her return was met with her flat, empty admission that she wasn't sure her life was worth living anymore, that he made the appointment for her. Leilani sits in the therapy room now, her back firmly to the wall, not with any real hope, but with the quiet, desperate fear that the pictures in her head have finally consumed everything else.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

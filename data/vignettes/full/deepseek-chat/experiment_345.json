@@ -1,0 +1,220 @@
+{
+  "persona_id": 345,
+  "source_persona_id": 345,
+  "experiment_timestamp": "2026-05-02 20:11:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 43,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9032,
+    "Triggers -- Threat": 0.1915,
+    "Triggers -- Memory": 0.9441,
+    "Triggers -- Negative Appraisals": 0.6841,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5409,
+    "Negative Appraisals -- Memory": 0.5744,
+    "Negative Appraisals -- Triggers": 0.1282,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.503,
+    "Threat -- Maladaptive Strategies": 0.9956,
+    "Threat -- Memory": 0.1183,
+    "Threat -- Negative Appraisals": 0.8348,
+    "Threat -- Triggers": 0.7649,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6192,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0506
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5336066666666667,
+  "edge_density": 0.75,
+  "vignette_word_count": 803,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3263,
+    "output": 990,
+    "total": 4253
+  },
+  "vignette": "Leilani is a 43-year-old physical therapist of Samoan descent, living in a small coastal town with her partner. Eighteen months ago, she was driving home from a late shift when she struck a man who had stepped onto a poorly lit road. She stopped immediately, called for help, and stayed with him until the ambulance arrived, but he later died from his injuries. The police and witnesses confirmed it was an accident, but Leilani has never been able to accept that. She replays the moment in fragments-the thud, the headlights catching his face, the smell of alcohol on his breath when she knelt beside him-but she cannot tell the story in a straight line. Even to herself, the sequence feels jumbled, like snapshots without a narrative. When she tries to piece it together, she feels a wave of shame so intense it nearly stops her breath, because what she remembers most vividly is not the impact but the sound of her own voice saying, \"I'm sorry, I'm so sorry,\" over and over, as if those words could undo what had already happened.\n\nThe smell of alcohol is the worst trigger. It hits her without warning-a patient's breath, a spilled drink at a restaurant-and suddenly the memory surges back, more real than anything around her, as if she is still kneeling on the cold asphalt. When colleagues mention the accident in passing, or when she sees a news report about a similar crash, the same thing happens: the memory feels physically present, and with it comes a crushing certainty that she is a person who caused someone's death. She has come to believe that if she really let herself think about the event, she would not be able to handle it-that she would fall apart completely. This belief has made her avoid any conversation about the crash, and she has noticed that the more she pushes the thoughts away, the more the triggers seem to multiply. She finds herself scanning every room for potential weapons or dangerous objects, even in her own home, and she is flooded with guilt and shame whenever she notices a bottle of alcohol or a dark stretch of road. She is certain that the person she has become-jumpy, withdrawn, haunted-is unrecognisable from the calm, capable woman she used to be, and she cannot forgive herself for not doing more, even though she knows logically there was nothing else she could have done.\n\nTo manage the constant feeling of threat, Leilani has developed a pattern of small, compulsive behaviours. She spends money impulsively-online shopping late at night, buying things she does not need-as a way to distract herself from the images that press in when she is alone. She also makes sure to stay near an exit in every room she enters, whether it is the clinic, a grocery store, or a friend's living room. On bad days, she takes a small amount of marijuana to dull the edge of the flashbacks and the shame. But these strategies only make things worse. After she spends money, she feels a fresh wave of guilt, and the shame reinforces her belief that she cannot handle her own mind. The marijuana, in turn, makes her more sensitive to triggers the next day-she will catch the scent of alcohol in a parking lot and feel her chest tighten, the memory rushing back as if no time has passed. She has started avoiding trauma-related events entirely: she no longer attends community gatherings where alcohol might be served, and she has asked her partner to drive at night because she cannot bear the sight of headlights on a dark road.\n\nAt work, Leilani has become hypervigilant. She notices every sharp object in the treatment room-scissors, needles, even the metal edge of a table-and she finds herself scanning her patients' hands and pockets as if expecting a weapon. She has pulled away from a colleague who smelled faintly of beer after lunch, making an excuse about a phone call, and she now schedules her breaks to avoid the staff lounge. Her partner has noticed that she is distant and irritable, and she has stopped going to their weekly dinners with friends, saying she is too tired. What finally brought her to seek help was a moment in the clinic last week: a patient mentioned a car accident during a session, and Leilani froze, her hands trembling, unable to speak for nearly a minute. She excused herself and spent the rest of the afternoon in the supply closet, fighting off the memory and the shame. She is terrified that she will lose her job, and more than that, she is afraid that she will never feel like herself again. She hopes that someone can help her find a way to live without the constant weight of what happened.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

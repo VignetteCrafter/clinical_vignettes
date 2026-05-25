@@ -1,0 +1,198 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-02 11:37:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 862,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3229,
+    "output": 1022,
+    "total": 4251
+  },
+  "vignette": "Aung was 77, a retired surgeon born to a South Eastern Asian family and still living with his wife in the same house where he had tried, for years, to keep himself orderly and useful. His difficulties traced back to a night in the operating theatre decades earlier, when he had been called in to witness a catastrophic burn injury after an industrial accident. He remembered the smell first: burnt tissue and singed clothing that seemed to cling to the room long after the patient had been taken away. The skin temperature on his own hands that night, heated under the surgical lights and slick beneath gloves, had lodged in his mind in a way he could not explain. Even now, a particular warmth on his skin-an overheated room, a bath that is too hot, sunlight trapped against his forearm-could pull him back to that night with startling force, and stress in any form made the reaction sharper. On difficult days he felt abruptly jumpy, bracing at unexpected or loud sounds, and he would scan the environment before he could stop himself, as if danger might arrive in the next second. He had come to believe that his body kept reacting as if it were still in danger even when he was safe, and that there was something wrong with him as a person for not simply being able to leave it behind. That conviction fed a constant sense that he had to be especially careful because one never knew what could happen next.\n\nOver time, those appraisals shaped how he lived. Aung began trying hard not to think about the event at all, and when the memories pushed in, he pushed away any positive feeling that came with family visits, a good meal, or a quiet afternoon, because even comfort felt unsafe to him, as if letting himself relax would make him vulnerable. He also avoided television programmes, films, and articles about accidents, hospitals, or fires, and his wife had noticed that he would change the channel quickly if a scene included smoke or a hospital corridor. In his retirement routine, he became cautious in ways that sometimes looked almost reckless to others: he took too many risks on short errands, walking faster than was sensible or ignoring his own fatigue, as though he needed to prove he was still in control. Yet the same vigilance that drove those actions also made him pull back from ordinary life. A faint burnt smell from a neighbour's cooking on the apartment stairwell, or the stress of a family disagreement, could set him on edge and send him back to his effort to suppress the memory.\n\nWhat Aung found most unsettling was that the memory did not always arrive as a clear scene. At times it came stripped of image, only the full emotional intensity breaking over him-fear, helplessness, and the tense nausea of that night-without a coherent picture to hold onto. When fragments did surface, they felt strangely alien, as if the event belonged to someone else rather than to him, and the sequence of what had happened was confused and difficult to put in order. He would try to force the pieces into place, but the more he strained, the more disjointed they became. Those gaps deepened his belief that something was wrong with him, and that his body's reactions meant he remained unsafe in the present. The result was a tightening loop: when his body jumped at a sudden sound or a hot draft against his skin, he became more focused on danger, and that hyperalert state would bring the memory closer again. Once it was there, he reacted by trying not to think, by shutting down feeling, by turning away from anything resembling the event, but those efforts rarely settled him for long.\n\nAs weeks and months passed, the things he avoided became more potent rather than less. The more he stayed away from films, news reports, and even conversations about injuries, the more starkly the burnt smell in the stairwell or the sudden heat from a kettle could seize him. Because he kept pushing away the memory and any comfort tied to it, the emotional force would return in raw waves, and each wave seemed to confirm that his body could not be trusted. He had gradually become more watchful in the home he shared with his wife, pausing at odd noises, listening for unexpected sounds in the night, and feeling compelled to stay alert in a way that exhausted him. His wife described him as present but distant, less able to enjoy the warmth of grandchildren's visits, and Aung admitted that he often cut those moments short before they could feel too good. Only recently, after a particularly intense episode in which a sudden burnt smell at breakfast left him trembling and unable to settle for hours, did he agree to seek help. He came now because he was afraid the jumpiness, the avoidance, and the sense that something was wrong with him would keep narrowing his life, and because a part of him still hoped he might learn how to feel safe in his own body again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

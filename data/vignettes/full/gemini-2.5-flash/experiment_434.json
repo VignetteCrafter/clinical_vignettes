@@ -1,0 +1,175 @@
+{
+  "persona_id": 434,
+  "source_persona_id": 434,
+  "experiment_timestamp": "2026-05-02 20:37:27",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 31,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Divorced",
+    "occupation": "Paramedic",
+    "trauma_type": "Police violence",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5893,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2439,
+    "Threat -- Maladaptive Strategies": 0.2441,
+    "Threat -- Memory": 0.6568,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5818,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5604
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47938333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 673,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6438,
+    "output": 10370,
+    "total": 16808
+  },
+  "vignette": "Anna, a 31-year-old paramedic, sought therapy after her recent divorce, acknowledging that her life had become unmanageable since an incident of police violence two years prior. On a chaotic night call, while attending to a motor vehicle accident victim, she had been shoved forcefully against an ambulance by an officer, who mistook her urgent movements for non-compliance. The unexpected touch, the sudden impact, and the sheer stress of the situation, compounded by the officer's uniform, left her reeling, her stomach churning with a nausea that was more fear than injury.\n\nEver since that night, Anna's memory of the event remained stubbornly fragmented. When she tried to explain what happened, she would lose the thread and couldn't finish, the sequence of events confused and jumbled in her mind. Crucially, the memory didn't feel like something that had happened in the past; it felt like it was happening right now, a terrifying loop that could spring to life at any moment. Because the memory was so vivid and immediate, Anna's mind started to interpret seemingly innocuous stimuli - a sudden loud noise, an unexpected touch - as direct precursors to the trauma, transforming them into potent triggers. This pervasive sense that the trauma was still unfolding meant Anna lived in a constant state of alert, profoundly impacting her sense of safety. She found herself incessantly scanning her surroundings for signs of danger, particularly when on calls or in public spaces. She would always choose where to sit based on how safe or protected she felt, often with her back to a wall, and any unexpected touch would make her startle with alarm, a jolt of panic shooting through her.\n\nThis perpetual state of threat meant that certain cues became unbearable. The feeling of stress, similar to that night's high-stakes environment, or the familiar nausea that had gripped her, could instantly transport her back. Even a light, unexpected touch from a colleague or a patient would trigger the visceral memory, making her heart pound as if the assault were recurring. In an effort to manage this overwhelming sense of danger, Anna developed a rigid set of coping strategies. She began actively avoiding anything that reminded her of the person who harmed her, particularly authority figures and uniforms. This became challenging in her paramedic role, where police presence is often unavoidable. She also made a conscious effort to suppress any anger she felt, fearing that expressing it would only escalate conflict or draw unwanted attention, mirroring her helplessness during the incident.\n\nWhile these strategies offered a momentary sense of control, they inadvertently kept her trapped in a cycle of heightened threat. By constantly avoiding authority figures, Anna never had the chance to experience safe interactions that might challenge her perception of them as inherently dangerous, thus reinforcing her need to scan for danger. Her suppressed anger, instead of dissipating, often manifested as a low-level hum of anxiety, further fueling her sense of vulnerability. This constant vigilance, ironically, also made it impossible for the memory to settle as a past event. Her brain, perpetually focused on survival, couldn't process the trauma coherently, leaving it fragmented and feeling present. Similarly, by actively avoiding cues related to the perpetrator and suppressing her emotional reactions, Anna inadvertently prevented her mind from ever piecing together the full story, keeping the memory confused and immediate rather than allowing it to integrate into her past.\n\nThe cumulative effect on her life was devastating. Her inability to openly collaborate with police on scenes, or her hesitation to provide urgent care that involved unexpected touch, began to strain her professional relationships and made her job, once a source of pride, a minefield of triggers. Her divorce, she admitted, was largely due to her increasing emotional distance and her partner's inability to understand her constant state of fear. She came to therapy exhausted, feeling that she was losing herself entirely, desperate to find a way out of the invisible cage she had built around her life, terrified that she would never again feel truly safe or whole.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

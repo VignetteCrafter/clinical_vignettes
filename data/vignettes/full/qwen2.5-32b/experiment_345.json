@@ -1,0 +1,220 @@
+{
+  "persona_id": 345,
+  "source_persona_id": 345,
+  "experiment_timestamp": "2026-05-04 05:02:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 43,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9032,
+    "Triggers -- Threat": 0.1915,
+    "Triggers -- Memory": 0.9441,
+    "Triggers -- Negative Appraisals": 0.6841,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5409,
+    "Negative Appraisals -- Memory": 0.5744,
+    "Negative Appraisals -- Triggers": 0.1282,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.503,
+    "Threat -- Maladaptive Strategies": 0.9956,
+    "Threat -- Memory": 0.1183,
+    "Threat -- Negative Appraisals": 0.8348,
+    "Threat -- Triggers": 0.7649,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6192,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0506
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5336066666666667,
+  "edge_density": 0.75,
+  "vignette_word_count": 588,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2851,
+    "output": 715,
+    "total": 3566
+  },
+  "vignette": "Maria, a 43-year-old Oceania woman and physical therapist, has been grappling with the aftermath of an accident that occurred at work several months ago. During a routine session, she inadvertently caused serious injury to one of her patients, leaving them with severe complications. Since then, Maria's life has been marked by a relentless cycle of triggers, maladaptive strategies, heightened threat perception, memory disturbances, and negative appraisals. The incident continues to haunt Maria through various triggers. The smell of alcohol from clients who have had drinks before their sessions brings her right back to that moment, making it nearly impossible for her to focus on treatment. This olfactory trigger often leads her to impulsively spend money at local shops after work as a way to distract herself and seek comfort. She has also developed a habit of staying close to exits in any environment she finds herself in, an unconscious safety mechanism that provides a sense of control. Whenever Maria is reminded of the event, either through conversations or personal recollections, she experiences strong negative emotions such as fear, horror, anger, guilt, and shame. These feelings are so intense that they often trigger flashbacks, where she suddenly feels like she is reliving the accident again. The memories of what happened feel more real and vivid than any ordinary event, making it almost impossible for her to construct a coherent narrative of what actually occurred. Maria's internal dialogue is dominated by negative appraisals. She believes that if she were to think about the event, she would not be able to handle it, leading her to avoid such thoughts at all costs. The person she has become feels unrecognizable to herself, and she constantly questions whether she will ever forgive herself for what happened. This self-blame and fear of re-experiencing the trauma drive her to engage in maladaptive behaviors like compulsive spending and drug use as a way to numb her emotional pain. Her heightened sense of threat is exacerbated by these negative appraisals. She finds herself constantly on edge, noticing potential weapons or dangerous objects in any environment she enters. This hypervigilance makes it nearly impossible for her to relax or feel safe anywhere outside her home. The more she feels threatened and overwhelmed, the more likely she is to engage in further maladaptive strategies such as spending money impulsively or taking drugs, which in turn reinforces her negative self-view and fear of re-experiencing the trauma. The cycle of triggers and subsequent reactions has significantly impacted Maria's professional life. She finds it increasingly difficult to perform at work without feeling triggered by the smell of alcohol on patients' breath or being reminded of the accident during sessions. This has led to a noticeable decline in her effectiveness as a physical therapist, with colleagues noticing her distracted demeanor and reduced engagement. Maria's relationship with her partner is also strained due to this ongoing turmoil. Her maladaptive behaviors have caused financial strain, leading to arguments and tension at home. She feels isolated, believing that she cannot confide in anyone about what happened without feeling even more shame. What finally brought Maria to seek help was a combination of the escalating impact on her work and personal life and a growing sense of hopelessness. While she is terrified of revisiting the traumatic event and reliving its horrors, she desperately hopes for relief from the overwhelming guilt and shame that has consumed her daily existence. She is seeking therapy with the hope of finding some semblance of peace and reclaiming control over her life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "persona_id": 150,
+  "source_persona_id": 150,
+  "experiment_timestamp": "2026-05-02 17:12:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      },
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Visual (Body Parts)",
+        "value": "Specific body parts associated with the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8787,
+    "Triggers -- Threat": 0.7964,
+    "Triggers -- Memory": 0.9193,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6154,
+    "Memory -- Maladaptive Strategies": 0.8492,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9021,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5644,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2894,
+    "Threat -- Triggers": 0.4374,
+    "Maladaptive Strategies -- Memory": 0.629,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4408,
+    "Maladaptive Strategies -- Threat": 0.1817
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6253166666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 871,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11063,
+    "output": 20193,
+    "total": 31256
+  },
+  "vignette": "Liam, a 21-year-old, married and currently unemployed, sought help after months of escalating distress following a horrific incident that irrevocably altered his life. He vividly recalled the spring afternoon when he and his wife, Clara, were enjoying a walk in their local park. A sudden, unprovoked altercation with a group of strangers escalated rapidly. He remembered the sickening thud as Clara was pushed to the ground, the specific, mangled shape of her arm after one of them kicked her, and the taunting remarks hurled at them, specifically targeting their newlywed status. The metallic tang of fear and blood had filled the air, a scent that sometimes still intruded when he thought about the frightening event.\n\nIn the aftermath, Liam found himself trapped in a relentless cycle of fear. Now, even the most innocuous situations could trigger an intense internal alarm. He became acutely sensitive to any person acting suspiciously in his periphery, and comments on family, even innocent ones from relatives, would send a jolt through him, instantly recalling the public humiliation and terror of that day. These triggers would often lead to a sudden feeling or acting as if the stressful experience were actually happening again, a terrifying flashback where he was back in the park, powerless. The persistent sense of threat meant Liam was immediately on guard at the slightest sudden movements by others, his body tensing, heart pounding. This constant vigilance, driven by an ever-present feeling of danger, made him interpret more and more neutral stimuli-like a sudden rustle of leaves or a stranger's quick glance-as potential threats, expanding the array of things that could trigger his alarm. This constant state of hyperarousal also profoundly impacted his sleep, leaving him with trouble falling or staying asleep most nights, further eroding his ability to cope. Consequently, Liam started to actively steer clear of many places and situations, such as crowded public areas or any discussions about family responsibilities, which he knew could easily spark these overwhelming feelings and memories.\n\nLiam had come to believe that his body kept reacting as if he was still in danger even when he was safe, a terrifying sense that his own physiology had turned against him. This appraisal, \"my body as enemy,\" fueled his vigilance, making him even more prone to interpret ambiguous cues as perceived threats, thus intensifying how easily triggers would set him off. He also struggled with the belief that he was no longer capable of doing the things that defined him, especially protecting his wife, and that he couldn't rely on himself in any meaningful way. This profound sense of inadequacy and self-blame meant that even innocuous comments about responsibility or protection from others now felt like pointed accusations, becoming new, painful triggers. These negative appraisals were profoundly reinforced whenever he was confronted with the photographic recall of the event, remembering what happened during the frightening event just like looking at photographs in his mind, clear and unyielding, leaving him with a deep sense of inadequacy.\n\nTo manage the overwhelming feelings, Liam developed a range of maladaptive strategies. The perceived threat he felt from various triggers often led him to avoid situations where he might encounter them; for instance, he completely stopped watching TV programmes or films that depicted any kind of violence or family conflict, fearing they would reignite his distress. He also began to avoid being alone in a room or building, needing Clara's presence for a sense of safety, which strained their marriage and prevented him from seeking employment. When the flashbacks or the constant vigilance became too much, and the sense of threat utterly consumed him, he would sometimes hurt himself physically to release overwhelming feelings, a desperate attempt to regain control. These avoidance behaviours, while providing temporary relief, paradoxically made him more sensitive to potential triggers when he did encounter them, as he had fewer opportunities to learn that many situations were, in fact, safe.\n\nThe vividness of his memories, particularly the photographic recall, made it incredibly difficult for Liam to process the event. He found he couldn't seem to put the frightening event into words, feeling a profound nonverbal memory of the trauma. This inability to articulate his experience meant the memories remained unprocessed, and his efforts to avoid thinking about them or talking about them (part of his maladaptive strategies) only seemed to cement their hold, making them feel even more real and immediate when they did break through. His persistent feeling of threat, which kept him on constant alert, also contributed to his negative appraisals, cementing his conviction that he was fundamentally compromised and unable to protect himself or his loved ones.\n\nLiam's unemployment meant he spent most of his days at home, often alone while Clara was at work, intensifying his avoidance of being alone. This isolation further limited his opportunities for distraction or positive experiences, leaving him more susceptible to the intrusive memories and the pervasive sense of threat. The constant anxiety and the debilitating flashbacks eventually led him to seek help, hoping to find a way to reclaim his life and rebuild his trust in himself, but deeply afraid that his body would never stop reacting as if he was still in danger, even when he was safe.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

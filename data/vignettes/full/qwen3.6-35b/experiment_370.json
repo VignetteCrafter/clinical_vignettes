@@ -1,0 +1,187 @@
+{
+  "persona_id": 370,
+  "source_persona_id": 370,
+  "experiment_timestamp": "2026-05-03 21:44:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Counselor",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Therapy Content",
+        "value": "avoid thinking about anything discussed in therapy"
+      },
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5641,
+    "Triggers -- Threat": 0.1559,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.7045,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0694,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6693,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0188,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9215,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.48
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4479375,
+  "edge_density": 0.4,
+  "vignette_word_count": 604,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2682,
+    "output": 731,
+    "total": 3413
+  },
+  "vignette": "The first time Elias Vance realized his body could turn against him, he was seventeen, gasping on the floor of his university dorm. The collapse had been sudden, a violent cascade of symptoms that landed him in the emergency department and later the intensive care unit. For three weeks, his reality was defined by the sharp, repeated pinch of blood draws, the cold bite of a venous drip threading into his arm, and the invasive glare of a scope passing down his throat. Through it all, the air remained thick with the sterile, iodine-heavy scent of the hospital wards. He survived the illness, but the months of recovery left a lasting fracture, and when he finally returned to campus, the physical architecture of his daily life had permanently shifted. At first, the triggers were sporadic but relentless. The sharp sight of a needle on a campus nurse's tray immediately sparked a hot rush of panic, his palms sweating and his chest tightening as if he were back on that gurney. When his body flared into that familiar state of physical reactivity, a quieter conviction began to take root. He started to feel that he could no longer trust his own physiology, that it had already proven itself capable of sudden betrayal. The moment a medical procedure was mentioned or an examination table came into view, that terror drove him to avoid hospitals, ambulances, and any clinic where his body might be inspected. He found himself skipping counseling practicum sessions that discussed trauma narratives, convinced that listening to those topics would only feed the fire. His conviction that nothing in his life felt meaningful anymore pushed him further into withdrawal, which in turn taught him to delay sleep, staying up until his eyes burned just to keep his guard up. Fearing that his own body was an enemy waiting to react, he began scanning every room for physical cues, which only magnified the potency of the hospital antiseptic smell drifting from nearby wellness centers. The constant physical reactivity left him chronically drained, which meant he had to push himself away from medical cues even harder and continue delaying sleep to avoid the vulnerability of lying down. His refusal to rest stripped his nervous system of recovery, so the threat of a sudden startle to movement worsened; a dropped textbook or his roommate's sudden gesture now jolted him into a full-body flinch. That lingering physical tension kept his nerves wound tight, so the mere whir of a refrigerator or a glint of metal triggered the same visceral dread, pulling him back into the cycle. By his junior year, the loop was tightening. He worked as a peer counselor at the university health center, a role that now felt like walking through a minefield. He had to leave a session when a student's IV arm came into view, his vision blurring with the old terror, and his exhaustion from sleepless nights made him flinch at his girlfriend Lena's sudden touches, creating a quiet, aching distance between them. Now, at nineteen, Elias sits in the office of a community clinic, his palms damp on the folder in his lap. The PCL5 assessment that landed him here reflects a score that feels less like a number and more like a full-body confession. He came because the sleepless nights have given way to daytime dizziness, and because he is terrified that the cycle will leave him completely isolated. What he hopes for, more than anything, is to stop waiting for his body to fail him again, and to find a way back to the life he thought he was building.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

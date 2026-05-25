@@ -1,0 +1,194 @@
+{
+  "persona_id": 300,
+  "source_persona_id": 300,
+  "experiment_timestamp": "2026-05-03 20:09:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Chaplain",
+    "trauma_type": "Terrorism",
+    "pcl5": 79
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Positive Emotion Confusion",
+        "value": "Positive emotions"
+      },
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6389,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.565,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4716,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.931,
+    "Negative Appraisals -- Triggers": 0.9188,
+    "Memory -- Maladaptive Strategies": 0.0956,
+    "Memory -- Threat": 0.6304,
+    "Memory -- Negative Appraisals": 0.1776,
+    "Memory -- Triggers": 0.6416,
+    "Threat -- Maladaptive Strategies": 0.8784,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3855
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5848749999999999,
+  "edge_density": 0.6,
+  "vignette_word_count": 690,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2936,
+    "output": 852,
+    "total": 3788
+  },
+  "vignette": "Tasha Vance was 44 when she finally sat in a therapist's office, though her life had been fractured 15 years prior when a terrorist bomb detonated at a city community festival. The blast had thrown her against a concrete pillar, and the institution that organized the gala had collapsed into silence before help arrived. In the months that followed, her memories refused to settle into a coherent timeline; smoke often appeared before the screams, and the date of her rescue shifted with each telling. Yet, despite the confused sequence, the recollections possessed a chilling clarity, returning with full sensory reliving that felt more real and vivid than any ordinary day. Because the trauma unfolded without warning or protection, the sheer chaos solidified her conviction that the world was inherently dangerous and that the institutions meant to safeguard her had fundamentally failed. The impossibility of her reactions at the time reinforced her belief that she was a bad coper, entirely unequipped to handle such devastation. As a chaplain at a sprawling multi-faith campus, Tasha's professional duties forced her daily encounters with the very stimuli that now felt perilous. She could not walk through the bustling fellowship hall without experiencing a sudden, confusing dread when she witnessed genuine joy or heard sudden laughter; the warmth of the space directly triggered a visceral suspicion that something terrible was about to happen. When a visiting group loudly debated a moral issue in the courtyard, their perceived disrespect ignited a sharp flare of moral violation, which immediately reinforced her appraisal that society had lost its ethical compass. This appraisal of a broken world, in turn, made her own inability to navigate the campus without panic feel like proof of her incompetence, deepening her fear of any situation where she might lose control. To cope with these mounting distress signals, Tasha developed rigid routines. She began performing silent mental rituals in the sacristy, convinced that only precise, repetitive prayers could ward off future catastrophes, while her undereating throughout the workday served as a physical bulwark against vulnerability. Her monitoring of the environment became exhaustive and inescapable. Tasha always chose where to sit during meetings based strictly on how protected she felt, typically claiming a corner booth with her back to the wall, a habit that made her visibly flinch whenever security personnel or uniformed police walked through the door. She watched other parishioners closely for any flicker of aggression, and the more she scanned for threats, the more she interpreted neutral glances as hostile intent, cementing her belief that institutions had abandoned everyone to their own survival. The campus intercom system, which occasionally blared over the loudspeakers, triggered immediate threat in sounds, a hyperarousal that was sharpened by memories that still felt more real than normal life. Because she could not trust her own cognitive processing, she avoided authority figures entirely, resigning her pastoral supervision role and operating as a low-level counselor instead. Over the past eighteen months, the cycle has tightened relentlessly. When the intercom crackled or a heavy door slammed, her threat in sounds would spike, compelling her to retreat to her safe seat and begin her mental rituals; the rituals, however, only heighten her vigilance rather than quiet her nerves, so she finds herself watching others even more intently. Her undereating leaves her physically depleted, meaning a single loud noise feels like an immediate catastrophe rather than a mundane occurrence, which then triggers another wave of moral violation and loss of control. Every time she restricts her eating or performs a prayer to keep the darkness at bay, her body remains in a state of suspended alarm, making the world feel perpetually volatile. Tasha Vance finally sought clinical help last Tuesday after a parishioner accidentally knocked over a display stand with a loud clatter, sending her into a prolonged dissociative state. She sits alone in the waiting room now, terrified that her inability to eat or sleep will cost her her ministry, yet hoping that someone might finally help her untangle the rituals from the reality, proving that she is not a bad coper, but simply someone who survived a world that broke.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

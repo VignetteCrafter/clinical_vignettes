@@ -1,0 +1,198 @@
+{
+  "persona_id": 177,
+  "source_persona_id": 177,
+  "experiment_timestamp": "2026-05-03 17:16:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 54
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8255,
+    "Triggers -- Threat": 0.3069,
+    "Triggers -- Memory": 0.3202,
+    "Triggers -- Negative Appraisals": 0.2588,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6748,
+    "Negative Appraisals -- Threat": 0.8821,
+    "Negative Appraisals -- Memory": 0.5211,
+    "Negative Appraisals -- Triggers": 0.5042,
+    "Memory -- Maladaptive Strategies": 0.8257,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6415,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2086,
+    "Maladaptive Strategies -- Negative Appraisals": 0.248,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5181166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 724,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2974,
+    "output": 877,
+    "total": 3851
+  },
+  "vignette": "The ruptured canister in the abandoned dye factory still played in Elena's mind not as a closed case file, but as a suffocating present. She had been tracing illegal waste dumps when a pressurized drum split, spitting a thick, acrid vapor that clung to the damp concrete. When she finally dragged herself toward the loading bay, her lungs burned and refused to draw full breaths. The hazmat team arrived in stiff protective gear, scrubbing her arms with aggressive antiseptic wipes that stung her skin and flooded the narrow alley with a sharp, clinical stench. She remembered pressing her palms over her face to shield it from their unyielding uniforms, then mentally forcing herself to count structural steel beams to stop the panic from swallowing her. She never quite managed to piece together which valve had failed or how the ventilation system gave way; her recollections arrived as disjointed snapshots, and she quickly learned to push those gaps away before they solidified. The hospital smell and the phantom scent of the rescue team's sweat would later ignite the same choking sensation, and because the memories felt so vivid, so undeniably alive in the room with her, she convinced herself the danger had not passed. That lingering terror convinced her that the agency had abandoned her during the spill, cementing a quiet, permanent belief that she would never again feel safe or experience normal affection. In the months that followed, Elena's detective work grew increasingly difficult. When a shift commander called her into the precinct's evidence bay for a routine safety debrief, she immediately turned her chair toward the wall and found herself reciting case file numbers aloud until the meeting ended. Her body never truly relaxed on the job. She found herself scanning the perimeter of every crime scene, bracing at the sudden crack of a car backfiring or the sharp bark of a patrol radio, her muscles coiled tight as if anticipating another release of invisible poison. She had come to believe she must remain on perpetual guard, which meant scanning every doorway and flinching at every echo. That conviction also seeped into her perception of the air itself; a whiff of another officer's gym sweat near the locker rooms or the faint scent of antiseptic from a clinic waiting room would instantly spike her pulse, convincing her that the same suffocating cloud was returning. She had come to believe the people who should have protected her had let her down, and because she was always scanning, always braced for the next sound, her body remained wired for escape, which meant the sensory triggers would only grow more potent, feeding the very fear they provoked. Now, at fifty-seven, Elena sat in her dimly lit living room, the weight of years pressing on her shoulders. The habits she had cultivated were no longer choices but reflexes. When the neighbor's garbage truck coughed a diesel puff that carried the faint tang of industrial cleaner, her breath hitched and her shoulders locked. The sensory spike immediately flooded her mind with fragmented images of the factory floor, and because the memories felt present rather than past, she convinced herself the threat was ongoing. Her instinct was to cross her arms over her face and mentally force herself to think of her old patrol routes, but the very act of shutting down only convinced her that her mind was failing, that she was permanently broken. That belief tightened her posture further, convincing her she must remain on perpetual guard, which meant scanning every sound and bracing at every echo. And because she was always scanning, her body stayed on alert, which meant a single whiff of a coworker's sweat or the sterile smell of a clinic waiting room would instantly resurrect the terror, feeding the conviction that the institution had left her to suffocate alone. She finally made the appointment after a patrol sergeant asked her to testify at a departmental review. The thought of standing in front of microphones and uniformed officials made her palms sweat and her chest constrict until she couldn't speak. She was terrified of collapsing on the stand, but beneath that fear was a quiet, desperate hope that someone might finally help her unclench the vise she had been wearing for years, even if she suspected the feeling of calm might never truly return.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "persona_id": 2,
+  "source_persona_id": 2,
+  "experiment_timestamp": "2026-05-02 18:44:08",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Prosecutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Children Present",
+        "value": "Being around children"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Physical Vulnerability",
+        "value": "My body has been permanently damaged by what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0807,
+    "Triggers -- Negative Appraisals": 0.5388,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.4676,
+    "Negative Appraisals -- Memory": 0.9261,
+    "Negative Appraisals -- Triggers": 0.2274,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7706,
+    "Memory -- Negative Appraisals": 0.8236,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0755,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7207,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5145555555555555,
+  "edge_density": 0.45,
+  "vignette_word_count": 722,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2995,
+    "output": 3310,
+    "total": 6305
+  },
+  "vignette": "Carlos, a 67-year-old widowed Latino prosecutor, had built his career on the certainty that he could read people and control any room. That certainty was destroyed during a visit to the home of a long-time friend, a fellow attorney he had trusted for decades. The assault happened in the study, a room Carlos had been in many times, but that afternoon the friend's young grandchildren were playing in the adjoining living room; Carlos could hear their voices through the half-open door. The friend turned on Carlos without warning, and during the assault Carlos's cheek pressed against the cold tile floor-a specific, sharp temperature on his skin that he would never forget. Afterwards, he felt irrevocably dirty, as if the contamination had seeped into his bones. The world, he concluded, was fundamentally dangerous, and his body had been permanently damaged, broken in a way that could not be undone.\n\nIn the months that followed, the memory of that afternoon became his uninvited companion. It forced its way into his mind with vivid clarity-the children's laughter, the cold tile, the betrayal-and it always felt as if it were happening right then, not something over and done with. When he walked into a courtroom or a colleague's office, a familiar face could suddenly trigger that memory, and the moment he heard a child's voice in a hallway or restaurant, the assault would flood back, along with the unbearable sense of contamination. The cold sensation on his skin, even from a chilly air conditioner, could do the same. Each recurrence of the memory reinforced his belief that the world was a place of hidden threats, and that only constant vigilance could keep him safe.\n\nCarlos began to change his daily habits in subtle but profound ways. As a prosecutor, he had to enter many new rooms-witness waiting areas, unfamiliar courtrooms, deposition suites. But now he avoided going to any place he had not already scouted, because he could not assess the danger there. The moment he did enter a room, his eyes automatically swept the space for exits, noting every door and window. He also found himself cataloguing potential weapons in any environment: a letter opener on a desk, a heavy stapler, a lamp cord. This hypervigilance, born from his conviction that danger was everywhere, often triggered his memory of the assault-especially when he spotted an exit that reminded him of the door he had been unable to reach. And the constant scanning itself made him more attuned to triggers: a known person walking toward him would catch his attention, and the cold draft from an air vent would register acutely, each one pulling him back into the traumatic scene.\n\nHis negative appraisals deepened the cycle. Feeling contaminated and vulnerable, he was certain that other people-even those he had known for years-carried hidden malice. This belief made him avoid certain colleagues, and he began to see known people not as allies but as potential threats. The more he saw the world as dangerous, the more he stayed away from unfamiliar places, reinforcing his isolation. At the same time, the memory of his physical vulnerability-the sense of being trapped and overpowered-made him scan for weapons even more anxiously. And each time he felt that chill on his skin, it confirmed for him that his body was damaged, which made the memory feel even more present.\n\nOne concrete consequence emerged in his work: he requested to be assigned only to cases in courthouses he already knew, and he stopped attending mandatory social gatherings with other attorneys. His supervisors noticed he was declining high-profile assignments that required travel to new venues, and his relationship with his adult daughter suffered because she had young children, and being around them became unbearable. He avoided her home entirely, making excuses.\n\nCarlos finally sought help because the avoidance was no longer sustainable. He had missed a critical court hearing because the assigned room was unfamiliar, and he had spent the morning circling the block, unable to make himself walk in. What frightened him most was the thought that he might never feel clean again, and that his body-the only one he had-had been irreparably broken. But he also hoped that understanding the machinery of his own mind might give him back even a fraction of the control he once had in a courtroom.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

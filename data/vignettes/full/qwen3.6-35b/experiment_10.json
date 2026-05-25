@@ -1,0 +1,187 @@
+{
+  "persona_id": 10,
+  "source_persona_id": 10,
+  "experiment_timestamp": "2026-05-03 13:35:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Plumber",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5143,
+    "Triggers -- Threat": 0.8452,
+    "Triggers -- Memory": 0.0373,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5848,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6006,
+    "Threat -- Memory": 0.7886,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9844,
+    "Maladaptive Strategies -- Memory": 0.9005,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0539,
+    "Maladaptive Strategies -- Threat": 0.5247
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.58343,
+  "edge_density": 0.5,
+  "vignette_word_count": 584,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2666,
+    "output": 712,
+    "total": 3378
+  },
+  "vignette": "Leilani was ten when her stepfather's discipline shifted from stern correction to physical force. The kitchen linoleum grew cold beneath her knees, the air thick with burnt coffee and the quiet, controlled stillness that preceded his swings. She learned that his calmest expressions were the most dangerous, that his eyes tracked her every shift of weight, and that a single raised voice could ignite sudden, unannounced violence. When he finally left, the silence he took with him left a vacuum that slowly filled with a new kind of vigilance. Over the years, the quiet of her own home ceased to feel safe. At work, crawling through the narrow, dim crawl spaces of suburban basements to clear blocked sewer lines, Leilani found herself constantly scanning the corners. The faint rustle of insulation or the sudden clank of a wrench against a pipe made her shoulders jump as if a fist were already swinging. By her late twenties, the sensory world had become a minefield. When she heard shouting across a job site or felt a neighbor's gaze linger on her toolbox, the sudden spike in her nervous system directly drove her to suppress her thoughts and force herself to skip meals. Those same cues also immediately triggered her body's alarm system, leaving her constantly tense and ready to react. Expressions of anger, even when delivered calmly by a client or her husband, instantly pulled up fragmented recollections, leaving her with only partial clarity and a sense that the rest was missing. The way those incomplete, alien memories played out in her mind then fed directly into her physiological hyperarousal, making it nearly impossible to concentrate on pipe fittings or gauge readings. This relentless state of alertness fractured her recall further, ensuring the memories remained disjointed and unmoored from her sense of self. The cycle tightened with each shift. Her body's constant tension and startle response to nearby movement forced her to seek relief through mental distraction and thought suppression, using food restriction to ground herself in the physical present. Yet, her reliance on suppression and distraction only widened the gaps in her recall, making the memories feel increasingly alien and inaccessible. The cognitive load of maintaining these strategies drained her nervous system, directly worsening her concentration difficulties and physical tension. The resulting exhaustion made her hypersensitive to environmental cues, turning ordinary sounds and glances into potent triggers. Depriving herself of rest and food heightened her baseline reactivity, which in turn made the triggers feel more immediate and overwhelming. Working late into humid nights, tightening joints in unfamiliar guest bathrooms, Leilani would catch a colleague's sudden movement and feel her chest tighten, forcing her to retreat to the van to recite water pressure calculations until her breathing slowed. The suppression worked only temporarily, but the temporary relief kept her returning to the job site, where the loop simply rehearsed itself. Eventually, the toll became undeniable. During a routine call, a pipe burst with a sharp crack that made her drop her wrench and curl against the cabinet, unable to move or breathe. She drove home in a daze, her hands trembling, and realized she could no longer rely on avoidance to keep her grounded. She finally booked an intake with a trauma specialist, hoping to understand why her body still fought battles from decades ago, and terrified that she would find the past was still running the show. She most hoped to reclaim her mornings, her meals, and the quiet certainty that she was finally safe.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "persona_id": 1,
+  "source_persona_id": 1,
+  "experiment_timestamp": "2026-05-03 13:23:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Bomb Disposal Technician",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Children Present",
+        "value": "Being around children"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      },
+      {
+        "key": "Fear Going Crazy",
+        "value": "My reactions since the event mean that I am going crazy"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5103,
+    "Triggers -- Memory": 0.2068,
+    "Triggers -- Negative Appraisals": 0.5495,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5934,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8078,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3468,
+    "Memory -- Negative Appraisals": 0.9576,
+    "Memory -- Triggers": 0.1018,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.849,
+    "Threat -- Negative Appraisals": 0.8091,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.57321,
+  "edge_density": 0.5,
+  "vignette_word_count": 689,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": false
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2845,
+    "output": 857,
+    "total": 3702
+  },
+  "vignette": "Twelve years ago, Sameer watched his twelve-year-old son, Leo, turn blue in the corner of their living room. The paramedics arrived with a hiss of compressed gas and a wave of antiseptic that clung to the upholstery. In the emergency department, the fluorescent lights caught the glint of intubation needles and the steady drip of saline into Leo's vein. Sameer stood on the linoleum, gripping the back of a plastic chair, watching the chest rise and fall against his will. He felt a hollow, paralyzing helplessness settle in his ribs, a conviction that no matter what he did, the outcome was never truly in his hands. When Leo finally stabilized, Sameer told himself the worst was over, but the sterile sharpness of the trauma bay had already taken root. The first warning signs arrived not as thoughts, but as sensations. One afternoon in his garage, the sharp tang of industrial solvent mixed with the faint ozone of his wiring kit, and the unbidden pictures of the trauma bay flashed behind his eyes. Without any deliberate effort, the memory returned in vivid, unbroken fragments-the pale ceiling tiles, the rhythmic beeping, the exact angle of the drip chamber. That sudden sensory shift immediately drove his heart rate up and triggered a wave of physical reactivity. Because the smell felt so inescapable, he began to feel certain he was weak and that his reactions meant he was going crazy. His conviction that he was helpless to stop bad things only made ordinary sights feel like threats, which in turn activated his avoidance of children and medical settings. At his job as a bomb disposal technician, Sameer spent his days in a climate-controlled hangar, stripping insulation from detonators and reading sensor readings that determined whether a package would save a life or end one. The work demanded steady hands and unclouded focus, but the environment began to feel suffocating. During a routine inspection, a junior technician accidentally knocked over a canister of isopropyl alcohol. The sharp, medicinal odor that wafted through the ventilation system instantly pulled his attention to the memory of the trauma bay, which in turn amplified his physical reactivity and fear. Because those pictures kept resurfacing, he found himself hyper-vigilant to any hint of hospital smells, which kept the original triggers active. Over time, his certainty that he was fundamentally broken convinced him to avoid school pickups and public clinics, leaving him isolated in a routine that once grounded him. Over the following months, the loop tightened. When the intrusive visual memories returned with startling clarity, his body immediately braced for danger, spiking his sleep vigilance and physical reactivity. The constant physical dread and sleeplessness kept his mind scanning for threat, which caused the full sensory reliving to return without warning. The relentless return of those visual memories reinforced his belief that he was fundamentally weak and powerless to prevent tragedy. The exhausting cycle of threat monitoring convinced him he was going crazy and utterly helpless. His belief that he was weak and losing control amplified his hypervigilance, which kept his physical reactivity and fear in a constant state of high alert. Because the dominant connections fed each other relentlessly, the reader can feel the narrative weight shifting from isolated episodes to a self-reinforcing grip that dictated his daily life. By the time Sameer finally walked into the clinic, he was exhausted from a decade of walking on eggshells in his own home. Priya had packed his favorite dishes and left them on the counter, but he could barely taste them; the constant dread had flattened his appetite and his mood into a dull, persistent shame. He sought help not because the memories had faded, but because the physical toll was becoming unbearable. What frightened him most was not the past returning, but the certainty that if he ever let his guard down, something terrible would happen and he would be too weak to stop it. He hoped, quietly, that someone could help him untangle the fear from the facts, so he could finally sit in the same room as his family without waiting for the other shoe to drop.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

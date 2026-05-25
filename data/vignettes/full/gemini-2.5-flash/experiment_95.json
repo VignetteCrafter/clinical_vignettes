@@ -1,0 +1,181 @@
+{
+  "persona_id": 95,
+  "source_persona_id": 95,
+  "experiment_timestamp": "2026-05-02 16:32:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Project Manager",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Smell)",
+        "value": "Related smells"
+      },
+      {
+        "key": "Cold Temperature",
+        "value": "Cold"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Failed Role",
+        "value": "I have failed in my most important role in life"
+      },
+      {
+        "key": "Physical Vulnerability",
+        "value": "My body has been permanently damaged by what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.661,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.3008,
+    "Triggers -- Negative Appraisals": 0.7435,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.9135,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.23,
+    "Memory -- Triggers": 0.8727,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.888,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5897,
+    "Maladaptive Strategies -- Triggers": 0.1266,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5917555555555556,
+  "edge_density": 0.45,
+  "vignette_word_count": 804,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6991,
+    "output": 12650,
+    "total": 19641
+  },
+  "vignette": "Lina, a 42-year-old project manager, sought therapy after months of feeling increasingly disconnected from her life, haunted by a life-threatening illness she endured two years prior. What began as a severe, sudden infection quickly escalated, plunging her into an intensive care unit for weeks. She remembered the relentless cold of the ICU, the sterile, antiseptic smell that clung to everything, and the constant presence of medical equipment - IV drips, monitors, and the dreaded needles that seemed to pierce her skin endlessly. There were moments she was certain she wouldn't survive, a visceral terror that had never truly left her.\n\nEven after her physical recovery, the psychological wounds festered. Her memory of the ordeal was a bewildering landscape; some moments, like the sight of a particular nurse or the feeling of a tube in her throat, were extremely clear, while others were completely blank. What was most disorienting was that sometimes she would feel the full emotional intensity of the event, the terror and despair, without any clear image or memory to accompany it, leaving her profoundly unsettled. This elusive and emotionally potent way of remembering made her acutely sensitive to any external cue that might hint at its return, turning ordinary sensory experiences into potent triggers. This fragmented and emotionally raw way of remembering made her question what had truly happened, leading her to believe that the memory was so extreme it was hard to believe it actually happened to her. She often found herself thinking that her life had been destroyed by the trauma, a deep conviction that settled in her bones, further cementing her belief that her body had been permanently damaged by what happened, despite her doctors reassuring her of a full physical recovery.\n\nAs Lina slowly returned to her routine, the world outside the hospital became a minefield. A sudden cold draft in her office, the faint antiseptic smell from a cleaning product, or even the sight of a doctor's white coat on a TV show would instantly act as a trigger, catapulting her back to the ICU. These triggers, particularly the overwhelming sensory ones, would often lead to an intense surge of the fragmented memories, sometimes just raw emotion without a clear picture, leaving her gasping for air. In response to these overwhelming re-experiences, she developed an urgent need to escape, leading her to try and erase the memory of the event entirely, pushing it away whenever it surfaced. Her attempts at memory erasure, however, seemed only to worsen the problem, making the memories feel even more elusive and unreal, yet no less potent in their emotional impact.\n\nThe constant battle with her mind began to take a toll on her sense of self. She started to constantly monitor her own thoughts for signs of going crazy, terrified she was losing her grip on reality. This intense thought monitoring, coupled with her inability to control the intrusive memories, reinforced her deepening conviction that she had failed in her most important role in life - as a capable project manager, a supportive wife, a functional human being. The belief that her life had been destroyed by the trauma and her body permanently damaged was consistently reaffirmed whenever she was caught off guard by a trigger, plunging her into an emotional abyss.\n\nTo cope, Lina developed increasingly rigid maladaptive strategies. She began to actively avoid medical cues: skipping routine check-ups, driving miles out of her way to avoid seeing an ambulance, and even refusing to discuss health matters with her husband. This avoidance of medical cues meant she was less informed about her own health, which paradoxically intensified her apprehension, making her feel even more physically vulnerable. The more she tried to erase the memory of the event, the more it seemed to manifest as an unbidden, emotional presence, making her increasingly vigilant for any hint of a trigger. Her constant thought monitoring and memory erasure efforts consumed so much mental energy that her ability to focus at work deteriorated, further cementing her appraisal that she had failed in her most important role.\n\nThe fragmented nature of her memories, particularly the unsettling experience of emotion without image, made it impossible for her to process the trauma, reinforcing her belief that her life was destroyed and her body permanently damaged. Furthermore, these elusive memories could be unexpectedly brought forth by seemingly innocuous cues, making her feel constantly on edge and hypervigilant for triggers. Conversely, her deeply held negative appraisals about her physical vulnerability and the destruction of her life made it almost unbearable to confront the memory directly, ensuring it remained fragmented and unprocessed. This vicious cycle has left Lina exhausted, isolated, and increasingly desperate. She came to therapy hoping to understand why she couldn't \"just get over it,\" fearing that if things continued this way, she would lose herself entirely.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

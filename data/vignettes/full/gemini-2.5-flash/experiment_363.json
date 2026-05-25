@@ -1,0 +1,202 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-02 19:51:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 324,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4856,
+    "output": 9081,
+    "total": 13937
+  },
+  "vignette": "These potent reminders often led her to immediately pull over and call her sister, or to simply turn around and avoid the route altogether, reinforcing her belief that driving was too dangerous. The persistent, vivid nature of these memories made her acutely sensitive to any remotely similar sensory input, turning previously innocuous sounds like distant sirens into potent triggers for panic. By consistently sidestepping these potential reminders, she inadvertently prevented herself from habituating to them, thus maintaining their power as potent triggers. Such sounds would instantly flood her mind with fragmented, terrifying images of the impact and the shattered windshield, as if reliving the event in real-time. Each encounter with a trigger solidified her conviction that the world was an inherently unsafe place and that she was constantly vulnerable to harm. This deep-seated conviction that she was flawed and the world was dangerous kept her in a perpetual state of hypervigilance, constantly scanning for any sign of impending threat. These vivid re-experiences made her feel as though the danger was still present, immediately intensifying her physical sensations of threat and making her heart race. This perpetual state of alert made it incredibly difficult for her to process the traumatic event in a coherent way, leaving the memory fragmented and prone to intrusive re-experiencing. These efforts to suppress and avoid processing the event meant the traumatic memory remained fragmented and poorly integrated, making it more likely to intrude spontaneously. Her persistent feeling of being unsafe, even in her own apartment, only served to reinforce her deepest negative appraisal: that she was indeed permanently damaged and unable to protect herself. However, each time she chose avoidance, it subtly reinforced her negative appraisal that she was incapable of coping with the outside world, further cementing her belief in her own fragility. This reliance on avoidance prevented her from learning that many situations were actually safe, thereby perpetuating her heightened sense of threat and keeping her on edge.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 12
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

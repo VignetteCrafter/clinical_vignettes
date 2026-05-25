@@ -1,0 +1,212 @@
+{
+  "persona_id": 101,
+  "source_persona_id": 101,
+  "experiment_timestamp": "2026-05-04 04:11:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.7699,
+    "Triggers -- Memory": 0.5694,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3449,
+    "Negative Appraisals -- Threat": 0.7036,
+    "Negative Appraisals -- Memory": 0.6651,
+    "Negative Appraisals -- Triggers": 0.3523,
+    "Memory -- Maladaptive Strategies": 0.391,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9879,
+    "Memory -- Triggers": 0.647,
+    "Threat -- Maladaptive Strategies": 0.8504,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4967,
+    "Maladaptive Strategies -- Memory": 0.9704,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2305,
+    "Maladaptive Strategies -- Triggers": 0.4092,
+    "Maladaptive Strategies -- Threat": 0.4645
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5901866666666666,
+  "edge_density": 0.75,
+  "vignette_word_count": 555,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2799,
+    "output": 668,
+    "total": 3467
+  },
+  "vignette": "John, a 67-year-old widowed military medic, has been struggling with significant symptoms following a life-threatening motor vehicle collision. The event occurred while he was driving home one evening; another driver swerved into his lane under the influence of alcohol, causing a catastrophic crash that left John badly injured. Since then, simple things like the smell of alcohol or burnt rubber have become potent triggers for John. He often finds himself jolted out of his routine by these olfactory cues, which immediately activate intense physical reactions and make him feel incredibly vulnerable. When he encounters the scent of burning, it's as if the accident is replaying in his mind, and he feels jumpy and easily startled. John's memories of the event are disjointed and fragmented. He struggles to articulate what happened coherently; when he tries to explain it, he often loses the thread of his narrative. The memory itself can feel like it belongs to someone else, further complicating his ability to process the trauma. When these intrusive recollections surface, they're accompanied by auditory hallucinations-sounds from the crash replaying in his head. John's self-blame has been relentless since the accident. He believes that if he had acted differently or more cautiously, he could have prevented the collision. This self-doubt and belief in his own weakness have led him to adopt various maladaptive strategies as a way of coping. He constantly monitors his thoughts for signs of going crazy and tries to suppress any recollections of the trauma. These behaviors only intensify his sense of vulnerability and trigger more physical reactivity. The fear that he is weak and unable to handle such situations has made John avoid driving altogether, which has had significant consequences on both his personal life and professional work as a medic. He finds himself struggling to respond effectively in emergency scenarios because the mere thought of being behind the wheel or even being a passenger can set off a cascade of negative emotions. His maladaptive strategies have also exacerbated his memory issues. The more he tries to push thoughts away, the more intrusive they become, leading him into a cycle where each trigger sets off a series of reactions that reinforce his negative appraisals and further diminishes his confidence in handling stressful situations. The constant monitoring and suppression have taken a toll on John's mental health, and it has affected his relationships with friends and family. His son had to take over as the primary caregiver for his late wife's memory box, which is filled with photographs and mementos from their marriage-a task that used to bring him comfort but now only serves as another reminder of the accident. What finally brought John to seek help was a recent episode where he experienced a severe panic attack at work after hearing sirens. He realized then that his maladaptive strategies were no longer sustainable and feared they would lead to more severe consequences, including a complete breakdown in his ability to function professionally and personally. John is most afraid of becoming completely incapacitated by his symptoms and unable to care for himself or support those he loves. He hopes that with therapy, he can regain control over his life and feel less vulnerable, so he can once again be the person who provides comfort and security rather than feeling like a burden to others.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

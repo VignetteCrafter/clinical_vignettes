@@ -1,0 +1,210 @@
+{
+  "persona_id": 35,
+  "source_persona_id": 35,
+  "experiment_timestamp": "2026-05-02 16:05:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Social Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6019,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0753,
+    "Triggers -- Negative Appraisals": 0.6816,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7265,
+    "Negative Appraisals -- Threat": 0.9073,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5869,
+    "Memory -- Maladaptive Strategies": 0.3563,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.398,
+    "Memory -- Triggers": 0.9386,
+    "Threat -- Maladaptive Strategies": 0.3829,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8307,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5311,
+    "Maladaptive Strategies -- Triggers": 0.4292,
+    "Maladaptive Strategies -- Threat": 0.369
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5582357142857143,
+  "edge_density": 0.7,
+  "vignette_word_count": 909,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11887,
+    "output": 15321,
+    "total": 27208
+  },
+  "vignette": "Eleanor had been a social worker for fifty years, a profession she chose because she believed, with a steady and quiet certainty, in the fundamental goodness of people. At eighty, that certainty was gone. Six months ago, her partner of five years, a man her family had welcomed and adored, had attacked her in the home they shared. The assault was a brutal rupture not just of her body, but of the very bedrock of her world. What remained of that night lived in her mind not as a story, but as a series of stark, disconnected photographs: the pattern of the wallpaper behind his head, the glint of his watch, the splintered wood of the doorframe. Because these fragments were so vivid and sensory, elements from that night began to bleed into her present; the sound of splintering wood, for instance, became so potent that any loud, sharp noise could now feel like a direct echo of the attack. She could never seem to place these images in the right order, and trying to do so brought on a wave of grief so profound it felt like drowning. The fragmented, uncontrollable nature of these memories cemented a deep and horrifying belief that she was no longer the person she had been; she felt irrevocably broken, contaminated by the event. This conviction that she was permanently damaged became the lens through which she saw everything (Memory -> Negative Appraisals). The world, once a place of connection, was now a landscape of hidden threats. Because she had come to believe that danger was everywhere, even mundane events-a sudden noise, a man's raised voice on the street-now felt like specific warnings directed at her. Her attempts to make sense of the trauma, to understand why it had happened, became a relentless, circular torment that offered no answers, only a deepening conviction of her own ruin (Negative Appraisals -> Maladaptive Strategies). This new reality played out daily in the small indignities of fear. At the community center where she still worked part-time, the sudden slam of an office door down the hall was enough to trigger a cascade (Triggers -> Memory). An unwanted snapshot from that night-the front door crashing against the wall as he finally left-would flash behind her eyes. The image instantly revived the sickening feeling of being tainted and unsafe (Triggers -> Negative Appraisals), and she would immediately begin a frantic internal battle to erase the picture, to push it down until her knuckles were white from gripping the edge of her desk (Triggers -> Maladaptive Strategies). Her world had shrunk to the space between such moments. Her belief that people, especially men, could not be trusted fueled a constant, exhausting hypervigilance (Negative Appraisals -> Threat). She found herself scanning for exits the moment she entered a room, her body tensed as if expecting a blow. Living at this constant pitch of alertness meant that her startle response was hair-triggered; sounds that would once have been innocuous, like the click of a door latch, now landed with the force of an alarm. This pervasive sense of threat was worst at night. Lying awake in the rigid silence, every creak of the old building was a potential danger, and she would try to fend off the inevitable nightmares by staying awake as long as possible, her mind cycling through the same unanswerable questions of \"why me?\" (Threat -> Maladaptive Strategies). These strategies, born of desperation, only tightened the trap. Her failure to erase the memories or find a satisfactory meaning for the event served as daily proof of her own brokenness, reinforcing her belief that she was permanently contaminated (Maladaptive Strategies -> Negative Appraisals). This sense of internal ruin made the outside world feel even more menacing, feeding the hypervigilance that stole her sleep and peace (Maladaptive Strategies -> Threat). By treating every memory and potential trigger as an imminent danger to be fought off, she was inadvertently teaching her own nervous system that the threat was not only real but ever-present, sealing off any possibility of feeling safe. Her feeling of being perpetually on guard was a constant state. Separately, she noticed that the sound of a door opening could make her jump. Her belief that the world was no longer safe was a heavy, persistent presence. She was also acutely sensitive to being alone with men, even her own nephew. The breaking point came last Tuesday. Her nephew, Mark, had stopped by to drop off groceries. As he left, he shut the front door with a gentle click, but the sound was enough. Eleanor was seized by a panic so complete she couldn't breathe. She fled to the bathroom and locked the door, leaning against it with her heart hammering, unable to face the kind young man she had known his entire life. The shame of her reaction, the profound isolation she felt cowering in her own home, was what finally propelled her to seek help. She confessed in her first session that she didn't know if she could ever feel clean again, but her greatest fear was that in trying to heal, the few coherent pieces of her life left would shatter completely. Furthermore, her attempts to suppress the memories had the paradoxical effect of making her more sensitive to them, as if her mind, in scanning for the images to push away, was instead priming itself to notice anything that might bring them to the surface.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "persona_id": 440,
+  "source_persona_id": 440,
+  "experiment_timestamp": "2026-05-02 20:42:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Victim Similarity",
+        "value": "People who look similar to the victims"
+      },
+      {
+        "key": "Positive Emotion Confusion",
+        "value": "Positive emotions"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Memory Detachment",
+        "value": "I detach myself from the memories"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3139,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0368,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.9902,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3682,
+    "Memory -- Threat": 0.2385,
+    "Memory -- Negative Appraisals": 0.0697,
+    "Memory -- Triggers": 0.0709,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8633,
+    "Threat -- Triggers": 0.2359,
+    "Maladaptive Strategies -- Memory": 0.2886,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9021,
+    "Maladaptive Strategies -- Triggers": 0.2685,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3872166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 786,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7038,
+    "output": 13621,
+    "total": 20659
+  },
+  "vignette": "Tane, a 56-year-old detective, sat across from me, his posture rigid, eyes constantly scanning the room. His weathered face and weary gaze hinted at a life steeped in observation, but also an internal battle that had taken its toll, culminating in his recent divorce and a PCL-5 score of 62. He spoke of a childhood marred by relentless physical abuse at the hands of a caregiver, an experience he described with a disquieting mix of intense rage and profound fragmentation.\n\nThe memory of the abuse often returned to him, not as a coherent narrative, but as a series of jarring sensations. The acrid burnt smell of the caregiver's cigarettes, often present during the beatings, became a potent trigger that could instantly transport him back, causing the full memory to return without warning. These intrusions were not merely flashbacks; they were visceral relivings, accompanied by an overwhelming rage on recall that left him breathless and shaking. He found that when he tried to articulate these experiences, he would inevitably lose the thread and cannot finish, a frustrating consequence of his fragmented recollections. He had come to believe that the event happened to him because of the sort of person I am, a deep-seated character blame that festered with each returning memory. The fragmented and disorienting nature of these memories meant Tane's mind was perpetually scanning for any sensory input that might complete the picture, inadvertently broadening the range of cues that could act as triggers.\n\nAs he grew older, Tane developed a series of strategies to cope with these tormenting intrusions. He learned to detach himself from the memories, pushing them away whenever they threatened to surface. He also began to avoid people, finding social interaction exhausting and unpredictable, particularly those who bore any similarity to the victims he encountered in his detective work - vulnerable individuals who mirrored the helplessness he felt as a child. Furthermore, he meticulously avoided wearing similar clothes to those he wore during the abuse, or those that might make him feel vulnerable or exposed. These maladaptive strategies, while providing momentary relief, ironically prevented him from processing the trauma, ensuring the memories remained fragmented and difficult to integrate.\n\nHis career as a detective, which he once loved, had become a minefield. A recent arson case, filling his nostrils with the burnt smell of charred wood and fabric, had plunged him into an immediate and incapacitating flashback. This trigger instantly brought back the full memory, the sense of helplessness and terror as vivid as if it were happening again. The memory, in turn, unleashed a cascade of physical reactivity - his heart pounded, his palms sweated, and his breath hitched - leaving him in a state of intense agitation. This constant physiological arousal bled into his daily life, manifesting as pervasive hypervigilance; he was perpetually superalert or watchful or on guard, unable to relax even at home, struggling with difficulty falling asleep because I need to stay alert.\n\nThis relentless state of threat, the constant physical and mental strain, fueled Tane's negative appraisals. He was certain his reactions since the event showed that he was a lousy coper, a belief reinforced by his inability to manage the symptoms. His hypervigilance also made him acutely sensitive to potential triggers, causing him to perceive danger in innocuous situations and reinforcing the power of cues like the burnt smell. Each time a memory broke through, it further solidified his conviction that his beliefs about how the world works have been completely destroyed, leaving him feeling adrift in an unsafe reality. This conviction that his world was destroyed imbued each returning memory with a deeper sense of terror and hopelessness, ensuring they remained raw and unprocessed rather than integrated.\n\nThe very acts he employed to protect himself only tightened the knot of his suffering. His efforts to detach himself from the memories ironically kept them raw and unprocessed, ensuring they would continue to ambush him without warning. His increasing avoidance of people left him isolated, compounding his sense of being a bad coper and confirming his fears about the world. This avoidance also meant he never had the opportunity to test the safety of social interactions, thus reinforcing the power of \"victim similarity\" as a trigger. Even moments of positive emotion, fleeting glimpses of joy or peace, had become a trigger, reminding him of times when brief happiness was brutally interrupted, making him wary of any feeling that might precede vulnerability. The cumulative effect was a suffocating cycle where his attempts to cope only reinforced his distress, leaving him exhausted and despairing, finally prompting him to seek help. He articulated a desperate hope that he might, at last, find a way to quiet the relentless internal storm.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "persona_id": 317,
+  "source_persona_id": 317,
+  "experiment_timestamp": "2026-05-04 04:56:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Police",
+    "pcl5": 65
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6415,
+    "Triggers -- Memory": 0.1908,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5068,
+    "Negative Appraisals -- Memory": 0.5351,
+    "Negative Appraisals -- Triggers": 0.3071,
+    "Memory -- Maladaptive Strategies": 0.5753,
+    "Memory -- Threat": 0.1648,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1656,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7909,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.9335,
+    "Maladaptive Strategies -- Threat": 0.8577
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5153727272727273,
+  "edge_density": 0.55,
+  "vignette_word_count": 554,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2683,
+    "output": 646,
+    "total": 3329
+  },
+  "vignette": "Mark, a 46-year-old European American married man and graphic designer, was involved in a traumatic incident involving law enforcement six months ago. The event had been triggered by a misunderstanding at his workplace when he was arrested for what he believed to be unfounded allegations. The experience has left him with persistent intrusive thoughts that replay the moment he was handcuffed and taken away. Since then, Mark has found himself frequently haunted by unwanted images of injuries on others, often triggered by small details in his daily life, like seeing a bandaged hand or noticing police presence near his home. These triggers have led to an overwhelming sense of threat; even when he knows he is in a safe place, he feels unable to relax and constantly monitors for escape routes. Mark's body remains tense, always ready to react to perceived danger. When these unwanted thoughts surface, they often lead to vivid flashbacks that bring back the full memory of his arrest. This experience overwhelms him with intense emotions, making it difficult for him to articulate what he went through without losing focus. He finds himself unable to explain clearly and consistently fails to finish recounting the event. The inability to fully express this trauma has left him feeling like nothing in his life is meaningful anymore and that his life has been destroyed by the incident. Mark's negative appraisals exacerbate these feelings of threat; he believes deeply that what happened to him was unfair, and this belief fuels a constant state of hypervigilance. His sense of injustice and loss of meaning have made it difficult for him to trust others, leading him to avoid people and spend long hours on his phone or playing games as a way to distract himself from these thoughts. The memory of the traumatic event often intrudes at unexpected moments, triggered by seemingly unrelated stimuli in his surroundings. These intrusive memories push Mark into employing various maladaptive strategies such as mental distraction and screen escape to cope with the overwhelming emotions they evoke. His constant need for distraction not only intensifies the intrusion but also reinforces his triggers, creating a cycle that further isolates him from both his work environment and personal relationships. Mark's occupation as a graphic designer has become increasingly challenging. The once enjoyable act of working on creative projects now feels like an obligation rather than something meaningful. His inability to relax or fully engage in tasks due to constant threat monitoring has led to missed deadlines and strained professional relationships. He finds himself avoiding meetings with colleagues, further isolating himself both professionally and personally. Mark's marriage has also been affected by these changes. He avoids social gatherings and family events, feeling that his wife does not understand the depth of what he is going through. This isolation has created a rift between them, leaving Mark feeling more alone than ever. What finally brought Mark to seek help was a particularly intense episode where he broke down in front of his colleagues at work. The overwhelming sense of injustice and the constant triggers had become unbearable, making him realize that something needed to change. He is most afraid of never being able to recover from this trauma but hopes for finding a way to regain control over his life and reconnect with those around him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

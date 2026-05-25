@@ -1,0 +1,202 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-02 20:42:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 702,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3151,
+    "output": 893,
+    "total": 4044
+  },
+  "vignette": "Kofi is a 34-year-old parole officer who has been with his girlfriend for three years, though the relationship has grown distant in recent months. Three years ago, his ex-partner, a woman he had lived with for two years, became violent during an argument. She pinned him against the wall, her forearm pressed across his throat; he could smell the antiseptic hand sanitizer she had just used at her nursing job. She screamed that he was worthless, that no one would ever believe him. He remembers the taste of blood from his bitten lip, and even now, when the memory returns, he can taste that metallic saltiness as though it were fresh. The sound of her voice-the exact pitch and rhythm of her threats-sometimes plays in his head without warning, and the memory does not feel like something from the past; it feels as though he is back in that moment, pinned and helpless, his airway closing.\n\nKofi works in a downtown parole office, where he meets with formerly incarcerated men in a small, windowless room. The smell of the building's industrial disinfectant hits him every time he walks through the door, and his body immediately goes on alert. His shoulders tighten, his jaw clenches, and he begins scanning the hallway for any man who might be standing too close or looking at him too long. He watches their hands, their posture, their eyes. When a parolee holds his gaze a second longer than expected, Kofi feels the memory surge-the taste of blood, the sound of her voice-and he becomes convinced that the man is about to attack. What happened to Kofi was deeply unfair, he believes, and nothing has been done about it; his ex-partner faced no consequences, and he has come to feel that his life has been destroyed by what she did. There are days when he is not sure his life is worth living anymore.\n\nThese appraisals drive much of Kofi's behavior. Because he believes his life is already ruined, he has stopped pushing back against small provocations at work. He avoids any situation that might involve disagreement or confrontation, even when a parolee is clearly violating a condition of release. He has also begun avoiding eye contact with everyone-colleagues, strangers, his girlfriend-because looking someone in the eye feels like an invitation to be seen, and being seen feels dangerous. He pushes away positive emotions, too: when his girlfriend tries to hold his hand or tell him she loves him, he pulls back, because feeling good feels unsafe, as though any moment of softness will be punished.\n\nThe constant threat monitoring feeds back into itself. Kofi's body is perpetually tense, ready to react, and this hypervigilance means he notices every potential danger-a man walking behind him in the parking lot, a stranger's lingering glance. Each perceived threat triggers the memory again, and each memory reinforces his belief that the world is unsafe and that his life has been stolen. His avoidance strategies, in turn, make the memories more intrusive: by dodging eye contact and conflict, he never tests whether his fears are realistic, so the memory retains its power to feel present and real. And by avoiding positive feelings, he starves himself of any experience that might counter his negative appraisals.\n\nThe cycle tightened over months. Kofi began arriving late to work, claiming traffic, because the antiseptic smell in the lobby was unbearable. He stopped attending team meetings, citing caseload pressure, because sitting in a room full of men made his skin crawl. His supervisor noticed his avoidance of conflict and assigned him fewer high-risk cases, which Kofi interpreted as proof that he was failing. At home, his girlfriend stopped reaching for him; she told him he felt like a stranger. What finally brought Kofi to seek help was a moment in the parole office when a client-a large man with a quiet voice-said, \"You okay, man?\" and Kofi froze, tasted blood in his mouth, and could not speak for nearly a minute. He realized he could no longer do his job. He is afraid that therapy will not work, that he is too broken, but he is also afraid of what will happen if he does not try.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

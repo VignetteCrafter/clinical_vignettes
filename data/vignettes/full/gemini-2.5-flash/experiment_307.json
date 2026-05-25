@@ -1,0 +1,193 @@
+{
+  "persona_id": 307,
+  "source_persona_id": 307,
+  "experiment_timestamp": "2026-05-02 19:15:21",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 25,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Housekeeper",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Tactile (Texture)",
+        "value": "A specific texture associated with the event"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Fantasy Escape",
+        "value": "I drift off into a world of my own"
+      },
+      {
+        "key": "Never Alone",
+        "value": "make sure never to be alone with another person"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Dehumanization",
+        "value": "I feel like an object, not like a person"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9721,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2517,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4638,
+    "Memory -- Maladaptive Strategies": 0.3791,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9771,
+    "Memory -- Triggers": 0.8832,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9805,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9282,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.7294625,
+  "edge_density": 0.4,
+  "vignette_word_count": 833,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3237,
+    "output": 9148,
+    "total": 12385
+  },
+  "vignette": "Ethan, a 25-year-old housekeeper, carried the indelible marks of a childhood steeped in fear. As a small boy, he endured physical abuse from his caregiver, a period etched into his memory with chilling clarity. He recalled the suffocating dread that settled with the onset of darkness, the rough, scratchy texture of the cheap blanket he was often thrown onto, and the muffled cries-sometimes his own, sometimes those of a younger child-that filled the terrifying nights. These experiences made him feel like an object, utterly dehumanized and helpless.\n\nYears later, the darkness of night continued to haunt Ethan. Waking up in the dark, his heart would pound, his breath catching in his throat, a sudden physical reactivity that left him drenched in sweat and hypervigilant, scanning his room for danger that wasn't there. His job as a housekeeper often required him to clean in dimly lit areas, like storage rooms or basements, and these spaces frequently became potent triggers, plunging him into overwhelming flashbacks where he was suddenly back in that childhood room, the terrifying past feeling completely real across all his senses at once. The tactile memory of that rough texture, encountered on a cleaning cloth or a worn rug, could instantly bring on these intense physical reactions, his body tensing, ready to flee. And the sound of children crying, especially in the homes he cleaned, would send a jolt through him, making him freeze, his mind racing to understand what threat it signaled.\n\nThese triggers, particularly the dark and the feel of certain fabrics, often led to his memories of the frightening events playing over and over in his mind, like a film on an endless loop. When these memories returned, he would feel so overwhelmed by emotion-the fear, the shame-that he had to stop whatever he was doing, sometimes collapsing onto the floor until the intensity subsided. This constant replaying of the abuse, feeling so completely real and sensory, reinforced his deeply held belief that he was still fundamentally dehumanized, an object to be used and discarded, not a person deserving of respect or safety. The vividness of these memories also solidified his fear that others could somehow see what had happened to him just by looking at him, a profound sense of being exposed. This continuous re-experiencing of his past, through memory replay and full sensory reliving, kept the traumatic content fresh, making him acutely sensitive to environmental cues, so that even a slight change in lighting or a particular sound could instantly become a potent trigger for further re-experiencing.\n\nTo cope with the relentless intrusion of these memories and the overwhelming emotional response they provoked, Ethan developed a number of maladaptive strategies. He would often drift off into a world of his own, a fantasy escape that provided a temporary reprieve from the internal turmoil, though it left the raw memories untouched and prone to return. When a memory became too intense, or a trigger too potent, he found himself dropping important responsibilities, abandoning tasks midway through his cleaning routes, rationalizing it as necessary to stay safe, even if it meant risking his job. This habit of giving up responsibilities created more idle time, inadvertently leaving him more vulnerable to the intrusion of the very memories he was trying to escape. His reliance on fantasy escape, while offering temporary respite, also subtly reinforced his negative appraisal of being dehumanized, as it implied his current reality was unbearable and he was powerless to change it.\n\nHis deep-seated belief that you can never know who will harm you, fueled by the constant re-experiencing of his past, kept him in a perpetual state of hypervigilance, making him acutely sensitive to potential threats in his environment, causing more innocuous elements of his day, such as a sudden noise or a fleeting shadow, to register as potent triggers. This fear of harm also made him fiercely avoid being alone with another person, even colleagues or clients. This strategy, while offering a perceived sense of safety, also inadvertently contributed to his feeling of being exposed to others, as he worried his desperate need for company would make his past evident. The constant effort to avoid being alone, coupled with his tendency to drop responsibilities when triggered, led to significant strain at work; he was often late, missed deadlines, and struggled to maintain consistent performance. This self-reinforcing cycle of triggers leading to intense memory intrusions and overwhelming physical reactions, which then prompted his escape into fantasy or the abandonment of his duties, only deepened his conviction that he was damaged and perpetually at risk.\n\nEthan sought help after a particularly bad week where the crying of a child in a client's home, combined with the dim light of a hallway, had led to a full-blown flashback, causing him to flee the house mid-shift. He couldn't shake the feeling that he was unraveling, terrified that he would eventually lose everything, still believing that the world was an inherently dangerous place where harm could strike at any moment.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

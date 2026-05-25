@@ -1,0 +1,204 @@
+{
+  "persona_id": 445,
+  "source_persona_id": 445,
+  "experiment_timestamp": "2026-05-03 04:07:51",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Chef",
+    "trauma_type": "Refugee",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Emergency Contexts",
+        "value": "Ambulances"
+      },
+      {
+        "key": "Crash Discussions",
+        "value": "Talk about accidents"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Survival Guilt",
+        "value": "I feel guilty for surviving when others did not"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1825,
+    "Triggers -- Threat": 0.1912,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5992,
+    "Negative Appraisals -- Threat": 0.9128,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0245,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4365,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.036,
+    "Threat -- Memory": 0.5204,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1798,
+    "Maladaptive Strategies -- Memory": 0.0644,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6687,
+    "Maladaptive Strategies -- Triggers": 0.8052,
+    "Maladaptive Strategies -- Threat": 0.1041
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36348461538461535,
+  "edge_density": 0.65,
+  "vignette_word_count": 732,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10672,
+    "output": 14213,
+    "total": 24885
+  },
+  "vignette": "Ravi, a 44-year-old South Asian chef, still cannot put words to what he witnessed during the night his village was attacked. He remembers fragments-muzzle flashes, the wet sound of bodies hitting the ground, the smell of diesel and blood-but when he tries to tell anyone, the story dissolves into static. Sometimes, recalling it, he feels nothing, as if watching a stranger's life; other times, a wave of grief hits him so hard he has to brace himself against the counter. That grief feeds a stubborn belief: he should have done more. He was hiding in a drainage ditch while his neighbors were dragged out. \"I will never forgive myself,\" he says flatly, certain he has permanently changed for the worse. That conviction-that he was a coward who had failed-meant he now saw threat in things he would once have dismissed: a stranger's quick step, a slammed door, the bark of a dog in the alley.\n\nThose beliefs make certain moments unbearable. An ambulance siren on his commute pins him in place, sweat breaking out. A coworker recounting a fender bender makes his vision narrow. When a guest walks into the restaurant with a bandaged hand, Ravi's throat closes-he has to retreat to the walk-in cooler. Each trigger cranks his vigilance higher. He scans the dining room for exits before he can take an order, checks the kitchen door obsessively, and finds himself unable to follow a simple recipe because his mind is tripping over escape routes. Living at that pitch of alertness, he found that ordinary cues-a dropped plate, a raised hand, a car horn outside-now hit him as emergency signals, each one pulling his attention away from the task at hand.\n\nTo manage, Ravi has developed habits that feel protective but steadily shrink his world. He detours three blocks to avoid a police substation. But the detour itself had become a trigger: every time he took that longer route he relived the reason for the avoidance, and the streets he walked became saturated with the memory of what he was running from. He refuses shifts at the patio grill-an open space where he feels exposed. By never staying in an open space long enough to discover it was safe, his nervous system received no evidence to update its assessment-the threat remained as high as the night of the attack, uncalibrated and unbroken. And when the head chef raises his voice over a burned sauce, Ravi's response is not anger but a sickening compliance; he apologizes excessively, offers to scrub floors, does whatever will make the threat dissolve. This fawning leaves him hollow, and afterward he replays the memory of the attack with fresh self-disgust: See, you're still a coward. The guilt magnifies his sensitivity, so the next ambulance seems even louder, the next wound even more vivid.\n\nThe hypervigilance itself keeps the trauma raw. On high-alert days, Ravi cannot summon a coherent narrative of the event-only images and sensations that seem to belong to someone else. That emotional distance then deepens his guilt: \"If I was really a survivor, wouldn't I feel something real?\" He has stopped seeing his remaining family because gatherings involve talk of accidents or travel dangers, and anyway, he cannot focus on their stories. At work, his concentration slips; he misreads tickets, double-salt a sauce, and the head chef's irritation only makes Ravi more watchful, more compliant.\n\nThe cycle tightens. Each avoided space reinforces the belief that he is irretrievably broken, which in turn makes the next uniform or siren feel catastrophic. He now plans his entire week around possible trigger encounters-checking the neighborhood for police cars before he leaves the house, scanning lunch menus for any dish that might remind him of the camp. The exhaustion is constant. What finally brought Ravi to a clinic was a night shift when a delivery driver walked in with a gash on his arm. Ravi froze, then fawned so hard he offered to do the driver's paperwork; afterward he vomited in the alley. He is afraid he will lose his job, but more than that, he is afraid that the permanent damage he already feels is the only truth. That verdict - that he is irreparably broken and a coward - had led him to decline every invitation from his remaining relatives, because he believed they would see the truth of his failure and confirm his own worst judgment.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

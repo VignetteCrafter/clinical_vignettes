@@ -1,0 +1,198 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-04 05:06:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 667,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2871,
+    "output": 778,
+    "total": 3649
+  },
+  "vignette": "Sara, a 19-year-old North American woman, has been struggling intensely with symptoms following an assault she experienced several months ago. She is now married but unemployed, and her life has become significantly disrupted by the lingering effects of that traumatic event. The night of the assault was particularly brutal for Sara. As she walked home from a party where alcohol had been present, someone followed her through a dark alleyway. The sound of a motorcycle engine in the distance made her heart race as it seemed to get closer. Just before the attacker emerged, shouting voices in Arabic broke the silence, and the smell of alcohol on his breath triggered an immediate sense of dread. These auditory and olfactory cues have since become potent triggers for Sara. Since then, even the simplest sounds can set off a chain reaction within her. The roar of a motorcycle engine often sends her into a panic, causing her to retreat indoors and avoid going out at night altogether. She is also on edge when she hears Arabic being spoken in public places, associating it with that fateful encounter. Her husband has noticed how quickly Sara's demeanor changes in such situations; she becomes withdrawn, avoids social gatherings, and insists on staying home after dark. Sara's triggers do more than just cause immediate distress - they also lead to her using maladaptive strategies like avoiding anniversaries connected to the event, going out at night, or even paying attention to her own body. She is hyper-vigilant about anything that might remind her of the trauma and actively avoids situations where these cues could be present. Her memory of the assault remains vivid and intrusive. Something in her surroundings can instantly bring back the full memory without warning. For instance, when she smells alcohol or hears shouting in Arabic, the memories flood back. She sometimes hears voices and smells odors that transport her right back to that night. This heightened recall makes it difficult for her to engage in daily activities, as even mundane events can trigger a flashback. The trauma has shattered Sara's beliefs about how the world works, leaving her feeling like she is no longer capable of doing what once defined her. She constantly questions why nobody else stopped the attack and wonders if she could have done more to prevent it herself. These negative appraisals fuel her sense of vulnerability and exacerbate her threat monitoring behaviors. She frequently listens for sounds that might indicate someone is entering her home, checks behind her to ensure no one is following, and feels like the assault could happen again at any moment. Sara's avoidance strategies have not only isolated her but also reinforced her negative beliefs about herself and others. Her husband has become concerned about how she now avoids social events and even simple tasks that might involve going out at night or being exposed to certain triggers. He notes that Sara seems to believe these precautions are necessary, further entrenching her sense of vulnerability. The combination of constant threat monitoring and intrusive memories creates a vicious cycle where each symptom reinforces the others. The more she avoids, the stronger her negative beliefs become, leading to heightened vigilance and an increased likelihood of being triggered by everyday events. This has left Sara feeling trapped in a world where she is constantly on guard, never fully able to relax or trust that such trauma won't repeat itself. What finally brought Sara to seek help was when she realized how these behaviors were affecting her relationship with her husband and her overall well-being. She feared becoming increasingly isolated and unable to cope with the simplest aspects of daily life. Despite the overwhelming sense of vulnerability, Sara is hopeful for a future where she can reclaim some normalcy without constantly living in fear. Sara's current state is one of profound anxiety and isolation, but she is determined to find ways to manage her symptoms and restore a sense of safety and control in her life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

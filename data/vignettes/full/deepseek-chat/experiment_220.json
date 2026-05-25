@@ -1,0 +1,206 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-02 19:42:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 889,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11373,
+    "output": 1658,
+    "total": 13031
+  },
+  "vignette": "Dr. Tran is a 77-year-old retired surgeon of South Eastern Asian descent, who lives with his wife in a quiet suburban home. He presents for treatment at the urging of his daughter, who has become increasingly worried about his withdrawal and what she describes as a \"permanent state of alarm.\" The event that shattered his sense of safety occurred three years ago, during a routine surgical procedure. A junior colleague, whom Dr. Tran was supervising, made a critical error during a complex resection. The patient began to hemorrhage catastrophically. Dr. Tran stepped in, but the damage was done. The patient died on the table despite his efforts. The smell of cauterized tissue and blood-a specific, acrid burnt smell-filled the operating room, and it is this olfactory cue that now acts as a sudden, visceral portal back to that moment. When the neighbor's barbecue smoke drifted over the fence, Dr. Tran's body would lock into a state of high alert, his pulse hammering as if the operating room danger were unfolding in his own backyard. The stress of the event itself, and any subsequent stress, now feels like a key turning a lock he cannot control.\n\nIn the months that followed, Dr. Tran found that his own body had become an adversary. He would feel his heart race, his palms sweat, and a wave of panic wash over him without any clear image in his mind; he would feel the full emotional intensity of the event-the helplessness, the horror-without a single visual memory. He came to believe that there was something fundamentally wrong with him as a person, a defective self that had failed at the most critical moment. Each time the intrusive memory surfaced-the image of the hemorrhage, the sound of the alarms-he would afterward catch himself thinking, \"This keeps happening, so it must be true: I am fundamentally broken.\" This conviction that he was fundamentally broken kept dragging his mind back to the memory of the failed surgery, forcing him to replay the moment of error again and again, as if searching for the exact spot where he had become the wrong kind of person. This conviction that his body was a traitor and his character flawed led him to a state of constant vigilance. He told himself, \"I have to be especially careful because you never know what can happen next,\" a belief that morphed into a hyper-vigilant scanning of every environment. This negative appraisal of himself and the world directly fed his maladaptive strategies. He began to push away any positive emotions-a grandchild's laugh, a compliment from his wife-because they felt unsafe, as if letting his guard down for a moment would invite another catastrophe. He tried hard not to think about the trauma, suppressing any memory that surfaced, but this only made the memories more fragmented and alien; they felt like they belonged to someone else, a confused sequence of events he could not put in the right order. The effort of keeping the memory at a distance had paradoxically kept it close-he had thought about not thinking about it every day for three years, and the very act of suppression ensured that when the memory did break through, it arrived with the force of something that had never been processed.\n\nHis home became a fortress of avoidance. He stopped watching television news or any film that depicted medical settings or accidents. Each show he avoided became a reminder in itself-the remote control he would not touch, the channel he would not scroll past, the silence in the living room every evening when his wife watched the news alone. The mere sound of a siren or a loud, unexpected noise would send a jolt through him, leaving him jumpy and easily startled. This constant startle response and hyper-alertness to threat in sounds reinforced his need to suppress his thoughts and avoid media. The more he avoided, the more his own memory became a strange, foreign country he dared not enter. He began taking what his family saw as too many risks-driving too fast, leaving the stove on-a strange, reckless behavior that he could not explain, as if he was testing the limits of a world he no longer trusted.\n\nThe cycle tightened. A trigger, like the burnt smell of a neighbor's barbecue, would instantly spike his threat response, flooding him with adrenaline. This threat state, in turn, would make his memories feel even more fragmented and unreal, as if his brain was scrambling to protect him. His maladaptive strategy of thought suppression would then paradoxically bring the alien memory closer, which would reinforce his belief that he was a broken person who could not be fixed. The smell of stress on his own skin, a tactile awareness of a specific temperature change that reminded him of the cold sweat of that operating room, would send him retreating into his strategies of avoidance and emotional numbing.\n\nWhat finally brought Dr. Tran to the clinic was not his own distress, but his wife's tearful plea. He had become a ghost in his own home. He is most afraid that therapy will force him to remember the event clearly, to own a memory that currently feels like a bad dream that happened to someone else. He is hoping, quietly, to stop feeling so alien in his own life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

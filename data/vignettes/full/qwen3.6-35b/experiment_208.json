@@ -1,0 +1,206 @@
+{
+  "persona_id": 208,
+  "source_persona_id": 208,
+  "experiment_timestamp": "2026-05-03 18:00:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 53,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Painter",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Smell)",
+        "value": "Related smells"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Busyness",
+        "value": "I work hard at keeping busy with other things"
+      },
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.204,
+    "Triggers -- Memory": 0.2692,
+    "Triggers -- Negative Appraisals": 0.8331,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6583,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2181,
+    "Negative Appraisals -- Triggers": 0.3759,
+    "Memory -- Maladaptive Strategies": 0.1796,
+    "Memory -- Threat": 0.801,
+    "Memory -- Negative Appraisals": 0.4394,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8839,
+    "Threat -- Memory": 0.1977,
+    "Threat -- Negative Appraisals": 0.6974,
+    "Threat -- Triggers": 0.4352,
+    "Maladaptive Strategies -- Memory": 0.9218,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8559,
+    "Maladaptive Strategies -- Threat": 0.1571
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.507975,
+  "edge_density": 0.8,
+  "vignette_word_count": 625,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2912,
+    "output": 762,
+    "total": 3674
+  },
+  "vignette": "Sameer was twenty-two when the mortar round shattered his world. He had been unloading crates in a makeshift market when the earth bucked beneath his boots, and the initial blast ripped the air before a cascade of concussive bangs vibrated through his chest. What frightened him most was the suffocating lack of control as dust choked his lungs and the ground turned to rubble. In that suspended moment, the smell of cordite and burning rubber clung to his clothes, while the sudden violence of the explosion sounds convinced him that nothing in his life felt meaningful anymore and that the world was a dangerous place. Those appraisals did not stay abstract. Every time he caught that phantom scent of smoke on a city street or heard a car backfire, the olfactory and auditory triggers instantly pulled the traumatic memory into sharp relief, dragging him back to the market. His body would lock into the exact crouch he had held while crawling over shattered concrete, and the overwhelming grief of losing his comrades rose in his chest until it felt impossible to draw air. Because the story of that day felt so extreme that it was hard to believe it actually happened to him, he told himself he had fractured beyond repair. As weeks stretched into months, this cycle calcified into a rigid routine. His belief that the world was a dangerous place left him perpetually scanning his environment, which magnified ordinary smells and sudden bangs into severe triggers. His hypervigilance-being superalert and watchful-ensured that his body felt constantly tense and ready to react to danger, which in turn kept his threat system primed for the next trigger. This relentless alertness fed the memories, making him startle at ordinary sounds that would not bother most people, while the resulting flashbacks immediately deepened his conviction that he was no longer capable of doing the things that defined him. Feeling trapped in a dangerous world with a body that never rested, he adopted a new routine. To outrun the paralyzing sense of lost meaning and the crushing grief on recall, he worked hard at keeping busy with other things, scrubbing surfaces and driving himself through double shifts, while strictly avoiding news reports about events similar to what happened to him. Yet this busyness did not silence the storm. His rumination about why the event happened to him left him mentally looping over the past, which inadvertently heightened his sensitivity to triggers and kept his threat responses active. Each avoided headline and each frantic work session maintained his state of tension, ensuring that when a memory did surface, his body on alert would flare instantly, deepening his conviction that he was no longer capable. The more he tried to stay occupied and avoid the news, the more his maladaptive strategies inadvertently primed his nervous system, causing the traumatic memories to break through with greater intensity. Now fifty-three, Sameer spends his days restoring murals in a historic community center, but the trade has become a minefield. Standing on scaffolding to match pigments, he is hyper-vigilant and watchful, his eyes darting to the street below where delivery doors slam with sudden explosion sounds that make him jump at ordinary noises. He knows he cannot sustain this pace. He finally came to the clinic because his wife found him pacing the driveway at 3 a.m., breathless and convinced he smelled burning rubber, while he sat with her at the kitchen table admitting he was terrified the grief would swallow him whole if he stopped running. What he hopes for is a quiet mind; what he fears is that stepping onto a ladder will be the moment everything collapses again, pulling him back to the exact position he held on that shattered street.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

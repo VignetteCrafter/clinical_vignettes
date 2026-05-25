@@ -1,0 +1,177 @@
+{
+  "persona_id": 456,
+  "source_persona_id": 456,
+  "experiment_timestamp": "2026-05-03 04:19:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 48,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Rabbi",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 41
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1436,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4307,
+    "Threat -- Triggers": 0.1198,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2119,
+    "Maladaptive Strategies -- Triggers": 0.7381,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32882,
+  "edge_density": 0.25,
+  "vignette_word_count": 543,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 5902,
+    "output": 6849,
+    "total": 12751
+  },
+  "vignette": "For Amara, a 48-year-old rabbi in a mid-sized American city, the world shattered on a Saturday morning in March. She had organized a peace vigil at the local community center, bringing together leaders from different faiths. That was when a bomb hidden in a trash can detonated. She remembers the deafening roar, the heat, the screams. In the aftermath, she was pulled away by volunteers before she could return to help the wounded. She has never forgiven herself for not doing more to stop what happened-she had noticed a suspicious man earlier but dismissed it. This inaction guilt has become a constant companion.\n\nShe now lives by the rule that she must be especially careful, because you never know what can happen next. This belief drives her to scan every environment for signs of threat-a habit she cannot shake. She also avoids any conversation that might bring up that day; when colleagues try to offer support, she cuts them off, certain that talking about it will only confirm her failure. Avoiding intimacy with her husband and steering clear of any reminder of the event have not brought relief; instead, they have deepened her conviction that she is unworthy of closeness or joy. Each time she turns away from her husband or changes the subject when the bombing is mentioned, she tells herself that this is the price of vigilance.\n\nAt night, her fear intensifies. She cannot trust safety even when her husband assures her the doors are locked. Living in that permanent state of unsafety, she found that even the most ordinary sounds-a door click, a car door slamming in the distance-could tip instantly into a warning, flooding her with an alertness she could not switch off. This persistent feeling that she is never safe has led her to believe that nothing good can happen to her anymore, and that she must remain constantly on guard. Because she is constantly on the lookout for danger, she has become acutely sensitive to feeling watched or observed. In public, she notices every gaze. Even during services, she catches herself scanning the congregation, certain that someone is watching her. Her habit of scanning for threats has paradoxically made her more sensitive to explosion or bang sounds; she hears them everywhere-a car backfire, a door slamming-and her heart races before she can even think.\n\nOver the months, these patterns tightened into a cycle she could not escape. The more she scanned, the more she felt watched; the more she avoided, the more guilty she became. Her work as a rabbi suffered: she began avoiding hospital visits and community events, afraid of news or discussions that might trigger memories. At home, she avoided her husband, and their marriage grew distant. She stopped reading the news or even the congregational newsletter, lest it mention related news.\n\nWhat finally brought her to seek help was a night when she heard a garbage truck's bang and spent hours in the bathroom, convinced the attack was happening again. She realized she could not continue like this. What frightens her most now is the thought that she might never feel safe again, but she is also desperate to reconnect with the sense of purpose she once had in her work and her faith.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

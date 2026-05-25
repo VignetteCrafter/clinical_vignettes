@@ -1,0 +1,183 @@
+{
+  "persona_id": 20,
+  "source_persona_id": 20,
+  "experiment_timestamp": "2026-05-02 18:49:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      },
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8707,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0637,
+    "Memory -- Threat": 0.6264,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4476,
+    "Threat -- Maladaptive Strategies": 0.2744,
+    "Threat -- Memory": 0.2951,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0386,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8013,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.427225,
+  "edge_density": 0.4,
+  "vignette_word_count": 726,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2955,
+    "output": 898,
+    "total": 3853
+  },
+  "vignette": "Meena is a 44-year-old retail worker who lives with her husband in a quiet suburban neighborhood. The event that changed everything happened eighteen months ago, during a routine evening shift at the department store where she stocks shelves. She was walking through the home-goods aisle when she heard a commotion near the register-raised voices, then a single sharp crack that she later learned was a gunshot. A customer had collapsed, shot during an attempted robbery. Meena did not see the shooter, but she saw the aftermath: the man on the floor, the spreading dark stain, the paramedics working frantically. She was not injured, but she stood frozen for what felt like an eternity, unable to move or look away.\n\nIn the weeks that followed, the memory of that moment refused to settle into a clear sequence. When Meena tries to piece together what happened, the images come in fragments-the tile floor, the paramedic's voice, the color of the man's shirt-but she cannot arrange them in order. What stays with her most powerfully is not the factual sequence but the overwhelming grief that floods her when she remembers. She finds herself weeping without warning, the emotion as fresh as if the event were still happening. When the memory returns, it is so overwhelming that she has to stop whatever she is doing, unable to speak or move until the wave passes.\n\nMeena has come to believe that her mind is broken, that she cannot trust her own memory or her own reactions. This fear has driven her to scan her surroundings constantly, watching for any sign of threat. At work, she finds herself checking the exits, studying customers' faces, listening for raised voices. The hypervigilance is exhausting, but she is certain that if she lets her guard down, something terrible will happen again. She has become easily startled-a dropped box in the stockroom makes her heart race for minutes afterward. The more she scans for danger, the more the memory of that night intrudes, as if her vigilance itself triggers the images and the grief.\n\nThe memory loops back into her strategies in a tightening spiral. When the overwhelming recall hits-usually after a customer raises their voice or after she hears a sound that reminds her of that night-Meena finds herself thinking obsessively about why this happened to her, searching for a meaning that never arrives. She has also begun to go along with whatever others want, agreeing to extra shifts, staying late, never saying no. She has come to believe that if she keeps everyone around her happy, she will be safe. But this people-pleasing only heightens her sense of being out of control, which makes her scan even more vigilantly, which in turn makes the memories more vivid and frequent.\n\nThe cycle has worn her down. She rarely talks about the event with anyone, but when she does-when a coworker asks what happened that night-the act of speaking about it triggers the memory so powerfully that she becomes dizzy, lightheaded, her vision swimming. She has started crying at unpredictable moments, sometimes in the break room, sometimes at home while watching television, and she cannot explain why. The dizziness and the crying have become additional triggers, so that now even her own emotional and physical responses can send her back into the fragmented, grief-soaked memory.\n\nMeena's husband has noticed the change. She used to be warm and talkative; now she is watchful and withdrawn. She has stopped visiting her sister, who lives in the city, because the drive feels too exposed. At work, she has been written up twice for leaving her station without explanation-she had been overwhelmed by a sudden memory and needed to hide in the bathroom until it passed. She is terrified that she will lose her job, but she is more terrified that something will happen again and she will freeze, unable to protect herself or anyone else. What finally brought her to seek help was a moment last week when her husband found her sobbing in the laundry room, unable to say why. She looked at him and said, \"I think I'm losing my mind.\" She is afraid that is true. But somewhere underneath that fear is a quieter hope: that someone can help her make sense of the fragments, and that the grief might one day stop arriving without warning.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "persona_id": 36,
+  "source_persona_id": 36,
+  "experiment_timestamp": "2026-05-02 18:53:51",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.3707,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7549,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2468,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.6815,
+    "Maladaptive Strategies -- Threat": 0.4462
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5000199999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 789,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3013,
+    "output": 996,
+    "total": 4009
+  },
+  "vignette": "The accident happened on a rain-slicked highway outside Fort Bragg, during a routine transport of medical supplies. Margaret, then a 58-year-old military medic, was in the passenger seat of a Humvee when a civilian sedan hydroplaned into their lane. The impact was a deafening crush of metal; she remembers the sickening lurch, the smell of gasoline and wet asphalt, and the sight of the other driver's car crumpling against the median. She crawled out, her hands shaking, and began triage on the injured driver-a young man whose face was bloodied and who kept repeating, \"I didn't see you.\" For months afterward, Margaret told herself she was fine. She had seen worse in the field. But seven years later, now a 65-year-old widow living alone in a quiet suburb, she cannot shake the feeling that the world is a place where disaster waits around every corner.\n\nThe specific triggers are impossible to avoid. A flash of chrome on the highway, the shape of a sedan's rear bumper, or the screech of tires-each one yanks her back into that moment. When she hears an unexpected loud sound, like a car backfiring or a truck's air brake, her entire body snaps to attention. Her heart hammers, her palms sweat, and she feels a cold certainty that another collision is imminent. This constant vigilance has left her physically exhausted; her body feels perpetually tense, as if bracing for a blow that never lands. The worst episodes are the flashbacks, which strike without warning. While standing in her own kitchen, the sound of a dish breaking will suddenly transport her back to the Humvee, the smell of gasoline filling her nostrils, and for a terrifying few seconds she is no longer in her home but trapped in that crumpled vehicle, reliving the impact as if it were happening right now.\n\nTo escape this, Margaret has developed a set of habits that she knows, in her quieter moments, are not healthy. When the anxiety becomes unbearable, she eats-not out of hunger, but to fill the hollow space that opens in her chest. She will consume an entire sleeve of crackers or a pint of ice cream, barely tasting it, just trying to drown out the racing thoughts. At other times, she throws herself into distraction: turning on the television at high volume, calling her daughter for a meandering conversation, or cleaning the same countertop three times in a row. Most of all, she tries to suppress the memories entirely, telling herself, \"Don't think about it, just don't think about it.\" But this effort is exhausting and, paradoxically, makes the images more insistent. The more she tries to push the crash away, the more she finds herself scanning for similar cars on the road, a compulsive vigilance that only creates new triggers.\n\nThese strategies have a way of backfiring. The overeating leaves her sluggish and ashamed, which makes her more irritable and less likely to go out, which means she spends more time alone with her thoughts. The distraction works only briefly; as soon as the television is off or the phone call ends, the silence rushes in, and she is once again on high alert. Last week, she tried to suppress a memory by driving a different route home, but the detour took her past a used car lot, and the sight of a row of sedans-identical to the one that hit her-sent her heart racing for the rest of the evening. The very things she does to manage the threat end up feeding it.\n\nMargaret has also noticed a strange difficulty: when she tries to tell her daughter what happened, the words will not come. She knows the sequence of events perfectly-the rain, the skid, the impact-but her mouth goes dry, and she can only say, \"It was bad,\" before the emotion swells so powerfully that she has to stop speaking. The memory overwhelms her, and she feels like she is back in the wreckage, unable to form a coherent sentence. This failure to articulate the trauma only deepens her sense of isolation.\n\nIt was her daughter who finally insisted she seek help. Margaret had stopped driving on the highway entirely, limiting herself to local streets, and had begun canceling plans with friends because the thought of being in a car-any car-made her feel sick. She agreed to therapy not because she believes it will help, but because she is terrified that she is losing her grip on the life she has built. What frightens her most is the thought that she will never feel safe again, that the crash has permanently rewritten the rules of her world, and that no amount of avoidance or distraction can put them back the way they were.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

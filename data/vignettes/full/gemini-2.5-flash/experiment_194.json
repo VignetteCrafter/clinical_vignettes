@@ -1,0 +1,187 @@
+{
+  "persona_id": 194,
+  "source_persona_id": 194,
+  "experiment_timestamp": "2026-05-02 17:51:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Counselor",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7776,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5421,
+    "Memory -- Threat": 0.7217,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5454,
+    "Threat -- Memory": 0.5166,
+    "Threat -- Negative Appraisals": 0.3473,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0332,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2661
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.46875,
+  "edge_density": 0.4,
+  "vignette_word_count": 697,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6517,
+    "output": 10630,
+    "total": 17147
+  },
+  "vignette": "Emily, a 35-year-old married counselor, carried a heavy burden from an accident that occurred over a year ago. She had been driving home late one evening when a deer darted into the road; swerving to avoid it, she had clipped another car, sending it careening into a ditch. The other driver had sustained serious internal injuries, and Emily vividly recalled the blare of sirens, the flashing lights, and the ghastly sight of paramedics working on the injured person before the ambulance sped away. What haunted her most was a brief, terrified glance she'd exchanged with the victim before they were extricated from the wreckage.\n\nIn the aftermath, Emily became consumed by a profound sense of culpability. She was certain the event happened because of the way she acted, convinced that she should have protected others and she had failed. This deep-seated self-blame and belief that she had failed to protect others fueled an overwhelming wave of negative emotions, particularly intense guilt and shame, which became a constant undercurrent in her life. Her conviction that she was fundamentally flawed and a danger to others made her feel constantly unsafe and exposed, pushing her into a perpetual state of alert. She also found herself perpetually on guard, hypervigilant to any potential sign of danger or judgment.\n\nHer memories of the accident itself were not a coherent story, but rather fragmented pieces that did not fit together. These disconnected fragments would often surface unexpectedly, and when she remembered the event, she felt an overwhelming grief that choked her. This painful and fragmented memory, laced with intense grief on recall, made her actively try hard not to think about the trauma, constantly suppressing thoughts related to the accident. However, her attempts to suppress these thoughts inadvertently perpetuated the lack of a coherent story, leaving her with an unintegrated and elusive narrative of what had happened. Moreover, the constant intrusion of these fragmented memories, bringing with them overwhelming grief, significantly intensified her negative emotions and kept her in a state of hypervigilance.\n\nThe persistent negative emotions, including fear, horror, guilt, and shame, coupled with her hypervigilance, made it difficult for Emily to process and integrate her memories, leaving them in fragmented pieces. This heightened state of threat also drove her to adopt several maladaptive strategies. She found herself avoiding eye contact with other people, a habit that began subtly but soon became a pronounced struggle in her work as a counselor, where direct engagement was paramount. Furthermore, her hypervigilance and strong negative feelings led her to actively avoid any medical cues: hospitals, ambulances, and even routine physical examinations became sources of intense dread she went to great lengths to bypass. These avoidance behaviours, while offering fleeting relief, did not allow for any genuine processing of the event, thereby maintaining her hypervigilance and negative emotions.\n\nOver the months, Emily's efforts to suppress thoughts about the trauma and avoid any triggers meant her memories remained fragmented and without a coherent story, preventing her from ever truly consolidating what had happened. This ongoing pattern of avoidance, from refusing to make eye contact with clients in her office to taking circuitous routes to avoid hospitals, further reinforced her hypervigilance and intensified her pervasive negative emotions. This constant state of high alert, always scanning for potential threats, solidified her conviction that she was inherently responsible for the accident and its aftermath, reinforcing her deep-seated self-blame. She struggled with trouble falling or staying asleep most nights, her mind racing with unbidden images and self-recriminations. The constant emotional toll and the feeling that she had failed to protect others reinforced her self-blame, deepening her belief that the event was entirely due to her actions.\n\nIncreasingly, Emily felt that nothing in her life felt meaningful anymore. The joy she once found in her marriage and her profession had eroded, replaced by a hollow ache. The exhaustion from sleep problems and the effort required to maintain her avoidance strategies eventually became unbearable. It was this profound sense of lost meaning, alongside the growing recognition that her coping mechanisms were failing, that finally led her to seek help, hoping to find a way out of the tightening grip of guilt and fear.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

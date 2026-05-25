@@ -1,0 +1,177 @@
+{
+  "persona_id": 418,
+  "source_persona_id": 418,
+  "experiment_timestamp": "2026-05-03 22:45:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Single",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Avoid New Relationships",
+        "value": "Starting new friendships or relationships"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.404,
+    "Triggers -- Negative Appraisals": 0.7662,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.4476,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.9436,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2282,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6064,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2515,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5210714285714285,
+  "edge_density": 0.35,
+  "vignette_word_count": 568,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2612,
+    "output": 685,
+    "total": 3297
+  },
+  "vignette": "The midair collision still hangs in the memory of the flight line. Twenty-nine-year-old Linh remembered the exact moment the left wing of her brother's fighter sheared off, the engine fire blooming like a struck match, and the radio descending into static. In the years since, certain settings and conversations carried the weight of that explosion. When senior commanders gathered to discuss recent flight mishaps, or when squadron mates spoke of colleagues who had lost spouses to illness, Linh felt a sharp, physiological discomfort tighten in her chest. Those auditory cues did not merely stir sadness; they bypassed her conscious control and instantly projected the full, unblinking sequence of the crash into her mind. The conversation itself acted as a direct lever, pulling the photographic recall forward so completely that she could still count the rivets on the fractured fuselage. The images refused to fade. They played over and over like a reel caught in a projector, triggering without warning whenever she walked past the maintenance bay or smelled aviation fuel. Because the intrusions were so relentless, Linh had developed a strict routine of trying hard not to think about the trauma. She mentally locked the scenes away the moment the film began to spin, relying on suppression to keep her flight manuals clear. Yet the very nature of these intrusions transformed ordinary squadron briefings into unavoidable triggers, as if her own recollections were now dictating which conversations she could no longer survive. A casual remark about a lost comrade no longer just sparked discomfort; it became an inescapable gateway that guaranteed the photographic images would flood back. This self-imposed isolation quickly bled into her social and professional life. Linh avoided reminders by declining squadron dinners and stopped initiating conversations with new pilots, fearing that any bond might eventually fracture. By consistently shutting people out and refusing to process what had happened, she began to interpret her own isolation as proof that she could not rely on others. She came to believe there was something fundamentally wrong with her, a defective core that made connection impossible. The more she withdrew to protect herself, the more her avoidance solidified those negative appraisals. By consistently suppressing her thoughts to keep the mental screen clear, she found the photographic recall sharpened instead of fading, leaving her trapped between the very memories she tried to exile. Believing she had failed to protect her brother when she was closest made the replays feel heavier and more vivid, as if the screen in her mind were zooming in on her own hesitation. When the discomfort of a triggering conversation hit, it instantly solidified her conviction that she was broken, turning each encounter into a confirmation of her defective self. Now, seated in a clinical office that smelled faintly of old leather instead of jet fuel, Linh watched the rain trace the window. The constant cycle had finally compromised her precision during simulated dogfights, forcing her to request a ground evaluation. She had come to realize that her attempts to control the memories only kept the loop intact, and that her isolation was the very thing keeping her trapped in the cockpit of her past. She sat in the chair hoping the therapy might finally untangle the knot, not because she wanted to forget the day the sky turned to fire, but because she was terrified of never being able to trust her own mind again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

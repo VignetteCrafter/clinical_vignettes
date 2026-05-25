@@ -1,0 +1,169 @@
+{
+  "persona_id": 320,
+  "source_persona_id": 320,
+  "experiment_timestamp": "2026-05-02 00:57:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Ship Captain",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Gambling",
+        "value": "I gamble to distract myself or feel excitement"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5783,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4439,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5511,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5611,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1491,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4567,
+  "edge_density": 0.25,
+  "vignette_word_count": 949,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3130,
+    "output": 1086,
+    "total": 4216
+  },
+  "vignette": "At 42, Daniel had spent most of his adult life on the water and had built a reputation as a steady ship captain, the kind of man his crew trusted when weather turned or machinery failed. The event that broke that certainty happened eighteen months ago in a foreign port during a politically tense cargo transfer. A blast went off on the dock near the loading area, close enough that he felt the shock through the deck before he fully registered the sound. Men in uniforms flooded the scene afterward-some military, some local police-and in the confusion he watched cargo containers swing, equipment topple, and loose objects get hurled by the force of the explosion and the panicked movement that followed. He remembered the violent crack of it, the sight of things flying across the dock, and the uniforms converging while nobody seemed in control. What stayed with him almost as strongly as the blast itself was the aftermath: no clear answers, no sense that anyone responsible had been held to account, only official statements and denials that left him convinced the people behind it had faced no consequences.\n\nIn the weeks afterward, Daniel tried to keep working as if discipline would carry him through, but he had come to believe that thinking directly about that day would overwhelm him. He pushed the memory away whenever it began to surface, telling himself that if he let it in fully he would not be able to handle it. At the same time, the way the authorities had managed the aftermath hardened something in him. He became certain other people could not be relied on to keep anyone safe, not officials, not security personnel, not even people who claimed to know what they were doing. Those beliefs changed how he moved through the world. He began avoiding unfamiliar places whenever possible because he felt he could not judge the danger there for himself, and when he had to enter a restaurant, waiting area, or ferry terminal, he immediately scanned for the safest seat-something with a wall behind him, a clear view of the exits, distance from strangers. Nights became especially difficult because he felt he needed to stay alert; falling asleep seemed like letting his guard down in a world where nobody else could be counted on.\n\nThose same beliefs also made the reminders of the disaster feel charged long before he consciously named them. A sudden bang on the street or a dropped metal object on the ship could jolt him into the same bodily alarm as the blast on the dock. Seeing police or military uniforms no longer read as reassuring; because he no longer believed authority meant protection, the sight of them brought back the chaos and helpless anger of that day. Even something as ordinary as a person throwing a tool or tossing a line hard across the deck could freeze him for a second, his mind snagging on the image of objects flying after the explosion.\n\nAs months passed, Daniel's constant sense of danger began shaping what he did to get through each day. On board, he watched people closely for signs that someone might be volatile or unsafe, tracking faces and movements more than he used to. In ports he did not know, he sometimes stayed back from tasks he would once have handled himself, giving up responsibilities he considered important because it felt safer to let others deal with loading areas, security checkpoints, or meetings ashore. He told himself this was prudence. His wife saw it differently when he came home and described stepping away from parts of the job he had once taken pride in. To blunt the tension and restless alertness, he also started gambling more often-online in his cabin, sometimes in port-chasing the narrow tunnel of concentration and excitement that briefly drowned out the vigilance.\n\nNone of this brought him relief for long. Each time he handed off a duty or retreated from a place he could not fully assess, it seemed to confirm his view that the world was unsafe and that he was right not to depend on anyone else. The gambling left him ashamed and more distrustful of himself, while the fact that it had become one of the few ways he could shut his mind off only deepened his fear that if he ever stopped controlling his thoughts, the whole memory would break over him. Living in this guarded way also kept proving to him that danger was everywhere: every room needed to be evaluated, every stranger watched, every night defended against sleep. The tighter he held himself, the more convinced he became that he was surrounded by risks and abandoned by systems that were supposed to provide accountability.\n\nBy the time he came for help, Daniel's marriage was strained by his withdrawal and by arguments about money he had lost gambling. At work, delegating out of fear rather than judgment had started to affect how he saw himself as a captain. What finally pushed him into treatment was a recent incident in port when a crane operator dropped cargo with a thunderous bang and a security officer ran toward the commotion in uniform; Daniel froze, then abruptly left the area and turned command over to his first mate. He said he could no longer pretend this was just stress. What frightened him most was the idea that he was becoming a man who could not trust anyone, could not sleep, could not do his job, and could not let himself think about why. What he hoped, cautiously, was not to erase what happened but to stop living as if the explosion were still about to occur.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

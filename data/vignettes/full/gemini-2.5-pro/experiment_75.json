@@ -1,0 +1,196 @@
+{
+  "persona_id": 75,
+  "source_persona_id": 75,
+  "experiment_timestamp": "2026-05-02 16:44:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Cold Temperature",
+        "value": "Cold"
+      },
+      {
+        "key": "Dream Residue",
+        "value": "Waking up from a nightmare"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.448,
+    "Triggers -- Negative Appraisals": 0.8976,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1319,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.4351,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6482,
+    "Memory -- Threat": 0.605,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.9419,
+    "Threat -- Maladaptive Strategies": 0.8486,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6109,
+    "Threat -- Triggers": 0.3978,
+    "Maladaptive Strategies -- Memory": 0.786,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.392,
+    "Maladaptive Strategies -- Threat": 0.6417
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5988230769230769,
+  "edge_density": 0.65,
+  "vignette_word_count": 813,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3263,
+    "output": 5567,
+    "total": 8830
+  },
+  "vignette": "Anya had spent two decades in the air, a combat pilot for whom control was not just a profession but a state of being. The sky had rules. Physics, aerodynamics, protocol-they were unforgiving but predictable. It was her six-month tour on the ground, volunteering with a relief agency in a war-torn mountain region, that had dismantled that world. The trauma was not a single event but the brutal culmination of one winter convoy mission. The cold was relentless, seeping through the floor of the truck as it ground its way up a narrow pass. She remembered the specific groan of the engine, the way the snow muffled all other sound, and then the sudden, concussive blast that was both sound and force. In the chaotic aftermath, under a sky choked with grey snow, she made a decision about who to help first-a choice that now plays in her mind on a continuous, silent loop.\n\nBack at her home on the airbase, the world began to shrink. At first, it was the memories. The sound of a car engine turning over outside her window would be enough to trigger them. Suddenly, she wouldn't be in her living room but back on that snowy pass, the metallic taste of fear in her mouth. These sensory fragments felt more real and vivid than her own wedding photos sitting on the mantelpiece. The memory brought with it an immediate and overwhelming sense of threat. The quiet, manicured streets of the base felt menacing, each shadow a potential ambush. She began waking multiple times a night, her heart pounding, to check the locks on the doors and windows, listening intently for any sound that might signal an intruder.\n\nThis persistent state of high alert began to corrode her fundamental beliefs. The world, which she had always viewed as a place where competence and courage mattered, now seemed utterly random and malevolent. This profound sense of threat convinced her that her entire worldview had been a naive fantasy. Now, waking from a nightmare into the cold morning air does more than just startle her; the chill itself feels like proof of a hostile universe, confirming the new, terrifying belief that nothing is safe and she is no longer the person she thought she was. She feels she has lost herself, a capable leader replaced by a stranger ruled by fear. This loss of identity has hollowed out her life; even the singular joy of flying feels meaningless now, a series of mechanical actions devoid of purpose.\n\nHer days are now governed by a desperate effort to manage these feelings. Her dark appraisals-that she is permanently broken, that the world is irredeemably dangerous-drive her to retreat. She meticulously avoids the news and any films depicting conflict, a stark change for someone whose life is embedded in the military. This sense of being under constant threat also fuels a compulsive need for distraction; after a near-panic attack when a new recruit approached her too quickly from behind, she spent three hours and over a thousand dollars online, the packages arriving days later like artifacts from another person's life. Above all, the memory itself dictates her behaviour. To escape the vivid images of snow and smoke, she retreats into endless loops of self-blame, dissecting the decision she made, believing that if she can just pinpoint her failure, she can somehow contain the chaos of the memory.\n\nThese strategies, meant to protect her, have become a cage. By refusing to engage with anything related to her trauma, she ensures the memory remains unprocessed, a toxic fragment that can detonate without warning. Her rumination on being to blame keeps the event perpetually in the present, making her hyper-attuned to the sound of any passing vehicle. The constant vigilance, the checking of locks and listening for intruders, only reinforces her conviction that danger is imminent, tightening the knot of fear. When the memory does break through, it is now filtered through the lens of her own worthlessness, each recall a fresh indictment of her failure. A night of poor sleep, punctuated by waking to check for threats, leaves her so frayed that the next day, every car sound is a potential attack.\n\nShe finally sought help after an incident in the cockpit during a routine pre-flight check. For a full thirty seconds, she could not make sense of the instruments in front of her. The numbers and lights were meaningless symbols. She felt a profound and terrifying numbness, as if she were a stranger observing her own hands, unable to command them. The moment passed, but the fear it instilled did not. She came to therapy not knowing how to describe what happened-the words simply will not form-but with the desperate hope of finding the person she used to be, terrified that the competent pilot has been lost for good in that snow-choked mountain pass.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

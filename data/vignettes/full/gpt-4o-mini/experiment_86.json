@@ -1,0 +1,195 @@
+{
+  "persona_id": 86,
+  "source_persona_id": 86,
+  "experiment_timestamp": "2026-05-02 14:51:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Police violence",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.732,
+    "Triggers -- Memory": 0.0213,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6962,
+    "Memory -- Threat": 0.7891,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4438,
+    "Threat -- Memory": 0.1747,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.883,
+    "Maladaptive Strategies -- Memory": 0.3816,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.5152125,
+  "edge_density": 0.4,
+  "vignette_word_count": 1416,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 25602,
+    "output": 3223,
+    "total": 28825
+  },
+  "vignette": "Maria, at 79, had lived a life that few could fathom. She was a combat pilot during a time when such positions were dominated by men, and her fierce spirit earned her respect and recognition. However, it was a violent encounter with local police during a protest in her hometown that left a deep scar on her psyche. The event replayed in her mind like an unending film loop. She recalled the chaos vividly: the shouts, the pushing crowd, and the deafening sound of police sirens that pierced through the air. The moment she caught sight of officers in tactical gear, her heart raced, and she could almost smell the acrid scent of the tear gas they deployed. It was as if the world around her collapsed into a few snapshots-a series of pictures that haunted her daily. Since that day, Maria found herself unable to step into crowded places without experiencing a surge of anxiety. The bustling atmosphere would send her heart racing, and in those moments, her mind would scream that danger was imminent, reinforcing her sense of threat even in the absence of real danger. Every time she encountered the bustling atmosphere of a market or a crowded street, her heart would race, and an overwhelming feeling of danger would wash over her, as if the chaos of that day was about to repeat itself. The cues in her environment led to a feeling of danger that felt as real as the original event, turning ordinary moments into sources of dread and tension. Every time she heard the distant wail of sirens or caught sight of a police officer, her body responded instinctively, amplifying her sense of threat and reinforcing her belief that danger was imminent. Each time she stepped into a crowded place or heard the wail of a siren, her body reacted as though she were still in that chaotic moment, flooding her with a sense of impending danger that left her heart racing and her mind in turmoil. The mere presence of police officers triggered a visceral response; her body would tense up, memories flooding back unbidden. Every siren that wailed in the distance felt like a warning bell, echoing the fear she had felt on that fateful day. The sound would pull her back into the chaos of that moment, flooding her mind with vivid images of the protest, each detail sharp and suffocating, as if she were reliving it all over again. She often described these moments as if she were transported back in time, feeling the rush of adrenaline and the same helplessness she had experienced as she desperately sought a way to escape the chaos. Each flashback brought with it the weight of her lived experience, reinforcing her belief that the world was a dangerous place. Once the memory crashed back into her consciousness, it wrapped around her like a shroud, intensifying her already heightened sense of threat, making her feel as if the danger was still present and lurking just out of sight. To manage the overwhelming memories that surfaced unexpectedly, she had learned to engage in maladaptive strategies, such as avoiding situations that might trigger those haunting recollections. She found that by steering clear of crowded places and loud noises, she could momentarily distract herself from the intrusive memories, though this only masked the underlying pain. The memories of that chaotic day hung over her like a dark cloud, leading her to avoid crowds and loud noises, convinced that staying away would keep the memories at bay. She had learned that by avoiding these reminders, she could stave off the intrusive memories that threatened to overwhelm her, yet in doing so, every memory that surfaced felt more potent, reinforcing her fears and pushing her deeper into isolation. Each memory that surfaced brought back the panic and dread she felt during the protest, leading her to develop strategies to avoid places and situations that reminded her of the trauma, believing this was the only way to keep those memories at bay. In her current life, Maria had developed a series of maladaptive strategies to cope with her overwhelming feelings of threat. She found herself staying up until the early hours of the morning, unable to relax, fearing that sleep would expose her to the memories that haunted her. During the day, she constantly scanned her environment for signs of danger, always alert for potential weapons or any hint of authority that could trigger her memories. These behaviors were not conscious decisions but rather instinctual responses shaped by her trauma; she had come to believe that staying vigilant was the only way to ensure her safety. When the sense of threat felt this close, planning her exit from every room she entered wasn't a symptom - it was just sensible, and it became necessary for her to maintain a semblance of control over her life. The constant sense of threat pushed her to adopt these strategies, as she felt that if she could just control her surroundings, she could prevent any new trauma from unfolding. This overwhelming sense of danger often led her to meticulously plan her exits from every room, believing that if she could anticipate danger, she would somehow keep herself safe from reliving that traumatic day. When the sense of danger loomed close, planning her exit from every room she entered wasn't merely precautionary; it became a necessary ritual that allowed her to feel a semblance of control over a world that felt increasingly unsafe. When the threat felt this close, she found herself checking her surroundings obsessively, believing that if she could anticipate danger, she could protect herself from reliving that day. Maria's memories were fragmented, often surfacing without warning. The effort to suppress these memories only made them more potent when they finally broke through, leaving her feeling exposed and vulnerable, as if she were still in that chaotic moment. Sudden pieces of the traumatic event would emerge, catching her off guard and leaving her disoriented. During these times, she felt an acute sense of vulnerability, as though she could feel the tension in the air and the danger lurking just outside her line of vision. The memories seeped into her daily life, complicating even the simplest of tasks. She avoided wearing clothes that reminded her of the day of the incident, convinced that donning such attire would somehow drag her back into that moment of fear. The interplay between her memories and her sense of threat was profound. Each recollection heightened her feelings of danger, which in turn amplified her maladaptive strategies; she felt as though she was ensnared in a cycle that tightened around her as time passed. But in trying to keep those memories at bay through avoidance, she found herself trapped in a cycle where the effort to suppress them only made them more vivid when they finally did surface, catching her off guard and amplifying her distress. Maria often found it hard to step outside her home without a knot of anxiety in her stomach, triggered by the sounds of a bustling street, the distant wail of sirens, or even the shade of a police uniform. Each trigger served to reinforce her belief that she was still at risk, keeping her locked in a state of heightened alertness. As the months turned into years, Maria's world shrank. The persistent undercurrent of threat made her hyper-aware of her surroundings, transforming ordinary cues into triggers that felt like messages affirming her fears. Friends had stopped visiting, and she avoided gatherings, fearing the unpredictability of social situations. What frightened her most was the sense that no one could understand the shadows that lurked in her mind. The isolation deepened her memories, making them more vivid and oppressive. When she finally made the decision to seek help, it was driven by a longing for connection and a desperate hope to reclaim the vibrant woman she once was. However, this desire was intertwined with a fear of confronting the memories that had haunted her for so long, which felt like a dark cloud she had carried alone for years. Maria knew she needed support to unravel the tangled web of her memories and fears, but the uncertainty of confronting her past filled her with trepidation. The path ahead felt daunting, yet she clung to the hope that healing was possible, that she could find solace in a life no longer ruled by the echoes of sirens and the shadows of authority.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

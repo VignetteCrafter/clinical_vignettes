@@ -1,0 +1,196 @@
+{
+  "persona_id": 352,
+  "source_persona_id": 352,
+  "experiment_timestamp": "2026-05-02 19:42:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Auditor",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0894,
+    "Triggers -- Negative Appraisals": 0.1393,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7373,
+    "Negative Appraisals -- Memory": 0.3869,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0456,
+    "Memory -- Threat": 0.6999,
+    "Memory -- Negative Appraisals": 0.8051,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3487,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9142,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6696
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48453636363636365,
+  "edge_density": 0.55,
+  "vignette_word_count": 874,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7327,
+    "output": 14611,
+    "total": 21938
+  },
+  "vignette": "Malia, a 75-year-old auditor, sat across from me, her posture rigid, her eyes scanning the room as if cataloguing every exit. She had come seeking help, weary from a life that had felt increasingly constrained since the war, decades ago, when her vibrant youth in the Pacific islands was irrevocably shattered. She recounted the day the shelling began without warning. Malia had been at her accounting firm, preparing for an audit, enjoying a rare moment of quiet satisfaction before the busy workday, when the sirens wailed, followed by the terrifying thud of distant explosions. Huddled with her colleagues in the dusty, cramped basement, the air thick with fear and the acrid smell of sweat, she remembered the visceral terror of not knowing if she would see another sunrise. The memory of that day, she explained, was like a series of vivid photographs in her mind, each frame perfectly clear, yet she struggled immensely to find the words to describe the full horror, leaving her feeling frustrated and unheard. The vivid, intrusive nature of these memories, often accompanied by olfactory recall of the smoke and fear, instilled in her a pervasive sense of threat, making her feel unsafe unless her back was against a wall where she could see the entire room.\n\nEven now, decades later, certain experiences would unexpectedly trigger Malia's mind, plunging her back into that basement. The distinct smell of sweat or body odour, for instance, could instantly conjure those photographic memories of the attack, making her breath catch and her heart pound. These sudden reminders would immediately reinforce her conviction that the world remained a dangerous place and that she was forever changed by what she had endured. These intrusive experiences, fueled by the vivid memories, often left her with a profound sense of despair, a deep-seated belief that she would never be able to feel normal emotions again, convinced that part of her had died that day. This conviction that her emotional life was permanently damaged made her deeply wary, fostering a pervasive feeling of being unsafe unless her back was against a wall where she could see the entire room, a habit she maintained even in her own home. This pervasive negative self-assessment also seemed to color her memories, making them feel more rigid and inescapable, as if confirming her lost emotional state. The constant vigilance, always needing to be aware of her surroundings, frequently brought back fleeting, fragmented images of the war, reinforcing her fear.\n\nThe vivid, yet wordless, nature of her memories, coupled with the profound despair they evoked, often led Malia to ruminate endlessly about how the event could have been prevented, or go over and over why it had happened to her, searching for an elusive understanding. This relentless rumination meant that she often found herself re-experiencing parts of the event, with the olfactory recall of smoke and fear sometimes overwhelming her. The persistent dwelling on the past only intensified her belief that others could somehow see what had happened to her just by looking at her, leaving her feeling exposed and vulnerable. As a result, she developed a habit of rehearsing what to say before any interaction, meticulously planning conversations to avoid any unexpected questions or emotional displays. These elaborate preparations, however, often made her memories feel more rigid and less accessible, like a script rather than a lived experience, further solidifying her belief that her emotions were lost.\n\nWhat was particularly insidious was how these patterns had begun to warp her daily life. The simple act of feeling happy or relaxed had become a potent trigger for Malia. A moment of genuine joy would suddenly make her remember the terror, as if happiness itself was a precursor to disaster. This led her to pull away from activities that once brought her pleasure, lest she invite another wave of terror. Even her workplace, the familiar environment of an auditor's office, could become a minefield. Walking through the open-plan office, she would instinctively check behind her, a quick, almost imperceptible glance, to ensure no one was following, a direct echo of her heightened threat monitoring. She found herself taking too many risks in other areas of her life, a reckless abandon that seemed to stem from her core belief that her life was not worth living anyway, a grim internal logic that justified ignoring safety precautions or health advice. This pervasive sense of threat, born from her appraisals, meant her mind was constantly on alert, which in turn made her more susceptible to intrusive memories, creating a relentless cycle. Malia's constant rumination and rehearsing of conversations, intended to protect her, only served to keep her in a state of hypervigilance, further exacerbating her sense of impending danger.\n\nNow, at 75, Malia knew she couldn't continue this way. Her marriage, while enduring, felt distant, strained by her inability to truly connect or experience joy. The constant vigilance, the feeling of being exposed, and the gnawing conviction that she had lost her capacity for normal emotions had taken their toll. She sought help, hoping against hope that perhaps, even after all these years, there was a way to untangle the threads of fear and memory that had woven themselves so tightly into the fabric of her being.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

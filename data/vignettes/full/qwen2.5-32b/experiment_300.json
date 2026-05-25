@@ -1,0 +1,194 @@
+{
+  "persona_id": 300,
+  "source_persona_id": 300,
+  "experiment_timestamp": "2026-05-04 04:53:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Chaplain",
+    "trauma_type": "Terrorism",
+    "pcl5": 79
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Positive Emotion Confusion",
+        "value": "Positive emotions"
+      },
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6389,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.565,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4716,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.931,
+    "Negative Appraisals -- Triggers": 0.9188,
+    "Memory -- Maladaptive Strategies": 0.0956,
+    "Memory -- Threat": 0.6304,
+    "Memory -- Negative Appraisals": 0.1776,
+    "Memory -- Triggers": 0.6416,
+    "Threat -- Maladaptive Strategies": 0.8784,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3855
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5848749999999999,
+  "edge_density": 0.6,
+  "vignette_word_count": 632,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2822,
+    "output": 738,
+    "total": 3560
+  },
+  "vignette": "Samantha is a 44-year-old chaplain living in a bustling North American city. Her life took a dramatic turn when she became a witness to a terrorist attack at a community center where she often volunteered. The event was traumatic not only due to the loss of lives but also because it shattered her sense of safety and trust in societal institutions. Since the incident, Samantha has experienced an array of symptoms that have significantly impacted her daily life. She reports being triggered by positive emotions and situations involving moral violations or a lack of control. These triggers often lead her into a state of high anxiety and confusion. What frightens her most is the sense of unpredictability in her environment, which she feels acutely when she sees people misbehaving or feels out of control. In response to these triggers, Samantha has developed several maladaptive strategies. She performs mental rituals that she believes can prevent another tragic event from happening again and often restricts her eating as a way to cope with the overwhelming emotions. Her efforts to manage her distress have also led her to avoid authority figures or people in uniform, whom she now views as potential threats rather than protectors. Her world has become a place where danger lurks around every corner, and Samantha's negative appraisals are deeply ingrained. She believes that the world is indeed dangerous, and institutions meant to protect her have failed her miserably. These beliefs have fueled her maladaptive behaviors further, as she sees herself as a poor coper who cannot manage in such an unsafe environment. The memory of the terrorist attack is vividly etched in Samantha's mind. When it comes back, it feels completely real across all senses at once, making her experience more intense than any ordinary memory. This full sensory reliving often leaves her confused about the sequence of events, adding to her distress and reinforcing her sense of helplessness. Samantha is constantly on high alert, always choosing where to sit based on how safe or protected she feels and watching other people closely for signs that they might harm her. Unexpected or loud sounds trigger intense fear responses within her. These heightened states of threat monitoring have led her to perform even more mental rituals and avoid authority figures. The cycle has tightened around Samantha. Her belief in the world's danger, coupled with her negative self-assessment as a poor coper, drives her maladaptive strategies and reinforces her sense of vulnerability. This constant vigilance makes it difficult for her to engage fully in her work as a chaplain or form close relationships. Samantha's daily life is marked by avoidance behaviors that affect both her personal and professional realms. She has become increasingly isolated at work, often finding excuses to avoid interactions with authority figures and community leaders who wear uniforms. This isolation has strained her connections within the community she serves. What finally brought Samantha to seek help was a particularly intense episode triggered during a group counseling session where she felt overwhelmed by positive emotions and the moral violations present in some of the stories shared. The vivid memory of the attack flooded back, making her experience so real that she had to leave the room abruptly. This incident highlighted for her how much her life has been constrained by these fears and coping mechanisms. Samantha is most afraid that she will never truly feel safe again and that her reactions will continue to isolate her from those around her. However, she also hopes to regain a sense of control over her life and find healthier ways to cope with the lingering trauma. Her goal is to return to a place where she can fully engage in her role as a chaplain without being constantly consumed by fear and avoidance behaviors.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

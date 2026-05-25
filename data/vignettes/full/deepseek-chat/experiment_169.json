@@ -1,0 +1,183 @@
+{
+  "persona_id": 169,
+  "source_persona_id": 169,
+  "experiment_timestamp": "2026-05-02 19:28:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 38,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Teacher",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Driving with Others",
+        "value": "Driving with people"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Faces",
+        "value": "I study people's faces and body language to detect if they are a threat"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7688,
+    "Triggers -- Negative Appraisals": 0.1036,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8737,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3081,
+    "Memory -- Negative Appraisals": 0.6915,
+    "Memory -- Triggers": 0.5842,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.523,
+    "Threat -- Triggers": 0.4901,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.542875,
+  "edge_density": 0.4,
+  "vignette_word_count": 774,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6841,
+    "output": 1231,
+    "total": 8072
+  },
+  "vignette": "It happened on a Tuesday evening in late October, just after parent-teacher conferences. Marcus had been walking back to his car in the school parking lot, a stack of graded essays tucked under his arm, when a man stepped out from between two vans. There was no warning, no words exchanged-just a hand shoving him hard into the side of a minivan, the cold pressure of a blade against his ribs, and the command to hand over his wallet. Marcus complied instantly, but the man, smelling of sweat and stale cigarettes, leaned in close and whispered something about knowing where he worked. Then he was gone, taking Marcus's wallet, his phone, and the quiet assumption that the world was basically safe.\n\nIn the weeks that followed, Marcus found he could not shake the taste of bile and the metallic tang of fear that had flooded his mouth during those moments. That taste would rise unbidden in his throat when he least expected it-while grading papers in the empty classroom, or standing at the stove making dinner. The memory would crash over him with full sensory force: the cold metal, the man's breath on his neck, the weight of the shove. He had no control over when it came, and it came often. What frightened him most was the way the memory seemed to rewrite the present-his own living room could suddenly feel like the parking lot.\n\nMarcus had always been a steady presence in the classroom, but now he found himself scanning the faces of students' parents during morning drop-off, reading their expressions for something hostile. He felt a deep, grinding injustice about what had happened-the man had been caught three weeks later, but had been released on a technicality, and Marcus was certain the system had failed him completely. The world, he now believed, was a place where people could hurt you and nothing would be done. This belief made the memories worse; every time he recalled the mugging, the unfairness of it burned fresh, and that burn made the memory feel even more vivid and intrusive.\n\nCrowded places became unbearable. The supermarket on a Saturday morning, the hallway between classes, the faculty meeting room packed with chairs-each one felt like a trap. He started taking the stairs instead of the elevator to avoid being pressed against strangers. Driving with his wife to visit her parents became a special kind of torment; the confined space, the traffic, the sense of being unable to escape-he would grip the door handle and watch the faces of drivers in adjacent cars, certain one of them was planning something. Loud noises, like a car backfiring or a door slamming in the school corridor, would yank him back into the parking lot, his heart hammering, the taste flooding back.\n\nThis hypervigilance, in turn, reinforced his belief that the world was dangerous. Every face he studied, every exit he noted, every flinch at a sudden movement-it all seemed to prove that he was right to be afraid. Already running on threat, Marcus found that ordinary moments turned into triggers with startling ease - a parent lingering too long at the classroom door, the scrape of a chair behind him in a meeting - each one feeling like the beginning of something worse. He had come to believe that if he stopped watching, stopped scanning, he would be caught off guard again. So he watched constantly, and the watching made him feel the world was full of threats, and that feeling of threat made the memories more frequent, because he was always on alert for the moment they might return. Living at that pitch of alertness, Marcus had come to see every hostile glance or unfair outcome as further proof that the world was fundamentally rigged against him - that the injustice of his mugging was not an exception but a rule.\n\nThe job that had once given him purpose now felt like a minefield. Last week, a student dropped a textbook in the back of the classroom, and Marcus had spun around so violently that the class had fallen silent. His wife had started to ask why he flinched when she touched his shoulder from behind. He had stopped going to the gym, stopped meeting friends for coffee. What finally brought him to seek help was a morning when he could not bring himself to walk through the school's front doors-he stood in the parking lot, tasting that bile again, and knew he could not keep living this way. He was afraid that if he did not find a way out, the world he had built would collapse entirely.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "persona_id": 149,
+  "source_persona_id": 149,
+  "experiment_timestamp": "2026-05-02 21:55:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Parole Officer",
+    "trauma_type": "Police violence",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5525,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3473,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7865,
+    "Negative Appraisals -- Triggers": 0.7895,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.2438,
+    "Memory -- Negative Appraisals": 0.0871,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.4918,
+    "Threat -- Negative Appraisals": 0.4683,
+    "Threat -- Triggers": 0.8238,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5100666666666667,
+  "edge_density": 0.45,
+  "vignette_word_count": 862,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7454,
+    "output": 9598,
+    "total": 17052
+  },
+  "vignette": "Carlos is a 54-year-old parole officer who has spent two decades monitoring and managing high-risk offenders on the streets of a large Southwestern city. Eleven months ago, during a routine compliance check at a halfway house, he was assaulted by two uniformed officers who mistook him for a parolee who had fled. Despite showing his badge and identifying himself repeatedly, he was shoved to the ground, had a knee pressed into his back, and was handcuffed and left face-down on the pavement for more than thirty minutes before a supervisor arrived and recognized him. His weapon was taken, his record of service ignored. The officers later claimed it was a \"misidentification in a high-pressure situation,\" and the department's internal review ruled the incident \"within policy.\" No charges were filed, no apology given, and no disciplinary action taken against the officers.\n\nFrom that moment, Carlos felt a profound sense of betrayal-not just by the men who had assaulted him, but by the institution he had served faithfully. He now believes that the system he dedicated his life to is fundamentally corrupt, that justice is a hollow promise, and that he was sacrificed because of his ethnicity and his role as a parole officer, which made him an easy target. This belief made him sensitive to any situation that echoed the original betrayal - a uniformed figure approaching from behind, a door closing too firmly, a voice that did not carry the respect he had earned. These appraisals of injustice and institutional failure have become the lens through which he interprets nearly every interaction. And this lens, fixed and unforgiving, kept returning him to the moment on the pavement, as if his mind needed to locate the exact point where the betrayal began. When he is under stress at work-especially when he sees a parolee misbehaving or violating conditions-the old anger surges back, and the memory of that morning intrudes, fragmented and unreal. Each time he witnessed a parolee brazenly breaking the rules, it felt like proof that the system was a sham - that he had been discarded by the same institution that turned a blind eye to those it should have held accountable. He finds himself pushing it away before he can fully recall the details; the picture is incomplete, like a series of still frames with missing reel. But even those incomplete frames brought with them a visceral sense of imminent danger, as if the assault were not over but merely paused, waiting to resume. The story feels too extreme to be true, even though he knows it happened.\n\nThe heart racing that preceded the assault now returns unpredictably. When his own pulse picks up-during a confrontation, a tense phone call, or even while jogging on his usual trail-it triggers a cascade of threat monitoring. Carlos starts scanning his surroundings for signs of danger, especially in places that are quiet. Unusual silence now feels dangerous to him; he has become hypervigilant in the middle of the night, lying awake listening for the creak of a floorboard, certain something is about to happen. This relentless alertness hardened his belief that the world had no safety net - that trusting anyone in authority was a mistake he would not repeat. He startles easily, jumping when a car backfires or when a colleague claps him on the back without warning. These threat responses in turn amplify his memory intrusions: the more he scans, the more likely he is to catch a glimpse of a uniformed officer or a similar doorway, and the memory flashes back, incomplete and overwhelming. The memory feeds his belief that he was wronged by the very people he trusted, which loops back into scanning and avoidance.\n\nAt work, Carlos has begun to avoid certain duties. He volunteers for desk shifts, cites a vague \"cramped neck\" to turn down walking beats, and deliberately schedules home visits only in neighborhoods where he knows the local precinct commanders personally. His supervisor has noticed his reluctance and flagged it in a performance review, warning him that his effectiveness is slipping. Carlos tells himself he is being careful, but he knows the real reason: he cannot bear the risk of being disarmed and humiliated again. The cycle tightens as his avoidance reduces his exposure to normal situations, making the anticipation worse each time.\n\nWhat finally brought Carlos to seek help was a panic attack two weeks ago, triggered by a silent waiting room at the county courthouse. He sat alone for five minutes, his heart pounding, convinced someone was about to grab him from behind. He left without seeing his client and drove home shaking, unable to explain to his wife why his hands were clammy. That evening, he told her he was \"losing his mind.\" She convinced him to call a therapist. Carlos is terrified that he will never feel safe again, and he is equally afraid of losing the career that has defined him. He hopes that talking to someone will help him make sense of what happened-will give him back the piece of the story that feels missing-but he is not sure he can trust anyone enough to tell the full truth.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

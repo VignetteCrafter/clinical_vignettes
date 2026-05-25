@@ -1,0 +1,185 @@
+{
+  "persona_id": 168,
+  "source_persona_id": 168,
+  "experiment_timestamp": "2026-05-02 17:25:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Chef",
+    "trauma_type": "Assault",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.7933,
+    "Triggers -- Negative Appraisals": 0.3072,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6402,
+    "Negative Appraisals -- Memory": 0.6693,
+    "Negative Appraisals -- Triggers": 0.1876,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0382,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.9709,
+    "Threat -- Negative Appraisals": 0.3681,
+    "Threat -- Triggers": 0.4417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4907222222222222,
+  "edge_density": 0.45,
+  "vignette_word_count": 642,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2936,
+    "output": 5579,
+    "total": 8515
+  },
+  "vignette": "Patricia, a 54-year-old chef, found herself increasingly withdrawn and on edge, a stark contrast to the vibrant, commanding presence she once held in the bustling kitchen. Her current struggles began several years ago, after a late shift when a trusted sous chef, a man she had considered a friend, assaulted her in the quiet solitude of her own restaurant. The violation shattered her sense of safety and profoundly altered her perception of the world.\n\nNow, unexpected movements nearby, like a waiter rushing past her station or a sudden clatter of pans, cause Patricia to startle violently, her body tensing as if she is back in that moment of danger, feeling an overwhelming sense of threat. This hypervigilance means she is superalert and constantly on guard, especially in the kitchen where the proximity of male colleagues and the demands for teamwork are unavoidable. She often feels a profound sense of threat from strangers approaching her, even in ordinary situations like grocery shopping, as if anyone could harbor ill intent. This pervasive sense of threat doesn't just make her jumpy; it frequently pulls her back into fragmented memories of the assault. She experiences disjointed images and sensations, her body often feeling eerily in the same position as when the frightening event occurred, unable to articulate the full horror in words. The constant feeling of being threatened solidifies her conviction that you can never truly know who will harm you, reinforcing her deep-seated negative appraisals.\n\nThese visceral, fragmented memories, which she can't seem to put into a coherent narrative, only serve to deepen her belief that she was profoundly betrayed by someone she trusted. The raw, wordless experience of her body reliving the trauma makes it impossible for her to shake the feeling that people can't be trusted, a conviction that now colors every interaction. Consequently, these negative appraisals fuel her pervasive sense of threat; because she is certain harm can come from anywhere and anyone, she remains perpetually on guard, perceiving danger in situations others would consider benign. This ingrained mistrust makes her incredibly sensitive to certain conversation topics, especially those that touch on personal boundaries or vulnerability, and makes her perceive these as triggers.\n\nIndeed, when Patricia finds herself in situations involving a male presence, particularly if she is alone with men, or if a conversation veers into emotionally intimate territory, these become potent triggers. These moments don't just evoke anxiety; they immediately flood her with the conviction that people can't be trusted and reignite the pain of feeling betrayed. The triggers themselves can also directly bring back the fragmented pieces of her memory, where she feels her body reenacting the frightening event, unable to form a coherent story. Her deeply held belief that people can't be trusted means she interprets more and more situations as potential triggers, making her wary of emotional closeness even with her loving husband, John, who has grown increasingly distant due to her constant emotional unavailability. This mistrust, born from betrayal, also distorts her memories of the event itself; she struggles to integrate the fragmented pieces into a whole because the overwhelming narrative in her mind is one of fundamental betrayal and the unreliability of others, rather than a linear sequence of events. The constant sense of threat she carries, the hypervigilance, further primes her to perceive male presence or certain conversation topics as dangerous, amplifying their triggering power and trapping her in a relentless cycle of fear.\n\nPatricia finally sought help because the joy of cooking, her life's passion, has been replaced by a constant internal battle. She dreads busy shifts, avoids interacting with new male staff, and finds herself increasingly isolated, her marriage strained. What frightens her most is the tightening grip of her fear, the way it has shrunk her world, leaving her with a desperate hope that she might one day feel safe again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

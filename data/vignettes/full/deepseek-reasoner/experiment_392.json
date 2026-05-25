@@ -1,0 +1,173 @@
+{
+  "persona_id": 392,
+  "source_persona_id": 392,
+  "experiment_timestamp": "2026-05-03 03:09:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 64,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Warehouse Worker",
+    "trauma_type": "Captivity",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Time of Day",
+        "value": "The same time of day the event occurred"
+      },
+      {
+        "key": "Animal Phobia",
+        "value": "Talks or photos about snakes"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      },
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5532,
+    "Triggers -- Threat": 0.983,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2472,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4568,
+    "Maladaptive Strategies -- Triggers": 0.7683,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Threat",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Threat",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6017,
+  "edge_density": 0.25,
+  "vignette_word_count": 590,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6106,
+    "output": 4013,
+    "total": 10119
+  },
+  "vignette": "Raj is a 64-year-old warehouse worker who was abducted three years ago while leaving his shift late at night. His captors held him for six hours in a dark, abandoned storage unit, and at one point they threw a burlap sack over his head that he later learned had held snakes-the slithering sensation against his neck was so vivid that even now, the mere mention of a snake in casual conversation makes his stomach drop. The abduction ended when police arrived, but for Raj the night never truly ended.\n\nIn the months afterward, Raj began to notice that the same time each evening-around 10:30 PM, when his ordeal began-his body would tense, his heart would race, and he would feel an urgent need to check the locks on every door. He found it harder to feel safe at night than during the day, and he started scanning his surroundings constantly, especially when walking from his truck to the warehouse entrance. At work, he could not stop looking behind him, convinced someone might be following him even though he knew it made no sense. The nighttime itself became a trigger: waking up in the dark, even in his own bedroom, would send a jolt through him, and he would lie still, listening for sounds that weren't there. He started avoiding going to sleep or lying in the dark, staying up until exhaustion forced him into a chair with the television on low. His wife would find him there at dawn, barely asleep.\n\nTo cope, Raj began asking his wife repeatedly-sometimes five or six times a night-\"Am I okay? Are we safe?\" She would reassure him, but it only quieted the fear for a few minutes. He also started checking his own body several times a day: feeling his arms and legs for any sign of injury, pressing on his ribs where he had been kicked, studying his skin in the bathroom mirror at work. That body monitoring kept the memories close, and each time he checked, he thought, I can't stop bad things from happening to me-a belief that grew stronger with every reassurance he sought and every sleepless hour he endured. Because he had come to believe that he was fundamentally unable to protect himself, every shadowed corner of the warehouse and every unexpected sound at night felt like a confirmation that danger was already closing in. He became certain that if he let himself think about the event in any detail, he would not be able to handle it, so he pushed the thoughts away, but that only made the triggers hit harder. The more he avoided sleep, the more he ended up awake in the dark, reliving the moment the sack was pulled over his head. The more he asked for reassurance, the more he noticed his own vigilance, and the more he checked his body, the more he found signs that something was wrong-a scratch, a bruise, a sore muscle-which sent him back into hypervigilance. A few months ago, Raj started thinking his life was not worth living anymore, though he never told anyone that directly.\n\nNow, Raj is seeking help because his wife told him she can't keep doing the nighttime checks, and his supervisor warned him about distracted behavior on the loading dock. What frightens Raj most is the thought that if he stops checking and scanning, he will be caught off guard again. He hopes that talking to someone might help him sleep through a single night without the dark feeling like a cage.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

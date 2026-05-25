@@ -1,0 +1,191 @@
+{
+  "persona_id": 135,
+  "source_persona_id": 135,
+  "experiment_timestamp": "2026-05-01 23:34:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Natural disaster",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2041,
+    "Negative Appraisals -- Threat": 0.7383,
+    "Negative Appraisals -- Memory": 0.0809,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9249,
+    "Memory -- Negative Appraisals": 0.675,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3548,
+    "Threat -- Memory": 0.5979,
+    "Threat -- Negative Appraisals": 0.3118,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9903,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1544
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50324,
+  "edge_density": 0.5,
+  "vignette_word_count": 900,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7143,
+    "output": 1162,
+    "total": 8305
+  },
+  "vignette": "Kwame is a 65-year-old married man who has spent years working on the floor of a large retail store, where he helps customers, restocks shelves, and spends long shifts under bright lights and near the automatic front doors. He traces the change in himself to a hurricane that tore through his neighborhood two years ago. During the storm, the power failed in the middle of the night and the house seemed to shake around him. He and his wife moved from room to room listening to windows rattle and objects strike the siding, trying to judge whether they would need to get out. What stayed with him most was the feeling of being trapped while the danger closed in from all sides, scanning in the dark for the quickest way out if the roof gave way. Even after the storm passed, he had come to believe that the world was fundamentally dangerous and that surviving had not left him relieved so much as altered; in his mind, he had permanently changed for the worse, into someone who could never again afford to let his guard down.\n\nThat belief hardened over the following months. Kwame was certain he now had to be on guard all the time, and this conviction shaped how he moved through ordinary life. The same conviction made the hurricane easier to fall back into: each time he told himself that the world was dangerous and that he had been permanently changed, his mind returned to the dark house and the shaking walls as if the memory were confirming what he already feared about himself and the world. At work, the first thing he did on entering the break room, stockroom, or sales floor was locate the nearest exit. He positioned himself so he could stay close to a door, and while talking with customers he found his eyes moving past their faces to doorways, corners, and signs of possible danger. He distracted himself by fussing with tasks, straightening displays repeatedly or focusing on small bits of restocking, because if his mind went quiet the storm came back too vividly. In his own understanding, these habits were necessary; if the world was dangerous and he was no longer the man he used to be, staying near an exit and constantly checking his surroundings felt like the only sensible way to get through the day.\n\nHis memories of the hurricane are not like a story he can tell from start to finish. He describes them as a film that plays over and over: the shriek of wind, the darkness after the power cut, the sense that the walls might split. When it comes back, he does not feel that he is remembering something finished. He feels as if it is happening right now. In those moments the event seems present rather than past, and that immediacy drives home his belief that danger is everywhere and that something in him has been permanently damaged. The memory itself becomes proof, to him, that he has not truly come through it.\n\nBecause the memories arrive with that force, his body and attention stay keyed up. At night he has difficulty falling asleep because he feels he needs to remain alert, as though sleep would leave him unprepared for the next disaster. Entering any room, even a familiar one, he scans for exits almost automatically. He is superalert, watchful, on guard. The reverse is true as well: the more vigilant he becomes, the more likely he is to catch some small cue-a hard rain against the store windows, a sudden dimming of lights, the slam of a loading-bay door-and the film starts again. On the sales floor during thunderstorms, he can feel himself pulled out of the present and back into that night, his chest tight, his mind insisting that what happened before could happen again at any moment.\n\nThis constant sense of threat has steadily narrowed his life. Staying close to exits and checking the environment give him a brief feeling of control, but they also keep confirming his view that danger is always near. When he sees himself unable to stand in the middle of a room without plotting an escape route, it seems to him further evidence that he has changed for the worse. The same pattern plays out at work: because he is scanning so intently, he rarely feels settled with customers, and he often shifts his position to keep a clear path to the door. He distracts himself to get through his shift, yet the effort of doing that leaves him exhausted and no less watchful. Each precaution tells him the danger must be real; each night of lying awake on alert convinces him again that the world is unsafe.\n\nBy the time he sought help, Kwame was worn down by the sense that the hurricane had never really ended inside him. His wife had begun to notice that even at home he was always checking where the exits were and rarely relaxed enough to fall asleep easily. He came to treatment because he was frightened by how present the storm still felt and by what that seemed to say about him. More than anything, he fears that this guarded, altered version of himself is permanent, but he is also hoping, cautiously, that he might learn how to live in a room without first preparing to escape it.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

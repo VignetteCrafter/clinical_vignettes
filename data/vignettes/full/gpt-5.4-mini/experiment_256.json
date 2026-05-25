@@ -1,0 +1,173 @@
+{
+  "persona_id": 256,
+  "source_persona_id": 256,
+  "experiment_timestamp": "2026-05-02 11:42:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Special Education Teacher",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Comparison",
+        "value": "Somebody else would not have gotten into this situation"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0632,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9637,
+    "Negative Appraisals -- Memory": 0.2066,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5402,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.9135,
+    "Threat -- Negative Appraisals": 0.8248,
+    "Threat -- Triggers": 0.8948,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6295428571428571,
+  "edge_density": 0.35,
+  "vignette_word_count": 745,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2924,
+    "output": 882,
+    "total": 3806
+  },
+  "vignette": "Daniel, a 35-year-old special education teacher of European background, came to treatment describing a mugging that had left him feeling as though ordinary life had become threaded with danger. It had happened late one winter evening after he stayed after school to finish paperwork and call a parent back before driving home. As he walked to his car, a man stepped out from between two parked vehicles, shouted at him, and demanded his wallet. The noise, the suddenness of the confrontation, and the stranger's proximity were overwhelming; Daniel later said that the memory of the man's face, the angle of the streetlight, and the feel of his own body pinned in place came back \"like photographs,\" each image fixed and unnervingly clear. In the days that followed, anything that echoed that moment could pull him back into it. A student shouting across the classroom, the sharp ache in his neck after a tense day, or the sight of police in the hallway outside his school office would jolt him with the same tight fear he had felt that night, and the images would return in a rush, vivid and exact, as if the event were unfolding again.\n\nWhat had been most distressing to Daniel was not only the robbery itself but the meaning he had made of it afterward. He had come to believe that somebody else would not have gotten into that situation, that he should have been more alert, more capable, more in control. He saw himself as inadequate, especially because he worked in a role that required him to be composed and steady with vulnerable children. That self-judgment sat close to his body. He felt he had to be on guard all the time, and even when he was home in his apartment or sitting in the staff room at school, he could not relax in any place that should have felt safe. His shoulders stayed raised, his neck tight, and he found himself scanning exits as soon as he entered any room or building, automatically checking where people stood and how quickly he could leave. The more he watched for danger, the more the robbery seemed to come back to him; a flash of memory, often sparked by shouting or by the sudden sight of a uniformed officer, would break through and make him feel as if he were there again.\n\nThose recollections did not come as distant stories but as immediate, bodily episodes. Daniel would remember the attacker's voice and his own helpless stillness with such force that rage surged through him, a hot and humiliating anger at being targeted and at himself for feeling frozen. At the same time, guilt followed close behind, because he replayed every detail and believed he should have done something different, perhaps made a quicker choice, noticed the man sooner, or protected himself better. Once those images and emotions took hold, his sense of present safety collapsed. He became even more unable to relax, and the heightened watchfulness made the world seem full of possible repeats. In turn, that constant state of alarm sharpened his response to triggers: shouting from students in his classroom, the stiffness in his neck after leaning over desks, and the sight of police near the school now carried a different weight because he was already primed to expect threat. Each encounter seemed to confirm that danger was close by, and each confirmation fed his belief that he had to stay on guard and that he was inadequate if he did not.\n\nOver the months, Daniel began organizing his life around this pattern. He arrived early to school so he could choose a seat with a clear view of the doors, and he avoided late meetings when he could. Even then, he found himself tracking every raised voice in the building and every tension in his own body, as though either might signal that he was about to be caught off guard again. What finally brought him to seek help was the sense that the vigilance was spreading into everything: he was exhausted, increasingly isolated, and frightened by how quickly a shout or a sudden look from police could make him feel transported back to the street corner. He said he wanted to stop living as if he were always one step away from being mugged again, but he was most afraid that if he let his guard down, he would discover he really was too inadequate to protect himself.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

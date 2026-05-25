@@ -1,0 +1,183 @@
+{
+  "persona_id": 83,
+  "source_persona_id": 83,
+  "experiment_timestamp": "2026-05-02 16:51:28",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Bus Driver",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0523,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1763,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8235,
+    "Negative Appraisals -- Triggers": 0.0392,
+    "Memory -- Maladaptive Strategies": 0.1811,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.1953,
+    "Memory -- Triggers": 0.8846,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3022,
+    "Maladaptive Strategies -- Triggers": 0.5552,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.38327,
+  "edge_density": 0.5,
+  "vignette_word_count": 815,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7204,
+    "output": 8930,
+    "total": 16134
+  },
+  "vignette": "Ines, a 61-year-old bus driver with thirty years of impeccable service, arrived at her first session accompanied by her husband, though he waited in the reception area. She described her life as having split into two distinct periods: before the accident, and after. The accident itself happened four months ago, on a bright Tuesday morning. A small sedan, two cars ahead of her bus, swerved to avoid a piece of debris and lost control, spinning directly into the path of an oncoming truck. Ines had slammed on the brakes, the bus lurching to a halt just feet from the collision. She was trapped in her elevated driver's seat, a helpless observer to the screech of tires, the crush of metal, and then a profound, ringing silence. She saw blood on the shattered windshield of the car, a sight that is now seared into her mind.\n\nIn the weeks that followed, the event refused to remain in the past. The memory would ambush her without warning, and when it came, it was not a recollection but a full-sensory reliving. She would be standing in her kitchen and suddenly smell the acrid smoke from the sedan's engine and feel the phantom vibration of her own bus's brakes locking up. The memory felt so intensely present that she would sometimes reach out to brace herself against a non-existent dashboard. Because the accident felt as though it was perpetually on the verge of reoccurring, the normal sounds of traffic became a constant source of threat, each squeal of brakes or distant siren a potential prelude to disaster. This vivid re-experiencing relentlessly fed her belief that she had failed in some fundamental way. Each time the scene played out in her mind, she was struck by her own immobility, her inability to have done anything more than watch. The thought became a conviction: she should have been able to protect them, and her failure was unforgivable.\n\nThis crushing sense of guilt began to shape her daily existence. The more she dwelled on her perceived inaction, the more frequently the memories would surface, as if her mind were forcing her to re-examine the scene for further proof of her culpability. This constant self-blame also made her hyper-aware of potential dangers on the road. Driving her route, once a source of quiet pride, became an exercise in dread. Any car that braked suddenly or the distant wail of a siren would trigger a jolt of panic. These moments didn't just frighten her; they immediately confirmed her deepest fears about herself. A minor fender-bender on the opposite side of the highway became a personal indictment: 'See? It can happen anywhere, and I am powerless to stop it.' The sight of crumpled metal, no matter how insignificant, was a direct reminder of her failure.\n\nTo manage the overwhelming guilt and the terrifyingly real memories, Ines developed a set of rigid, private behaviours. Before starting her bus each morning, she now performs a silent ritual, reciting the names of her children and grandchildren seven times to ensure their safety. She believes this frantic mental act is the only thing preventing another tragedy. This daily ritual, intended to ward off danger, had the paradoxical effect of putting her on high alert for it; having spent the morning focused on preventing a catastrophe, she would then spend her entire shift scanning the road for the first sign of one. The horror of the memory also led her to withdraw from all physical contact. The simple act of her husband placing a hand on her shoulder feels like an unbearable intrusion, a sensory overload that threatens to pull her back to the accident scene. This avoidance has carved a painful distance between them, deepening her sense that her life is no longer worth living.\n\nThese strategies have only tightened the trap. The mental rituals, designed to provide control, serve as a constant reminder of the very event she is trying to escape, ensuring the memory remains fresh and accessible. Her avoidance of touch has left her profoundly isolated, reinforcing her belief that she is broken beyond repair. This isolation, in turn, makes it harder to dismiss the intrusive thoughts of her failure. At times, the raw emotion of the trauma-a wave of pure, image-less dread and grief-will wash over her, a feeling she has come to associate with her own worthlessness.\n\nShe has come to therapy because the rituals are no longer enough to keep the terror at bay, and the chasm between her and her husband has grown too wide to ignore. She feels exhausted by the constant vigilance, by the mental loops of guilt and fear. Her greatest fear, she stated quietly, is not that another accident will happen, but that she is right about herself-that she is a person who failed when it mattered most, and that she will never be able to forgive herself.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

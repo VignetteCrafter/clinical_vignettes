@@ -1,0 +1,169 @@
+{
+  "persona_id": 320,
+  "source_persona_id": 320,
+  "experiment_timestamp": "2026-05-02 15:54:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Ship Captain",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Gambling",
+        "value": "I gamble to distract myself or feel excitement"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5783,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4439,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5511,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5611,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1491,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4567,
+  "edge_density": 0.25,
+  "vignette_word_count": 762,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3876,
+    "output": 1026,
+    "total": 4902
+  },
+  "vignette": "Marcus Hale is a 42-year-old married ship captain of mixed North American heritage who presented for psychological assessment following a referral from his maritime employer after colleagues raised concerns about his erratic decision-making on the water. He carries a PCL-5 score of 56, consistent with significant post-traumatic stress, and his presentation is best understood against the backdrop of a catastrophic industrial explosion he survived three years ago at a commercial port facility.\n\nMarcus had been overseeing a cargo transfer operation when a pressurised tank on an adjacent vessel detonated without warning. The blast wave threw him across the deck; he watched crew members he had commanded for years disappear into smoke and fire. Port security personnel - uniformed officers he did not recognise - arrived in the chaos and, in his account, gave contradictory orders that delayed the evacuation and may have cost lives. No formal inquiry ever assigned individual responsibility to those officers or to the facility operators whose maintenance failures precipitated the explosion. Marcus left the scene physically intact but carrying the conviction that the people who should have protected his crew had failed them, and that no one had been made to answer for it.\n\nThat conviction - that those responsible faced no consequences and that other people fundamentally cannot be relied upon - became the lens through which Marcus now reads the world, and it has amplified the threat he perceives in nearly every environment. He has come to believe that because institutions failed once without penalty, they will fail again, and that the only variable he can control is his own vigilance. In any room he enters, Marcus scans for dangerous individuals and selects his seat based on sightlines and proximity to exits; at sea or ashore, he cannot fall asleep without first satisfying himself that no threat is approaching, a process that can take hours. The appraisal that others are unreliable feeds directly into a sustained sense that danger is always present and unguarded against.\n\nThe triggers that return him most forcefully to the explosion are precisely those that were present in those minutes on the deck: the sudden concussive sound of anything that bangs or detonates nearby, the sight of military or police uniforms, and the physical act of objects being thrown, which replicates the sensation of being hurled by the blast. Because Marcus now appraises the world as perpetually unsafe and staffed by people who cannot be trusted, these sensory cues carry a weight far beyond their objective content - the sight of a uniformed harbour officer is not merely uncomfortable but registers as evidence that the conditions for catastrophe are reassembling. His body responds accordingly, and the intrusive re-experiencing that follows confirms, in his mind, that the danger was and remains real.\n\nTo manage this, Marcus has developed a set of strategies that initially provided relief but have steadily eroded his functioning. He has quietly relinquished supervisory responsibilities on complex docking manoeuvres, delegating decisions that are properly his so as to avoid the concentrated exposure to noise, uniforms, and the unpredictability of other people that such operations involve. He has also taken to gambling - first at online platforms, then at a casino two towns from his home - finding that the focused, rule-bound tension of cards temporarily displaces the ambient hypervigilance that otherwise dominates his waking hours. His wife has noticed both the absences and the financial withdrawals but does not know their source. Over time, however, stepping back from his professional duties has deepened Marcus's sense that he is no longer capable, and the gambling, which began as distraction, has become a source of shame that reinforces his belief that he cannot be relied upon - that the same unreliability he attributes to others has now colonised him. That shame feeds back into the threat monitoring: if he cannot trust himself, he must be even more vigilant externally.\n\nHe avoids unfamiliar ports and anchorages entirely, unwilling to enter environments whose danger he cannot pre-calculate. He has not told his wife the full account of the explosion, partly because he is certain that revisiting it in any sustained way will overwhelm him beyond recovery. What finally brought Marcus to seek help was a near-miss incident in which his inattention during a routine harbour approach - his attention consumed by scanning the dock for threats - almost resulted in a collision. He is most afraid that he is becoming the kind of captain who gets people killed. What he most hopes is that someone can explain why he cannot simply decide to stop.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

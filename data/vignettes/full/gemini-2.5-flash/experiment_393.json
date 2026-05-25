@@ -1,0 +1,173 @@
+{
+  "persona_id": 393,
+  "source_persona_id": 393,
+  "experiment_timestamp": "2026-05-02 20:09:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 52,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Judge",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 43
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Anniversaries",
+        "value": "The anniversary of the event"
+      },
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Circumstances",
+        "value": "Being in circumstances that remind me of the event (eg, being in the dark)."
+      },
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0395,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8092,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1758,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4886,
+    "Memory -- Triggers": 0.7004,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44270000000000004,
+  "edge_density": 0.25,
+  "vignette_word_count": 639,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2864,
+    "output": 4814,
+    "total": 7678
+  },
+  "vignette": "Evelyn, a distinguished judge in her early fifties, carried the weight of a past far removed from the ordered decorum of her courtroom. Years ago, as a relief worker in a war zone, she had been caught in a brutal ambush on the medical clinic where she served. The memory of that day was a tapestry woven from the chaos: the acrid smell of dust and metallic tang of blood, the guttural shouts, and the terrifying sight of armed men in military uniforms bursting through the doors. She remembered the specific, bitter taste of fear in her mouth as she hid, listening to the screams, fearing for her life and the lives of those she was trying to help.\n\nIn the years that followed, Evelyn's life became a carefully constructed fortress against these visceral recollections. Yet, certain cues remained potent, pulling her back against her will. The anniversary of the event, for instance, always brought with it a profound sense of dread, marking the time when the memories would inevitably surface. More acutely, the sight of a police officer in uniform in her courtroom, or an unexpected gustatory sensation reminiscent of that bitter taste, could instantly yank her back into the past. These triggers were not just reminders; they initiated a full-blown assault of memory, where she would sometimes hear the screams and gunfire in her head, feeling the same terror she had experienced at the time. When the memory returned, it wasn't just a fleeting image; it felt completely real across all her senses at once, a terrifying reliving of the event.\n\nHer deep-seated conviction that the world was a dangerous place, and that she was somehow marked by the trauma, meant that any flicker of a memory would instantly flood her with the terror she had felt then. This negative appraisal made her particularly vulnerable, transforming even minor cues into overwhelming experiences. Each time the memory returned, it solidified her belief that she was truly isolated and set apart from others who hadn't endured such horror, and reinforced her sense that others could see the indelible mark of what had happened to her. She had come to believe that she was fundamentally different, a conviction that intensified with every intrusive image or sound.\n\nThe sheer terror of these full sensory relivings, where she would hear the screams and smell the metallic tang of blood, compelled Evelyn to suppress her thoughts with fierce determination. She would try hard not to think about the trauma, pushing it down with an almost physical effort. This maladaptive strategy of thought suppression was coupled with a relentless effort to control her emotions, maintaining a stoic facade that served her well in her profession but left her feeling hollow. She also found herself increasingly avoiding circumstances that reminded her of the event, such as being in the dark, which had become a source of profound unease since the ambush occurred at night. The vividness of these recollections also seemed to heighten her sensitivity to certain cues, making the anniversary of the event an increasingly potent trigger each year.\n\nOver time, this relentless cycle began to take its toll. Her efforts to control her emotions and suppress her thoughts meant she rarely spoke about her experiences, reinforcing her feeling of isolation. What frightened her most was the growing certainty that others could see what had happened to her just by looking at her, a pervasive sense of being exposed despite her carefully maintained composure. The relentless need to avoid being in the dark meant she often struggled to sleep, and her once-vibrant social life dwindled to almost nothing. The weight of these unspoken burdens and the constant threat of being pulled back into the past finally brought Evelyn to seek help, exhausted by the continuous battle against a past that refused to stay buried.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

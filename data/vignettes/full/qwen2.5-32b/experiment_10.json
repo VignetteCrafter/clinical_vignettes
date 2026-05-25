@@ -1,0 +1,187 @@
+{
+  "persona_id": 10,
+  "source_persona_id": 10,
+  "experiment_timestamp": "2026-05-04 03:52:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Plumber",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5143,
+    "Triggers -- Threat": 0.8452,
+    "Triggers -- Memory": 0.0373,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5848,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6006,
+    "Threat -- Memory": 0.7886,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9844,
+    "Maladaptive Strategies -- Memory": 0.9005,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0539,
+    "Maladaptive Strategies -- Threat": 0.5247
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.58343,
+  "edge_density": 0.5,
+  "vignette_word_count": 616,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2687,
+    "output": 733,
+    "total": 3420
+  },
+  "vignette": "Samantha is a 30-year-old Oceania woman who has been struggling with the lingering effects of severe physical abuse she endured at the hands of her caregiver during childhood. Now married and working as a plumber, Samantha's life continues to be shaped by memories that remain vivid yet fragmented, and a constant sense of danger that hovers over her daily routine. Samantha's most potent triggers are shouting, feeling watched or observed, and others expressing anger even calmly. These triggers have been omnipresent since the trauma but were not always so debilitating. After an especially distressing incident at work where a colleague raised their voice in frustration, Samantha found herself unable to shake off the sense of threat that lingered long after the encounter ended. She began to avoid eating properly and restricted her food intake as a coping mechanism, trying to suppress thoughts about the traumatic event and keep her mind occupied with other tasks. The memory of the abuse is fragmented; some moments are crystal clear while others remain blank spots in her recollection. When she does remember specific parts, they feel alien, as if they belong to someone else rather than to her own experiences. This disconnection makes it difficult for Samantha to integrate these memories into a coherent narrative. Instead, they appear sporadically and often in fragments that do not add up to the full picture of what happened. The traumatic event itself was a series of violent incidents where her caregiver would shout furiously while striking her, leaving Samantha feeling utterly helpless and fearful. The constant yelling combined with physical violence created an environment where she felt perpetually on edge. Even now, years later, the sound of shouting or someone watching intently triggers a flood of anxiety, causing her body to tense up as if ready to react to immediate danger. Samantha's efforts to suppress these thoughts and maintain mental distraction have led to further complications. She often under-eats because she believes that staying hungry helps keep her mind occupied with hunger pangs rather than traumatic memories. However, this maladaptive strategy has only deepened her sense of disconnection from reality, reinforcing the alien nature of her memories. Over time, Samantha's constant state of alertness and heightened startle response have become a significant source of distress. She finds herself reacting to unexpected movements nearby as if they were direct threats. This hyperarousal not only exacerbates her avoidance behaviors but also intensifies the fragmentation and disconnection she experiences with her memories. The cumulative effect of these symptoms has taken a toll on Samantha's daily life and work. Her maladaptive strategies, such as undereating and suppressing thoughts about trauma, have led to noticeable changes in her performance at work. She has become more withdrawn from colleagues and struggles to maintain focus during tasks that require sustained concentration. This has strained her relationships both professionally and personally. What finally brought Samantha to seek help was a recent incident where she had a severe panic attack at work after another colleague inadvertently shouted an instruction. The intensity of the reaction made her realize how deeply the trauma still affected her, and she began to fear losing control entirely. Despite the challenges, Samantha is hopeful that with support, she can regain a sense of stability and integrate her fragmented memories into a more coherent narrative. Samantha's current state is marked by a desperate need for relief from the constant threat she feels and an overwhelming desire to reconnect with her past in a way that doesn't leave her feeling alienated or overwhelmed. She hopes that through therapy, she can find better coping mechanisms and regain control over her life without being haunted by the echoes of her traumatic past.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

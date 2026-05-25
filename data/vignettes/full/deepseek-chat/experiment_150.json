@@ -1,0 +1,198 @@
+{
+  "persona_id": 150,
+  "source_persona_id": 150,
+  "experiment_timestamp": "2026-05-02 19:23:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      },
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Visual (Body Parts)",
+        "value": "Specific body parts associated with the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8787,
+    "Triggers -- Threat": 0.7964,
+    "Triggers -- Memory": 0.9193,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6154,
+    "Memory -- Maladaptive Strategies": 0.8492,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9021,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5644,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2894,
+    "Threat -- Triggers": 0.4374,
+    "Maladaptive Strategies -- Memory": 0.629,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4408,
+    "Maladaptive Strategies -- Threat": 0.1817
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6253166666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 803,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7133,
+    "output": 1141,
+    "total": 8274
+  },
+  "vignette": "The night of the fire, Marcus was on the phone with his younger brother, Leo. He heard the crash first, then the shouting, then the wet, percussive sound of a body hitting the floor. He listened, frozen, as Leo's girlfriend screamed and the sirens began to wail. He could not move from his couch; he could only hear his brother's breathing stop. That was eighteen months ago. Leo survived, but Marcus has not. The memory lives in him not as a story he can tell, but as a series of snapshots-photographic, still, and silent-that slide into his mind without warning. When he tries to explain what happened, the words fail him; the event exists only in images and in the acrid, metallic smell of smoke and blood that sometimes fills his nostrils for no reason he can identify. He has come to believe that his own body is betraying him, that these reactions mean he is still in danger, even when he knows, logically, that the fire is long over. Because he is now certain that danger is everywhere and that his own instincts cannot be trusted, ordinary moments become mined with threat - a stranger's sudden laugh, a car door slamming, a neighbor's raised voice all feel like the beginning of another catastrophe.\n\nMarcus is twenty-one, married, and unemployed. He used to work as a stock clerk in a grocery warehouse, but he stopped going after a co-worker made a passing comment about how dangerous family life could be. That single remark sent him home shaking, and he never returned. Now, any comment about family-whether on television, in a song, or overheard in a café-feels like a threat directed at him. He has become hypervigilant to the way people move. A sudden gesture from his wife, a stranger reaching into a pocket, a car braking too quickly-each one puts him immediately on guard. He cannot sleep. Most nights he lies awake, replaying the images, waiting for something else to happen. He is certain that if he lets his guard down, something terrible will strike again, and he will not be able to protect anyone.\n\nBecause he cannot trust his own vigilance, he has developed a set of rules to keep himself safe. He avoids all media that might depict violence or accidents-no crime shows, no news, no movies with sirens. He cannot bear to be alone in the apartment, so his wife has rearranged her work schedule to be home more often, a change that has strained their finances and their marriage. When the pressure inside him becomes unbearable, he cuts his forearms with a razor blade; the physical pain, he says, is the only thing that stops the images from cycling. But the self-harm also brings the memory back more vividly-the smell of smoke always returns afterward, and the photographic images flash more intensely for hours. He has found that the more he avoids, the more the memories intrude, and the more he feels he cannot rely on himself to cope.\n\nHis wife has started to notice that he flinches when she walks into a room too quickly. He knows this hurts her, but he cannot stop it. The threat he perceives in sudden movements is immediate and overwhelming, and it drives him deeper into avoidance. He has begun to believe that he is no longer capable of the things that used to define him-being a reliable partner, a protective older brother, a steady worker. He sees himself as broken, and that belief makes him scan the world even more anxiously for signs of danger. A person acting suspiciously on the street, a comment about family from a stranger, a glimpse of a burned hand or a scarred arm-each trigger confirms his appraisal that the world is unsafe and he is unequal to it. He has not visited Leo in the hospital since the first week. He cannot bear to see his brother's scars. The sight of those specific body parts-the mottled skin on Leo's forearm-would send him into a flashback so vivid he might believe he is back in that moment, listening to the phone line go dead.\n\nWhat finally brought Marcus to seek help was a night last week when his wife found him standing in the bathroom, razor in hand, unable to speak. She told him she was afraid to leave him alone. He realized then that his fear of being alone had created the very thing he feared most: he could not be trusted by the person he loved. He is terrified that the memories will never stop, that he will never feel safe again, and that his marriage will not survive his silence. But he is also desperate enough to try anything. He wants to know if there is a way to put the fire out.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

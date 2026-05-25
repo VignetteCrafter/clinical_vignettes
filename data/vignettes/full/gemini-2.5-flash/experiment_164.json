@@ -1,0 +1,171 @@
+{
+  "persona_id": 164,
+  "source_persona_id": 164,
+  "experiment_timestamp": "2026-05-02 17:22:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Tutor",
+    "trauma_type": "Rape",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3745,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6963,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8851,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3968,
+    "Memory -- Triggers": 0.9587,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.1731,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1565,
+    "Maladaptive Strategies -- Triggers": 0.2122,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48165,
+  "edge_density": 0.4,
+  "vignette_word_count": 836,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3198,
+    "output": 6575,
+    "total": 9773
+  },
+  "vignette": "Imani, a 35-year-old African American woman, had always found deep satisfaction in her work as a tutor, guiding young minds through the intricacies of language and numbers. Her days were filled with the lively chatter of children, a sound she once cherished. That changed two years ago, after the evening she was attacked while walking home from a late session. The assault itself was brutal, but what lingered in the immediate aftermath was a profound sense of helplessness and a sickening dread. She remembered vividly the piercing cry of a child from a nearby apartment building just as it began, and the rising nausea that gripped her stomach throughout the ordeal. The whole event felt disjointed, a blur of terror and a horrifying sense of uncertainty about what would happen next.\n\nIn the months that followed, Imani found herself increasingly estranged from her own experience. The memory of the attack itself felt alien, as though it belonged to someone else entirely, a story she had heard rather than lived. She struggled profoundly to articulate what had happened; the frightening event remained stubbornly nonverbal, an unformed terror trapped within her. Yet, despite this disconnect, any attempt at remembering the event brought back the same terror she felt at the time, a visceral re-experiencing that left her breathless and trembling. This profound and terrifying quality of her memory quickly led her to believe that she had been permanently changed for the worse, an irreparable fracture in her being, and that if she were to think about the event, she would not be able to handle it.\n\nThese deeply entrenched beliefs about her own fragility and the danger of her memories began to dictate her life. Her struggle with the memory, particularly the terror on recall, made her desperate to avoid anything that might bring it back. She started to avoid situations that might make her feel happy or hopeful, believing that any positive emotion would make her vulnerable, or that she didn't deserve such feelings. This avoidance of positive events became a pervasive pattern, bleeding into her relationship where she often withdrew from moments of intimacy or joy. Furthermore, if anyone even hinted at the attack, she would immediately avoid reminders by changing the subject abruptly or physically leaving the room. This pervasive avoidance of reminders made it increasingly difficult for her partner to connect with her or offer support, creating a growing distance between them. The specific, terrifying details of the event, like the cry of children and the intense nausea she experienced, had become potent triggers for her.\n\nThe world outside also began to feel like a minefield. The cry of children, once a familiar background hum in her tutoring sessions, now sent a jolt of anxiety through her. The sound would instantly trigger that familiar internal refrain, solidifying her conviction that she was permanently changed for the worse and could no longer cope with the world as she once did. Similarly, any sensation of nausea would instantly transport her back, making her certain that she had become fundamentally broken. The constant vigilance, fueled by the terrifying quality of her memory, inadvertently broadened what had become a trigger. She found herself developing a heightened sensitivity to any situation involving uncertainty, whether it was a minor change in her tutoring schedule or an ambiguous comment from her partner, which would also immediately reinforce her belief that she had low coping skills and couldn't deal with even the slightest upset.\n\nAs Imani's life narrowed, her attempts to manage the pervasive distress only seemed to tighten the grip of her suffering. Her strategies of avoiding reminders and avoiding positive events had an insidious effect on her memory, keeping it fragmented and difficult to access, further contributing to its alien and nonverbal quality. This persistent struggle with her memory, coupled with the constant activation of her triggers, made her withdraw further. She found herself repeatedly blaming herself for what happened, scrutinizing every decision she made that night. This relentless self-blame was a particularly potent rumination, and it profoundly reinforced her core belief that she was permanently changed for the worse and fundamentally flawed. The more she blamed herself, the more convinced she became of her own damaged nature.\n\nHer maladaptive strategies also created a self-fulfilling prophecy for her appraisals. Because she was constantly avoiding positive events and avoiding reminders, she rarely experienced successes that might challenge her belief that she had low coping skills. Instead, her world felt increasingly unmanageable, proving to her that she truly couldn't deal with even the slightest upset. This cycle of avoiding and blaming intensified her internal suffering. Imani's partner, confused by her increasing withdrawal and seemingly irrational fears, began to feel helpless, leading to more uncertainty in their relationship, which in turn became another potent trigger for her. Exhausted by the constant internal battle and the mounting strain on her life, Imani finally sought help, her greatest fear being that the person she once was had vanished forever, leaving behind only this damaged shadow.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

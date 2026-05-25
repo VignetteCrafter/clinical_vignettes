@@ -1,0 +1,194 @@
+{
+  "persona_id": 150,
+  "source_persona_id": 150,
+  "experiment_timestamp": "2026-05-03 11:58:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen2.5-32b",
+      "persona_crafter": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      },
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Visual (Body Parts)",
+        "value": "Specific body parts associated with the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8787,
+    "Triggers -- Threat": 0.7964,
+    "Triggers -- Memory": 0.9193,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6154,
+    "Memory -- Maladaptive Strategies": 0.8492,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9021,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5644,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2894,
+    "Threat -- Triggers": 0.4374,
+    "Maladaptive Strategies -- Memory": 0.629,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4408,
+    "Maladaptive Strategies -- Threat": 0.1817
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6253166666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 598,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2806,
+    "output": 722,
+    "total": 3528
+  },
+  "vignette": "Clinical Vignette for Alex Alex, a 21-year-old European male, has been struggling with post-traumatic stress symptoms following a traumatic event involving his younger sister. He was married and recently unemployed. The trauma began when he witnessed an assault on his sister at home, which left her severely injured but ultimately stable after hospitalization. Since the incident, Alex has been hyper-vigilant to perceived threats. People acting suspiciously, comments about his family, and specific body parts associated with the event are powerful triggers for him. These triggers frequently lead to intense flashbacks where he feels as if the assault is happening again. The smell of antiseptic from the hospital where she was treated often returns in these moments, adding a vivid sensory dimension to his recollections. Alex's negative appraisals have intensified over time, leading to deep-seated feelings that his body is always on high alert despite being safe and that he is no longer capable of functioning as he once did. This has made him anxious about relying on himself, particularly in situations where he feels vulnerable or alone. These triggers often drive Alex into maladaptive strategies such as avoiding media with content similar to the assault, staying away from any situation where he might be alone, and even resorting to self-harm when overwhelmed by these emotions. His avoidance of TV programmes or films that remind him of the event is a direct response to his heightened threat monitoring, which puts him on guard at every sudden movement others make. The flashbacks are often so vivid that Alex says it's like looking at photographs of the traumatic event in his mind. He struggles to put these experiences into words, leading to further emotional distress and reinforcing his belief that he can't rely on himself to process or cope with them effectively. This self-doubt makes him even more sensitive to triggers. Over time, Alex has developed a vicious cycle where threats trigger flashbacks, which in turn lead him to maladaptive coping mechanisms like avoiding certain situations and places. He also engages in self-harm as an immediate but ineffective way to manage overwhelming feelings. These actions further exacerbate his negative appraisals about himself and his body's reactions. Alex's marriage has been affected by these behaviors; he often avoids social gatherings or any situation where there might be triggers, leading to tension with his spouse. His unemployment also stems from his inability to focus on work when the memories of the event intrude so powerfully during the day. What finally brought Alex to seek help was a recent incident at home where he lashed out physically after mistaking a sudden movement for a threat related to his sister's assault. This outburst deeply distressed him and made him realize that without intervention, his condition would continue to worsen, potentially affecting those closest to him. Alex is now looking for ways to regain control over his life and find more effective coping mechanisms. He hopes to reduce the intensity of his flashbacks and the frequency of his maladaptive behaviors so he can reconnect with his family and return to work. His current state leaves him afraid that his reactions will continue to harm those around him, but he is eager for a way out of this cycle. The traumatic event has left Alex feeling profoundly vulnerable and unable to trust his own reactions or abilities, making every small movement by others a potential trigger. This heightened threat monitoring leads directly into the maladaptive strategies he uses to cope with these overwhelming feelings, which in turn reinforces his negative appraisals about himself and his environment.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

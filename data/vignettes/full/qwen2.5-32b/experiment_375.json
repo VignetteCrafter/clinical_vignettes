@@ -1,0 +1,198 @@
+{
+  "persona_id": 375,
+  "source_persona_id": 375,
+  "experiment_timestamp": "2026-05-04 05:09:06",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Train Conductor",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Busyness",
+        "value": "I work hard at keeping busy with other things"
+      },
+      {
+        "key": "Counterfactual Thinking",
+        "value": "I think about how life would have been different if the event had not occurred"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0131,
+    "Triggers -- Negative Appraisals": 0.4408,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2399,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4497,
+    "Memory -- Threat": 0.8892,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7674,
+    "Threat -- Memory": 0.6766,
+    "Threat -- Negative Appraisals": 0.8764,
+    "Threat -- Triggers": 0.0305,
+    "Maladaptive Strategies -- Memory": 0.394,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2134,
+    "Maladaptive Strategies -- Triggers": 0.0866,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42313333333333336,
+  "edge_density": 0.6,
+  "vignette_word_count": 652,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2866,
+    "output": 783,
+    "total": 3649
+  },
+  "vignette": "Maria Maria, a 19-year-old Latina train conductor, has been struggling with the haunting memories of witnessing domestic violence in her childhood. The traumatic event left deep scars that have shaped her daily life and thoughts, making it increasingly difficult for her to navigate her world without feeling overwhelmed by fear and guilt. The night she witnessed her father's violent assault on her mother remains vividly etched in her mind. It was a dark evening when the house was quiet, save for the loud noises of shattering glass and her father's enraged outbursts. Maria had been hiding in a closet, where the darkness enveloped her like a blanket, making it difficult to breathe. The memory feels as though it is happening right now, rather than something that has passed. This vivid recollection is triggered by dark spaces, loud noises, or her own heart racing, all of which bring back the intense fear she felt that night. Maria's triggers are closely linked with her memories and negative appraisals. When she hears a sudden noise on the train, such as a loud screech from the brakes or an unexpected crash outside the window, it immediately transports her back to that terrifying moment in her childhood closet. The taste of fear lingers, making her feel as if the assault is happening again right before her eyes. These triggers not only activate the memory but also reinforce her feelings of helplessness and self-blame. Maria has developed several maladaptive strategies to cope with these overwhelming memories. She keeps herself constantly busy by working long hours on the train, often skipping meals or restricting her food intake as a way to distract from the painful thoughts that flood her mind. This busyness is not only an attempt to avoid confronting her trauma but also a way to escape the guilt she feels for failing to protect her mother. The memory of that night fuels Maria's sense of helplessness and self-blame, convincing her that she should have done more to prevent what happened. She frequently engages in counterfactual thinking, wondering how life would be different if she had intervened or if the event had never occurred. These thoughts lead her to undereat as a form of punishment for feeling she was responsible. The threat Maria feels is particularly acute at night and when she hears unexpected sounds. The darkness and loud noises trigger intense feelings of vulnerability, making it difficult for her to feel safe. This heightened state of vigilance leads her to repeatedly check doors and windows, even though she knows logically that this won't change the past. Her fear is so pervasive that it interferes with her ability to relax or sleep, leaving her exhausted both physically and emotionally. Maria's threat perception further fuels her maladaptive strategies. She believes that staying busy will help keep her mind off the trauma, but in reality, it only exacerbates her negative appraisals and triggers. The cycle becomes self-reinforcing as each memory leads to more intense vigilance and fear, which then reinforces her sense of helplessness. Maria's avoidance behaviors have taken a toll on her work and personal life. She often works long shifts to avoid being alone with her thoughts, but this has led to conflicts with her supervisors who question her dedication and performance. Her undereating has also affected her physical health, leaving her feeling weak and fatigued during her shifts. What finally brought Maria to seek help was the realization that she couldn't continue living in a constant state of fear and guilt. She was certain that she needed support to break this cycle and hoped for a way to regain control over her life without being constantly haunted by the memories of that night. In seeking therapy, Maria is most afraid that confronting these memories will be too overwhelming, but she is also hopeful that with guidance, she can start to heal from the trauma and find peace.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

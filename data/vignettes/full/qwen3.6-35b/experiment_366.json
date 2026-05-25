@@ -1,0 +1,187 @@
+{
+  "persona_id": 366,
+  "source_persona_id": 366,
+  "experiment_timestamp": "2026-05-03 21:39:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Call Center Agent",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Babies)",
+        "value": "Babies"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9167,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3135,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2172,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.952,
+    "Maladaptive Strategies -- Memory": 0.0261,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.215,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4400833333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 805,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2868,
+    "output": 961,
+    "total": 3829
+  },
+  "vignette": "Three years ago, Linh Nguyen's younger brother, Tuan, collapsed during his daughter's third birthday party. One moment he was laughing, lifting the child toward the string lights; the next, he struck the patio stones and lay utterly still. The suddenness of his death, the helplessness of the onlookers, and the way Tuan's laughter was replaced by silence left a visceral imprint. In the weeks that followed, Linh found herself pushing the memory away before she could fully recall what had happened. Some moments remained extremely clear, like the precise angle of his jacket or the sudden hush over the crowd, while others were completely blank. Fragments of the event would suddenly appear without warning-the cold tile under her palms, the sound of his breath catching-then vanish as quickly as they had come. Because her recollection stayed so fractured, those incomplete fragments began to trigger a flood of distress. Whenever a sudden memory piece surfaced, it immediately pulled her into a flashback, where she felt and acted as if she were back on the patio again. The terror that accompanied these intrusions quickly spiraled into deep negative emotions; she was gripped by horror at the helplessness, followed by a heavy wave of guilt and shame for not having been faster. The fear of the collapse returning kept her from resting, and she soon developed persistent trouble falling or staying asleep, leaving her exhausted and hyper-alert to the slightest shift in the air. The way her memory refused to cohere also made ordinary cues feel dangerously unpredictable. Because she could not anchor what happened, passing a cemetery or walking past a funeral procession triggered a visceral jolt that felt just as immediate as the day of the party. The ambiguity of her own recall meant that grief-related events were never processed as past losses, but instead registered as unfolding threats. Even hearing a baby cry on the street would instantly pull her back to the silenced future of Tuan's daughter, the sound of the child's wail functioning as a sudden, unbidden reminder of the life that had been cut short. The threat response she lived in only worked to keep her memory fractured. The constant flood of negative emotions and the exhaustion from sleep problems meant her mind could no longer tolerate sitting with the event; instead, it scrambled to protect her by blocking the memory before it could fully form. Every time a flashback threatened to surface, her nervous system would spike, and the panic would actively erase the details, leaving her with only isolated, terrifying pieces. This cycle meant that each attempt to mentally approach the loss only drove the memory further apart, leaving the trauma permanently half-remembered. Her heightened threat state also ensured that reminders of the loss never faded into the background. What frightened her most was that negative emotions like fear and guilt would not let her separate the past from the present; they kept her scanning for danger wherever grief-related events appeared. Because she felt the past as a live wire, she stopped attending funerals, avoided cemeteries, and steered clear of anything that reminded her of someone she had lost. She began to see the world through a lens of immediate peril, where a casual mention of loss or a distant ambulance siren felt as dangerous as the original collapse. To manage the mounting distress, Linh quietly withdrew from her usual routines, and this avoidance only deepened the fracture in her recall and kept the triggers raw. At her job as a call center agent, she sat in a tight cubicle surrounded by the constant ring of telephones, but when a client's toddler screamed through the receiver during a long hold, the auditory trigger hit her with such force that she had to excuse herself and stand in the stairwell to breathe. By avoiding talking about the event or its aftermath with anyone, and by stopping her visits to the friends she had socialized with before the tragedy, she denied her mind the chance to integrate the loss. The refusal to process the memory through conversation meant it stayed stubbornly blocked before complete, while her isolation from social contacts ensured that every remaining trigger remained untested and entirely unextinguished. At sixty, the isolation and relentless vigilance finally crossed a threshold. A routine health screening where the nurse casually mentioned sudden cardiac warnings caused her to step out into the clinic hallway, her hands trembling, realizing she had not spoken of her brother in three years and had missed her own niece's birthday to avoid the gathering. She sought therapy because the weight of carrying a half-remembered tragedy alone had become unbearable, and what she hoped for was simply to sit with the memory of her brother without the floor giving way beneath her, knowing she deserved to rest in the present.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

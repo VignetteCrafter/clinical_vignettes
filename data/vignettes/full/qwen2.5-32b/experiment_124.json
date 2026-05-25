@@ -1,0 +1,175 @@
+{
+  "persona_id": 124,
+  "source_persona_id": 124,
+  "experiment_timestamp": "2026-05-04 04:16:06",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Single",
+    "occupation": "Pharmacist",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2371,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1351,
+    "Negative Appraisals -- Memory": 0.1789,
+    "Negative Appraisals -- Triggers": 0.3633,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.8722,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1438,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32173333333333337,
+  "edge_density": 0.3,
+  "vignette_word_count": 536,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2580,
+    "output": 647,
+    "total": 3227
+  },
+  "vignette": "Jared is a 24-year-old Oceania male who works as a pharmacist in a bustling downtown pharmacy. His life was thrown into chaos after he witnessed his younger brother's tragic death following an alcohol-fueled car crash. The trauma of this event has left him with pervasive symptoms that have gradually eroded his ability to function and find joy in daily activities. Jared had come to believe that his life had been destroyed by the trauma, a sentiment that intensified every time he encountered triggers like the smell of alcohol or attending funerals and cemeteries. His body reacts before his mind can process what is happening; he often finds himself tensed and on high alert, reacting as if he were in immediate danger even when there was nothing wrong. The memory of the event itself is fragmented and unclear to him. He cannot tell a clear story of what happened, not even to himself. When Jared recalls the traumatic incident, it sometimes feels as though it happened to someone else, leaving him feeling numb. Other times, the memories are accompanied by intense feelings of guilt, which further exacerbate his emotional distress. Jared's negative appraisals have become increasingly dominant in his life. He is certain that he used to be a happy person but now finds himself always miserable. The sense of meaninglessness has seeped into every aspect of his daily routine, making it difficult for him to find purpose or enjoyment in anything he does. One particularly distressing trigger for Jared is the smell of alcohol. Whenever he encounters this scent, whether at work or elsewhere, it immediately triggers vivid but fragmented memories of the accident. He feels as if he's reliving those moments and experiences intense guilt and numbness again. This response reinforces his perception that life has been irrevocably altered. Jared often finds himself avoiding situations where there might be alcohol present or events related to funerals, which further isolates him from social gatherings and interactions with friends. His occupation as a pharmacist places him in an environment where the smell of alcohol can linger, making it difficult for him to concentrate on his work and causing conflicts with colleagues. The cumulative effect of these symptoms has led Jared to feel increasingly trapped in a cycle of distress. Each time he reacts to a trigger, his body's heightened state of alertness reinforces his negative appraisals that life is now meaningless and miserable. These appraisals, in turn, make him more sensitive to triggers and more prone to experiencing fragmented memories. Jared has realized that something needs to change. The constant tension and guilt have taken a toll on both his work and personal well-being. He knows he can no longer ignore the impact of these symptoms. What frightens him most is losing control completely, but he also hopes for a chance to regain some semblance of normalcy in his life. His motivation to seek help is driven by the fear that he will continue down this path indefinitely if he doesn't take action. Jared is looking for a way to find meaning and happiness again, hoping that through therapy he can break free from the grip of his traumatic memories and regain control over his daily life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

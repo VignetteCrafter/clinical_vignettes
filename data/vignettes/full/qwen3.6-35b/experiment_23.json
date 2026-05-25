@@ -1,0 +1,202 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-03 13:52:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 657,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2879,
+    "output": 794,
+    "total": 3673
+  },
+  "vignette": "Talia was driving home along the coastal highway when the delivery truck ahead hydroplaned. There was no screech, only the sickening crunch of shearing metal and the violent deployment of the airbag against her sternum. When she awoke, the moment had fractured into disjointed shards. She could not tell a clear story of what happened even to herself, and the memories refused to put themselves in the right order. Because the trauma-related events refused to cohere, the fragmented recall instantly brought back the full memory of the impact without warning. This unmoored recall convinced her that she had permanently changed for the worse, that she could not trust that she would do the right thing, and that the world was a dangerous place. In turn, these negative appraisals distorted how she processed the event, causing her to focus exclusively on catastrophic details that fractured her recall further. Her conviction that the world remained dangerous quickly rewired her physiological state; her nervous system locked into a state of high alert, manifesting as a startle response that made her feel jumpy or easily startled. The constant physiological readiness meant she felt unsafe unless her back was against a wall where she could see the room, a posture she had to maintain even in her own consulting office. The fear that she had permanently changed for the worse also dictated her daily habits; she tried hard to control her emotions in every interaction, masking her tremors with professional detachment. This rigid emotional control, combined with a deep aversion to vulnerability, led her to avoid sex, leaving her divorced home increasingly silent. She also began avoiding sleep, terrified that going to sleep or lying in the dark would allow the unmoored memories to surface unchecked. The cycle tightened rapidly. Her heightened threat state disrupted her cognitive processing, meaning her nightly waking alert actively prevented her from consolidating a coherent narrative, which meant the confused sequence of memories only deepened. This fragmented recall then fed back into her appraisals, reinforcing her self-doubt and belief that she was permanently damaged, which in turn kept her on high alert. To manage the escalating physiological arousal, she clung tighter to her maladaptive strategies, trying hard to control her emotions and strictly avoiding sleep. Yet these avoidance behaviours only guaranteed that her nervous system remained trapped in threat mode; by suppressing her distress and avoiding intimacy, she denied her brain the natural decay of emotional intensity, ensuring that her startle response and need to keep her back to the wall persisted unbroken. Worse, her inability to sequence the event meant that everyday triggers were misinterpreted as active threats. Her heightened threat state made ordinary trauma-related events impossible to ignore, and the sound of tires braking or even a close call in her own driveway instantly flooded her with unwanted thoughts and vivid crash imagery, which in turn convinced her the world remained a dangerous place. As months passed, the strain manifested most acutely at work. Sitting at her heavy oak desk to conduct psychopharmacology consultations became unbearable; she could not look at her own charts without her mind jumping to the twisted dashboard of her sedan. She began refusing evening hospital calls, citing phantom chest pains that were actually the somatic echo of her crash imagery. What finally brought her to seek help was a hypervigilant panic attack during a telehealth session with a former resident, where she accidentally left her camera on and he saw her frantically shuffling her papers to align with the corner of the room. She knows that without intervention she will remain trapped in this loop, forever doubting her clinical judgment and unable to walk through a parking lot without bracing for impact. She hopes to reclaim her life and her profession, but she is most afraid that she is irreparably broken, that the accident took her capacity for safety and left her with nothing but a permanently damaged nervous system.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

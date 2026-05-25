@@ -1,0 +1,183 @@
+{
+  "persona_id": 194,
+  "source_persona_id": 194,
+  "experiment_timestamp": "2026-05-02 14:55:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Counselor",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7776,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5421,
+    "Memory -- Threat": 0.7217,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5454,
+    "Threat -- Memory": 0.5166,
+    "Threat -- Negative Appraisals": 0.3473,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0332,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2661
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.46875,
+  "edge_density": 0.4,
+  "vignette_word_count": 749,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3907,
+    "output": 1013,
+    "total": 4920
+  },
+  "vignette": "Miriam is a 35-year-old European American woman who works as a counselor at a community mental health center. She is married and, until recently, described her life as purposeful and grounded. She presented for treatment approximately eight months after the event that changed that, reporting a PCL-5 score of 46 and describing herself, quietly, as someone who no longer recognizes who she is.\n\nThe incident occurred on a Saturday afternoon in late autumn. Miriam had been driving home from a continuing education workshop, tired but not impaired, when she misjudged the speed of a cyclist crossing an intersection and struck him. The impact was sudden - a sound she has never been able to fully reconstruct - and what followed was a blur of screaming, her own hands shaking over her phone as she called 911, and the image of the man lying at an angle that told her, even before the paramedics arrived, that something was badly broken. He survived, but sustained a severe spinal injury. Miriam stood at the edge of that intersection for what felt like hours. She has not driven through it since.\n\nIn the months that followed, her memories of the event did not settle into a coherent narrative. Instead they arrived as disconnected fragments - the sound of the impact, the color of the cyclist's jacket, the way her own voice sounded foreign to her when she spoke to the 911 operator - pieces that did not fit together into anything she could hold or examine. She found she could not tell the story of what happened, even to herself, and this absence of a clear account left her in a state of chronic unresolved alertness, as though some part of her nervous system remained at the intersection, still waiting for what came next. The fragmentation itself fed her hypervigilance; because she could never fully process what had occurred, she remained physiologically primed, scanning for danger, sleeping poorly, waking in the early hours with her heart already racing.\n\nShe had come to believe, with a certainty that felt unassailable, that the accident happened because of the way she had acted - that she had been careless, that a more attentive person would have seen him in time. Layered beneath this was a deeper conviction: that her role, as someone who had spent her career helping others navigate crisis, meant she should have been capable of preventing harm. The failure felt categorical. These appraisals did not remain abstract; they amplified her sense of ongoing threat, as though the world had become newly dangerous and she had proven herself unequal to it. Fear, guilt, and shame moved through her in waves she could neither predict nor suppress.\n\nAt work, the maintaining cycles became concrete and costly. Her office occasionally adjoins the intake suite, where clients sometimes arrive in visible distress following accidents or medical emergencies. Miriam began avoiding eye contact with clients during sessions - a habit that formed gradually and that she justified to herself as giving them space, though she recognized, with the self-awareness that made everything worse, that she was protecting herself from seeing something in their faces that might pull the memory forward. When the thought of the accident surfaced, she pressed it down deliberately, redirecting her attention with a practiced firmness. But suppression did not dissolve the fragments; it preserved them unprocessed, and the effort of sustained avoidance kept her arousal elevated, which in turn made the intrusive pieces more likely to break through. The memory remained raw precisely because she could not approach it.\n\nShe began declining any work-related referrals involving physical trauma, and she has not entered a hospital since the accident, even when a family member was briefly admitted in the spring. Ambulances on the street near her office - a common sound in that neighborhood - now reliably spike her alertness and, in passing, sometimes briefly narrow her vision. Her husband has noticed that she is unreachable in the evenings, present in body but somewhere else entirely. Nothing in her life, she told her intake clinician, feels like it means anything anymore.\n\nWhat finally brought Miriam to seek help was a supervision session in which her clinical director gently observed that her recent work had seemed distant. She left that meeting and sat in her car for forty minutes. She is most afraid that what she has become is permanent. She is hoping, tentatively and with some shame at needing to hope, that it is not.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "persona_id": 7,
+  "source_persona_id": 7,
+  "experiment_timestamp": "2026-05-02 15:34:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 38
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Dream Residue",
+        "value": "Waking up from a nightmare"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Compulsive Cleaning",
+        "value": "I clean or organise things repeatedly to feel in control"
+      },
+      {
+        "key": "Worst Case Rehearsal",
+        "value": "mentally rehearse worst case scenarios to feel prepared"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Physical Vulnerability",
+        "value": "My body has been permanently damaged by what happened"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4018,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.307,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7543,
+    "Negative Appraisals -- Threat": 0.4637,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.221,
+    "Threat -- Triggers": 0.9339,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1662
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4639857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 666,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6311,
+    "output": 11405,
+    "total": 17716
+  },
+  "vignette": "Arjun, a 33-year-old married physical therapist, had always prided himself on his steady hands and keen focus, essential traits in his profession. That changed abruptly two years ago when his car was struck head-on by a drunk driver. The screech of tires, the deafening crunch of metal, and the sickening sensation of his body being violently thrown and crushed, pinned for what felt like an eternity, left him with significant physical injuries and a profound shift in his world. He remembered the feeling of utter helplessness, his muscles unresponsive, his bones screaming in protest. In the months following the accident, as his physical wounds slowly healed, Arjun found himself increasingly haunted by the event. He would often wake up from a nightmare, drenched in sweat, the dream residue of the crash lingering vividly in his mind, making it hard to distinguish reality from the terror of the night. These disturbing nights, combined with unwanted intrusive thoughts about the accident that would ambush him during the day, quickly led him to believe that his body had been permanently damaged by what happened, and that he could no longer trust its resilience or strength. This persistent sense of physical vulnerability and the conviction that his body was unreliable fueled a burgeoning anxiety. He began to operate under the assumption that you can never truly know who will harm you, or when, leading him to constantly scan his environment for signs of threat. This pervasive belief that his body was unreliable and that harm could strike at any moment profoundly altered his daily life, driving him to adopt a series of coping mechanisms. He started mentally rehearsing worst-case scenarios, playing out different versions of the accident or imagining potential dangers in his clinic, convinced that if he could anticipate every threat, he might regain a sense of control. This obsessive rehearsal of catastrophe, along with a growing compulsion to clean and organise things repeatedly at home and in his office, became his way of trying to impose order on a world he now perceived as inherently chaotic and dangerous. These maladaptive strategies, however, only served to keep him in a heightened state of alert. For example, the constant scanning of his surroundings, checking every corner and exit in the clinic, paradoxically made him even more jumpy and easily startled by unexpected sounds or movements, further contributing to his overall sense of threat. His heightened threat response had become a self-fulfilling prophecy. A loud noise, perhaps a dropped weight in the gym or a car backfiring outside, would cause his heart to race, his muscles to tense, and his gaze to dart around, confirming his ingrained belief that danger was always lurking. This constant vigilance made it incredibly difficult for him to concentrate on his patients, often losing his train of thought mid-sentence while explaining exercises, a source of growing frustration and shame. Moreover, this persistent state of hyper-arousal made him more susceptible to triggers; even minor stressors could now easily precipitate an intrusive thought about the accident or lead to another night of terrifying nightmares. The more he felt jumpy and on edge, constantly noticing potential weapons or dangerous objects in any environment, the more it solidified his conviction that his physical vulnerability was a permanent state, reinforcing his belief that he could no longer trust his own body in a world where harm was inevitable. Arjun's once meticulous patient charts now sometimes lay unfinished, his mind too fragmented to focus. His wife, worried by his increasing withdrawal and the endless cycles of cleaning, had gently suggested he seek help. He finally made an appointment, exhausted by the relentless cycle, hoping to find a way to quiet the constant threat he felt, and to regain some trust in his body and the world around him. This constant internal alarm, this pervasive feeling of threat, meant that even neutral sensory input could now easily morph into a vivid reminder of the crash, manifesting as sudden intrusive thoughts or terrifying nightmares.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

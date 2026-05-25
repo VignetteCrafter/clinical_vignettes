@@ -1,0 +1,187 @@
+{
+  "persona_id": 225,
+  "source_persona_id": 225,
+  "experiment_timestamp": "2026-05-04 04:37:19",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 25,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Data Scientist",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 40
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5942,
+    "Triggers -- Threat": 0.3943,
+    "Triggers -- Memory": 0.7736,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.6671,
+    "Threat -- Maladaptive Strategies": 0.1155,
+    "Threat -- Memory": 0.8538,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.818,
+    "Maladaptive Strategies -- Memory": 0.2267,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.156,
+    "Maladaptive Strategies -- Threat": 0.7496
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.53488,
+  "edge_density": 0.5,
+  "vignette_word_count": 573,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2664,
+    "output": 693,
+    "total": 3357
+  },
+  "vignette": "Marcos, a 25-year-old Latin American male and data scientist, has been struggling with the aftermath of his younger sister's life-threatening illness. The memory of that time is vivid yet fragmented in his mind, and it continues to intrude on his daily life, affecting nearly every aspect of his routine. One evening, while working late at a tech company, Marcos heard sirens blaring outside. Instantly, he felt a surge of panic as if the sound was transporting him back to that terrifying night when the ambulance arrived to take his sister to the hospital. The smell of sweat and body odor from a colleague who had just returned from a workout gym session further intensified his distress. He became acutely aware of his own heart pounding in his chest, reliving the fear he felt during those critical moments. Since then, Marcos has become hyper-vigilant, always on edge for any sensory cues that might remind him of the trauma. The sound of sirens no longer signals routine emergency response but triggers a cascade of overwhelming emotions and physical reactions. He tries to suppress his anger at these intrusive memories, believing it is better to remain calm than to confront the anguish head-on. The memory itself has become disjointed; he cannot place all the pieces in order, making it difficult for him to process what happened fully. The fragmented nature of his recollections makes it feel surreal and almost unbelievable that such a harrowing experience could have occurred. This confusion exacerbates his distress whenever these memories surface, often leading to intense emotional turmoil. Marcos has developed several strategies to cope with this ongoing trauma. He tries not to think about the event at all, suppressing any thoughts or feelings associated with it. However, every time he hears a siren or smells a particular odor, these attempts at suppression only intensify his terror and physical reactions. His efforts to avoid medical cues-such as hospitals, ambulances, and even routine physical examinations-only serve to reinforce the strength of his triggers. Sleep has become particularly difficult for Marcos due to his need to stay vigilant. He often lies awake, replaying fragmented scenes from that night in his mind, unable to fall asleep until he feels sufficiently alert to fend off any potential threats. This constant state of hypervigilance exacerbates his physical reactivity; even the slightest sound can trigger a strong response. The fear of these triggers has become so pervasive that it affects his work and social interactions. He avoids going outside during times when ambulances are likely to pass by, which limits his ability to attend evening meetings or networking events. His colleagues have noticed that he seems increasingly isolated, but Marcos feels compelled to maintain this distance as a way of protecting himself from further distress. Marcos has finally come to seek help because the cycle of fear and avoidance is becoming unsustainable. He understands that suppressing his emotions and memories only leads to more intense reactions and fears being left alone or vulnerable. What he most hopes for is finding a way to process his trauma without allowing it to control every aspect of his life. The combination of fragmented, distressing memories and the strong physical and emotional responses they elicit have formed a self-reinforcing cycle that Marcos can no longer ignore. He is determined to regain some sense of normalcy and feel more in control of his reactions to triggers rather than feeling controlled by them.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

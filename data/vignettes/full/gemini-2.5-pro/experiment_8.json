@@ -1,0 +1,162 @@
+{
+  "persona_id": 8,
+  "source_persona_id": 8,
+  "experiment_timestamp": "2026-05-02 15:34:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "UX Designer",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8311,
+    "Negative Appraisals -- Threat": 0.3402,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.98,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4474,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1208
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5439,
+  "edge_density": 0.25,
+  "vignette_word_count": 693,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2860,
+    "output": 4147,
+    "total": 7007
+  },
+  "vignette": "Bao was thirty-four when his body betrayed him. He was at his desk, refining a user flow for a new app, when a crushing weight settled on his chest. He remembers the wait for the ambulance feeling like an eternity, each tick of the clock a hammer blow of certainty that he would die right there in his home office. The diagnosis-a sudden, severe myocardial infarction-was a shock for a healthy, active man. He survived, but the man who came home from the hospital was not the same one who had been rushed there. The initial gratitude for his life quickly curdled into a persistent, gnawing question: why him? He had come to believe there was something fundamentally wrong with him, a hidden defect in his very makeup that had caused the attack and would surely strike again.\n\nThis conviction that he was a weak person, inherently flawed, has become the lens through which Bao now views the world. It has left him feeling profoundly unsafe in his own skin, his body a constant source of potential danger. He lives in a state of high alert, his muscles perpetually tense as if bracing for impact. His wife's reassurances that the doctors fixed the problem and he is safe now are meaningless to him; he finds it impossible to believe her when his own body feels so hostile and untrustworthy. This unrelenting sense of physical threat only serves to confirm his deepest fear. A strong, healthy person wouldn't live like this, he reasons, so the fact that he is constantly on edge must mean he is truly as weak and defective as he feels. The feeling of being perpetually on guard has also hollowed him out, leaving him with a sense of emotional numbness he describes as feeling \"dead inside.\"\n\nThis pervasive sense of threat, fuelled by his negative self-appraisals, has systematically reshaped his life into a series of avoidant manoeuvres. To manage the terror of another medical emergency, he began to carefully excise any reminders from his daily existence. He cancelled his six-month cardiology follow-up, ignores the letters from the clinic, and feels a surge of panic at the sound of a distant ambulance siren. He has stopped all forms of exercise, terrified that putting his body under any physical stress might trigger a second, fatal attack. This avoidance is also fed by shame; he believes he is a weak person, and the thought of facing a doctor who might confirm this defectiveness is unbearable. He actively pushes away any thoughts about his time in the hospital, a mental flinching that has become as automatic as his physical avoidance.\n\nThe strategies meant to keep him safe have, over the past year, only tightened the cage of his anxiety. By refusing to get a physical examination, every minor chest twinge or bout of indigestion becomes a potential catastrophe with no expert voice to disprove it. By avoiding the gym, he never gets to experience his body as strong or capable, which leaves his perception of it as a fragile, failing machine completely unchallenged. This has made his work as a UX designer, once a source of pride, a new landscape of dread. When a prototype takes an extra few seconds to load, or a colleague is a minute late joining a video call, Bao feels a jolt of cold panic. He has come to believe that any delay, no matter how small, is a sign that something terrible is happening-a direct, visceral echo of the agonizing minutes he spent on the floor waiting for the paramedics to arrive.\n\nThe cumulative effect has created a chasm between him and his wife and left him feeling isolated and broken. He finally sought therapy after a severe panic attack at work, triggered by a delayed server response, left him hyperventilating in a bathroom stall, utterly convinced he was dying again. Bao's stated hope is to feel normal, to trust his own body again, but he is terrified by the persistent thought that he is permanently damaged, that the weakness he perceives in himself is not a symptom of trauma but a fundamental truth he can never escape.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

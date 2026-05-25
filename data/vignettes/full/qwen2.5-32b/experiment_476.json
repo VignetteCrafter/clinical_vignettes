@@ -1,0 +1,202 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-04 05:29:51",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 700,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2951,
+    "output": 835,
+    "total": 3786
+  },
+  "vignette": "Michael is a 34-year-old African American man who works as a parole officer. He has been in a relationship for several years but has recently experienced significant trauma due to physical abuse by his romantic partner. Michael's symptoms are deeply intertwined and have significantly impacted his daily life, especially at work. The traumatic event occurred one evening when Michael returned home from a long day of monitoring parolees. His partner greeted him with the usual antiseptic smell that reminded him of hospitals. As he entered their bedroom, he noticed her eyes fixed on him in a way that felt more like an objectifying stare than affectionate love. The tension was palpable, and before he could react, she attacked him physically. He remembers the taste of blood in his mouth and the sound of shattering glass as he tried to defend himself. This event marked the beginning of his ordeal. Since then, Michael has found himself hyper-aware of specific triggers that remind him of this traumatic incident. The antiseptic smell from hospitals is one such trigger; whenever he visits a hospital or even passes by an area with that distinct odor, his body instantly tenses up and he scans his surroundings for any signs of danger. This constant state of alertness makes it difficult for Michael to relax, as he feels constantly on edge. His job as a parole officer has also become increasingly challenging. Being in the presence of men alone can be overwhelming; their mere presence triggers memories of that night. The fear is compounded by the feeling that they could harm him at any moment. This sense of threat and danger often leads to vivid auditory and taste memories, where he hears the sounds from his traumatic experience and tastes the metallic flavor of blood in his mouth. These intrusive memories make Michael feel as though the trauma is happening all over again, rather than being a past event. Michael's life has been irrevocably altered by these experiences. He feels that his life has been destroyed by this event, and he perceives it as an immense injustice since no one has taken any action to address what happened. This sense of hopelessness and despair leads him to push away positive emotions because they feel unsafe; he is certain that if he allows himself to experience joy or contentment, it will only be a precursor to another traumatic event. To cope with the overwhelming fear and constant reminders of his trauma, Michael has developed several maladaptive strategies. He avoids making eye contact with others, steering clear of any situation where conflict might arise, and pushes away positive emotions as they feel too risky. However, these strategies have their own consequences; he finds himself more isolated and less able to engage in meaningful interactions at work. The cycle tightens as Michael's memories continue to trigger his sense of threat and danger. He watches other people closely for signs that they might harm him, which only exacerbates his feelings of injustice and hopelessness about the future. This constant scanning for danger and feeling of life not being worth living leads him to further avoid positive feelings and situations where he might feel vulnerable. Michael's avoidance behaviors have also affected his relationships. He finds it hard to connect with people, including his partner, as the fear of another traumatic incident looms large in his mind. This has strained their relationship significantly, leading to more conflict and emotional distance. What finally brought Michael to seek help was a recent incident where he broke down at work after encountering an antiseptic smell while visiting a parolee who lived near a hospital. He realized that the cycle of triggers, memories, threats, and negative appraisals was too overwhelming to manage alone. Despite his fears, Michael hopes for a chance to reclaim some semblance of normalcy in his life and believes therapy could provide him with the tools to cope more effectively with his trauma. Through this journey, Michael's narrative reveals the intricate web of connections between his triggers, memories, threats, negative appraisals, and maladaptive strategies. Each element feeds into the other, creating a self-reinforcing cycle that keeps him in a state of constant vigilance and despair.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

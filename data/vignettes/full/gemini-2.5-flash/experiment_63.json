@@ -1,0 +1,154 @@
+{
+  "persona_id": 63,
+  "source_persona_id": 63,
+  "experiment_timestamp": "2026-05-02 16:12:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 38,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Bartender",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 38
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Medical Care",
+        "value": "Seeking medical or psychological help"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1778,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2757,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1755,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3068,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9448,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.37612,
+  "edge_density": 0.25,
+  "vignette_word_count": 650,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2856,
+    "output": 5837,
+    "total": 8693
+  },
+  "vignette": "Sarah, a 38-year-old bartender, had always prided herself on her resilience, but the last year had chipped away at her core. It began one Tuesday night at the bustling downtown bar where she worked alongside her partner, David. A robbery quickly escalated into violence, and David was severely injured. The sight of the masked figure, the glint of the knife, David collapsing behind the counter - these moments were etched into her mind with a horrifying, vivid clarity, mostly as sharp, visual images. Yet, other crucial parts of the chaotic event, like the exact sequence of how David got hurt, remained a complete blank, a frustrating void in her memory.\n\nIn the immediate aftermath, a profound shift occurred in Sarah's perception of herself and the world. She became consumed by the conviction that the event happened because of the way she acted; if only she had screamed louder, or reacted faster, David wouldn't have been hurt. This self-blame was relentless. The raw, visual memories of the attack, particularly the image of David bleeding and her own frozen inaction, would replay in her mind, each time solidifying her belief that she had failed him. She also developed a deep distrust of others, certain that people were not what they seemed, and a pervasive sense that she couldn't truly rely on anyone else.\n\nThese negative appraisals quickly began to dictate her coping mechanisms. Because she blamed herself and harboured such deep distrust, Sarah started trying hard to control her emotions, believing that any outward display of distress was a sign of weakness or further evidence of her failure. She also made a conscious effort to avoid news reports about events similar to what had happened; every fleeting mention of violence or crime on the bar's television, or overheard conversations, felt like a fresh assault, confirming her belief that the world was a dangerous place where she couldn't rely on anyone. The sheer vividness of her visual memories, especially the moments of David's injury, made her desperate to push them away, which only intensified her efforts at emotion control and her avoidance of anything that might trigger their return, including the news.\n\nOver the months, these strategies, intended to protect her, began to tighten the knot of her suffering. Her constant self-blame and conviction that she'd failed David seemed to sharpen the visual memories of her perceived inaction, making them replay with excruciating clarity, further cementing her guilt. The more she tried to control her emotions, the more isolated she felt, unable to process the grief and fear, which in turn reinforced her belief that she was fundamentally flawed and couldn't rely on anyone, even herself, to cope. This self-imposed emotional isolation, combined with her distrust, extended to seeking help; she avoided medical or psychological care, convinced that professionals wouldn't truly understand or be able to help her, further solidifying her appraisal that she couldn't rely on other people. Working as a bartender became a gauntlet. The clinking of glasses, the murmur of strangers, the flickering news channels on the overhead screens-all were potential triggers. She'd find herself meticulously wiping down the bar, her gaze fixed on the surface, rather than making eye contact with customers, fearful of what she might see in their faces or what they might say.\n\nSarah's relationship with David, though still intact, felt strained by her inability to share her inner turmoil. She knew she needed help, but the thought of opening up to a stranger, of admitting her self-blame and her profound distrust, felt like an insurmountable hurdle. What frightened her most was the possibility that if she did try to get help, and it failed, it would only confirm her deepest fear: that she was truly alone and beyond repair. It was this tightening, suffocating cycle, and the growing distance she felt from David, that finally prompted her to cautiously reach out, albeit with immense trepidation.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

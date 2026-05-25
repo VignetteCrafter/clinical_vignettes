@@ -1,0 +1,206 @@
+{
+  "persona_id": 17,
+  "source_persona_id": 17,
+  "experiment_timestamp": "2026-05-03 13:44:51",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Widowed",
+    "occupation": "Coast Guard",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Being in Nature",
+        "value": "Being in a natural environment similar to where it happened"
+      },
+      {
+        "key": "Future Orientation",
+        "value": "Talking about the future"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Thought Suppression",
+        "value": "I try to push them out of my mind"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8631,
+    "Triggers -- Memory": 0.0747,
+    "Triggers -- Negative Appraisals": 0.5813,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1602,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2557,
+    "Memory -- Maladaptive Strategies": 0.422,
+    "Memory -- Threat": 0.6222,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.9094,
+    "Threat -- Maladaptive Strategies": 0.5926,
+    "Threat -- Memory": 0.5729,
+    "Threat -- Negative Appraisals": 0.9605,
+    "Threat -- Triggers": 0.7651,
+    "Maladaptive Strategies -- Memory": 0.272,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2475,
+    "Maladaptive Strategies -- Triggers": 0.165,
+    "Maladaptive Strategies -- Threat": 0.6925
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50979375,
+  "edge_density": 0.8,
+  "vignette_word_count": 601,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2919,
+    "output": 750,
+    "total": 3669
+  },
+  "vignette": "At eighty, Devinder Kapoor lives in a quiet coastal neighborhood that still carries the salt-heavy air of his decades-long career with the Coast Guard. His symptoms began following a violent autumn gale on the outer bank, where a misjudged winch tension caused a deckhand to slip over the rail and sustain a severe spinal fracture. The accident fused landscape, sound, and language into a single threat matrix. Today, a walk through coastal marshland, the distant wail of a passing ambulance, or even a neighbor's casual remark about \"what might happen down the road\" instantly jolts his nervous system. Because these environmental cues pull disconnected fragments of the deck, the slick railing, and the heavy thud of boots forward before he can assemble them, they directly feed a full sensory reliving that feels completely real across all his senses at once. Stripped of the ability to deliberately recall the sequence when he tries to access it, the involuntary flood makes the present feel unbearably perilous, locking him into a state of relentless scanning where he must remain on guard at all times. The perceived immediacy of danger dictates his daily routing; he cannot step into unfamiliar neighborhoods where escape routes might be unknown, and in public spaces, he meticulously selects seats near exits or against solid walls, mapping every vantage point as if still on duty. The constant vigilance and the weight of the accident consolidate into a quiet, corrosive conviction: there is fundamentally something wrong with him as a person, that the tragedy occurred because of his inherent character. To survive this unbearable self-judgment, Devinder retreats into rigid mental controls. He tells himself the line didn't truly break or that the outcome wasn't as severe as his mind whispers. When that fails, he forces himself to focus exclusively on favorable outcomes, rehearsing cheerful stories to drown out the dark. He tries to push the images of the deckhand entirely out of his mind, treating memory like a storm surge he can dam with sheer will. Because he believes himself defective, these strategies become his only refuge; yet the more he suppresses the past, the more violently the fragmented pieces surface, ensuring the memory returns with greater intensity. The forced optimism curdles into shame, confirming his defective self-appraisal and ensuring that negative judgments harden into habit. His magical bargaining-swearing he'll never wear that old uniform again, or that if he just stays perfectly still, the past won't follow-actually heightens his alertness to environmental cues, meaning the very strategies meant to calm him amplify his triggers. In a desperate bid to reclaim agency against this deepening threat, he sometimes engages in reckless maneuvers, like pushing through severe weather to prove he can handle exposure, which only deepens the cycle of perceived danger. Over decades, these habits calcified into a self-reinforcing current: the avoidance of unknown spaces and the constant searching for a protected seat leave him isolated, while the risky stunts and mental silences ensure the accident is never truly processed, only postponed. What finally brought him to a clinic was a recent evening when a friend's offhand comment about \"the next twenty years\" triggered a full sensory flashback so intense he collapsed against his kitchen counter, convinced he was still failing to save a man. He seeks help not because he wants to relive the storm, but because he fears the loop will ultimately cost him his remaining decades in paralysis. He hopes, quietly, that someone might help him anchor the past without letting it drag him under, that he might finally be allowed to stop bracing for the line to snap.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

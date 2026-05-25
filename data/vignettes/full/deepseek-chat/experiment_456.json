@@ -1,0 +1,173 @@
+{
+  "persona_id": 456,
+  "source_persona_id": 456,
+  "experiment_timestamp": "2026-05-02 20:37:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 48,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Rabbi",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 41
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1436,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4307,
+    "Threat -- Triggers": 0.1198,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2119,
+    "Maladaptive Strategies -- Triggers": 0.7381,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32882,
+  "edge_density": 0.25,
+  "vignette_word_count": 773,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2979,
+    "output": 940,
+    "total": 3919
+  },
+  "vignette": "Mara is a 48-year-old rabbi who has led a small, close-knit congregation in a midwestern city for nearly a decade. Her trauma occurred eighteen months ago, during a community gathering at the synagogue's social hall. A deranged individual, shouting anti-Semitic slurs, detonated a crude pipe bomb in the kitchen adjacent to where Mara was standing. She was not physically injured, but the blast threw her against a wall, and for several seconds the world was nothing but pressure, ringing, and the acrid smell of burning wiring. In the chaos that followed, she helped direct people out of the building, but she has since become consumed by the belief that she did not do enough. She replays the moments after the explosion, certain that she could have reached the kitchen sooner, that she might have somehow prevented the attack entirely. \"I will never forgive myself for not doing more to stop what happened,\" she has said, her voice flat with a guilt that feels immovable. This sense of personal failure has crystallized into a broader conviction that nothing good can happen to her anymore; she feels she is living in a world that has already taken everything of value.\n\nThe guilt and the belief that she must be constantly on guard have driven Mara into a pattern of withdrawal that has reshaped her entire life. She has stopped attending any social events outside of her mandatory duties, and she has begun refusing the invitations of friends and congregants who want to talk about the bombing. When someone brings it up, even with kindness, she feels a spike of resentment and fear-a sense that the memory is being forced upon her. She has also withdrawn from her husband physically; she cannot tolerate the vulnerability of sex, which now feels like an exposure she cannot risk. These strategies have deepened her conviction that she is broken and isolated, reinforcing the guilt and the belief that she must remain hypervigilant because no one else understands the danger.\n\nMara's daily life is governed by an unrelenting sense of threat that has no off-switch. She scans her environment constantly, her eyes flicking to doorways, to the faces of strangers, to any bag left unattended. Even when her husband or her closest colleagues tell her she is safe, she finds it impossible to believe them-their words feel hollow, disconnected from the reality she carries inside. This threat is especially acute at night; the darkness feels like a cover for the next attack, and she finds herself lying awake, listening. The scanning and the nighttime vigilance in turn feed her negative appraisals: the more she watches for danger, the more convinced she becomes that danger is inevitable and that she must be especially careful, because you never know what can happen next. This loop tightens further when she encounters her triggers. An unexpected bang-a car backfiring, a door slamming-sends her heart racing and her mind straight back to the kitchen of her synagogue. She has also become acutely sensitive to the feeling of being watched, which she experiences in crowds or even when she is alone in her study, and she cannot watch or read any news related to violence or mass casualty events, because it feels like the story is always her own.\n\nHer occupation as a rabbi, once a source of meaning, has become a landscape of constant exposure. She cannot lead a service without scanning the faces in the pews for anyone who seems out of place. She has begun asking her husband to drive her to the synagogue for evening meetings, and she avoids walking through the parking lot alone. The checking of her surroundings has become so automatic that she cannot stop it, and each scan confirms her belief that the world is unsafe. This has made her distant during counseling sessions with congregants, and she has noticed that her colleagues have stopped asking her to collaborate on community events. She has become isolated within the very community she once led.\n\nWhat finally brought Mara to seek help was a small, ordinary moment. Her husband, trying to comfort her, placed a hand on her shoulder as she was washing dishes. The touch was gentle, but she flinched so violently that she dropped a glass. She saw his face fall, and she realized that she had become a stranger to him. She is afraid that she will never feel safe again, and she is terrified that the guilt she carries will never lift. But she is also, beneath that, hoping to find a way back to the life she had, to the person she used to be.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "persona_id": 220,
+  "source_persona_id": 220,
+  "experiment_timestamp": "2026-05-02 23:37:56",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Surgeon",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6843,
+    "Triggers -- Threat": 0.6061,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7733,
+    "Negative Appraisals -- Threat": 0.9177,
+    "Negative Appraisals -- Memory": 0.5903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1969,
+    "Memory -- Threat": 0.8315,
+    "Memory -- Negative Appraisals": 0.3092,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.389,
+    "Threat -- Memory": 0.4175,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.6398,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1513,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5422416666666666,
+  "edge_density": 0.6,
+  "vignette_word_count": 637,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6536,
+    "output": 6524,
+    "total": 13060
+  },
+  "vignette": "Dr. Tran is a 77-year-old retired surgeon who spent decades in the operating rooms of a major metropolitan hospital. The event that haunts him occurred twenty years ago, when a faulty piece of equipment sparked a fire in the surgical wing during a late-night procedure. He was not the primary surgeon at the table, but he was first into the adjacent room after the alarm. He saw colleagues dragging patients from the smoke, and he remembers the distinct, acrid smell of burnt flesh and the wave of heat that pressed against his skin. Several patients did not survive. That night, he told himself he had to keep working, to stay calm-and for years, he did.\n\nIn the months that followed, he began noticing odd reactions. The olfactory cue of burnt cautery smoke in the OR would strike him without warning, and his body would lurch into a startle response before his mind could place why. Over time, the stress of routine surgeries itself became a trigger, and he found his hands trembling slightly when he scrubbed in. He told himself to push those reactions aside. He tried hard not to think about the fire, and whenever a positive feeling arose-pride in a successful procedure, joy at a patient's recovery-he pushed it away because it felt unsafe, as though allowing himself to feel good might invite another disaster. He also stopped watching television programmes or films that depicted hospital emergencies or any kind of fire.\n\nBut the avoidance only narrowed his world. A certain temperature of steam from an autoclave could send him into full alert, and he began to interpret his own body's reactions as evidence that something was fundamentally wrong with him. He came to believe that he was defective-that a real surgeon would have handled the trauma without falling apart. This conviction that he was defective seemed to sharpen the memory, making it surface more often and with greater emotional force, as if his failure itself was the event he kept reliving. Because he could not trust his body, he felt he had to be especially careful at all times, scanning for the next threat. The memory itself did not help: he often felt the full emotional intensity of that night-the terror, the helplessness-without any clear image to attach it to. The experience felt alien, like it belonged to someone else, and he could not put the moments in the right order. This confusion only deepened his sense that there was something broken inside him.\n\nThe cycle tightened over the years. Each time a trigger produced a startle or a wave of hypervigilance, he would try to suppress the thought, but suppression seemed to make the emotional flashbacks more fragmented and intrusive. The more he avoided media and positive feelings, the more sensitive his stress system became, so that even a routine hospital smell could send him back into that disembodied fear. He also began to engage in small, risky behaviors-driving faster than he should, leaving the house without his phone-as if courting danger to prove he could handle it, though this only heightened his constant vigilance. The threat state itself interfered with his ability to sequence the trauma memory, leaving him with only the raw affect.\n\nNow, at 77, the strain has taken a relational toll. He has stopped visiting his grandchildren because the noise of their play-unexpected loud sounds-triggers a startle he cannot explain to them. His wife reports that he sits in silence for hours, staring at nothing. What finally brought him to seek help was a morning in the kitchen when the smell of burnt toast sent him to the floor, sobbing, without a clear image of why. He is terrified that his mind is failing, but he also hopes, quietly, that someone can help him make sense of the disarray.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

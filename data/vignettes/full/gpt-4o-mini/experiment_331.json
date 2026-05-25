@@ -1,0 +1,205 @@
+{
+  "persona_id": 331,
+  "source_persona_id": 331,
+  "experiment_timestamp": "2026-05-02 20:36:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Painter",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8604,
+    "Triggers -- Memory": 0.9313,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9556,
+    "Negative Appraisals -- Memory": 0.2102,
+    "Negative Appraisals -- Triggers": 0.9695,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3959,
+    "Memory -- Negative Appraisals": 0.4271,
+    "Memory -- Triggers": 0.3287,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 0.3333333333333333,
+  "mean_required_edge_weight": 0.5736444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 1397,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 27028,
+    "output": 3511,
+    "total": 30539
+  },
+  "vignette": "Evelyn was a 73-year-old painter whose life had once been filled with vibrant colors and the soothing rhythm of brush strokes on canvas. However, everything changed after the catastrophic fire that consumed her neighborhood two years ago. It was a man-made disaster that left her not only physically displaced but also emotionally shattered. The night of the fire, she had awoken to the acrid smell of smoke, which quickly morphed into the overwhelming scent of burning wood and plastic. As she stumbled out of her home, she could hear the crackling flames and the anguished cries of her neighbors, a cacophony that replayed in her mind like a haunting film. Now, every time Evelyn caught a whiff of alcohol, which reminded her of the night when chaos erupted, it triggered a deep-seated panic within her, leaving her breathless and on edge. These triggers led to a feeling of danger that felt as real as the original event, making her heart race at the slightest unexpected noise, reinforcing her belief that she was never truly safe. In the months following the disaster, Evelyn found herself increasingly irritable. Small things would set her off, and she often lashed out at her family during what should have been quiet moments together. This irritability was intertwined with a constant vigilance she developed; she listened intently for any sounds that might suggest someone was entering her home, convinced that danger was always lurking just beyond her doorstep. Each time she heard a noise, the feeling of danger surged within her, reinforcing her belief that she was always under threat, further entrenching her sense of vulnerability. Once she had concluded that the world was fundamentally unsafe, even the slightest noise could send her heart racing, confirming her belief that a threat was always imminent. Her certainty that she could not trust her own judgment meant that every new situation felt fraught with potential danger, feeding into the sense of threat that shadowed her daily life. Her sleep became fragmented, filled with nightmares of that terrifying night, and she struggled to find peace as the shadows of her memories loomed ever closer. The memories themselves were vivid and painful; they washed over her like waves, bringing with them a tidal wave of guilt. The conviction that she was weak and had failed to protect herself colored these memories, making them more vivid and easier to find, as if they served as proof of her perceived inadequacies. Her conviction that she had failed to protect herself made each memory sharper and more pronounced, as if they were evidence of her weaknesses and the reasons for her pain. Once the memories surfaced, they brought an overwhelming sense of danger, as if the trauma were still occurring, leaving her feeling hunted in her own home. She could see the scene in her mind like a series of photographs, each one capturing the horror she felt as she escaped the flames. It was as if her body relived those moments, with her muscles tensing as if preparing to flee again. Every time the trauma replayed in her mind, it felt like an affirmation of her fears - that she was weak and helpless, deepening her negative appraisals of herself. Evelyn often found herself replaying the event in her head, grappling with the guilt of having escaped when others had not. With each recollection, she would spiral deeper into despair, believing that she'd never be able to feel normal emotions again. The once joyful artist now felt trapped in a life that seemed devoid of purpose. It was a thought that haunted her: she wasn't sure her life was worth living anymore. The weight of her negative appraisals twisted her perceptions of reality, leading her to avoid anything that could trigger further distress. The deep-seated belief that she was fundamentally flawed made her hyper-aware of potential dangers, as she interpreted even benign situations as threats, further confirming her negative self-view. The conviction that she could not trust her own judgment meant that ordinary encounters became fraught with anxiety, as she would often interpret benign situations as potential threats. News reports about similar disasters were particularly unbearable; they would send her into a frenzy of anxiety, pushing her to suppress those thoughts and keep her mind occupied at all times. She filled her days with painting, but even that seemed like a futile exercise, as her creativity had become stifled beneath layers of trauma. The more she tried to distract herself, the more she felt the pull of her memories, which would rise unbidden, leading her back to the night of the fire and the chaos that ensued. The interplay of her triggers and memories created a cycle of distress that felt inescapable. \"The cues from her environment led to a feeling of danger that felt as real as the original event, making her heart race at the slightest unexpected noise, reinforcing her belief that she was never truly safe.\" Certain smells, sounds, and even the sensation of a gentle touch could send her spiraling into a state of heightened threat. \"The cues from her environment led to a feeling of danger that felt as real as the original event, amplifying her anxiety and making her hyper-aware of any potential threat.\" It was as if every new experience was fraught with danger, reinforcing her belief that the world was an unsafe place. Each angry outburst and moment of irritability felt like proof that she was losing herself, trapped in a body that remembered trauma far too vividly. The constant sense of danger silently confirmed her fears, leading her to believe that she was no longer the person she had once been - someone who could feel safe and secure in her own life. This persistent threat gradually convinced her that her life was irrevocably altered, embedding the idea that she was now someone who would always live in fear and never regain her sense of safety. \"Having decided that she was permanently vulnerable, she walked into rooms already braced - the threat arrived with her before anything had happened.\" Evelyn's world had become a distorted reflection of what it once was, where each day was a struggle against the shadows of her past. \"The threat that shadowed her days quietly confirmed the thought she worked hardest to resist - that this was simply who she was now.\" Now, as she sat in the waiting room of a local mental health clinic, Evelyn felt a flicker of hope. Perhaps seeking help could offer her a way to reclaim the life she once cherished. Yet, beneath that hope lay a deep fear - the fear that she might never escape the memories or the beliefs that had come to define her existence. Would she be able to reconnect with herself, or was she destined to remain locked in this cycle of pain? As she waited, she pondered the possibility of healing, wishing for a way to paint new memories over the old ones that had become so painfully entrenched in her mind. \"Telling herself that she should have seen it coming made the memory more vivid and easier to find - it sat there waiting, proof of her failure, magnifying the guilt she felt over the trauma.\" \"The constant sense of danger was the most convincing proof she had that her life had changed beyond repair, embedding the idea that she was now someone who would always live in fear.\" \"Once the memory had surfaced, she couldn't shake the sense that the danger was still present - that it had simply moved into her body rather than gone away, leaving her feeling hunted in her own home.\" \"Feeling this afraid all the time, she had eventually come to accept the conclusion her body kept offering: that she was not the kind of person who got to feel safe.\" \"The belief that she was weak fed directly into the flashback, colouring it, making it worse: she wasn't just there again, she was there again and helpless.\" \"Each time the flashback came, the thought that followed it was always the same - that she had let this happen, and that it said something permanent about who she was.\" \"After the memory had surfaced, even the most ordinary things - a kettle whistling, a door slamming - felt like warnings she couldn't afford to ignore.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

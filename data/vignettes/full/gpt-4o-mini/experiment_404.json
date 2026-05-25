@@ -1,0 +1,191 @@
+{
+  "persona_id": 404,
+  "source_persona_id": 404,
+  "experiment_timestamp": "2026-05-02 22:12:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 69,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Agricultural Worker",
+    "trauma_type": "Sexual assault",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      },
+      {
+        "key": "Public Transport",
+        "value": "Bus riding"
+      },
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Substance Use",
+        "value": "I drink alcohol, take medication or use drugs"
+      },
+      {
+        "key": "Worst Case Rehearsal",
+        "value": "mentally rehearse worst case scenarios to feel prepared"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7396,
+    "Triggers -- Threat": 0.8586,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.4007,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7153,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.188,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0603,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0834,
+    "Maladaptive Strategies -- Threat": 0.0927
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.39232500000000003,
+  "edge_density": 0.4,
+  "vignette_word_count": 1612,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 27809,
+    "output": 3789,
+    "total": 31598
+  },
+  "vignette": "Clara, a 69-year-old agricultural worker, had spent her life in the fields of her family farm, laboring under the vast North American sky. But her memories of that life had become tainted by a traumatic event that left her feeling like a stranger in her own world. Years ago, she had been the victim of a brutal sexual assault, an experience that shattered her sense of security and self-worth. Despite the passage of time, the echoes of that night still reverberated through her life, becoming a haunting presence that invaded her thoughts unexpectedly. It was during moments of quiet, particularly while riding the bus to town or even during casual conversations, that the intrusive memories would strike. These memories, vivid and jarring, often left her feeling vulnerable and exposed, prompting her to mentally rehearse worst-case scenarios in her mind. She thought if she prepared for the worst, somehow it wouldn't happen again. Her conviction that the world was unsafe meant that even benign situations could trigger panic, as she would be hyper-aware of any potential reminders that could transport her back to that traumatic night. \n\nThe bus rides, once a mundane part of her routine, had transformed into a gauntlet of anxiety. The moment she felt her heart race, Clara would immediately seek refuge in a drink, believing it was the only way to dull the rising tide of fear that accompanied her memories. Each time she boarded, she would scan the faces around her, her heart racing as she imagined someone watching her, perhaps even threatening her. This hyper-vigilance, an almost instinctual response, made her feel that danger lurked around every corner. As she navigated through her day, the constant sense of threat made even the smallest cues - a sudden movement or a shadow passing by - feel like potential triggers, pulling her back into memories of that night. With each anxious scan of her surroundings, the memories of that night flooded back, and she would find herself reaching for a drink to dull the rising tide of fear, convinced that alcohol was the only way to escape those intrusive thoughts. Each time she felt that familiar sense of threat, it drove her to avoid places that could trigger those memories, reinforcing the cycle of fear and withdrawal. The act of avoiding those places did not diminish her anxiety; rather, it left her feeling even more vulnerable, as each instance of avoidance confirmed her belief that the world was indeed dangerous and she had to remain on high alert. When she found herself in familiar places, the memories would come rushing back, leading her to avoid those areas altogether, convinced that the only way to stay safe was to retreat to the confines of her home. Clara had started to avoid public transport altogether, convinced that she would only feel safe in the limited confines of her home or the small patch of the farm she considered her sanctuary. This avoidance reinforced her belief that the outside world was dangerous, creating a self-perpetuating cycle where she had to avoid more and more places to feel even a semblance of safety. The world outside seemed fraught with peril, and she couldn't shake the feeling that she was being followed or watched, especially in places that reminded her of that dark night. This conviction that she was constantly at risk meant that even familiar places became triggers for her anxiety, as she would start to associate them with the dread and vulnerability of her past experiences. Her heightened sense of threat made her hyper-aware of any potential reminders, transforming ordinary moments into sources of panic that felt insurmountable, driving her to retreat further into isolation. In her mind, the belief that the world was fundamentally unsafe meant that almost anything could confirm it - the sound of laughter in the distance or the sight of someone walking too closely behind her would ignite her memories, reinforcing her need to escape.\n\nAs she withdrew from public spaces, Clara's feelings of isolation grew. Each time she isolated herself, the negative appraisals of her worth and safety intensified, convincing her that avoiding social situations was the only way to protect herself from the memories that threatened to engulf her. Each time she isolated herself, the anxiety would build, reinforcing her belief that she was safer alone, thus ensuring that she continued to withdraw and avoid interactions that might trigger her memories. Clara came to believe that her decision to isolate was a protective measure, leading her to avoid social situations entirely, as any encounter could expose her vulnerabilities and reignite her memories, deepening her anxiety. The more she isolated herself, the more her mind filled with reminders of her trauma, amplifying her sense of threat and making her distrust the safety of the world around her. Her conviction that she was marked by her trauma and unable to trust herself led her to avoid even the simplest interactions, each time fueling the belief that any engagement could rekindle her memories and the accompanying anxiety. She often felt like an outsider, a sentiment that took root in her mind, reinforcing her belief that she couldn't rely on herself. This belief became a persistent echo in her mind, reminding her that every social interaction could expose her vulnerabilities, triggering memories that she desperately wished to avoid. The overwhelming fear that accompanied her memories often spiraled into guilt and shame, emotions that held her captive. These feelings led her to convince herself that her only option was to retreat further into isolation, a strategy that seemed to protect her but only served to reinforce her sense of helplessness. She believed that, in the eyes of others, she was marked by her trauma, forever set apart from those who moved through life with ease and confidence. This belief led her to avoid social interactions entirely, convinced that any engagement would only expose her vulnerabilities and deepen her shame. This sense of being an outsider further stoked her anxiety, leading her to avoid social gatherings and conversations that might trigger memories of her past. \n\nIn an attempt to cope, Clara turned to alcohol, hoping it would dull the sharp edges of her anxiety. Yet, each time she relied on alcohol to escape her memories, she felt an increase in her sense of threat, as the temporary relief would only reinforce her belief that the outside world was too dangerous to face without her coping strategies. This reliance on alcohol only compounded her sense of threat, as she had never truly faced the situations that scared her; each drink became a reminder that she could not manage her anxiety without it, reinforcing the idea that the world was a perilous place she could not navigate alone. However, the more she relied on alcohol to escape her memories, the more her body remained on high alert, convinced that without her safeguards, the danger was ever-present and very real. Each time Clara turned to alcohol to cope, she felt a temporary sense of relief, yet the reliance on this maladaptive strategy only reinforced her perception of threat, as she became increasingly convinced that facing the world without her coping mechanism was too perilous. However, what initially provided a fleeting sense of relief quickly became another source of worry. The more she drank, the more she felt trapped in a cycle of avoidance. Her reliance on alcohol only served to heighten her sense of threat, as each drink became a reminder that without her coping strategies, she was left vulnerable to the memories that haunted her. Alcohol became a maladaptive strategy, a way to escape the memories that haunted her, but it also fueled her perceptions of danger. The feelings of shame and self-recrimination would wash over her in waves, reminding her that she was failing to manage her life, and thus, the memories would flood back with a vengeance. In the comfort of her home, she would consume enough to numb the pain, yet in the morning, she would wake to the crushing weight of her isolation and fear, feeling even more disconnected from the world.\n\nClara understood that her avoidance of social situations and reliance on alcohol were not sustainable. However, the more she withdrew, the more she felt trapped in her own mind, as her negative appraisals of herself and her situation spiraled, convincing her that any attempt to reconnect would only result in more pain and anxiety. Yet, each time she tried to engage with others, the memories would rush back, intensifying her fear. It was as if she were caught in a relentless loop, where her triggers led to a cascade of maladaptive behaviors, which in turn fed her feelings of threat and negative appraisals. She felt trapped, unable to escape the cycle that seemed to tighten around her with every passing day. The more she succumbed to her maladaptive strategies, the more entrenched her triggers became, ensuring that even the smallest stimuli could push her back into the grip of her past traumas. \n\nAs she sat at the kitchen table, staring out at the fields that once brought her joy, Clara felt an urge to reclaim her life. The isolation and fear had become unbearable, and she knew that if she continued down this path, she would lose everything she held dear, including her marriage. It was this realization, the fear of losing her connection to her husband and the life they had built together, that finally pushed her to seek help. Clara hoped for a way to break the cycle, to find peace, and perhaps most importantly, to feel like she could rely on herself once more.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

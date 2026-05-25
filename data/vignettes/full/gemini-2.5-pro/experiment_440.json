@@ -1,0 +1,202 @@
+{
+  "persona_id": 440,
+  "source_persona_id": 440,
+  "experiment_timestamp": "2026-05-05 12:01:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Victim Similarity",
+        "value": "People who look similar to the victims"
+      },
+      {
+        "key": "Positive Emotion Confusion",
+        "value": "Positive emotions"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Memory Detachment",
+        "value": "I detach myself from the memories"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3139,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0368,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.9902,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3682,
+    "Memory -- Threat": 0.2385,
+    "Memory -- Negative Appraisals": 0.0697,
+    "Memory -- Triggers": 0.0709,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8633,
+    "Threat -- Triggers": 0.2359,
+    "Maladaptive Strategies -- Memory": 0.2886,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9021,
+    "Maladaptive Strategies -- Triggers": 0.2685,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3872166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 752,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6927,
+    "output": 8360,
+    "total": 15287
+  },
+  "vignette": "Kaito is a 56-year-old detective who has built a four-decade career on a foundation of controlled, quiet observation. Now, that foundation is crumbling. He came to therapy after an incident at work where he froze during an interview with an assault victim, an experience that has left him suspended between intense rage and a profound sense of personal failure. For most of his life, Kaito believed he had successfully buried his childhood. He recalls his stepfather not as a person but as a series of sensory fragments: the acrid smell of a cigarette burning down to the filter, the rough texture of a flannel shirt, and the sharp, searing pain of being burned for minor infractions. These were not memories he revisited, but a sealed part of his history that he had learned never to touch.\n\nThe seal broke six months ago during a fire investigation. The smell of burnt upholstery hung in the air, and without warning, Kaito was no longer a detective at a crime scene but a small boy, cornered and terrified. The memory was not a narrative but a physical assault of rage and helplessness that left him dizzy and short of breath. Since then, these intrusions have become relentless, triggered by seemingly innocuous cues. Because the memory now returns with such visceral, unpredictable force, he finds himself constantly scanning his environment for anything that might set it off again, making previously neutral sights and smells feel laden with threat. Something in his surroundings can instantly bring back the full memory without warning. This constant state of alert has destroyed his sleep; he lies awake for hours, convinced he needs to stay vigilant, his body coiled with a tension that never fully dissipates. This hypervigilance makes him exquisitely sensitive to new threats, and the more watchful he is, the more his environment seems to be seeded with reminders of the past.\n\nThese unpredictable memory intrusions generate a powerful sense of physical threat. When an image or sensation breaks through, Kaito's heart hammers in his chest, and a cold sweat breaks out on his skin. This overwhelming physical reaction is terrifying to him; he has come to believe it is proof that he is mentally unraveling. His reactions since the event, he states, show that he is a \"lousy coper.\" The intensity of the threat he feels in those moments reinforces his deepest-held negative beliefs about himself-that the abuse happened because of some intrinsic flaw in his character, and that his inability to control these reactions now is just further evidence of that flaw. This conviction that he is fundamentally broken means the memories are not just history, but an ongoing indictment of his worth.\n\nThe world has become a minefield. The sight of a victim who looks vulnerable, particularly a young person, can trigger a cascade of memories and an immediate, protective urge to withdraw. In response to these triggers, Kaito has developed a rigid set of rules to keep himself safe. He avoids people whenever possible, taking his lunch alone in his car and turning down the rare social invitation from colleagues. This isolation has become a habit, one that cost him his marriage years ago and is now alienating his current partner at the precinct. He finds himself detaching from his own mind when a memory starts to surface, a mental retreat that leaves him feeling numb and disconnected from his own life. These strategies, meant to control the distress, only deepen his conviction that he is weak and incapable. The more he avoids, the more proof he has that he cannot handle the world, and the more potent the memories become when they inevitably break through his defenses.\n\nEven a moment of levity feels dangerous. A shared joke at the station or a rare feeling of peace on a quiet evening is immediately followed by a wave of anxiety, as if positive emotions are a foreign language his body can no longer understand. This confusion makes him retreat further, reinforcing the cycle of isolation. The strategies he uses to survive day-to-day-avoiding people, avoiding certain clothes, detaching from his feelings-have paradoxically made him more sensitive to triggers, not less. His world has shrunk to his job and his empty apartment. He sought help because his professional identity, the last bastion of his self-worth, is now threatened. He is terrified that the past he spent a lifetime outrunning has finally caught him, and that there is nothing left of the man he tried so hard to become.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

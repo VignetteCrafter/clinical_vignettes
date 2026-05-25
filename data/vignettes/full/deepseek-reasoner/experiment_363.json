@@ -1,0 +1,206 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-03 02:30:13",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 775,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10863,
+    "output": 13093,
+    "total": 23956
+  },
+  "vignette": "The assault happened on a summer night just over a year ago. Nineteen-year-old Maya was walking home from a friend's apartment when a motorcycle pulled up beside her. The rider-a man whose face she never clearly saw-shouted something in Arabic, and she caught the sharp smell of alcohol on his breath. He grabbed her, dragged her into an alley, and assaulted her. In the moment she froze, certain she was going to die. Later, replaying it, she kept thinking that somebody else would have known how to fight back, would have stopped it from happening. She was just a new wife, barely out of high school, and now those beliefs about the world being a safe, predictable place were shattered.\n\nIn the weeks afterward Maya noticed that certain sounds could instantly bring back the full memory without warning. After the memory had surfaced, even the most ordinary things - a kettle whistling, a door slamming - felt like warnings she couldn't afford to ignore, as if the past had contaminated the present. A motorcycle passing her apartment building would force her to re-hear the shouting in her head and re-smell the alcohol, as though she were right back in the alley. These trigger moments made her feel even more convinced that she was no longer capable of doing the things that had once defined her-walking alone, feeling confident, trusting her own judgment. She began listening for sounds that might mean someone was entering her home, and she frequently looked behind her when she left the house. The constant vigilance sometimes itself became a trigger: the creak of a floorboard would mimic the sound of footsteps, throwing her into a flashback where she suddenly felt and acted as if the assault were happening again. And those flashbacks, in turn, ramped up her threat monitoring even further, because after one she was certain the danger was still there.\n\nTo manage, Maya developed strict strategies. She avoided the anniversary date of the assault, staying in bed with the curtains drawn. She had been avoiding any mention of it for so long that when the memory finally surfaced, it was louder than it had ever been - all that suppression had kept it fresh. Because the memory returned so vividly, she began to see threads of it everywhere: in strangers' faces, in certain times of day, in the quality of winter light. She stopped going out after dark altogether-it was easier to stay inside than to scan every shadow. She also avoided paying attention to or looking at her own body, because the sight of her limbs and skin reminded her of being held down, and that memory then made her hypervigilant again. The avoidance itself fed the cycle: by staying home at night she had more time to listen for intruders, which kept her threat system active. By not looking at her body she reinforced the idea that she was damaged, that she could no longer be the person she used to be. And the anniversary date, precisely because she dodged it, became a looming trigger that she was constantly aware of, making that entire week one long, tense preparation.\n\nHer negative appraisals deepened her threat behavior. Because she believed another person would have coped better, she felt inadequate and watched for danger even more carefully-as though her own failure to prevent the assault meant she had to be twice as alert now. The threat monitoring, in turn, strengthened her appraisals: every time she found herself checking behind her, she took it as proof that she was not safe and that the world was still hostile. Meanwhile, the act of avoiding her own body triggered additional negative thoughts: she would catch a glimpse of her reflection and think, I'm not the same person, which then made her more vigilant about her surroundings, as if the threat was also internal.\n\nNow Maya rarely leaves the apartment. Her husband works during the day, and she spends hours sitting by the window, listening. She quit her part-time job because the commute required walking past the alley. She has no energy for the friends she once had. What finally brought her to seek help was a moment last week when a delivery motorcycle backfired outside and she found herself on the floor, screaming, unable to distinguish past from present. She is terrified that she will never feel safe again-that the person she was before the assault is gone for good-but she is equally terrified of continuing like this, a prisoner in her own home. She says she just wants to be able to walk to the grocery store without seeing his face.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "persona_id": 30,
+  "source_persona_id": 30,
+  "experiment_timestamp": "2026-05-01 22:46:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Musician",
+    "trauma_type": "Sexual assault",
+    "pcl5": 71
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.7713,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.457,
+    "Memory -- Threat": 0.3455,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4218,
+    "Threat -- Maladaptive Strategies": 0.4325,
+    "Threat -- Memory": 0.3806,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9238,
+    "Maladaptive Strategies -- Memory": 0.8335,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.1056,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5190666666666667,
+  "edge_density": 0.45,
+  "vignette_word_count": 848,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3090,
+    "output": 1008,
+    "total": 4098
+  },
+  "vignette": "Martin Keller, a 56-year-old white American musician, came to treatment after more than a year of living in an ever-shrinking world. He was married and had spent most of his adult life playing evening sets in bars, hotel lounges, and private events, the kind of work that put him in crowded rooms where people drank, moved unpredictably, and wore strong scents. The assault had happened after a late gig at a private club. He had been packing up when a man connected to the venue, someone with a confident, controlling manner, cornered him in a back room. What Martin remembers most sharply are fragments: the smell of the man's cologne when he was pinned close, a glimpse of blood after he was hurt, and the sudden violence of the man's movements. Other parts fall away entirely. Even now he cannot give a continuous account of what happened from beginning to end; as he gets near the missing parts, his mind seems to shut a door.\n\nIn the weeks after, Martin found that the broken quality of the memory seemed to make ordinary moments dangerous. The clear shards-cologne, blood, abrupt motion-stood out with a terrible force because they were not embedded in a story he could place in the past. A man brushing by him in a hallway wearing a similar scent, a split knuckle on someone loading equipment, even an argument breaking out near a stage could hit him with the same sick jolt, as if his body had recognized the event before his mind had. Because so much of the assault remained blank, he was left scanning for these bits in the present, trying to catch danger from clues he did not fully understand.\n\nThat vigilance hardened quickly. Martin had come to feel safe only at home, in one room with the door locked, or in the small studio where he practiced alone. Outside those places he was on edge, especially if someone moved suddenly beside him. In clubs and rehearsal spaces, when a stagehand reached across him without warning or a patron lurched too close after drinking, he was instantly braced, heart racing, shoulders set. He had become irritable in ways that startled him; small interruptions could bring a sharp, angry snap, and he hated that side of himself. The violence in the room around him, even raised voices or rough joking, now seemed to prove that threat was everywhere.\n\nAs that sense of danger grew, Martin began organizing his life around avoiding what set it off. He stopped taking bookings that involved security staff, police presence, or venue managers in uniforms, because being around authority figures made his whole body tighten. He no longer joined the other musicians for drinks after a set and gradually stopped seeing friends he had socialized with before the assault; they belonged to the old music scene, and returning to them felt too exposed. He also worked hard never to let himself feel angry. Anger felt perilous to him, too close to the violence of that night, so he pressed it down until it came out sideways as irritability at home. These habits cost him work and left his wife increasingly aware of how confined and defensive he had become.\n\nHis way of dealing with the memory only deepened its fractured quality. Whenever an image began to form, Martin cut it off before it could fully arrive. He would distract himself, leave the room, pick up his guitar and run scales, anything to stop the recollection before it gathered momentum. The result was that the assault remained a set of isolated flashes-one unbearably clear moment followed by blankness-rather than something he could think through. Because he never stayed with it long enough to make sense of it, he remained unable to tell himself a coherent story, and each return of the fragments felt raw and immediate rather than known.\n\nThe same avoidance fed the power of his triggers. By steering clear of old friends, certain venues, and anyone in authority, he never had a chance to test whether every cue meant danger now. A trace of cologne in an elevator, blood on a bandmate's finger during setup, or a scuffle outside a club door still landed with full force. And when those moments set off his alarm, the surge itself made the memory retreat again; he would feel the beginning of recognition, then clamp down, left only with the conviction that something terrible was about to happen. His wife finally urged him to seek help after he nearly walked out of a wedding performance when a guest in formalwear leaned in close, smelling of the same cologne, and another man made a sudden movement near the stage. Martin said what frightened him most was that his life had narrowed to a few safe places and a handful of rules, and even those no longer felt reliable. What he wanted, more than anything, was to be able to remember what happened without feeling that he was back there and to return to making music without bracing for danger in every room.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

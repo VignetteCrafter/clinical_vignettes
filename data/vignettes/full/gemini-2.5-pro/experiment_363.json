@@ -1,0 +1,202 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-05 11:09:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 847,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7306,
+    "output": 8311,
+    "total": 15617
+  },
+  "vignette": "Sarah was nineteen when her world split into a before and an after. The assault happened six months ago, on a warm Tuesday in early May, as she walked the last few blocks home from a friend's apartment. She remembers the sudden, guttural roar of a motorcycle engine cutting through the quiet street, then the smell of stale beer as two men cornered her in the entryway of a closed shop. Their words were a torrent of angry, slurred Arabic, a language she didn't understand but whose menacing tone was unmistakable. The event itself is a series of sensory fragments, but the motorcycle, the shouting, and the alcohol are etched into her mind as the clear beginning of the end of her safety.\n\nIn the weeks that followed, these sensory cues became tripwires. The sound of any motorcycle revving its engine down her street would send a jolt of ice through her veins, instantly bringing back the memory of being grabbed. The memory wasn't a thought; it was a full-body experience where she could hear the men's voices in her head and smell the cloying scent of alcohol as if it were on her own breath. This immediate, visceral hijacking of her senses by any reminder of the event solidified a new, terrifying belief: the world was no longer a predictable or safe place. Her sense of security had been utterly shattered, replaced by the conviction that danger was random, pervasive, and inescapable. In response to this constant threat, she began to shrink her life. Going out after dark, once a simple pleasure, became an impossibility, a deliberate choice to avoid any chance of a similar encounter.\n\nHer strategies, designed for safety, quickly became a cage. She stopped leaving their small apartment after sundown, asking her husband to run all evening errands. The upcoming six-month anniversary of the assault loomed not as a date on a calendar but as a malevolent presence, a day she already planned to spend in bed with the curtains drawn. Her avoidance extended even to herself; she began to avert her eyes from mirrors, as looking at her own body now felt like looking at a site of failure and contamination. This constant avoidance didn't bring peace. Instead, the self-imposed isolation gave the memories more room to fester, making them more frequent and potent. The less she did, the more she believed she was \"no longer capable\" of doing the things that once defined her-being a student, a friend, a confident young woman. Her world, now confined to their two rooms, only made her more exquisitely sensitive to the very triggers she was trying to escape.\n\nThis deeply held belief that she was helpless and that a different, better person would have stopped the event from happening now fuels a constant, exhausting state of vigilance. She spends her days in a state of high alert, listening for any sound that might signal someone entering their home. When she must go out during the day, she finds herself compulsively looking over her shoulder, certain she is being followed. Feeling this afraid all the time, she had eventually come to accept the conclusion her body kept offering: that she was not the kind of person who got to feel safe. This pervasive sense of threat acts as a constant summons for the trauma itself; her mind, primed for danger, readily supplies the memories to justify the fear. The flashbacks began a month ago-sudden, terrifying moments where she is no longer in her living room but back in the darkened doorway, feeling the phantom grip on her arm.\n\nThe cycle has become self-sustaining and vicious. Her hypervigilance makes intrusive memories more likely, and the memories, with their vivid auditory and olfactory details, confirm that the threat is real and present, which in turn ratchets up her vigilance. Her avoidance strategies only feed this loop. Staying home at night doesn't make her feel safe; it creates a silent, tense backdrop against which every creak of the building becomes a potential intruder, intensifying her threat monitoring. This isolation reinforces her belief that she is broken, which makes her feel more threatened by the world, which makes the memories more intrusive. Even the memories themselves seem to generate new triggers; after a particularly bad day of flashbacks, the mere thought of a motorcycle is enough to make her heart pound.\n\nIt was a flashback last week that finally brought her to therapy. Her husband came home from a work dinner, and the faint, lingering smell of beer on his coat was enough to trigger it. She began screaming, acting as if he were one of the attackers, an experience that left them both shaken for days. She sat in the intake session, a pale, drawn version of the person in her driver's license photo, and explained that she felt like a ghost in her own life. She is terrified that the vibrant, hopeful young woman she was is gone forever, but a small, desperate part of her hopes that therapy can somehow help her find her way back.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

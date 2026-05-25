@@ -1,0 +1,195 @@
+{
+  "persona_id": 156,
+  "source_persona_id": 156,
+  "experiment_timestamp": "2026-05-02 16:35:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 62,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Dancer",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 38
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.3949,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.5047,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3459,
+    "Threat -- Negative Appraisals": 0.7238,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2196,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5279,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 0.3333333333333333,
+  "mean_required_edge_weight": 0.45280000000000004,
+  "edge_density": 0.3,
+  "vignette_word_count": 1415,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 27321,
+    "output": 3578,
+    "total": 30899
+  },
+  "vignette": "Rafael, a 62-year-old dancer from Latin America, had always found joy and solace on the stage, where he expressed his emotions through movement. However, everything changed one fateful evening when he was involved in a life-threatening motor vehicle collision. He remembered vividly the sound of shattering glass and the screech of tires, followed by an overwhelming darkness. The event left him in a state of shock, and he struggled to process what had happened. As the weeks passed, Rafael found himself haunted by the memories of that night. He had come to believe that these memories were a reflection of his inadequacy, leading him to feel perpetually threatened, as if he were still in danger of experiencing such trauma again. This belief that he was inadequate and flawed made every situation feel more dangerous, reinforcing a sense that he was constantly at risk of failing or being hurt again. Having decided that he was unworthy, Rafael walked into situations already braced for danger - the threat arrived with him before anything had happened. Each time he felt this sense of danger, it deepened his conviction that he was unworthy, leading him to believe that the world was not only threatening but that he was inherently flawed in navigating it. They manifested not just as fleeting thoughts but as auditory echoes-he could still hear the frantic screams and the hollow thud of impact. Each recollection brought an intense wave of shame, as he often thought he should have done something to prevent it. This shame was compounded by a growing belief that he would never feel normal emotions again; he had come to believe that he was somehow broken, that the event had occurred because of who he was-flawed, unworthy. In the days following the accident, Rafael began to notice a shift in his emotional landscape. He experienced an overwhelming sense of fear and horror that he had never felt before. Even in the safety of his home, he felt a constant need to scan for exits, his mind racing at the thought of something terrible happening again. Whenever someone accidentally brushed against him, he would jump, his heart racing, as if he were still trapped in that car. The feelings of helplessness loomed large; he felt that he could not control his environment or stop bad things from happening. This pervasive sense of threat not only colored his interactions but also influenced the way he recalled the traumatic event, often cycling back to the memories of fear and vulnerability he experienced that night. In his attempts to manage his distress, Rafael learned to dissociate whenever the memories resurfaced, believing that avoiding the painful recollections was the only way to cope with the emotional turmoil. With each anxious moment, the memories surged forth, almost as if the feeling of danger pulled them into the forefront of his mind, where they would replay vividly and unbidden. This constant self-blame fed into his pervasive sense of threat, as he began to internalize the belief that he was no longer worthy of love or success, further isolating him from those who cared about him. The sense of threat that haunted him confirmed his fears, leading him to believe that he was inherently unworthy and destined to remain in this painful state. The constant sense of danger was the most convincing proof he had that his life had changed beyond repair, further deepening his negative beliefs about himself. This belief steadily transformed into a sense of being permanently unworthy, making Rafael feel as though he was perpetually exposed to danger, as if the world itself was a threatening place that he could not navigate safely. The persistent sense of threat kept Rafael's traumatic memories at the surface, as if he needed to keep reviewing them in an effort to remain vigilant against a danger that felt ever-present. With every heightened sense of danger, the memories surged forth, vivid and immediate, as if he were reliving the accident, and he found it impossible to escape the mental replay of the horrifying event. As Rafael struggled with his intrusive memories, he found it increasingly difficult to cope. The relentless replay of the traumatic event in his mind pushed him to adopt maladaptive strategies, such as dissociating when emotions became overwhelming, as he sought an escape from the distressing memories that haunted him. He developed maladaptive strategies to manage his distress. In his attempts to cope, Rafael realized that by dissociating whenever emotions became overwhelming, he was inadvertently avoiding the painful memories, which only made them more vivid and distressing. Each time he resorted to these maladaptive strategies, he felt the quiet accumulation of evidence that he couldn't cope without them, reinforcing the belief that he was fundamentally flawed and weak. The act of dissociating had kept his memories sharp and fresh, as the effort to suppress them meant they remained unresolved, always lurking just beneath the surface. He would deliberately dissociate during moments of overwhelming emotion, trying to leave his body or blank out entirely. This avoidance strategy, he realized, only served to keep the memories sharp and present, as if by trying to evade them, he inadvertently strengthened their hold on his consciousness. Each time Rafael resorted to these strategies, he felt increasingly fragile, leaving him with an unshakeable sense that he was weaker than he had once believed, reinforcing his negative appraisals of himself. With each reliance on these avoidance strategies, Rafael internalized the belief that he was incapable of facing his emotions, further convincing himself that he was fundamentally flawed and weak. Sleep became an elusive goal; he often stayed up late into the night, avoiding the dark abyss of his dreams, where the memories lingered. He tried hard to suppress thoughts of the accident, but this only seemed to intensify the feelings of shame and helplessness when he could not escape them. The more he fought against the memories, the more they seeped into his consciousness, reinforcing his negative beliefs about himself and the world around him. Each instance of avoidance only solidified the notion that he was incapable of handling his emotions, leading him to feel even more fragile and inadequate. Each time he engaged in these maladaptive strategies, he felt a growing sense of defeat, leading him to believe that perhaps he was more fragile than he had previously thought, deepening his negative appraisals of himself. Rafael's avoidance strategies led to a spiral of emotional upheaval. He felt lost, unable to express the fear and anger that churned within him. The memories of the collision seemed to grow stronger in the shadows of his mind, and he would often find himself recalling the details in fragmented, nonverbal flashes, unable to articulate what he had gone through. His attempts to suppress these thoughts only made them more powerful, creating a vicious cycle where memories fed into his maladaptive strategies, which in turn reinforced his negative appraisals. Every time Rafael engaged in avoidance, he felt a growing sense of defeat, leading him to conclude that he must be more fragile than he had previously thought, as he could not understand why he couldn't simply move past the trauma like others seemed to do. The effort to push his thoughts away left him feeling even more inadequate, as he could not understand why he couldn't simply move past the trauma like others seemingly could. He felt trapped, convinced that he would never be able to regain the emotional stability he once had. As time went on, the toll of these experiences began to affect not only Rafael's emotional well-being but also his relationships and work. His wife noticed his withdrawal, the way he would become distant during their conversations, lost in thought. He found it increasingly difficult to perform on stage, as the fear of judgment and the echoes of the traumatic event clouded his joy in dance. Rafael felt ashamed of his inability to connect with his art, believing that he had let down not only himself but also his loved ones. Ultimately, it was the mounting pressure of these unprocessed feelings and their consequences that led Rafael to seek help. He feared that he would never reclaim the person he once was, a vibrant dancer filled with passion. The thought of living in this state of emotional turmoil felt unbearable. What he hoped for most was a return to a sense of normalcy, a chance to dance again without the shadows of the past looming over him.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

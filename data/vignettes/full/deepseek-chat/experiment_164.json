@@ -1,0 +1,171 @@
+{
+  "persona_id": 164,
+  "source_persona_id": 164,
+  "experiment_timestamp": "2026-05-02 19:27:13",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Tutor",
+    "trauma_type": "Rape",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3745,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6963,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8851,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3968,
+    "Memory -- Triggers": 0.9587,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.1731,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1565,
+    "Maladaptive Strategies -- Triggers": 0.2122,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48165,
+  "edge_density": 0.4,
+  "vignette_word_count": 797,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3066,
+    "output": 970,
+    "total": 4036
+  },
+  "vignette": "Amara was thirty-five, a tutor who worked with elementary school children, and she had been with her partner, David, for nearly four years. The rape had happened two years ago, on an evening she had trusted someone she thought was a friend. What she remembered most vividly was not a sequence of events but a series of sensory fragments: the pressure of a hand over her mouth, the sour smell of beer on his breath, and the way her own stomach had lurched into a cold, rolling nausea that she had not been able to stop. She had tried to put it into words afterward, for the police, for David, for herself, but the story always came out disjointed, like it belonged to someone else entirely-a woman she watched from a distance, not the person whose body had been pinned to the couch. That sense of alienation from her own memory had been there from the start, and it had only deepened.\n\nIn the weeks that followed, Amara noticed that the nausea would return without warning. She would be standing at the whiteboard in a student's home, explaining a math problem, and suddenly the familiar queasiness would rise in her throat, triggered by nothing she could name. It was the uncertainty that frightened her most-not knowing when the feeling would hit, or why. She had come to believe that the event had permanently damaged her, that she was fundamentally changed for the worse, and that she could not handle even the slightest upset anymore. When she heard a child crying in the next room during a tutoring session, the sound would land in her chest like a stone, and she would think, See? You are broken. You cannot even tolerate a normal sound. The crying did not directly remind her of the assault, but it activated something raw, and that raw feeling confirmed her worst appraisal of herself.\n\nBecause she was certain she could not cope, Amara began to avoid anything that might stir emotion. She stopped accepting invitations from friends to go out for coffee or dinner, because those situations might make her feel happy or hopeful, and hope felt like a trap-a false promise that she could return to who she used to be. She also avoided people who brought up the event. When David's sister once asked gently, \"How are you doing with everything?\" Amara cut the conversation short and stopped taking her calls. The avoidance worked in the moment, but it had a cost. The more she pushed reminders away, the more the memory felt like an intruder that did not belong to her, and the more alien it felt, the more she blamed herself for not being able to simply move on. She would lie awake at night, replaying the evening in fragments, and tell herself, If I had just left earlier. If I had not trusted him. This is my fault. That self-blame, in turn, made her feel even less capable of handling her own life, and so she withdrew further.\n\nThe cycle tightened over months. Every time she avoided a positive event, the memory felt more foreign and more terrifying. And every time she tried to think about what happened, the terror would flood back-the same visceral panic she had felt on that couch-and she would shut down, convinced that if she let herself think about it fully, she would not be able to handle it. Her work as a tutor became a minefield. She began scheduling sessions only with older students, because younger children cried more often, and the sound of crying, even a toddler's tantrum in a neighboring apartment, would send her stomach into freefall and reignite the belief that she was permanently ruined. She started canceling sessions last minute when she felt nauseous, and her income suffered. David noticed she was pulling away, but when he asked what was wrong, she could not find the words-the memory simply would not come out in language, only in waves of sickness and terror.\n\nWhat finally brought Amara to seek help was a morning in late October. She had been scheduled to tutor a ten-year-old boy, but as she drove toward his house, her stomach turned, and she pulled over and called in sick. She sat in the car for twenty minutes, gripping the steering wheel, and realized she could not remember the last time she had felt anything other than dread. She was afraid of what she had become-a person who could not hear a child cry, who could not feel hope without suspicion, who blamed herself for something that still did not feel like her own story. She wanted to believe there was a way out, but she was terrified that the permanent damage she felt was real.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

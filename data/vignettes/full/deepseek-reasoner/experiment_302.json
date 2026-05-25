@@ -1,0 +1,183 @@
+{
+  "persona_id": 302,
+  "source_persona_id": 302,
+  "experiment_timestamp": "2026-05-03 01:15:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 51,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Civil Servant",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 53
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Unpredictability",
+        "value": "Unpredictable situations"
+      },
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8706,
+    "Triggers -- Threat": 0.4272,
+    "Triggers -- Memory": 0.6514,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.914,
+    "Memory -- Threat": 0.4722,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0315,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5802,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4053,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.3795,
+    "Maladaptive Strategies -- Threat": 0.6818
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.54137,
+  "edge_density": 0.5,
+  "vignette_word_count": 607,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6258,
+    "output": 6548,
+    "total": 12806
+  },
+  "vignette": "Margaret was fifty-one years old, a civil servant in a municipal office building, when a cleaning solvent was accidentally released into the ventilation system. She was at her desk when the sharp chemical smell hit her throat; within minutes she could not breathe, her eyes streamed, and the room filled with shouting and incomprehensible chatter as colleagues scrambled in a language she suddenly could not parse. She was rushed outside, gasping, and later told the exposure was not dangerous in the long term. But that moment-the confusion, the acrid fumes, the feeling of choking-lodged itself in her body. She could not later explain what happened without losing the thread, and when she tried to deliberately remember the sequence, the memory felt slippery, as if it existed only in fragments she could not put into words.\n\nIn the weeks that followed, Margaret found herself increasingly unsettled by unpredictable situations-a sudden change in meeting agendas, an unannounced drill. Each time something unexpected occurred, her heart would pound and she would scan the room for exits, her threat system on high alert for loud sounds or strangers approaching her desk. This hypervigilance, in turn, made her memory even harder to access: the more she tried to stay alert, the less she could retrieve the traumatic event clearly, and the less clearly she could recall it, the more dangerous the world felt. She began to rehearse conversations before any interaction, running through what she might say so that no confusion or incomprehensible chatter could catch her off guard. This rehearsal, however, kept her acutely aware of every social trigger, so that even a co-worker's mumbled question felt like a threat she had to pre-empt.\n\nMargaret's memory difficulties also drove her avoidance. Because she could not hold the fragmented pieces of that day in any stable order, a door slamming down the hall or a colleague clearing her throat now felt like the first note of a similar crisis-ordinary sounds became triggers she could not predict or prepare for. Because she could not put the event into words, she dreaded talking about it; when others brought it up, the question itself triggered a wave of panic and a further loss of recall. She began avoiding all medical cues-hospitals, ambulances, even routine physical examinations-because the sterile smell and the unknown procedures felt too close to the chemical exposure. She also stopped letting anyone touch her, even her husband's hand on her shoulder, convinced that another physical intrusion could overwhelm her. Each avoidance deepened her sense that there were very few safe places left-her home, her bedroom, a specific chair-and that outside that zone, any sound or stranger could indicate danger. The threat of being touched reinforced her fear of strangers, and that fear made her even more sensitive to unpredictable situations, trapping her in a loop.\n\nMonths passed. Margaret's husband grew frustrated with her refusal to attend social events or seek medical care. At work, her reputation as someone who over-preps every email and avoids the breakroom became noticeable; she took longer routes to avoid passing the custodial closet where the spill had originated. Her supervisor suggested a health evaluation, which only intensified her avoidance of medical settings. She finally came to therapy after a small, unexpected noise-a cart rattling in the hallway-sent her into a full panic, and she realized she could not keep living inside such a narrow, vigilant space. What frightened her most was the thought that she might never be able to tell her own story clearly, and that the poison she had inhaled had not been the chemical, but the certainty that she would never feel safe again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

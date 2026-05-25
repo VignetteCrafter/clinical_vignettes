@@ -1,0 +1,177 @@
+{
+  "persona_id": 36,
+  "source_persona_id": 36,
+  "experiment_timestamp": "2026-05-03 14:09:55",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.3707,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7549,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2468,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.6815,
+    "Maladaptive Strategies -- Threat": 0.4462
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5000199999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 592,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2597,
+    "output": 726,
+    "total": 3323
+  },
+  "vignette": "Eleanor Vance, a sixty-five-year-old widowed military medic, had spent three decades triaging chaos. The accident on the I-95 overpass still played behind her eyes as a violent rupture. A black sedan had blown a red light, T-boning her car at forty miles per hour. In the weeks that followed, passing a dented vehicle instantly summoned crash imagery and a sharp discomfort in her chest that made her cross the street. These encounters pulled her threat system online with terrifying speed. Every time a car similarity appeared on the highway, her body felt constantly tense and ready to react to danger. The threat in sounds followed inevitably; a backfiring exhaust sounded like snapping steel, and her posture locked rigidly. The accident itself refused to settle into a coherent narrative. When the memory returned, Eleanor would suddenly feel or act as if the stressful experience were actually happening again, her hands gripping an invisible steering wheel. She knew exactly what had happened, but she was unable to find words to describe it to her daughter. The overwhelm on recall was absolute; she felt so overwhelmed by emotion that she had to stop whatever she was doing. As the weeks bled into months, these fragmented recollections did not fade. Instead, they actively primed her nervous system. The moment she tried to trace the sequence of events, the memory directly triggered the threat response, flooding her with the same auditory hyper-vigilance and full-body readiness for danger. Working part-time at a Veterans Affairs clinic became a daily gauntlet. The maintenance staff's heavy keys jingling in the supply closet would suddenly make her threat in sounds spike. Her body would feel constantly tense and ready to react to danger, making it impossible to focus on intake forms. To survive the shift, Eleanor turned to her only available tools. She would suppress thoughts about the overpass, trying hard not to think about the trauma by reciting medication dosages. When anxiety spiked during breaks, she would distract herself with something else, pacing the loading dock. When those tactics failed, she would go to her car and overeat, gulping down snacks until physical fullness temporarily numbed her ribs. The coping mechanisms were meant to shield her, but they quietly rewired her alertness. Every time Eleanor distracted herself with something else to keep the discomfort at bay, she missed the natural settling of her breathing, leaving her nervous system permanently primed. Her suppression of thoughts created cognitive pressure; the harder she tried not to think about the trauma, the more sensitized her eyes became to car similarity, causing her to fixate on exact vehicle outlines she had avoided for years. These strategies did not extinguish her fear; they fed it. The frantic pacing and overeating left her physically exhausted, which only amplified her body on alert, while mental distraction ensured that her threat monitoring never received corrective data. The more she used these tactics to manage her distress, the more acutely she felt the threat in sounds, and the more urgently she reached for the very distractions that kept the cycle turning. Now, her protective habits had actively narrowed her world. She had stopped volunteering after a sudden startle response, and her daughter noted how she had withdrawn from family dinners. Eleanor finally sought help when the overwhelm on recall became so frequent that she could no longer navigate the clinic parking lot without panic rising in her throat. She sat in the intake room, hoping for a way to quiet the internal alarm without having to rebuild her life around avoidance.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

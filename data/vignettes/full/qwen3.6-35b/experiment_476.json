@@ -1,0 +1,202 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-04 00:04:47",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 690,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2934,
+    "output": 818,
+    "total": 3752
+  },
+  "vignette": "At thirty-four, Elijah's Nigerian heritage once anchored him in a tight-knit church community, but nine months of physical abuse by his romantic partner had severed those ties. The violence escalated quietly until his partner pinned him against a wall, leaving him bleeding on a bathroom floor before dragging him into the bedroom with a cruelty that stripped him of his dignity. When a neighbor finally called the police, Elijah was rushed to the nearest hospital. The bite of antiseptic, the clinical stares of strangers, and the heavy, looming posture of a male nurse became etched into his nervous system. Now, years later, those exact stimuli are not just memories; they are detonators. When the sharp, sterile scent of hospital cleaning fluid hits the air at his office, Elijah's shoulders lock. His body feels constantly tense, ready to react to danger, as if the floor might give way again. The smell pulls the past into the room with him, and suddenly he is hearing the heavy breathing and the sickening crack of bone that occurred during the attack. Those auditory echoes reinforce his belief that what happened was deeply unfair, that no real justice followed, and that his life has been destroyed in the process. This conviction does not just sit with him; it dictates his movements. Because he believes his life is ruined and the system failed him, he stops allowing himself to feel safe or content. He pushes away positive emotions because they feel unsafe, telling himself that warmth is just a trap waiting to snap shut. The certainty that his life has been destroyed also sharpens his focus on specific triggers, making him hyper-vigilant whenever he senses being looked at sexually or finds himself alone with men. Since he views the world through the lens of ruin, every clinical glance or closed office door confirms his fears. He tries to manage these triggers by avoiding conflict, shutting down any situation that might involve disagreement. By refusing to engage or challenge anyone, he hopes to keep the peace, but this avoidance only isolates him. That isolation leaves his mind unoccupied until the taste of copper and old sweat floods his mouth, making the memory feel like it is happening right now rather than something over. The cycle tightens with every week. When the memory feels like it is happening right now, his body stays on high alert, constantly scanning for danger. His unrelenting tension bleeds back into his negative appraisals, convincing him that his life is not worth living anymore. He tries to escape these memories by refusing to make eye contact with anyone, but the avoidance only keeps his nervous system primed. Pushing away positive emotions means his body never receives the signal to stand down, so he remains perpetually on watch, always watching others closely for signs that they might harm him. This constant threat monitoring reinforces his belief that the world is fundamentally unjust, which in turn makes him hypersensitive to triggers like a man's voice or a clinical smell. His habit of shutting down interactions means he never processes the tension, which leaves him hyper-aware of being alone with men. Every avoidance behavior reinforces the threat, every threat feeds the memory, and every memory solidifies the belief that he is beyond repair. Elijah sat in the intake office, his hands folded tightly in his lap to stop them from shaking. He had tried to manage it by working double shifts, by sleeping on the couch, by telling his girlfriend he needed distance when things felt too open. But the breaking point came last week when a hospital courier bumped into him in the parking garage. The sudden wave of antiseptic had dropped him to his knees, his heart hammering against his ribs as if he were still fighting for his life. Now he is here because he can no longer carry the weight of his own safety. He hopes to find a way to let his guard down without feeling like he is signing his own death warrant, but what frightens him most is the quiet certainty that he has already lost everything worth saving.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

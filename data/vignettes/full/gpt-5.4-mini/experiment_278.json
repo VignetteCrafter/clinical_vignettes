@@ -1,0 +1,200 @@
+{
+  "persona_id": 278,
+  "source_persona_id": 278,
+  "experiment_timestamp": "2026-05-02 11:46:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 71,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Insurance Agent",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9736,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.258,
+    "Memory -- Maladaptive Strategies": 0.7524,
+    "Memory -- Threat": 0.3806,
+    "Memory -- Negative Appraisals": 0.0392,
+    "Memory -- Triggers": 0.1166,
+    "Threat -- Maladaptive Strategies": 0.1419,
+    "Threat -- Memory": 0.5609,
+    "Threat -- Negative Appraisals": 0.4962,
+    "Threat -- Triggers": 0.2332,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5332,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.034
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4155153846153846,
+  "edge_density": 0.65,
+  "vignette_word_count": 779,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3153,
+    "output": 922,
+    "total": 4075
+  },
+  "vignette": "Walter Mendez had spent much of his life trying to appear unremarkable, a careful habit learned in childhood and carried into his long career as an insurance agent. He grew up with a caregiver who could turn without warning from sternness to physical abuse, and what he remembered most was not only the pain but the betrayal of it: the person who was supposed to protect him was the one who hurt him. Now, at 71, he described those early years as the place where he learned that his body could not be trusted. Even on ordinary days, he felt that his body kept reacting as if danger were still present, and he was angry that the people responsible had faced no consequences. \n\nCertain moments in the present cut through his composure with unusual force. If a stranger approached him on the street or struck up conversation in a waiting room, Walter immediately felt threatened, as if the person's friendliness might conceal harm. The same surge came when he heard sirens passing outside his apartment or caught the smell of alcohol on someone in a store or elevator. Those moments did not just startle him; they seemed to confirm what he had come to believe about himself and the world, that he was still vulnerable and that others could not be trusted. The triggers fed his sense that the old injustice had never been corrected, and that left him watching strangers more closely and bracing whenever a siren wailed down the block. \n\nWalter also found that his memories did not stay in the past where he wanted them. Fragments of the childhood abuse would appear without warning and disappear just as quickly, sometimes brought on by a smell he could not avoid, and when he thought about the frightening event he could sometimes smell the same things he had smelled back then. Those memories felt more real and vivid to him than memories of ordinary things; they arrived with a physical force that made the events seem immediate rather than distant. When they came, they reinforced his belief that his body was still acting as if he were in danger and that he had been betrayed by someone he trusted. They also sharpened his reaction to the present: a stranger walking too close, the faint odor of alcohol on a passerby, or a siren outside his building could suddenly feel charged with the old threat. \n\nTo manage this, Walter had built a life around staying mentally busy. He kept his mind occupied all the time, filling gaps in the day with work tasks, lists, and constant internal chatter. He also performed private mental rituals, telling himself certain phrases in hopes of preventing bad things from happening again, and he avoided television programs, films, or reading about similar events because anything resembling the abuse could pull up the images and sensations he feared most. In the short term these habits gave him a sense of control, but they also kept him on edge. The more he tried to monitor every possibility of harm and hold disaster at bay, the more convinced he became that danger was close. His mind never settled, and his vigilance made strangers, sirens, and alcohol smell feel even more like warnings than coincidences. \n\nOver time, the cycle narrowed his world. At his office, where he had once spoken easily with clients, he began avoiding unnecessary conversation with unfamiliar people, letting colleagues handle walk-ins when he could. He listened for sounds that might mean someone was entering his home, especially at night, and sat tense in the evenings, scanning for anything unusual. When a siren passed, he would freeze briefly, and when he caught the smell of alcohol near the grocery store or in the lobby of his building, he would leave quickly, feeling as though his own body had already decided there was something to fear. Each of these moments seemed to confirm his appraisals: that he had been betrayed, that no one had paid for what happened, and that his body's alarm system was not merely overactive but still necessary. \n\nWalter finally sought help after noticing how much of his day was now organized around not being caught off guard. He was tired of living in a state of constant readiness, tired of the rituals and the scanning, and worried that his world was shrinking further. What he most feared was that he would never feel safe even in his own apartment, yet what he hoped for was simpler: to be able to hear a siren, pass a stranger, or catch the smell of alcohol without feeling as if the past had become present again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

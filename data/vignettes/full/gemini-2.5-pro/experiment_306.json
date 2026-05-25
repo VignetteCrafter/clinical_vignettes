@@ -1,0 +1,150 @@
+{
+  "persona_id": 306,
+  "source_persona_id": 306,
+  "experiment_timestamp": "2026-05-02 20:59:27",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Bus Driver",
+    "trauma_type": "Torture",
+    "pcl5": 65
+  },
+  "self_report": {
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.4947,
+    "Negative Appraisals -- Memory": 0.8903,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.2598,
+    "Memory -- Negative Appraisals": 0.3032,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1869,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42698,
+  "edge_density": 0.25,
+  "vignette_word_count": 744,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2943,
+    "output": 3843,
+    "total": 6786
+  },
+  "vignette": "Frank has been driving the same city bus route for twenty-two years, but for the last eighteen months, the job has become a daily ordeal. The trauma occurred on what was meant to be a celebratory anniversary trip with his wife, Maria. In a foreign marketplace, they were separated in a sudden commotion, and Frank was dragged into a vehicle. For three days, he was held in a dark, windowless room. He has no complete picture of what happened; his memory is a series of searingly clear, disconnected fragments against a backdrop of absolute black. He remembers the rough texture of the hood over his head, the sharp, metallic smell of the room, and the muffled sound of a man's voice shouting in a language he didn't understand. He also remembers hearing, or thinking he heard, Maria's cry from somewhere beyond the wall. This fragment is the most vivid and the most agonizing.\n\nThe act of remembering brings with it not just fear, but a profound and unshakable sense of shame. When the memory of that muffled shout surfaces, it feels less like a recollection and more like a verdict, confirming his belief that he is a weak person who utterly failed to protect his wife. He sees an image of himself, paralyzed on the floor, doing nothing. This image reinforces his conviction that he should have fought harder, that he should have done something. The terror he felt then is inseparable from the guilt he feels now, a self-recrimination that has become the lens through which he views the entire event. He will never forgive himself for what he perceives as his inaction, a failure that feels more damning than anything his captors did to him.\n\nThis deeply ingrained belief that he is weak and incapable of protecting those he loves has reshaped his perception of the world into a place of constant, imminent danger. Because he failed so catastrophically once, he is certain he will fail again. This certainty fuels a relentless vigilance. At home, he patrols the house at night, checking locks and listening for the faintest creak of a floorboard, convinced that any sound might signal an intruder he won't be able to stop. He finds it harder to feel safe after dark, when the shadows can hide the threats he feels powerless against. His sense of personal failure has metastasized into a global sense of threat, a conviction that danger is everywhere and he is fundamentally unequipped to face it.\n\nThe cycle tightens on his bus route. A few weeks ago, a car backfired loudly just as he was pulling away from a stop. The sharp crack instantly transported him back to the dark room. He wasn't in his driver's seat anymore; he was on the cold floor, the hood over his head, the metallic smell filling his nostrils. His heart hammered against his ribs, sweat drenched his shirt, and for a terrifying moment, the bus, the passengers, and the city street all vanished, replaced by the raw, primal terror of his memory. This powerful physical reaction, happening in public, served as fresh evidence for his most feared conclusion: he is not a capable man. He is weak, broken, and losing control. The experience of overwhelming threat in his own body confirmed his deepest negative beliefs about himself.\n\nHis persistent guilt now actively curates his memory of the trauma. He finds himself unable to recall any moments of defiance or resilience. His mind only offers up the snapshots that support his narrative of failure: his hands tied, his head bowed, the sound of that distant cry. The significant gaps in his memory are no longer just empty spaces; his mind fills them with imagined scenarios of his own cowardice. These appraisals dictate which fragments of the past are allowed to surface, ensuring that every recollection only serves to deepen his guilt and shame.\n\nFrank finally sought help after Maria found him one morning, asleep in a chair by the front door, having stood guard all night. She told him, her voice gentle but firm, that they couldn't go on like this. He is terrified of losing his job, of the day he has another episode on the bus and causes an accident. But what frightens him most is the thought that he might be right about himself-that he is irrevocably weak and that he will never be the man he was, the protector he believes he should have been.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

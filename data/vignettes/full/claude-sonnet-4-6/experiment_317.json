@@ -1,0 +1,200 @@
+{
+  "persona_id": 317,
+  "source_persona_id": 317,
+  "experiment_timestamp": "2026-05-02 15:53:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Police",
+    "pcl5": 65
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6415,
+    "Triggers -- Memory": 0.1908,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5068,
+    "Negative Appraisals -- Memory": 0.5351,
+    "Negative Appraisals -- Triggers": 0.3071,
+    "Memory -- Maladaptive Strategies": 0.5753,
+    "Memory -- Threat": 0.1648,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1656,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7909,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.9335,
+    "Maladaptive Strategies -- Threat": 0.8577
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5153727272727273,
+  "edge_density": 0.55,
+  "vignette_word_count": 741,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4003,
+    "output": 1002,
+    "total": 5005
+  },
+  "vignette": "Marcus Holt is a 46-year-old graphic designer of European descent who lives with his wife in a mid-sized American city. He was referred for psychological assessment following a significant deterioration in his functioning over the past eighteen months, presenting with a PCL-5 score of 65. The events that brought him to this point began on an otherwise unremarkable evening when Marcus was stopped by police officers while walking home from a late client meeting. What followed was not a brief procedural encounter. Officers restrained him against a wall, and during the altercation one officer struck him repeatedly. Marcus sustained visible lacerations to his face and a deep bruise across his ribs. He lay on the pavement for several minutes before anyone helped him. No charges were filed against the officers. No formal investigation was opened. He was simply left there, bleeding, and told to go home.\n\nIn the weeks that followed, Marcus found that the memory of the incident did not behave like an ordinary memory. It did not sit in the past. Instead, something in his surroundings - the flash of a uniform, a police siren three blocks away, or even the sight of a stranger's bruised arm - could instantly collapse the distance between then and now, returning him to the pavement with a completeness that left him breathless. These triggers did not simply remind him of what happened; they detonated it. His body would flood with alarm, his chest tighten, and the sense of imminent danger would arrive fully formed, as though the attack were still ongoing. When a trigger struck, the full memory surged back with it, and the two fed each other - the alarm in his body confirming that the threat was real, the memory supplying the evidence.\n\nWhat made this worse, in ways Marcus struggled to articulate even to himself, was the belief that had quietly taken root in him: that what was done to him was profoundly unjust, that nothing had been done about it, and that his life had been irreparably destroyed. He had come to feel that the world he once moved through with reasonable confidence was no longer his world. These convictions did not stay contained. Because he had come to believe that authority figures represented unaddressed danger, the sight of any police presence was not merely unpleasant - it was a confirmation that he remained unprotected, and his body responded accordingly, snapping back to high alert. The same beliefs coloured the memory itself: when the injustice felt most vivid, the memory felt most raw, and he would find himself revisiting the pavement again without choosing to.\n\nWhen he tried to explain what had happened - to his wife, briefly, or to his GP - he would lose the thread entirely, the emotion rising so fast that he had to stop. He could not finish the account. The overwhelm was total. And so he stopped trying to explain, and started trying not to think. He began spending long hours on his phone, cycling through games and social media, keeping his mind occupied every waking moment so that nothing could surface. He withdrew from friends and, increasingly, from his wife. At his design studio, where he had once worked with easy concentration, he now sat behind his screen for different reasons - not creating, but escaping. Deadlines slipped. A long-standing client relationship ended. His wife had begun to ask questions he could not answer.\n\nThe avoidance, however, did not protect him. By keeping his mind perpetually busy, Marcus never fully processed what had happened, and the memory remained as volatile and fragmented as ever. When distraction occasionally failed - a notification sound that echoed a radio dispatch, a news image of a man with a bloodied face - the memory broke through with renewed force, and his body, already primed by weeks of unresolved tension, was instantly back on alert. He could not relax anywhere. Before entering any room, he noted the exits. His muscles had not fully unclenched in over a year.\n\nMarcus sought help now because his wife told him quietly one evening that she was frightened - not of him, but for him. What he fears most is that nothing can be made right, that the injustice is permanent and the damage is done. What he is hoping for, though he can barely say it, is that he might one day feel safe in his own body again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

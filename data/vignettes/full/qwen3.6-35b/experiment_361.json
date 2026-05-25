@@ -1,0 +1,179 @@
+{
+  "persona_id": 361,
+  "source_persona_id": 361,
+  "experiment_timestamp": "2026-05-03 21:31:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 62,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Torture",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Authority Figures",
+        "value": "People in uniform"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Community",
+        "value": "I have lost my connection to my community and culture"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2207,
+    "Triggers -- Negative Appraisals": 0.916,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.5607,
+    "Negative Appraisals -- Triggers": 0.1683,
+    "Memory -- Maladaptive Strategies": 0.6115,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.3338,
+    "Memory -- Triggers": 0.128,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0385,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6549,
+    "Maladaptive Strategies -- Triggers": 0.4116,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.40440000000000004,
+  "edge_density": 0.5,
+  "vignette_word_count": 587,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2684,
+    "output": 710,
+    "total": 3394
+  },
+  "vignette": "Years ago, during a period of political unrest that tore through the Latin American neighborhood where he grew up, Mateo was detained by captors wearing strict, unmarked uniforms. They spoke to him in a rapid, incomprehensible dialect that signaled immediate threat, and when he expected protection, the authorities simply locked the gates and walked away. For weeks, he endured systematic torture, leaving him with absolutely no answers about his captors and the quiet certainty that those who wielded power over him would face no consequences. This event fundamentally rewired his threat appraisal system, transforming a specific historical violation into a permanent state of hyperarousal. Now, a headline about political violence or the sudden murmur of a crowd speaking an incomprehensible dialect instantly pulls him back into the full sensory reliving of the past. When the memory comes back it feels completely real across all my senses at once, with partial clarity where some moments of event are extremely clear while others are completely blank. These unavoidable cues do not merely startle him; they reinforce his conviction that the people or institutions that should have protected him let me down, and that accountability is an illusion. His deep-seated belief that the world remains hostile and that he has lost my connection to my community and culture actively primes his nervous system, allowing the traumatic memories to surface with renewed visceral intensity. Because he has come to view institutions as perpetually corrupt, he grows hyper-vigilant to the very environmental cues that first signaled danger, treating a passing authority figure as a present-tense threat. The overwhelming weight of the reliving dictates his daily survival as a practicing psychiatrist. To escape the onslaught, he stops going out to neighborhood gatherings, and when he must see patients in his own clinic, he spends hours rehearsing what to say before any interaction. He actively redirects his mind to clinical protocols the moment fear rises, convincing himself he is merely being professionally thorough. Paradoxically, this redirection and avoidance temporarily suppress the intrusion, but because the trauma remains cognitively unprocessed, the memories eventually return with sharper, unbidden force. Each time the unprocessed event floods his awareness, it deepens his certainty that he has truly lost his connection to his culture and that those who wielded power over him will face no justice. His retreat from social spaces confirms to him that institutional failure is a permanent reality, solidifying his isolation and cementing the conviction that he is permanently disconnected from his community. By systematically avoiding public spaces, he has shrunk his world so drastically that when he inevitably encounters a uniformed hospital security guard in his building lobby or hears related news on the television in his waiting room, the absence of a broader safety routine makes those triggers feel overwhelmingly immediate. At sixty-two, the sheer exhaustion of maintaining this rigid architecture of fear is what finally brought Mateo to seek help. He no longer wishes to erase the past, only to reclaim the ability to sit in his own office without bracing for an ambush, hoping to find a way to trust his own senses again without the constant specter of institutional betrayal looming over him. His decades of training in psychopharmacology now feel like hollow shields against the visceral weight of the past, and the silence of his single apartment echoes the same institutional void he experienced decades ago. He came to therapy not to relive the torture, but to finally dismantle the daily habits that have kept him locked in its shadow.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

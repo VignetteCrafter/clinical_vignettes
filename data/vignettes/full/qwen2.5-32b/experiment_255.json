@@ -1,0 +1,204 @@
+{
+  "persona_id": 255,
+  "source_persona_id": 255,
+  "experiment_timestamp": "2026-05-04 04:43:30",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Military Medic",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Avoid Exercise",
+        "value": "Exercise"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8786,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9777,
+    "Triggers -- Negative Appraisals": 0.7927,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5652,
+    "Negative Appraisals -- Threat": 0.1142,
+    "Negative Appraisals -- Memory": 0.5744,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8754,
+    "Memory -- Threat": 0.3554,
+    "Memory -- Negative Appraisals": 0.5398,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.1885,
+    "Threat -- Memory": 0.96,
+    "Threat -- Negative Appraisals": 0.4388,
+    "Threat -- Triggers": 0.0738,
+    "Maladaptive Strategies -- Memory": 0.6083,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7439,
+    "Maladaptive Strategies -- Triggers": 0.46,
+    "Maladaptive Strategies -- Threat": 0.949
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.593864705882353,
+  "edge_density": 0.85,
+  "vignette_word_count": 622,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2899,
+    "output": 761,
+    "total": 3660
+  },
+  "vignette": "Raj, a 49-year-old South Asian man and military medic, had been struggling with the aftermath of physical abuse by his ex-partner. The traumatic event was deeply etched in his mind and continued to disrupt his daily life. Raj's former partner's violent outbursts were frequent, often triggered by minor disagreements that escalated into physical confrontations. These incidents left Raj feeling vulnerable and unsafe, particularly when he encountered triggers such as the presence of authority figures like police officers or familiar scents reminiscent of sweat. The trauma profoundly affected Raj's daily functioning. He had come to believe that nothing in his life felt meaningful anymore, which was exacerbated by the knowledge that no one had held his ex-partner accountable for her actions. This sense of a defective self and lack of accountability deeply influenced Raj's decision-making and behavior. His belief that something fundamental was wrong with him led him to avoid wearing similar clothes or engaging in exercise, activities he used to enjoy but now viewed as potential triggers. Raj's avoidance behaviors were particularly pronounced at work. As a military medic, he often encountered fellow soldiers who reminded him of his ex-partner's family members. He found himself increasingly isolated and reluctant to interact with colleagues, further reinforcing his negative self-view. The aversion to others and the heightened vigilance for potential threats extended into his home life, where he only felt safe in a very limited number of places. When Raj encountered triggers such as familiar scents or the presence of authority figures, it often led him back into memories of the traumatic event. These recollections were not just mental images but vivid physical sensations that brought the pain and fear to life once again. He would relive the frightening moments, feeling like they were happening in real time, which intensified his feelings of vulnerability. The cycle of triggers, memories, and negative appraisals was cyclical and self-reinforcing. When Raj felt unsafe or triggered by scents or people, he jumped at ordinary sounds that most others wouldn't notice. This hyper-vigilance made it difficult for him to sleep, as he constantly needed to stay alert. His inability to put the traumatic event into words compounded his distress, making it even harder to cope with the memories and triggers. The cumulative effect of these experiences was a profound sense of disconnection from life's meaning and an overwhelming feeling that he was inherently flawed. This belief led him to further isolate himself and avoid activities and people that reminded him of his ex-partner. The avoidance behaviors, in turn, reinforced his negative self-appraisals and made it even harder for him to sleep or feel safe. Raj's wife noticed the changes in his behavior but found it difficult to understand why he was withdrawing from social interactions and work activities. His reluctance to engage with others extended into his professional life, where he often avoided attending necessary training sessions that involved working out or being around colleagues who reminded him of his ex-partner's family. The intensity of Raj's symptoms finally prompted him to seek help. He was most afraid of losing control again and reliving the trauma in a way that would prevent him from functioning normally. At the same time, he hoped for a way to regain some sense of normalcy and meaning in his life. The prospect of therapy offered a glimmer of hope that he could break free from the relentless cycle of triggers, memories, and negative appraisals that had taken over his life. Raj's current state was one of profound struggle and hope. He recognized that without intervention, the cycle would only tighten further, leaving him more isolated and distressed. Seeking help was a step towards reclaiming control over his life and finding a path to healing.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

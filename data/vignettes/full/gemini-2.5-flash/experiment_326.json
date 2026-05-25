@@ -1,0 +1,202 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 19:25:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 813,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3317,
+    "output": 9263,
+    "total": 12580
+  },
+  "vignette": "Ranjit, a 46-year-old South Eastern Asian man, sat across from me, his firefighter uniform, though clean, seeming to carry an invisible weight. Divorced for two years, he had come to therapy feeling increasingly isolated and adrift since his return from a war zone relief mission nearly a decade ago. It was there, amidst the chaos of a besieged city, that his life irrevocably shifted. He remembered a particular day when their convoy was ambushed; the deafening explosion of an IED ripped through the air, sending shrapnel into his side, a pain he still vividly recalls in the same part of his body. What followed was a blur of screams and the horrifying sight of local militias misbehaving with utter disregard for human dignity, violating every value he held dear as a humanitarian. He witnessed horrific acts, including casual comments on sexual violence from the perpetrators, which left an indelible mark.\n\nEven now, years later, the smallest things could ignite the past. A car backfiring on the street or the sudden, sharp bang of a dropped metal hose at the fire station could instantly plunge Ranjit back into the visceral terror of that ambush, bringing with it a wave of physical pain recall and a profound sense of disorientation where he felt he cannot put the memories of the event in the right order. These intrusive recollections were often accompanied by an overwhelming conviction that he acted in ways that go against who he is, leaving him riddled with guilt. This deep-seated belief that he had violated his values during the trauma, or perhaps failed to prevent more suffering, contributed to a persistent feeling that his life has been destroyed by the experience, leaving him broken and fundamentally altered.\n\nThe constant intrusion of these memories and the accompanying emotional pain meant Ranjit was perpetually on edge. He frequently experienced strong negative emotions like fear, horror, and shame, and his colleagues had noted his increasing irritability and angry outbursts, especially when stressed. This pervasive sense of threat, both internal and external, was further exacerbated by a gnawing feeling that unusual silence makes him feel something dangerous is to happen, a legacy of the tense, quiet moments before the explosions. To cope with the overwhelming feelings and the sense of impending doom, Ranjit had developed several strategies. He would often suppress thoughts about the trauma, pushing them away with immense mental effort, hoping to simply forget. However, this suppression often backfired, making the fragmented memories even more intense when they inevitably broke through.\n\nHis deeply held negative appraisals about his life being destroyed and his violated values formed a vicious cycle. He found himself performing mental magical prevention rituals, meticulously checking locks or arranging objects in specific ways, convinced that these actions could somehow prevent future bad things from happening again, a desperate attempt to regain control in a world he perceived as fundamentally unsafe. When the emotional burden became too much, he would sometimes hurt himself physically to release overwhelming feelings, finding a fleeting, desperate relief in the sharp sting of pain. These maladaptive strategies, while providing temporary respite, ultimately deepened his sense of threat, as he felt increasingly out of control and unable to manage his own mind and body.\n\nThe persistent feeling of threat, particularly the intense negative emotions and irritability, also fed directly back into his negative appraisals. His outbursts at work or home confirmed his belief that he was fundamentally changed and broken, reinforcing the idea that his life had been destroyed and that he no longer belonged anywhere. This conviction, in turn, made him hypersensitive to potential triggers. For instance, if he overheard a subordinate misbehaving or making inappropriate comments on sexual violence in the firehouse, it wouldn't just be an annoyance; it would be a direct assault on his core values, activating his sense of moral violation and confirming his worst fears about humanity and his place within it. His self-harm and thought suppression, intended to manage the pain, also made it harder for him to process his memories, leaving them fragmented and undigested, further contributing to his sense of confusion and helplessness.\n\nRanjit's divorce was a direct consequence of his escalating irritability and withdrawal, a painful confirmation of his belief that he no longer belonged anywhere. He found himself avoiding social gatherings, feeling like an outsider, and even at work, he struggled. The sounds of sirens, though familiar, would sometimes trigger a rush of adrenaline, making him hyper-vigilant and prone to snapping at colleagues. He finally sought help, exhausted by the relentless internal battle. He admitted he was terrified that he would never truly escape the shadow of that war-torn city, that his life had been destroyed beyond repair, and that he would forever be a man who no longer belonged anywhere. He hoped, perhaps against hope, that someone could help him find a way back to himself.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

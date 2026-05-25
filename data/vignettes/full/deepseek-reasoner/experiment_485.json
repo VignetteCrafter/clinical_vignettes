@@ -1,0 +1,177 @@
+{
+  "persona_id": 485,
+  "source_persona_id": 485,
+  "experiment_timestamp": "2026-05-03 04:51:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 78,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Call Center Agent",
+    "trauma_type": "Terrorism",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Memory Gaps",
+        "value": "There are parts of the event that I simply cannot remember no matter how hard I try"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Failed Role",
+        "value": "I have failed in my most important role in life"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.271,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.3454,
+    "Triggers -- Negative Appraisals": 0.1426,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.372,
+    "Memory -- Triggers": 0.5363,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2681,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8171,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3932142857142857,
+  "edge_density": 0.35,
+  "vignette_word_count": 700,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6623,
+    "output": 6168,
+    "total": 12791
+  },
+  "vignette": "Carmen is a 78-year-old Latina widow who works from home as a call center agent-a job she took after retiring from community organizing, believing the distance from public spaces would keep her safe. Ten years ago, she and her husband were volunteering at a neighborhood festival when a bomb hidden in a flower planter detonated near the stage. The blast sent debris slicing through the crowd; a metal shard lodged in her neck, fracturing a vertebra, and in the chaos she saw her husband fall, then never get up. In the months that followed, she could not tell anyone what had happened-she knew the facts, but when she opened her mouth to speak the words felt like gravel, and she would fall silent. Whole minutes of that afternoon remained blank, as if erased, and she learned to stop trying to fill them. The neck pain, a constant ache radiating down her left shoulder, became the only story her body would tell.\n\nThe anniversaries of the bombing terrify her. As each September nears, Carmen feels a tightening in her throat and begins scanning news articles for mentions of the date; she arranges to take those days off from work, turning down phone shifts so no caller can bring up loss or grief. Even a casual remark from a customer about losing a family member-common in the support calls she handles-makes her hand tremble as she reaches for the mute button, and she will disconnect as soon as decorum allows. Talking about the event itself is worse: once a new colleague asked about her scar, and Carmen answered in monosyllables, then avoided that colleague's calls for weeks afterward. She also avoids the neighborhood where the festival was held, taking a longer bus route even though it makes her late, because the sight of the community hall-now rebuilt and painted a cheerful yellow-fills her with a shame she cannot name.\n\nHer memory of the event is fragmented, non-verbal, lodged in sensations rather than story. She can still feel the heat of the blast and the ringing in her ears, but she cannot connect that sensation to a coherent timeline. When a trigger-say, a customer's story about a lost spouse-brings the event to mind, she experiences the same wordlessness: the more she tries to put it into language, the more the gaps seem to widen, and she ends up staring at her computer screen, mouth dry, having forgotten what the customer just said. After the memory had surfaced in this way, even the most ordinary sounds-a kettle whistling, a door slamming-felt like warnings she couldn't afford to ignore. That failure to speak, to remember, feeds a deepening sense of hopelessness: she believes she has already failed in her most important role-protecting her husband, keeping their family intact-and now she cannot even tell her own story. Each triggered memory confirms that she is powerless, that bad things will keep happening and she will never be able to stop them or even describe them.\n\nAvoiding the location, anniversaries, and intimacy does not bring relief. Instead, it leaves her more isolated, with fewer people around to remind her of the details she has lost, so the memory stays locked in that same fragmented, wordless state. And the longer she avoids, the more she interprets her avoidance as proof that she cannot cope, that she is too weak to face the past-another way she has failed. The hopelessness has grown so heavy that she rarely thinks about the future; when she does, she sees only a flat continuation of this present, with no possibility of change.\n\nWhat finally brought Carmen to seek help was a call from a stranger whose voice, soft and elderly, reminded her of her husband's. She froze, could not speak, and the caller hung up. That night, she woke with the neck pain worse than ever, and for the first time she admitted to herself that she could not go on this way-afraid of dates, of conversations, of everyone who might ask her to remember. She is not sure therapy can undo what happened, but she is terrified of living another year as a woman who cannot find the words for her own life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

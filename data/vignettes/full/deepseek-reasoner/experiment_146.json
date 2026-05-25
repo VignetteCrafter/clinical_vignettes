@@ -1,0 +1,187 @@
+{
+  "persona_id": 146,
+  "source_persona_id": 146,
+  "experiment_timestamp": "2026-05-02 21:48:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7861,
+    "Triggers -- Threat": 0.7452,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7277,
+    "Negative Appraisals -- Threat": 0.5405,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6886,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9699,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0409,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.844
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6678625,
+  "edge_density": 0.4,
+  "vignette_word_count": 888,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7320,
+    "output": 6088,
+    "total": 13408
+  },
+  "vignette": "Amir was thirty years old, a tax inspector for the state, when his life fractured on a rain-slicked highway. He had been driving home late, exhausted after a week of field audits, when a drunk driver swerved across the median and struck his sedan head-on. The smell of alcohol-from the other driver's breath as he leaned into Amir's window, from the stale beer cans that rolled across the pavement-flooded the car. Amir survived with a broken collarbone and deep bruising, but the image of the other car, a blue sedan identical to his own, crumpled against the guardrail, never left him. In the months that followed, he could not be a passenger without his heart hammering; he could not walk past a parked car with a similar curve without seeing his own destruction. Every loud sound-a truck backfiring, a door slamming-sent him diving into a crouch, his chest tight with the certainty that another impact was coming.\n\nThe triggers multiplied. At his desk in the Department of Revenue, the faint whiff of hand sanitizer on a colleague's hands would conjure the raw alcohol smell of the crash, and Amir would feel his stomach drop. A flash of blue in the parking lot outside his window made him freeze mid-sentence. Each time, the threat response surged: his eyes darted to exits, his neck prickled, he became convinced something terrible was about to happen. He started arriving late to work because he would circle the block three times to avoid passing a repair shop with a wrecked vehicle out front. The hypervigilance wore him down, and yet he couldn't stop scanning the road, the hallway, the break room for signs of danger. What frightened him most was that the threat felt real even in safe places, and he had come to believe he could no longer trust his own instincts-the accident had proven he was not capable of protecting himself.\n\nThat belief hardened into a deeper conviction: he would never feel normal emotions again. Amir had always prided himself on being steady, reliable, someone who could handle the stress of audits and confrontations with taxpayers. Now, when he looked at his reflection, he saw a stranger who jumped at shadows and couldn't sit through a meal without his throat closing. The negative appraisals gnawed at him: I can't rely on myself to keep safe, so I can't rely on myself to do anything. Those thoughts made every trigger more potent-because if he was fundamentally broken, then of course a car like that one meant death was near. Convinced that his own instincts had permanently failed him and he could not rely on himself to judge what was safe, Amir reasoned that the only rational way to stay alive was to eliminate any possible reminder of the crash from his daily life. He began to notice the blue sedan everywhere, convinced the universe was testing him, and each sighting reinforced his helplessness.\n\nTo cope, Amir developed strategies that slowly consumed his life. He stopped driving entirely, taking the bus to work-a route that forced him to walk past the very intersection where the crash had happened, but at least he wasn't behind the wheel. To avoid the empty hours when memories ambushed him, he buried himself in his phone, scrolling through social media and playing puzzle games late into the night, until his eyes burned and he forgot to eat dinner. The undereating started as a side effect-he lost his appetite, his stomach knotted at the thought of food-but soon he realized it gave him a sense of control, a way to keep something small from spiraling. Yet each avoidance loop tightened the cycle: when he spent hours on screens instead of resting, he felt more disconnected, more convinced he was no longer capable of normal human functioning. And the more he avoided the world, the more his hypervigilance grew-because he never gave himself a chance to learn that a loud sound was just a truck, not a crash.\n\nHis marriage dissolved within a year. His wife had tried to be patient, but Amir could not sit in the passenger seat with her, could not go to restaurants where alcohol was served, could not even laugh at a joke without a haunted look crossing his face. She told him he had vanished inside himself, and she was right-he had. At work, his manager noticed he was requesting only office-based assignments, avoiding any audit that required a site visit. Amir knew he was shrinking his life, but every step felt necessary for survival.\n\nWhat finally brought him to a clinic was a new trigger: a blue sedan identical to the one he had driven, parked in his boss's spot. He spent the rest of the day in the bathroom, trembling, unable to breathe. He realized that if he did not get help, he would lose his job, his sanity, maybe his will to live. He was terrified of reliving the crash in therapy, of having to talk about the moment the glass shattered. But he was also terrified of staying the same-a man who could not rely on himself, who could not feel anything except the raw edge of fear. He came in hoping that somewhere inside him, the capable person he used to be was still there, waiting to be found.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

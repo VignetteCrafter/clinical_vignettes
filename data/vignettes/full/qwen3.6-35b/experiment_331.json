@@ -1,0 +1,191 @@
+{
+  "persona_id": 331,
+  "source_persona_id": 331,
+  "experiment_timestamp": "2026-05-03 20:49:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Painter",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8604,
+    "Triggers -- Memory": 0.9313,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9556,
+    "Negative Appraisals -- Memory": 0.2102,
+    "Negative Appraisals -- Triggers": 0.9695,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3959,
+    "Memory -- Negative Appraisals": 0.4271,
+    "Memory -- Triggers": 0.3287,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5736444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 602,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2740,
+    "output": 730,
+    "total": 3470
+  },
+  "vignette": "Eleanor Vance was sixty-four when the deliberate arson attack consumed the downtown warehouse where she kept her canvases and industrial solvents. A disgruntled contractor had used a propane torch, and the resulting blaze quickly filled the storage space with thick, acrid smoke. When Eleanor tried to flee, a panicked crowd shoving past for the exit pinned her against a rusted shelving unit. She wept silently in the choking heat, certain that the world operated on sudden, cruel indifference, a realization that completely destroyed her beliefs about safety. In the months that followed, the trauma began to dictate her daily rhythm. When she caught the faint scent of bourbon while cleaning her brushes in the studio, the alcohol smell would flood her awareness, and from that sensory cue, the photographic memory of the flames would snap into focus. The memory arrived with such visceral immediacy that her shoulders locked into the exact cramped posture she had held against the metal racks, and bodily reenactment sent her heart hammering against her ribs. This physiological surge inevitably sharpened her threat monitoring; she found herself listening intently to the floorboards, waiting for the telltale creak that might mean someone was entering her home. Her internal landscape deepened as the weeks bled into years. She had come to believe she would never be able to feel normal emotions again, and that emotional numbness acted as a direct catalyst, causing ordinary stimuli to feel unbearably sharp. Because she felt hollowed out, a stranger's sympathetic tear at a community meeting would suddenly trigger a violent memory of being trapped in the smoke, demonstrating how her negative appraisals directly sensitized her to everyday triggers. The intrusive guilt on recall that accompanied the photographic flashes would only intensify her negative appraisals, leading her to convince herself that her life was not worth living anymore. To escape the despair, she learned to suppress thoughts of the fire, but suppression only fractured her focus, forcing her to keep her mind occupied all the time with tedious ledger work or loud television broadcasts. Once the photographic memory returned, it would in turn reactivate her physiological sensitivity, so that a cashier's casual brushing of her arm would suddenly trigger a fresh wave of panic, which in turn would spike her irritability until she delivered angry outbursts at a gallery owner. The exhaustion of this mental distraction, combined with her persistent sleep problems, left her with trembling hands that could no longer steady a brush. Each sleepless night left her more convinced that human connections offered no protection, a shattered belief that in turn made her body brace for the next intrusion, tightening a loop that left her isolated. These habits did not appear overnight; over successive months, the avoidance of media and the compulsive mental distraction became rigid routines that systematically replaced her painting schedule. The gallery commission that had sustained her business for two decades dissolved when she repeatedly missed deadlines, a concrete occupational loss that mirrored her internal fragmentation. Widowed and increasingly withdrawn, Eleanor finally sought help after a neighbor noticed her paint-stiffened gloves lying abandoned on her kitchen counter for days, her door propped open to the empty street. She had avoided all news reports about industrial fires, changing the channel the moment a helicopter appeared on screen, but the silence of her own house had grown too loud. What frightened her most was not the past itself, but the certainty that her mind would never stop scanning for the next spark. She hoped that therapy might finally allow her to rest without bracing for a fire that had already burned out.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

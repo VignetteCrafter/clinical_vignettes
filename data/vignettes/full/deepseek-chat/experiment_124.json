@@ -1,0 +1,175 @@
+{
+  "persona_id": 124,
+  "source_persona_id": 124,
+  "experiment_timestamp": "2026-05-02 19:16:55",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Single",
+    "occupation": "Pharmacist",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2371,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1351,
+    "Negative Appraisals -- Memory": 0.1789,
+    "Negative Appraisals -- Triggers": 0.3633,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.8722,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1438,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32173333333333337,
+  "edge_density": 0.3,
+  "vignette_word_count": 735,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2997,
+    "output": 926,
+    "total": 3923
+  },
+  "vignette": "The drowning happened on a Saturday afternoon in late August, at a crowded lake beach north of the city. Marcus had been twenty-two, still in his final year of pharmacy school, and his younger brother Koa had just turned nineteen. They had gone with friends to celebrate. Marcus remembered the heat, the way the air felt thick and wet, the sound of music from a portable speaker. He remembered Koa laughing, then wading out past the buoys, then the moment someone pointed and said, is he okay? The next hour was a blur he could never reassemble into a clear story-he could only recall fragments: a lifeguard shouting, the strange stillness of the water, the way his own legs would not move. Koa did not survive. The official report said a sudden cramp, possibly alcohol-related; there had been a cooler of beer on the beach. Marcus had not touched alcohol since.\n\nIn the months that followed, Marcus found himself unable to hold the event in his mind as a coherent narrative. When he tried to remember, he would either feel nothing at all-a flat, hollow numbness, as if the memory belonged to someone else-or he would be struck by a wave of guilt so sharp it doubled him over. He should have been watching. He should have said something when Koa went out past the buoys. He should have been a better older brother. These thoughts came without warning, triggered by things that seemed unrelated: the smell of beer on a customer's breath at the pharmacy, the sight of a funeral procession from the store window, the sound of a group of people laughing too loudly. Each time, the memory would surge back-fragmented, unbearable-and Marcus would feel his body tense as if he were still standing on that beach, helpless.\n\nHe worked at a chain pharmacy in a strip mall, and the job had become a daily minefield. The smell of alcohol was the worst: a patient would lean across the counter, and the faint sour note on their breath would send Marcus's stomach into freefall. His body would react before his mind caught up-his heart pounding, his palms slick, his shoulders locked-and he would realize, seconds later, that he was not in danger at all. Nothing was wrong. But his body stayed on alert, tense and ready, as if the threat were still there. He had come to believe that his life had been destroyed by that afternoon, that the person he used to be-someone who laughed easily, who felt hopeful about the future-was gone forever. Nothing felt meaningful anymore. He went to work, he came home, he stared at the wall. He had stopped seeing his friends because their sympathy made him feel worse, and because being around them meant the possibility of someone mentioning Koa, or of a drink being opened, or of a joke being made that felt too light for a world that had taken his brother.\n\nThe cycle tightened. The more Marcus believed his life was ruined, the more vigilant his body became, scanning every room for signs of danger. And the more his body stayed on alert, the more convinced he grew that he was broken, that he would never feel safe or happy again. The guilt, too, fed the vigilance: if he let his guard down, he reasoned, he might fail someone else the way he had failed Koa. The smells and the grief-soaked places he avoided-funeral homes, cemeteries, the liquor aisle at the grocery store-only grew more powerful in his absence, because he never gave himself the chance to learn they were not dangerous. He had stopped visiting his parents because their house still had Koa's room, and because his mother cried every time she saw him. He told himself he was protecting them. He knew, somewhere underneath, that it was himself he was protecting.\n\nWhat finally brought Marcus to therapy was a panic attack in the pharmacy break room, triggered by a coworker's perfume that smelled, inexplicably, of lake water. He had called in sick the next day, and the day after that, and he had realized he could not keep living this way-half-present, waiting for the next trigger, carrying a guilt that would not fade. He was afraid that talking about Koa would make it worse. He was also afraid, for the first time in two years, that staying silent might be worse still.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

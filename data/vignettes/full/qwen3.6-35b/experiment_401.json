@@ -1,0 +1,177 @@
+{
+  "persona_id": 401,
+  "source_persona_id": 401,
+  "experiment_timestamp": "2026-05-03 22:23:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Dentist",
+    "trauma_type": "Police violence",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6991,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2075,
+    "Memory -- Threat": 0.8435,
+    "Memory -- Negative Appraisals": 0.5684,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4771,
+    "Threat -- Memory": 0.2524,
+    "Threat -- Negative Appraisals": 0.3428,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2488,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2353,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43054444444444445,
+  "edge_density": 0.45,
+  "vignette_word_count": 676,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2783,
+    "output": 799,
+    "total": 3582
+  },
+  "vignette": "Robert Hayes was seventy-two hours into a double shift at his dental practice when his evening commute ended on the cold asphalt of a dimly lit parking garage. He had just secured the clinic doors, the familiar whir of the autoclave still echoing in his mind, when a marked cruiser blocked his vehicle. Before he could reach for his license, a heavy hand gripped the window frame, barking commands about his hands and his identity. The sudden escalation, the metallic clink of a holster, and the shouted orders that drowned out his own voice left him paralyzed. When they finally forced him to the ground, the concrete bruised his ribs and left a sharp, localized ache that now flared violently whenever he heard distant sirens. In the months that followed, Robert's mind refused to let the incident settle. The memory felt like it belonged to someone else, a detached sequence of images, yet the auditory recall of the officers' radios and the physical recall of the bruised ribs anchored it to his present body with terrifying clarity. Because he had come to believe there was something fundamentally wrong with him that had invited that level of force, the memories grew sharper and more persistent, feeding directly into a deepening conviction that his life was irreparably destroyed and that the incident was a profound injustice that no authority had ever addressed. Conversely, each time those intrusive memories returned with their visceral urgency, they validated his sense of intrinsic fault and reinforced his belief that his life was completely ruined and the situation deeply unjust. The constant fear of strangers approaching him in ordinary settings soon dictated his daily routine. When a patient leaned too close during an exam, the memory of the arrest would flare, and the sudden pain recall would force him to abandon the appointment early, immediately driving him to avoid stressors and constantly scan the environment for signs of threat. When a patient leaned too close during an exam, the memory of the arrest would flare, making the present feel just as dangerous. This hypervigilance meant he rarely slept through the night; trouble falling or staying asleep kept him awake, and the resulting fatigue caused him to misinterpret ordinary neighborhood sounds as imminent danger, which would then directly trigger the auditory recall of the officers' voices, pulling him back into the garage. In response to this escalating alarm, he began scanning every room before he entered it, always positioning himself in the dental chair closest to the exit. This safe seat seeking and his meticulous checking of the surroundings gradually bled into a broader refusal to engage with anything that might trigger stress or even unexpected positive emotions. Because he actively avoided stressors and avoided anything that could cause negative or positive feelings, his mind was denied the opportunity to process the event, and the memory of the encounter returned more frequently, feeling increasingly alien and physically painful. Simultaneously, his relentless avoidance made him feel entirely out of control of his own existence, which only reinforced his belief that there was something inherently flawed about him and that his life was completely ruined. As his threat monitoring intensified, causing him to perceive constant danger in his community, that sheer exhaustion of living in a state of perpetual alarm convinced him that the injustice was absolute and his life was truly destroyed. For years, Robert managed this cycle, but the weight of it finally fractured his professional life. During a routine crown preparation last Tuesday, a drill tip slipped, producing a high-pitched whine that matched the exact frequency of the police cruiser's siren from that night. His hands froze, his vision tunneled, and he realized he could no longer look at his patients or sit at his own desk. He had come to believe that seeking help would force him to relive the garage, yet he sat in his therapist's office now, terrified but certain that the only way to stop the pain was to finally face what he had spent years trying to outrun.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

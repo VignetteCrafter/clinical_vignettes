@@ -1,0 +1,171 @@
+{
+  "persona_id": 71,
+  "source_persona_id": 71,
+  "experiment_timestamp": "2026-05-02 19:02:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Welder",
+    "trauma_type": "Torture",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Entrapment",
+        "value": "Having no options"
+      },
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Auditory/Threat",
+        "value": "Gunshot noise"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Memory Detachment",
+        "value": "I detach myself from the memories"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2146,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0688,
+    "Triggers -- Negative Appraisals": 0.2883,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3304,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2747,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.1043,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.2135166666666667,
+  "edge_density": 0.3,
+  "vignette_word_count": 958,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3222,
+    "output": 1169,
+    "total": 4391
+  },
+  "vignette": "Carlos is a seventy-year-old welder, a widower, who came to the United States from El Salvador forty years ago. He sought help at the insistence of his daughter, who had grown alarmed by his increasing isolation and the way he would sometimes freeze, mid-weld, his hands trembling as if he had heard something no one else could hear. The event that haunts him happened in his early twenties, during the Salvadoran Civil War. He was detained by a paramilitary squad and held for three days in a small, windowless room. They beat him, burned his forearms with the tips of their cigarettes, and at one point held a pistol to his temple and pulled the trigger on an empty chamber. They did this twice. The third time, the gun fired, but the bullet passed through the fleshy part of his shoulder rather than his skull. He survived because he had been compliant, had answered their questions, had not fought back. That is what he tells himself. He was compliant, and that is why he lives. But he also tells himself something else: that he should have done more, that he should have tried to escape or fight, that his survival was a kind of cowardice.\n\nThe memory of that room does not feel like a memory. When it comes, it comes as a complete sensory immersion: the smell of sweat and diesel, the pressure of the wall against his back, the cold metal of the gun barrel against his temple. He cannot describe it to his daughter without losing the thread, his sentences breaking apart, his hands beginning to shake as if the event were still happening. And when the memory is present, it is not the fear that overwhelms him first-it is the rage. A hot, wordless fury at the men, at himself, at the world that let it happen. He feels it in his chest, a pressure that demands release, but he has nowhere to put it. So he pushes the memory away. He tries hard not to think about it. He tells himself it is over, it is in the past, but the memory does not listen.\n\nThe triggers are everywhere, though he did not always recognize them. A sudden loud noise-a car backfiring, a dropped metal beam in the workshop-will send him back into that room. But the most insidious trigger is the feeling of entrapment, of having no options. It happens when he is stuck in traffic, when a door closes behind him in a small bathroom, when his boss gives him an order he cannot refuse. In those moments, the present dissolves and he is twenty-three again, helpless. And each time that happens, his old belief hardens further: you can never know who will harm you. He has come to see threat in ordinary faces, in the casual authority of a foreman, in the raised voice of a stranger. The world, he is certain, is full of people waiting for him to be weak.\n\nWhen he feels threatened, his body remembers the solution that saved him once: compliance. He becomes overly agreeable, his voice softening, his shoulders rounding, his answers becoming what he thinks the other person wants to hear. He does this automatically, even with his daughter, even with his doctor. He hates himself for it. He thinks, I will never forgive myself for not doing more to stop what happened, and then he thinks, The event happened because of the way I acted. These appraisals loop together, feeding each other, and they drive him back into the same compliant posture. The more he blames himself, the more he expects danger, and the more he expects danger, the more he scans for it. A raised voice in the grocery store. A man walking too close behind him. Each perceived threat triggers the memory, and the memory triggers the rage, and the rage triggers the urge to suppress, and the suppression leaves him exhausted and hollow.\n\nOver the months, his world has narrowed. He no longer goes to the hardware store on weekends. He avoids the freeway during rush hour. At work, he has started taking longer breaks in the supply closet-a small, windowless space that should feel like a trap but somehow feels safer because he chose it. His daughter has noticed that he flinches when she knocks on his door. He does not tell her about the nights when he lies awake, the gunshot sound echoing in his ears, the rage building until he has to get up and walk around the block. He does not tell her that sometimes, in the middle of a weld, he feels the heat on his forearms and has to stop because his hands are shaking too much to hold the torch steady.\n\nWhat finally brought him to the clinic was a moment at work last month. His foreman, a heavyset man with a loud voice, asked him to redo a weld. Carlos said yes. He said yes too quickly, too softly, and the foreman looked at him strangely. Later that day, Carlos found himself in the supply closet, his back against the wall, his heart pounding, the memory so vivid he could smell the diesel. He stayed there for twenty minutes. When he came out, his supervisor asked if he was okay, and Carlos said yes again, the same compliant yes, and he hated himself so much that he called his daughter that night. He is afraid of what he might do if the rage ever breaks through. He is afraid that one day he will not be able to push the memory away. He is hoping, though he cannot quite say it, that someone will tell him it was not his fault.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

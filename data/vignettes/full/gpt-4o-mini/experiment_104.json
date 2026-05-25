@@ -1,0 +1,208 @@
+{
+  "persona_id": 104,
+  "source_persona_id": 104,
+  "experiment_timestamp": "2026-05-02 15:17:28",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 53,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Widowed",
+    "occupation": "Shopowner",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8826,
+    "Triggers -- Memory": 0.6129,
+    "Triggers -- Negative Appraisals": 0.2558,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.3494,
+    "Negative Appraisals -- Memory": 0.8067,
+    "Negative Appraisals -- Triggers": 0.6065,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.8446,
+    "Memory -- Triggers": 0.3208,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2252,
+    "Threat -- Triggers": 0.7172,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.3,
+  "mean_required_edge_weight": 0.56217,
+  "edge_density": 0.5,
+  "vignette_word_count": 1520,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 28000,
+    "output": 3891,
+    "total": 31891
+  },
+  "vignette": "Malia, a 53-year-old shopowner from the Pacific Islands, had always taken pride in her vibrant spirit and connection to her community. However, the unexpected death of her husband, a beloved local musician, had shattered her world. It happened on a warm summer evening; he was returning home from a gig when a tragic accident claimed his life. The news hit Malia like a tidal wave, and she found herself grappling with a profound sense of loss that seeped into every aspect of her life. Now, nearly a year later, Malia seeks help, feeling trapped in a cycle she cannot escape.\n\nIn the wake of her husband's death, Malia noticed that certain themes of loss began to trigger intense reactions within her. Conversations about loss would leave her breathless, her heart racing as if she were facing a threat in the moment. It was as though she were constantly on alert, waiting for the next wave of grief to crash over her. Even the faint smell of alcohol, a scent that had once brought her comfort during joyful gatherings, now set off a torrent of emotions, transporting her back to the night she lost him. Each of these triggers led her to feel a rising sense of danger, reinforcing her belief that she was in constant peril, as if the past were alive and threatening her in the present. Each time she encountered these triggers, her body would react with an overwhelming sense of danger, as if her past was lurking nearby, reinforcing her belief that she was still in peril. Each cue led to a feeling of danger that felt as real as the original event, amplifying her sense of threat and leaving her breathless and panicked. Each time the smell wafted through the air, it was as if danger loomed nearby, sending her heart racing and amplifying the feeling that she was under constant threat from her own memories. Each trigger, like the smell of alcohol, sent her heart racing and left her feeling as if danger lurked around every corner, amplifying her sense of threat and reinforcing the belief that she was under constant attack from her own memories. Funerals and visits to the cemetery became unbearable; each event was a reminder of her husband's absence, stirring up memories she wished she could forget but could not escape.\n\nMalia's triggers fed a growing sense of threat in her daily life. She often felt as if she were in danger, reacting to benign situations with an overwhelming sense of panic. This constant state of hyperarousal made it impossible for her to relax, even in the safety of her own home. The ongoing sense of threat solidified her belief that she was not the kind of person who could reclaim a sense of normalcy, leading her to conclude that the world was fundamentally unsafe and unwelcoming. The lingering sense of danger solidified her belief that she had been irrevocably changed, confirming her fears that she would never feel safe or whole again. This constant threat shadowing her days quietly confirmed her belief that she was not the kind of person who could reclaim a sense of normalcy, solidifying her negative appraisals about her future. The nagging sense of danger fed into her negative thoughts, leading her to believe that she was permanently altered by her trauma, cementing the idea that she could never regain her old self. This conviction kept bringing her back to the moment of her husband's death, as if the weight of her belief that she had been irrevocably changed compelled her to revisit the scene of her loss, seeking clarity that only deepened her despair. The memories of her husband's death replayed in her mind like a haunting film, forcing their way into her consciousness at the most inconvenient times. These memories emerged more vividly whenever she felt triggered, as if they were waiting for the right moment to remind her of her loss, amplifying her sense of threat. These memories often surged forth in response to triggers, making her relive the horror of that night with painful clarity, as if she were right back in the moment of loss. Each time the memories invaded her mind, the accompanying thought would be that she was forever marked by this trauma, reinforcing her negative self-perception and sense of hopelessness. Malia would find herself trapped in a flashback, feeling as if she were reliving that fateful night all over again, her body responding with the same terror she had experienced then. These episodes would leave her disoriented and exhausted, feeding into her belief that she was losing control over her own mind.\n\nMalia's mind was a turbulent sea of conflicting emotions and memories. As the threat of her anguish loomed over her daily life, it fueled the negative thoughts that she would never escape the pain, making the memories of her husband's death feel even more vivid and inescapable. She struggled to construct a coherent narrative of the events surrounding her husband's death; instead, her thoughts felt disjointed and chaotic. Each time the memory surfaced, it intensified her negative appraisals, leading her to believe she was forever marked by this trauma, a conviction that weighed heavily on her sense of self. Each recollection carried an unbearable weight, contributing to her feelings of hopelessness and identity loss. After each painful memory surfaced, she would find herself spiraling into negative appraisals, convinced that her trauma marked her as broken and incapable of moving forward. She would sit behind the counter of her shop, surrounded by familiar faces, yet feel like a stranger in her own life. The vibrant woman who once lit up the room seemed to have vanished, replaced by a hollow shell who could no longer envision a future. Her life, once filled with love and laughter, now felt irrevocably destroyed by the trauma of loss.\n\nAs these negative appraisals took root, they deepened her sense of threat. The conviction that she was irrevocably changed meant that even the slightest reminder of her husband could pull her back into despair, creating new triggers that intensified her anxiety. Having concluded that she was permanently vulnerable, every unfamiliar situation felt like a potential danger, reinforcing her belief that she was unprotected in a world filled with threats. Malia began to believe that she would never regain her sense of self or purpose, and this hopelessness became a lens through which she viewed her world. This conviction kept drawing her back to the moment of her husband's death, as if every time she revisited that memory, it served as evidence of her perceived failure to navigate life without him. The ever-present threat of her trauma made her conclude that she was permanently vulnerable; hence, she felt trapped in a world where danger lurked at every corner, further entrenching her negative beliefs. Each time she was pulled back into that memory, it reinforced her belief that she was unworthy of healing, deepening her sense of inadequacy and despair. This conviction that she would never heal meant that even the slightest reminder of her husband could pull her back into despair, as she interpreted the world around her through a filter of loss and fear, making each day feel like a minefield of triggers. Each negative thought spiraled into a new trigger; even the simplest interactions could pull her back into the depths of despair. She avoided events that reminded her of her husband, isolating herself further from the community that had once been her lifeline. This self-imposed loneliness only intensified her feelings of despair and loss, creating a vicious cycle that she felt powerless to break. Her belief that she would never find joy again kept drawing her back to memories of her husband, as if they served as proof of her inability to navigate life without him.\n\nMalia's memories of her husband were bittersweet but mostly tinged with pain. After these memories invaded her mind, even the most benign reminders became triggers, as if they were tainted by the anguish she could not escape. She would find herself reminiscing about their time together, yet these thoughts were often intertwined with the horror of his death. The memories would invade her mind, leading to a cascade of triggers that reignited her feelings of danger and loss. Each recollection brought to the surface her fears of never being whole again, reinforcing her belief that her life had been irreparably altered. \n\nIn this state of turmoil, Malia finally sought help, feeling overwhelmed by her persistent anguish and the isolation it fostered. She hoped to reclaim a sense of normalcy, yet she was terrified that she would have to confront the memories and emotions she had been avoiding. What frightened her most was the prospect of truly facing the pain she had buried deep inside. Malia longed for a path back to herself, yet the fear of what that journey might entail loomed large in her mind. Each time she felt engulfed by her negative thoughts, it reinforced the perception that she was forever altered, creating an even greater sense of danger in her environment.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    }
+  ]
+}

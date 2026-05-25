@@ -1,0 +1,179 @@
+{
+  "persona_id": 466,
+  "source_persona_id": 466,
+  "experiment_timestamp": "2026-05-02 21:03:21",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Terrorism",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Ill",
+        "value": "Feeling physically unwell"
+      },
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Enclosed Spaces",
+        "value": "Enclosed or confined spaces"
+      },
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2274,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2824,
+    "Negative Appraisals -- Maladaptive Strategies": 0.18,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8659,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.9203,
+    "Threat -- Triggers": 0.8885,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0678,
+    "Maladaptive Strategies -- Threat": 0.6554
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5109625,
+  "edge_density": 0.4,
+  "vignette_word_count": 613,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6446,
+    "output": 8859,
+    "total": 15305
+  },
+  "vignette": "Elara, a 45-year-old combat pilot, still carried the weight of the rocket attack that had ripped through her forward operating base two years prior. She remembered the deafening roar, the ground shuddering violently beneath her, and the sickening lurch in her stomach as the concussion wave hit, leaving her disoriented and utterly powerless. That visceral sense of feeling physically unwell, coupled with the overwhelming loud noises and the sheer helplessness she'd experienced, had become indelible. In the aftermath, Elara found herself perpetually on edge. Her body remained in a high state of alert, manifesting as an exhausting hypervigilance that stole her peace. She struggled with chronic sleep problems, often lying awake for hours, replaying fragments of the attack, which only intensified her fatigue and made her more prone to feeling ill. This constant state of threat began to solidify her conviction that the world is a dangerous place, a belief that was reinforced every time her body reacted as if under attack. As her hypervigilance grew, she found herself scanning her surroundings, even checking behind her in the mess hall, which only served to confirm her growing fear that danger was ever-present and that she couldn't stop bad things from happening to her. The loud, metallic clang of tools in the hangar or the sudden burst of laughter in a crowded briefing room could instantly transport Elara back to the chaos of the attack, triggering a surge of panic. These loud noises and crowded places became unbearable, and her body's automatic response to feeling ill under stress further convinced her that the world is a dangerous place. In response, Elara developed a series of coping mechanisms. Whenever she felt overwhelmed by a trigger, like the confined space of a simulator, she would find an excuse to step out for a cigarette, a habit she'd picked up since the incident. This smoking offered a fleeting sense of control, a brief respite from the internal turmoil. Her profound belief that she couldn't deal with even the slightest upset made her increasingly reliant on these strategies. She began to avoid enclosed spaces whenever possible, finding ways to stand near exits or skip crowded social events. This avoidance, while offering temporary relief from the triggers, inadvertently maintained her state of hypervigilance by preventing her from learning that these situations were, in fact, safe. The constant physical tension and lack of restorative sleep further exacerbated her feeling ill, creating a vicious cycle where her maladaptive strategies indirectly contributed to the very triggers she sought to escape. Living at that pitch of alertness, the world around her became dense with potential warnings, amplifying ordinary sounds and movements into potent reminders of the attack. Elara's internal monologue often revolved around the idea that she couldn't stop bad things from happening to her, which fueled her avoidance of enclosed spaces, impacting her ability to fully participate in simulator training, a critical component of her job as a combat pilot. Her conviction that the world is a dangerous place also made her particularly sensitive to loud noises and crowded places, turning routine aspects of her work environment into sources of intense anxiety. She frequently found herself telling herself that it could have been worse, a downward comparison she clung to, desperately hoping to diminish the pervasive sense of dread, but it did little to quell her underlying fears. The increasing difficulty in her training, coupled with a recent incident where her heightened startle response nearly compromised a mission, finally brought Elara to seek help. She was exhausted, isolated, and deeply afraid that her persistent belief that she couldn't deal with even the slightest upset was slowly eroding her career and her life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

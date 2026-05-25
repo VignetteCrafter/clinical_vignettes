@@ -1,0 +1,177 @@
+{
+  "persona_id": 401,
+  "source_persona_id": 401,
+  "experiment_timestamp": "2026-05-02 20:24:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Dentist",
+    "trauma_type": "Police violence",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6991,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2075,
+    "Memory -- Threat": 0.8435,
+    "Memory -- Negative Appraisals": 0.5684,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4771,
+    "Threat -- Memory": 0.2524,
+    "Threat -- Negative Appraisals": 0.3428,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2488,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2353,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43054444444444445,
+  "edge_density": 0.45,
+  "vignette_word_count": 1187,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3600,
+    "output": 1471,
+    "total": 5071
+  },
+  "vignette": "The night it happened, Marcus was leaving a late dinner with friends in the city. He was fifty-three then, still running his own dental practice, still feeling like he had a handle on things. A patrol car pulled up alongside him as he walked to his car. Two officers jumped out, shouting. Before he could raise his hands or explain he was a dentist, a taxpaying man who had just finished his meal, he was on the ground, his face pressed into the asphalt. He heard the crack of a radio, the grunt of effort, and then the searing pain in his ribs as a knee drove into his side. It was a case of mistaken identity, they said later. A meaningless apology. But Marcus had come to believe that something about him, something intrinsic, had made it happen. Intrinsic Fault was a quiet, corrosive certainty that settled into his bones: if he had been a different kind of man, a white man, a man who didn't look like a threat just by existing, the officers would have seen a citizen, not a suspect. What happened was deeply unfair, and nothing had been done about it. Injustice wasn't just a thought; it was a pressure in his chest, a grinding resentment that made his jaw ache even before he climbed into his dental chair each morning. He felt that his life had been destroyed by the trauma - Life Destroyed - and he often caught himself staring at his own reflection in the operatory mirror, wondering if the man who used to joke with his hygienist was ever coming back.\n\nThe memory of that night felt alien, like a film he had been forced to watch rather than something he had lived. Memory Feels Alien - he sometimes told his partner that it was like remembering a story about someone else, except this story came with sounds: the Auditory Recall of the officer's boots scraping the pavement, the sharp bark of commands. And it came with pain. When the memory returned, often without warning, he felt a phantom ache in his ribs, the same spot where the knee had pinned him down. Pain Recall was visceral and humiliating, and it made him feel like he was still on that asphalt. This feeling of the memory being unreal and yet physically present made the negative appraisals worse - Memory -> Negative Appraisals - because if the memory wasn't even his, how could he ever make sense of it? How could he prove it happened? The injustice felt more profound, his sense of being destroyed more absolute, when the event itself felt like a ghost story he couldn't escape.\n\nBecause of these intrusive, painful memories, Marcus began to change how he lived. Memory -> Maladaptive Strategies - the sounds and the rib pain drove him to avoid anything that could trigger them. He stopped walking anywhere at night. He avoided all feelings, positive or negative. Avoid All Feelings was his way of staying safe: if he didn't feel the anger, he couldn't feel the shame. If he didn't feel the love from his partner, he couldn't feel the terror of losing it all. He also avoided anything stressful - Avoid Stressors - which meant canceling appointments with anxious patients, delegating difficult procedures to his associate, and gradually shrinking his practice to only the most predictable, low-stakes cases. He started Checking Surroundings constantly: every time he entered a room, he mapped the exits, noted the windows, catalogued the faces.\n\nThe threat he felt from strangers was pervasive and exhausting. Threat from Strangers meant that even a patient walking toward the reception desk made his shoulders tighten. A delivery driver at the back door sent his heart racing. He felt threatened by strangers approaching him even in ordinary situations - a person asking for directions, a neighbor saying hello - and he had developed a habit of Safe Seat Seeking: he always chose where to sit based on how safe or protected he felt. In restaurants, his back to a wall. In waiting rooms, a seat with a clear view of the door. At home, he sat on the side of the couch farthest from the windows. This constant vigilance, this scanning for threat, made the memory more accessible - Threat -> Memory - because every time his heart pounded at an approaching stranger, his brain seemed to say, Yes, this is what it felt like. And the memory, in turn, reinforced the threat - Memory -> Threat - because the pain in his ribs and the sound of boots were proof that danger was real, that it had happened once and could happen again.\n\nThe threat also strengthened his negative appraisals. Threat -> Negative Appraisals - the more he felt threatened by strangers, the more he was certain that something about him had caused the event, that the world saw him as a target. The injustice burned hotter when he was scanning a crowd, because he could see the casual way other people walked, unaware, unafraid. He knew, logically, that not every stranger was a threat, but his body didn't believe it. His body believed that the world was divided into safe and unsafe, and that he was marked.\n\nHis maladaptive strategies, in turn, fed back into the memory and the appraisals. Maladaptive Strategies -> Memory - avoiding all feelings and checking his surroundings meant he was always on alert, and that state of hypervigilance made the memory more likely to surface, as if his brain was saying, You're scanning for danger, so here's the danger you're looking for. And Maladaptive Strategies -> Negative Appraisals - the more he avoided, the more he confirmed to himself that his life really was destroyed, that he was too broken to function normally, that the injustice had permanently reshaped him. He had stopped going to his niece's birthday parties. He had stopped having dinner with friends. He told himself it was to avoid stress, but underneath, he was certain that the man who used to laugh at those parties was gone, and that nothing would bring him back.\n\nWhat finally brought Marcus to seek help was a moment in his own office. A patient, a middle-aged man, walked in wearing a dark uniform. Marcus froze in the hallway, his hand on the door to the operatory. The man was a postal worker, just dropping off a package, but for a few seconds Marcus saw the patrol car, heard the boots. He turned and walked back to his office, closed the door, and sat in the dark for ten minutes. That night, he told his partner he couldn't keep living like this. He was afraid of what he was becoming - a man who was afraid of his own shadow, a dentist who couldn't face a patient in a blue shirt. He was hoping, though he wouldn't say it out loud, that someone could help him find a way to feel like himself again, or at least to stop the pain in his ribs from coming back every time he heard a loud noise.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

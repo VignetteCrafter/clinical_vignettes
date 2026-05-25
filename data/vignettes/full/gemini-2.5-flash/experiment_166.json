@@ -1,0 +1,172 @@
+{
+  "persona_id": 166,
+  "source_persona_id": 166,
+  "experiment_timestamp": "2026-05-02 17:24:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 36,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Accountant",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 69
+  },
+  "self_report": {
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6812,
+    "Negative Appraisals -- Memory": 0.0345,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.2282,
+    "Memory -- Negative Appraisals": 0.3331,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2032,
+    "Threat -- Negative Appraisals": 0.7835,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.37728333333333336,
+  "edge_density": 0.3,
+  "vignette_word_count": 669,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6458,
+    "output": 11978,
+    "total": 18436
+  },
+  "vignette": "Raj, a 36-year-old accountant, still carries the visceral echoes of a childhood marked by terror. He was just seven years old when he first truly understood the violence that simmered beneath the surface of his home, witnessing his father's explosive rage directed at his mother. He remembers the shattering sound of a ceramic plate, the shrill scream, and his mother's frantic, choked sobs, all while he hid under the dining table, paralyzed. The memory itself remains fragmented, a series of terrifying sensory imprints rather than a coherent narrative; he feels he can't seem to put the frightening event into words, only relive the sensations. The absolute powerlessness he felt as a child, unable to intervene or protect his mother, cemented a deep-seated conviction that he can't stop bad things from happening to him.\n\nFor years, Raj tried to bury the past, but the trauma never truly receded. Now, a sudden loud noise, a raised voice in the office, or even the scent of a particular cleaning product can instantly bring back the full memory without warning. When these intrusions strike, it's not just a memory; it's a terrifying reliving, bringing back the same terror he felt at the time. This immediate and overwhelming re-experience of the event triggers a profound physical reactivity: his heart pounds, his palms sweat, and his breath catches, as if he is once again that helpless child under the table. What frightens Raj most is that these moments of intense reliving continually reinforce his belief that he can't stop bad things from happening to him, deepening his sense of helplessness.\n\nThis constant state of internal alarm means Raj's body feels constantly tense and ready to react to danger. He's become superalert, watchful, and on guard, perpetually scanning his environment for any sign of threat. This hypervigilance is particularly acute in his accounting office, where the open-plan layout and frequent phone calls mean sudden noises or unexpected movements can easily trigger his internal alarm system. He finds himself jumpy, flinching at colleagues' laughter, constantly bracing himself for an imagined confrontation. The persistent feeling of being on edge, coupled with his conviction that the people responsible have faced no consequences for their actions, makes him certain that the world remains an unsafe place, further fueling his hypervigilance and physical reactivity. This constant state of hypervigilance, always on high alert for danger, only solidifies his conviction that he can't stop bad things from happening to him, deepening his pervasive sense of helplessness. He had come to believe that if his own father was never held accountable, then no one truly is, leaving him perpetually exposed.\n\nThe intrusion of these vivid, terrifying memories, often triggered by his heightened state of arousal, leaves Raj feeling even more exposed and vulnerable. He finds himself replaying snippets, not as an observer, but as a participant, which only confirms his deepest fears about his inability to protect himself or others. He's certain that this endless cycle has stolen something fundamental from him; he laments, \"I used to be a happy person, but now I am always miserable.\" This appraisal of lost happiness and his feeling of helplessness casts a shadow over his entire life, influencing how he experiences and interprets new stressors. These negative beliefs about himself and the world, in turn, make him more prone to experiencing these terrifying memories, as if his mind is constantly searching for evidence to confirm his deepest fears.\n\nHis marriage, unable to withstand the strain of his constant tension and emotional withdrawal, ended two years ago. He often wonders if his ex-wife saw the same misery he now sees in himself. Raj finally sought help after a particularly intense flashback at work, triggered by a client's raised voice during a phone call, left him trembling and unable to focus for the rest of the day. He worries he's losing his grip, increasingly isolated, and haunted by the conviction that his life will forever be defined by that childhood terror, a terror he feels powerless to escape.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

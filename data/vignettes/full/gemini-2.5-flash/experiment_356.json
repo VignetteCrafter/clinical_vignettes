@@ -1,0 +1,183 @@
+{
+  "persona_id": 356,
+  "source_persona_id": 356,
+  "experiment_timestamp": "2026-05-02 19:45:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Politician",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Proximity",
+        "value": "Physical proximity"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9899,
+    "Triggers -- Memory": 0.4054,
+    "Triggers -- Negative Appraisals": 0.7935,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1811,
+    "Negative Appraisals -- Memory": 0.1921,
+    "Negative Appraisals -- Triggers": 0.3974,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3439,
+    "Memory -- Negative Appraisals": 0.3983,
+    "Memory -- Triggers": 0.9556,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2355,
+    "Threat -- Negative Appraisals": 0.7265,
+    "Threat -- Triggers": 0.9479,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5472583333333333,
+  "edge_density": 0.6,
+  "vignette_word_count": 756,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3130,
+    "output": 6522,
+    "total": 9652
+  },
+  "vignette": "Aisha, a respected city councilwoman at 77, carried the weight of a past that had irrevocably shaped her present. Decades ago, in a relationship she had once cherished, an argument with her partner escalated violently. His voice, usually a comforting presence, had risen in a furious crescendo, his face contorting with an anger she'd never seen directed at her. He struck her, and as she fell, hitting her head, the sight of her own blood on the floor became a stark, terrifying image, forever etched in her mind alongside his sudden, terrifying proximity.\n\nIn the aftermath, Aisha found herself grappling with a profound internal struggle. When she tried to piece together the event, she was met with an incomplete picture; significant parts of what happened felt frustratingly missing, obscured by a mental fog. This fractured recall often brought with it an intense wave of guilt on recall, a tormenting question of whether she could have prevented it, or if she was somehow to blame. More often than not, she found herself pushing the memory away before she could fully recall it, a desperate attempt to escape the overwhelming emotional pain. This inability to form a coherent narrative, coupled with the guilt, solidified her conviction that she had permanently changed for the worse, believing the vibrant woman she once was had been irrevocably broken. She was certain she would never be able to feel normal emotions again, convinced that joy and peace were now beyond her grasp, and this deep-seated belief made recalling the event even more painful, often leading her to block the memory before she could fully process it.\n\nThese deeply ingrained negative appraisals permeated every aspect of her life. Her pervasive mistrust of others, a direct consequence of her shattered faith in a loved one, meant she was constantly on guard, fueling an intense night vigilance where she found it much harder to feel safe after dark than during the day. This constant sense of being unsafe, evident in her sleepless nights and her tendency to scan her surroundings, cemented her appraisal that people couldn't be trusted. Believing that people couldn't be trusted, Aisha found herself hyper-attuned to potential threats, making even calm expressions of anger or physical proximity feel like potent triggers.\n\nIn her demanding role as a city councilwoman, Aisha's work often placed her in crowded public spaces, bringing her into close physical proximity with constituents and colleagues. These moments, particularly in bustling committee rooms or during town halls, would send a jolt through her, activating an exaggerated startle response to sudden noises or movements. A firm but calm expression of anger from a frustrated citizen or a rival politician, even if not directed at her, would immediately bring fragments of the traumatic evening rushing back, though always incomplete, further solidifying her sense of an incomplete picture. The mere sight of blood on the news, a campaign poster, or even a minor cut on her own finger, reinforced her deep-seated belief that she had permanently changed for the worse, a powerful trigger that intensified her negative appraisals.\n\nHer constant feeling of being on edge and easily startled meant that her system was primed, making even mild expressions of anger or close proximity register as overwhelming triggers. This constant state of hypervigilance made it difficult to process her memories, often blocking them before she could fully recall the event. The incomplete and guilt-laden memories, when they did surface, would plunge her into a state of acute anxiety, manifesting as an intense startle response to sudden sounds, and she found herself frequently looking behind her to check if someone was following her as she walked through the corridors of City Hall. Each time she wrestled with the blocked memory, the images that did surface made her even more sensitive to potential threats, turning innocuous physical proximity into a potent trigger.\n\nThis relentless cycle had begun to take a toll on Aisha's public life. She found herself increasingly retreating from public engagements, delegating tasks that required face-to-face interaction, and struggling to connect with her constituents, who perceived her as distant. Exhausted by her night vigilance and the constant need to check her surroundings, she found it difficult to concentrate during important council meetings. What frightened her most was the growing realization that her life was shrinking, consumed by a fear she couldn't outrun. It was this creeping isolation, and the fear that she was losing herself completely, that finally led Aisha to seek help, hoping to reclaim some semblance of the person she once was.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

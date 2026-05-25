@@ -1,0 +1,173 @@
+{
+  "persona_id": 456,
+  "source_persona_id": 456,
+  "experiment_timestamp": "2026-05-02 12:14:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 48,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Rabbi",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 41
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1436,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4307,
+    "Threat -- Triggers": 0.1198,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2119,
+    "Maladaptive Strategies -- Triggers": 0.7381,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32882,
+  "edge_density": 0.25,
+  "vignette_word_count": 793,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2951,
+    "output": 926,
+    "total": 3877
+  },
+  "vignette": "Miriam, a 48-year-old African American rabbi, came to treatment after more than a year of living in the shadow of a bombing that tore through the community center attached to her synagogue during a crowded weekday event. She had been in a side hallway when the explosion hit, and what stayed with her was not only the blast itself but the split-second confusion afterward: the ringing silence, people shouting for others to get down, smoke drifting under the doors, and the sick certainty that she should have done more. In the months that followed, she found that any explosion or bang sound could pull her back into that hallway with startling force. A car backfiring near the church where she led a memorial service, a dropped tray in the synagogue kitchen, even a sharp sound from a movie trailer could make her freeze and look around as if the next impact were already on its way. She also became acutely uneasy if she felt watched or observed, as though other people's eyes carried the same danger as the moment before the blast, and she began avoiding news stories about attacks and disasters because even a brief headline could leave her shaken for hours.\n\nMiriam's sense of danger had become constant, and it shaped the meanings she gave to everything else. She was certain that she could not trust safety, no matter how often her husband or congregants reassured her that the building had been repaired and security improved. Even when others told her she was safe, she found it impossible to believe them. Nights were hardest; once the day quieted, her mind seemed to go back to the bombing, and she lay awake listening for sounds in the house, feeling that darkness made danger easier to hide. She described herself as constantly scanning her surroundings for signs of threat, checking doorways, exits, and the faces of strangers when she walked into meetings or services. That vigilance fed the way she understood herself. She had come to believe that she must have failed in a decisive way, that she would never forgive herself for not doing more to stop what happened, and that because such violence could erupt without warning, nothing good could really happen to her anymore. Those thoughts did not drift through her mind in isolation; they hardened every time she noticed herself scanning a room or tensing at a sound, as if her own fear proved that the world remained unsafe and that her regret was justified.\n\nOver time, the efforts Miriam made to keep herself from being overwhelmed began narrowing her life and, in turn, kept the event close. She asked colleagues and family not to mention the bombing unless absolutely necessary, because being reminded of it by others could set off hours of agitation. She arranged her days around avoiding reminders, but the effort also meant that the traumatic event remained unfinished in her mind, ready to return whenever someone referenced the community center or asked about the anniversary. She also stopped initiating sex with her husband and often pulled away when he reached for her, not because she no longer loved him but because closeness in the dark left her feeling exposed and unable to relax. That same urge to protect herself spilled into her work: at the synagogue, she lingered near exits, watched the parking lot before and after services, and mentally mapped every room before greeting congregants. Her constant scanning sometimes made her even more alert to possible danger, so that a loud laugh, a slammed door, or an unfamiliar person standing too still could set her on edge. The more she monitored for threat, the more she noticed signs that seemed to confirm it, and the more she avoided situations that might remind her of the bombing, the more vivid and immediate it remained in her mind. News coverage about attacks could still undo her for the rest of the day, and a single bang could revive the feeling that disaster was already entering the building again.\n\nBy the time she sought help, Miriam was exhausted by the effort of staying braced for impact. She said she was no longer frightened only by the original bombing, but by the way her own life had become organized around it: the nights she dreaded, the intimacy she avoided, the constant watching, and the sense that she had failed in a way she could never repair. She came because she was tired of living as if the next terrible thing were always about to happen, and because she feared that if she did not get help, she would keep withdrawing from her husband, her congregation, and the parts of life she still hoped might somehow be good again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

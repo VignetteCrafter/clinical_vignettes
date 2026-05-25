@@ -1,0 +1,177 @@
+{
+  "persona_id": 270,
+  "source_persona_id": 270,
+  "experiment_timestamp": "2026-05-02 19:54:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Potter",
+    "trauma_type": "Refugee",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.2136,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2951,
+    "Negative Appraisals -- Triggers": 0.7365,
+    "Memory -- Maladaptive Strategies": 0.5082,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3123,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.322,
+    "Maladaptive Strategies -- Triggers": 0.1955,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36902857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 789,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7059,
+    "output": 1421,
+    "total": 8480
+  },
+  "vignette": "Rajesh had not spoken of the journey in over forty years. When he tried, the words would not come; the memory existed as a series of fractured sensations-the deafening crack of gunfire, the smell of diesel and damp earth, the sight of his younger brother's body crumpling beside a checkpoint while a policeman shouted in a language that was almost familiar. He could feel the cold metal of the truck bed against his back, hear the grinding of gears, see the dust rising in clouds, but he could not arrange these pieces into a story that made sense. The fragments felt more real than anything that had happened since-more vivid than the birth of his children, more present than the clay spinning beneath his hands on the wheel.\n\nFor years after arriving in America, Rajesh had thrown himself into his pottery. The work gave him a rhythm, a way to be still. But as he aged, something shifted. A car backfiring in the street would send his heart racing before his mind could catch up. The sound was not a memory-it was a return. Each time his body reacted before his mind could catch up, he felt the quiet confirmation that he was no longer capable of the steady life he had built - that something essential in him had broken beyond repair. He would find himself scanning the parking lot, checking the shadows, though he could not say what he was looking for. When a neighbor's funeral procession passed his house, he felt a wave of dread so heavy he had to sit down. He began to believe he was no longer capable of the quiet, steady work that had once defined him. Once he had concluded that he was permanently diminished, almost anything could confirm it - a customer's complaint, a missed delivery, even a glance from a stranger that might mean nothing but felt like everything. The slightest upset-a customer complaining about a glaze, a missed delivery-felt catastrophic. He had come to believe that he had to be especially careful, because you never knew what could happen next. That conviction - that the world was fundamentally dangerous and he was too fragile to meet it - fed directly into the fractured sensations, pulling him back to the checkpoint with a force that felt like proof of his own helplessness.\n\nThe vigilance was exhausting, but letting it go felt impossible. Rajesh started avoiding anything that might stir hope or happiness, because those feelings seemed dangerous-they made him vulnerable, made him forget to watch. He also avoided any hint of disagreement, even with his wife over something as trivial as dinner. A raised voice, even in jest, made his stomach clench. He began checking his surroundings constantly, scanning the kiln room before he entered, glancing over his shoulder when he walked to the post office. These strategies briefly calmed him, but they also confirmed his worst fear: that he could not cope with even ordinary life. The more he avoided, the more he felt he had to avoid, and the more the fractured memories intruded-not as narrative, but as sensation, pulling him back to that truck bed. Each retreat from the world added a new layer of evidence that he was too weak to manage ordinary life, deepening the belief that had driven him into hiding in the first place.\n\nThe police presence in his town became unbearable. A patrol car parked near his studio would ruin his concentration for hours. The sight of a uniform made his hands shake, and he would retreat inside, locking the door, certain that something terrible was about to happen. He had stopped attending community events, stopped visiting the temple, stopped taking his grandchildren to the park. The avoidance had drawn a map of the past around him: every street he no longer walked, every conversation he could no longer hold, every place he kept at a distance became a reminder of what had happened and what he had become. His wife had begun to worry; she said he was disappearing into himself. Rajesh knew she was right, but he could not explain why. The fragments of the past had become a prison, and every avoidance made the walls thicker.\n\nWhat finally brought him to seek help was a morning in early spring. A hearse passed his studio slowly, and he found himself on the floor, clutching a half-formed bowl, unable to breathe. He understood then that his life had become smaller than the space between his hands. He was afraid of what he might become if he did not find a way to speak the unspeakable-but he was equally afraid that if he did, the pieces would never fit back together.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

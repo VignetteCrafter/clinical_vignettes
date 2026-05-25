@@ -1,0 +1,160 @@
+{
+  "persona_id": 436,
+  "source_persona_id": 436,
+  "experiment_timestamp": "2026-05-03 03:55:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Prosecutor",
+    "trauma_type": "Terrorism",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Tired",
+        "value": "Feeling very tired or exhausted"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.5587,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.9403,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.5109,
+    "Memory -- Triggers": 0.3558,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.591425,
+  "edge_density": 0.2,
+  "vignette_word_count": 539,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2649,
+    "output": 2861,
+    "total": 5510
+  },
+  "vignette": "Nathan is a 33-year-old prosecutor in a Midwestern district attorney's office, married for six years to a high school teacher. He had been leading a high-profile terrorism-related trial when a bomb detonated in the courthouse parking garage. He escaped with minor injuries, but two colleagues and a security guard were killed. In the aftermath, Nathan could not hold a coherent sequence of the minutes before and after the blast. What he carried instead were fragments-the pressure wave, the silence afterward, the smell of gasoline and burnt rubber. That smell, or anything that remotely resembles it, still pulls him back as though no time has passed. The memory feels more real than ordinary recollections; it has a vivid, present-tense quality that leaves him disoriented, as if he is still standing in the smoke.\n\nNathan works long hours, often arriving home exhausted. Fatigue now functions as a trigger: when he is drained, the intrusive images surface more easily, and with them comes a wave of self-condemnation. He cannot forgive himself for not doing more, for not warning people fast enough. In his darker moments he is certain he should have protected others and failed. These appraisals tighten around him when he encounters any reminder. A colleague's cologne that carries a hint of alcohol sets off the same loop: the scent appears, and within seconds Nathan is mentally back in the garage, replaying his inaction. He has begun avoiding after-work social events where drinks are served, telling his wife he is too tired. The exhaustion itself then becomes another reminder of his perceived weakness, feeding the guilt.\n\nHis guilt, in turn, deepens the fragmentation of his memory. The more he blames himself, the more the event feels present rather than past, as though he must keep reliving it to find a way to change the outcome. Yet the story remains stubbornly incoherent; he cannot piece together why he survived when others did not. This lack of narrative fuels his distrust of people around him. He catches himself scrutinizing colleagues' motives, wondering if they are hiding something. At work he avoids the parking garage and takes a longer route through the building, even though he knows the explosion was a one-time event. He has started leaving his office early to avoid the echo of footsteps in the hallway, which can sound like running before a blast.\n\nThe memory itself also triggers his physical state. When a spontaneous image of the explosion surfaces-often when he is tired or hears a sudden bang-his heart pounds and he feels the fatigue deepen, as though the recollection drains him. The tiredness then becomes another cue. This cycle has eroded his concentration; he has missed filing deadlines and received a formal warning from his supervisor. At home he is irritable, and his wife has commented that he seems \"somewhere else.\" What finally brought Nathan to seek help was a moment in court: a door slammed, he flinched, and he realized he had been scanning the room for exits. He is afraid that if he does not get control of this, he will lose his career and his marriage. But what frightens him most is the thought that facing the memories will only prove that he really did fail.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

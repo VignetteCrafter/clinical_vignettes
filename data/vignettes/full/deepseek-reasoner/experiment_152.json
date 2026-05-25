@@ -1,0 +1,169 @@
+{
+  "persona_id": 152,
+  "source_persona_id": 152,
+  "experiment_timestamp": "2026-05-02 22:00:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Widowed",
+    "occupation": "Tailor",
+    "trauma_type": "Military",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.6374,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0622,
+    "Negative Appraisals -- Triggers": 0.7807,
+    "Memory -- Maladaptive Strategies": 0.5175,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7365,
+    "Memory -- Triggers": 0.961,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.045,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5343285714285714,
+  "edge_density": 0.35,
+  "vignette_word_count": 644,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2887,
+    "output": 3491,
+    "total": 6378
+  },
+  "vignette": "Evelyn was a combat medic in Vietnam, twenty-three years old and barely trained, when the evac helicopter landed with a soldier whose chest had been torn open by shrapnel. She worked frantically to stop the bleeding, her hands slick with blood, but he died on the table before the surgeon could reach him. That moment-the wet warmth, the way the blood pooled under her knees, the sounds of the gurney wheels-never formed a clear timeline in her mind. Even now, six decades later, Evelyn could not put the memories of that day in the right order. The images came in flashes: the soldier's face, the torn fabric of his uniform, the red soaking through her gloves, but never in sequence. She could not put the event into words. When her daughter once asked what happened, Evelyn opened her mouth and nothing came out-only a tight, searing rage that she could not explain.\n\nAfter her discharge, she became a tailor, working from a small room in her home. The precision of needle and thread, the clean lines of a hem, gave her a world she could control. But the trauma followed her. Certain conversation topics-especially anyone discussing military service or war stories on the radio-sent a wave of heat through her chest. The sight of blood, even a tiny drop from a needle prick, brought back the medic's table and the feeling of helplessness. Each time this happened, Evelyn heard a familiar thought: Nothing good can happen to me anymore. She had long believed that she used to be a happy person but now she was always miserable, and that she felt dead inside. The triggers only confirmed these appraisals, sinking her deeper into the conviction that her life was over.\n\nHer memories fed this cycle. When the rage on recall surged-a hot, wordless fury at the soldier for dying, at herself for failing, at the whole war-Evelyn would conclude that there was no point in trying to feel better. That belief made her even more susceptible to triggers; she began scanning for bloodstains on customers' clothing, for any mention of combat, as if the world were conspiring to remind her. And because the memories were so fragmented and overwhelming, she learned to avoid anything that might stir them. She stopped accepting invitations from her few remaining friends. She pushed away any positive emotion-if a sunny day lifted her mood, she would quickly suppress it, because happiness felt unsafe, like a trap that would only make the fall harder. To avoid feeling anything good, she avoided positive events altogether: no holiday gatherings, no celebrations, no moments she might later lose.\n\nBut these strategies only reinforced her negative appraisals. By hiding from friendships and happiness, Evelyn gathered more evidence that nothing good could happen to her. She felt more dead inside with each passing season. The causal loop was tight: her avoidance made her misery certain, and that misery made the memories more intrusive and rage-filled, and those memories made her even more wary of triggers, and each trigger reasserted her hopelessness. Her tailoring work began to suffer. She started turning down alteration jobs that required meeting new clients, and she lost her regular clientele. Her daughter, concerned, pointed out that Evelyn hadn't left the house for a haircut in months.\n\nWhat finally brought Evelyn to seek help was a quiet terror of dying alone in her tidy sewing room, surrounded by half-hemmed dresses. She had no hope that therapy would change anything-she was certain nothing good could happen-but her daughter's tears had worn her down. She sat in the intake chair, hands folded, and said only, \"I can't talk about it, and I don't know why I'm here.\" She was afraid that if she started to tell the story, the rage would swallow her whole, and she would be left even more empty than before.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "persona_id": 232,
+  "source_persona_id": 232,
+  "experiment_timestamp": "2026-05-03 18:33:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 28,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Prison Guard",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Dissociative Feeling",
+        "value": "Beginning to feel detached or unreal"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Seeking Conflict",
+        "value": "I pick arguments or create drama to distract myself from the trauma"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3784,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8223,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4255,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9925,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0357,
+    "Maladaptive Strategies -- Triggers": 0.0867,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.45685,
+  "edge_density": 0.3,
+  "vignette_word_count": 616,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2597,
+    "output": 733,
+    "total": 3330
+  },
+  "vignette": "Javier was twenty-six when his younger brother, Mateo, was killed in a sudden, senseless accident. There was no warning, just a phone call that shattered the ordinary rhythm of their family life. In the weeks that followed, Javier found himself paralyzed by a cold certainty: he should have protected others and he failed. The guilt was immediate and unrelenting, twisting his memories of those final days into a prison of its own. He had come to believe that he was always miserable now, that the happy man he used to be had vanished alongside his brother. To numb the sharp edge of this failure, Javier began covering his face with his hands whenever the memories grew too loud, a silent shield against a grief he could not articulate. As months bled into a year, the raw grief calcified into avoidance. Javier worked the night shift as a prison guard, a job that demanded steady hands but constantly delivered reminders of sudden loss. The prison's internal radio crackled with updates about inmate fatalities, and the break room became a gallery of hushed conversations about bereavement that echoed his own unprocessed pain. He had come to dread news broadcasts featuring similar tragedies, knowing they would drag him straight back to that phone call. When the weight of these external cues became unbearable, a sudden sense that his own body and surroundings had turned distant would begin to creep in, leaving him detached and unreal, as if he were watching his own life through thick glass. To outrun that detachment, Javier's coping habit hardened into something more aggressive. Whenever the radio played or a fellow officer mentioned a recent death, he would suddenly pick arguments or create drama, manufacturing conflict to distract himself from the trauma. He would slam a coffee mug or snap at the new intake coordinator, any spark of anger proving more manageable than the hollow ache in his chest. This pattern bled into his marriage; his wife, Elena, found herself walking on eggshells, watching her husband trade intimacy for manufactured storms until their conversations grew as thin and brittle as prison walls. They spent more time in separate rooms than at the same table, the silence between them heavier than the cell doors he locked each shift. The cycle tightened as his internal judgments fed directly back into his reactions. The deeper he sank into a belief that he had no future, the more his instinct to hide his face and start fights flared into defensive reflexes. Conversely, his conviction that he had fundamentally failed to protect his brother and had no future left him hyper-vigilant, causing him to fixate on every news segment and conversation about sudden death as if they were personal omens. Each fight he started and every time he turned his face away only deepened his isolation, which cemented his belief that he was broken beyond repair and that hope was an illusion. The emotional exhaustion from constantly manufacturing storms left him with no buffer against reality, making him far more prone to that sudden detachment the moment a familiar tragedy surfaced at work or on the radio. Now, at twenty-eight, Javier sits in my office, his shoulders hunched as if bracing for an impact that never comes. He was finally brought in when Elena filed for separation, unable to endure the constant volatility or the chilling silence that followed it. He tells me he is terrified of losing control completely, of becoming the kind of man who can only feel alive through destruction. Yet beneath the anger, there is a quiet, exhausted hope that someone might finally show him how to stop running from the grief he has locked away.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

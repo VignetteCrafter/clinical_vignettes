@@ -1,0 +1,179 @@
+{
+  "persona_id": 190,
+  "source_persona_id": 190,
+  "experiment_timestamp": "2026-05-02 17:48:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Editor",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Being Criticised",
+        "value": "Being criticised or corrected"
+      },
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Offender Cues",
+        "value": "Seeing the offender"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Dehumanization",
+        "value": "I feel like an object, not like a person"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5918,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9225,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8843,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4227,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3667,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9712,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2151,
+    "Maladaptive Strategies -- Triggers": 0.0953,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5587,
+  "edge_density": 0.4,
+  "vignette_word_count": 744,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3090,
+    "output": 6023,
+    "total": 9113
+  },
+  "vignette": "Koa, a 74-year-old editor of Oceanic descent, carries the weight of a past marriage that ended in divorce, but whose echoes continue to shape his present. He remembers with painful clarity the escalating physical abuse he endured from his ex-wife, Malia. One particular evening stands out, frozen in his mind as distinct snapshot memories: the sting of her hand striking his face after a harsh criticism of his work, the jarring thud as he fell, and the sight of his own blood on the floor. These fragmented images are vivid, yet they paradoxically feel alien, as if they belong to someone else, not to him. What persists most intensely from these recollections is a profound, simmering rage on recall, a feeling that still boils beneath the surface.\n\nIn the years since, Koa's life has become a careful navigation around potential threats. When he encounters situations that remind him of that abuse - whether it's being criticised or corrected in his detailed work, witnessing violence on a screen, or even catching a glimpse of someone who shares a fleeting resemblance, acting as an offender cue - these triggers instantly flood his mind with those fragmented snapshot memories. The accompanying rage on recall is so overwhelming that Koa has developed a habit of immediately distracting himself with something else to escape the intensity. This maladaptive strategy offers a temporary reprieve, but it also contributes to the feeling that the memory feels alien, preventing him from truly processing the past.\n\nHe has also come to believe, a deep-seated negative appraisal, that he will never be able to feel normal emotions again, a conviction that makes him feel profoundly isolated. This belief that his emotional landscape is permanently altered only reinforces the sense that the memory feels alien, as though his past self, and the feelings associated with it, are foreign to him now. To manage the constant threat of these overwhelming feelings and memories, Koa meticulously avoids anything that reminds him of the person who harmed him. He has curated his environment, steering clear of certain places, films, or even conversations. While this avoidance of perpetrator cues provides a sense of control, it also means he never truly confronts or integrates the memories, leaving them fragmented and perpetually potent.\n\nThe more Koa tries to distract himself or avoid feelings, the more those snapshot memories remain raw and unintegrated, ready to erupt without warning. His constant efforts to avoid perpetrator cues have, ironically, made him hyper-vigilant and more susceptible to other triggers. For instance, a colleague's casual suggestion to revise a sentence in a manuscript, a form of being criticised, can instantly spiral him into an internal state of agitation. He finds himself abruptly standing up, needing to distract himself with something else like meticulously reorganizing his desk drawers, rather than engaging with the feedback. This pattern has begun to affect his career; while a skilled editor, his increasing sensitivity and tendency to withdraw from collaborative feedback sessions have been noted, which he interprets as a form of violence against his professional integrity.\n\nHe has increasingly retreated from team projects, convinced that the event happened to him because of the sort of person he is, a flawed individual somehow deserving of such treatment. This character blame makes him feel like an object, not like a person in his professional interactions, further solidifying his need to avoid allowing himself to feel any strong emotion lest he become vulnerable again. His maladaptive strategies of avoiding feelings have only deepened his negative appraisal that he will never be able to feel normal emotions again, locking him into a cycle of emotional numbness. The intense rage on recall also seems to prime his system, making him even more reactive to being criticised, creating a tight loop where memory fuels trigger sensitivity.\n\nKoa finally sought help after a particularly jarring incident at work. A new intern, whose tone of voice inadvertently resembled Malia's during a discussion, triggered an intense internal panic. He spent the rest of the day in a fog, distracting himself with meaningless tasks, the snapshot memories flashing repeatedly, each one deepening the conviction that he was an object, not a person, and that he would never feel normal emotions again. He is exhausted by the constant vigilance and the immense effort it takes to maintain his carefully constructed defenses, now hoping to find a way to make his past feel like his own again, rather than a foreign, rage-filled echo.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

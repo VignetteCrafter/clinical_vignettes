@@ -1,0 +1,188 @@
+{
+  "persona_id": 117,
+  "source_persona_id": 117,
+  "experiment_timestamp": "2026-05-02 15:37:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 27,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Single",
+    "occupation": "Taxi/Uber Driver",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Texture)",
+        "value": "A specific texture associated with the event"
+      },
+      {
+        "key": "Auditory (Footsteps)",
+        "value": "Footsteps behind or nearby"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Lost Community",
+        "value": "I have lost my connection to my community and culture"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7145,
+    "Triggers -- Threat": 0.9463,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4446,
+    "Negative Appraisals -- Threat": 0.6603,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0433,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5207,
+    "Threat -- Triggers": 0.1778,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2469,
+    "Maladaptive Strategies -- Triggers": 0.1659,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.4444444444444444,
+  "mean_required_edge_weight": 0.4355888888888889,
+  "edge_density": 0.45,
+  "vignette_word_count": 1339,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 26094,
+    "output": 3585,
+    "total": 29679
+  },
+  "vignette": "Kofi, a 27-year-old taxi driver, carried the weight of his childhood trauma in every ride he took. Growing up in a household where physical abuse was a norm, he often found himself on high alert, a state that had become second nature. The sound of footsteps behind him would send shivers down his spine; they triggered vivid memories of his caregiver's anger and the fear that had accompanied each encounter. In those moments, the instinct to reach for substances became a reflexive way to manage the rising tide of dread, as he believed that without that escape, he would be left defenseless against the memories. Even the feel of certain textures against his skin could bring him back to those moments of pain. Kofi recalled a particular instance when he felt the cold metal of a door handle, and it flooded him with dread, making him recoil as if expecting a blow. In those moments of panic, Kofi often found himself resorting to distractions like music or podcasts, hoping that by blocking out the world, he could fend off the anxiety that threatened to overwhelm him. Whenever the sound of footsteps echoed behind him, he felt compelled to crank up the volume, believing that drowning out the noise was the only way to manage the rising tide of dread that accompanied those memories. Whenever the sound of footsteps echoed behind him, he felt an immediate surge of anxiety, compelling him to crank up the volume even louder, as if drowning out the noise could shield him from the overwhelming memories. Each time the sound of footsteps echoed behind him, he would quickly crank up the volume, believing that drowning out the noise could shield him from the memories that clawed at his mind. Such experiences made him avoid places or situations where he might encounter triggers, leading him to distract himself with music or podcasts whenever he was driving, creating a barrier between himself and the world. \n\nKofi often felt the need to put himself in risky situations, believing that if he could survive his childhood, he could handle anything life threw at him. Yet, when the memories of his past loomed large, he found himself resorting to drugs as a way to cope with the overwhelming sense of anxiety and threat, believing that numbing his emotions was the only option. Yet, this recklessness stemmed from a deep-seated belief that he could never truly be safe. He had come to think that safety was a mirage, always out of reach, even when friends assured him he was okay. This belief led Kofi to isolate himself, as he rationalized that avoiding social situations was the only way to protect himself from potential threats that could expose his vulnerabilities. This belief that he was always on the verge of danger made every situation feel perilous, as if he were stepping into a minefield, where the slightest misstep could lead to catastrophe. Believing that he was perpetually unsafe, Kofi chose to isolate himself rather than risk a situation that could lead to exposure or vulnerability, reinforcing his sense of being trapped. This isolation further fueled his negative self-image, as each instance of retreating into solitude confirmed his belief that he was incapable of managing his life without avoidance strategies. This belief made him perceive every unfamiliar situation as a potential threat, where he braced himself for danger that might never come, but felt all too real in his mind. This hypervigilance made him wary of forming intimate connections. The more he guarded himself, the more he felt alienated, leading him to believe he had permanently changed for the worse. He often thought that the only way to navigate the world safely was to avoid situations that felt risky, which only deepened his isolation and sense of being trapped. The more he avoided the places that triggered his memories, the more they became reminders of his fears, reinforcing his belief that he was surrounded by threats he could not face. The truth was, Kofi felt trapped in a cycle he couldn't escape; he often resorted to drug use to numb the emotional pain and to forget the memories that haunted him daily. When the weight of perceived threats became unbearable, he turned to substances as a way to dull the constant anxiety, a strategy he felt was necessary to cope with the world around him. To him, the only way to navigate a world that felt so fraught with danger was to resort to these maladaptive strategies, believing that without them, he would be left exposed and vulnerable to the threats lurking around every corner. Each time he indulged in these maladaptive strategies, he felt a silent confirmation of his belief that he was broken, which only deepened his conviction that he could not navigate the world without these crutches. \n\nThe self-destructive strategies he employed only reinforced his negative perceptions. Each time Kofi resorted to drug use or chose to retreat into isolation, he felt a quiet confirmation of his belief that he was broken, deepening his conviction that he could not navigate life without these coping mechanisms. Each time he indulged in drugs or chose to isolate himself, he felt a wave of shame wash over him, which only deepened his belief that he was broken and would never regain the sense of community he once had. This reliance on maladaptive strategies confirmed his fears that he was incapable of managing his life without them, further engraining his negative self-image and belief in his fragility. This reliance on maladaptive strategies reinforced his negative self-image, as each act of avoidance confirmed to him that he was incapable of coping without those crutches. He missed the warmth of his culture, the laughter of friends and family, but every attempt to reach out was met with an overwhelming sense of dread. He feared that any connection would expose his vulnerabilities, confirming his belief that his body was his enemy-reacting to every perceived threat with a fight-or-flight response that left him feeling exhausted and defeated.\n\nKofi's life became a constant balancing act between his attempts to distract himself from the past and the looming threat of his own memories. As he sought to avoid triggers and the anxiety they brought, he felt compelled to rely on distractions, believing that without them, he would be overwhelmed by the traumatic memories that haunted him. The avoidance had grown to encompass entire parts of the city he no longer visited, marking a landscape of reminders that he couldn't confront, making every outing feel like a potential trigger waiting to happen. Every time Kofi took a longer route to avoid places tied to his traumatic memories, it became a daily reminder of what he could no longer face, mapping out a life increasingly constricted by his fears. This daily avoidance created a landscape where each unvisited location transformed into a new trigger, reinforcing his anxiety and making the world feel even more threatening. Each ride he took was a reminder of the world he felt disconnected from; he noticed how the city pulsed around him, vibrant and alive, while he felt like a ghost drifting through it. Even though he was surrounded by people, he felt an insurmountable distance separating him from them. He had started to believe that he would never find solace or safety in emotional closeness, feeling that intimacy would only lead to more pain. \n\nFinally, after a particularly harrowing day where the sound of footsteps echoed in his mind long after he had parked his car, Kofi realized he couldn't continue living like this. He had reached a breaking point, feeling the weight of his past suffocating him, and it was this moment of clarity that propelled him to seek help. What terrified him most was the thought that even with support, he might never fully escape the shadows of his childhood. Yet, he clung to a flicker of hope that perhaps, with guidance, he could begin to heal and reclaim the life he had lost.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

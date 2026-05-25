@@ -1,0 +1,202 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 20:07:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 858,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3295,
+    "output": 1066,
+    "total": 4361
+  },
+  "vignette": "The explosion came without warning. Kiet was forty-two then, a firefighter who had volunteered for a six-week relief deployment after a humanitarian crisis in a neighboring region. He had been trained to run toward danger, to pull people from rubble, to triage the wounded in the chaos of collapsed buildings. What he had not been trained for was the quiet that followed. After the shelling stopped, he helped dig bodies from a schoolyard. He held a child whose legs were gone. He watched a man-another relief worker-turn away from a dying woman because she was from the wrong village. That moment, the moral violation of it, lodged in Kiet's chest like a piece of shrapnel he could not feel but knew was there. He came home, returned to his station, tried to resume his life. His marriage, already strained, dissolved within two years. He told no one what he had seen.\n\nNow, at forty-six, Kiet lives alone in a small apartment near the firehouse. He works the overnight shift when he can, because the silence of the day is unbearable. When the station is quiet between calls, he feels a pressure building in his ears, a certainty that something dangerous is about to happen. He has come to believe that silence itself is a threat, a prelude to catastrophe. This belief began during the deployment, when the quiet before an attack was always the worst part, but it has since attached itself to every still moment in his life. At the grocery store, in the hallway of his building, during the lull between radio transmissions-he scans for exits, for signs of trouble, for the sound of a bang that will confirm his dread.\n\nThe bang itself is the worst trigger. A car backfiring, a door slamming, a dropped pan in the station kitchen-each one sends a jolt of physical pain through his ribs and his left arm, exactly where he felt the shockwave during the explosion that leveled the schoolyard. The memory returns with the pain, but it is never in order. He sees the dust, then the child's face, then the overturned desk, then the man who walked away-but he cannot sequence them. He knows what happened, but when he tries to describe it to the department psychologist, the words dissolve. He cannot find a sentence that holds the truth of it. This inability to speak, to sequence, to make the memory obey him, has convinced Kiet that he acted in ways that go against who he is. He believes his life has been destroyed by that deployment. He feels he no longer belongs anywhere-not at the station, not with his ex-wife, not among civilians who have never seen what he saw. He is certain that the moral failure he witnessed, and his own helplessness in that moment, have made him unfit for any world he once inhabited.\n\nThese appraisals drive him to desperate strategies. When the guilt and shame become unbearable, Kiet hurts himself physically to release the overwhelming feelings. He will press his knuckles into the edge of a table until the skin breaks, or dig his nails into his palms during a long silence at the station. He has also developed mental rituals he must perform to prevent bad things from happening again-counting the beats of his heart in sets of four, repeating a phrase under his breath before opening a door, touching the same three surfaces in his locker before he can leave. He tries hard not to think about the trauma, but the suppression only makes the memories more insistent. The rituals and the suppression, in turn, make the threat feel more real; when he cannot complete a ritual, his anxiety spikes, and he becomes irritable, snapping at younger firefighters for minor mistakes. He has been written up twice for angry outbursts.\n\nThe cycle tightens. A comment about sexual violence on the evening news triggers the memory of the man who turned away from the dying woman, and Kiet's stomach clenches with the physical pain of that moment. He then believes, again, that he is complicit in that violation by having done nothing. The belief drives him to hurt himself that night, and the self-harm, briefly numbing, is followed by a wave of new shame and a renewed sense that he is dangerous to be around. He has stopped accepting invitations to crew dinners. He no longer calls his brother. The silence in his apartment grows deeper, and he is certain something terrible is about to happen again.\n\nWhat finally brought Kiet to seek help was a single moment at the station. A new recruit dropped a steel pan in the kitchen, and Kiet, without thinking, threw a chair across the room. The recruit was unharmed, but the look on his face-fear, not of the bang, but of Kiet-broke something open in him. He called the department psychologist the next morning. He is terrified that he will hurt someone else, that he will be asked to leave the only job he has ever loved, and that the silence that follows will finally prove him right: that he belongs nowhere, not even here.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-03 01:39:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 788,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7124,
+    "output": 9035,
+    "total": 16159
+  },
+  "vignette": "Minh, a 46-year-old firefighter of Vietnamese descent, had served a six-month deployment as a humanitarian relief worker in a conflict zone. The experience that shattered him unfolded in a single afternoon: an explosion tore through a market where he was helping distribute supplies. He remembers the deafening bang, the dust, the screams, and then seeing armed men forcing civilians to the ground. One of them made a crude, laughing remark about sexual violence toward a woman huddled against a wall. Minh did not intervene-he froze, then retreated to coordinate the evacuation. In that moment, he felt he had violated everything he stood for. He had acted in ways that went against his values. Back home, he told himself his life had been destroyed by the trauma, and that he no longer belonged anywhere-not in his firehouse, not with his ex-wife, not even in his own skin.\n\nMonths after his return, Minh found that certain sounds transported him directly back to that market. A truck backfiring, a door slamming-any sharp bang-would trigger a vivid memory. Once the memory had surfaced, Minh could not shake the sense that the danger was still present-that it had simply moved into his body rather than gone away. But it was not just explosions. Hearing someone in the station make a casual, insensitive comment about sexual violence-even about a movie-would flood his mind with the image of the woman on the ground, and with it a sharp physical pain in his chest and stomach, exactly where he had felt the impact of the blast wave. He could not put the memories in order; they came in fragments, jumbled, and when he tried to describe them to his therapist, he found himself unable to find the words. The memory itself reinforced his deepest appraisal: that he had failed, that he was a coward who did not step in. That belief, in turn, made every trigger more potent-a comment about sexual violence now felt like a personal accusation, and the silence that followed a conversation at the firehouse made him feel something dangerous was about to happen. This constant sense of looming danger became the most convincing proof Minh had that his life had been destroyed beyond repair, confirming the thought that he was no longer the man he had once been.\n\nTo cope, Minh tried hard not to think about the trauma. He suppressed the thoughts, burying them under physical exertion. But the memories would force their way back, often at night, and in the confusion of fragments he would feel an overwhelming urge to release the pressure. He began to hurt himself physically-punching walls, digging his fingernails into his palm-because the pain felt like the only way to let out the feelings he could not name. He also developed mental rituals: counting to seven before stepping through a doorway, repeating a specific phrase in his head to prevent bad things from happening again. These rituals seemed to calm the immediate threat-the feeling that an explosion or an accusation was imminent-but they also increased his vigilance, making him watch every silence for danger. His irritability grew; he snapped at colleagues, and his angry outbursts left him feeling even more ashamed. That shame only confirmed that his life was destroyed, and that he had become someone he did not recognize.\n\nThe cycle tightened over the months. An explosion-like sound would trigger a memory of the market, which would trigger the physical pain and the inability to order events, which would trigger the appraisal that he was a failure, which would trigger a wave of guilt and anger, which would trigger the urge to suppress or to self-harm. The suppression itself made the memories return more intrusively, and the self-harm heightened his sense of danger. One evening, after a long shift, a fellow firefighter joked about a survivor they had pulled from a car crash, and Minh's mind went immediately to the woman in the market. He felt a stabbing pain in his ribs and could not speak for several minutes. He went home, cut his forearm with a razor, and then sat in the dark, performing his rituals until exhaustion overtook him.\n\nWhat finally brought Minh to seek help was a disciplinary meeting at work. He had shouted at a rookie for making a remark about \"war stories,\" and his captain told him he needed to get his head straight or risk suspension. Minh agreed because he was terrified of losing the one place where he still felt a sliver of belonging-even if he knew, deep down, he no longer truly belonged there either. He is hoping the therapy can give him words for what happened, and maybe, somehow, a way to live without the pain.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

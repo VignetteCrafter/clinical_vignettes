@@ -1,0 +1,202 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-02 20:16:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 740,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6947,
+    "output": 1270,
+    "total": 8217
+  },
+  "vignette": "The assault happened on a warm September night, just after her nineteenth birthday. Leila had been walking home from a friend's apartment when a man emerged from the alley beside the shuttered laundromat. She remembered the smell of alcohol on his breath, thick and sour, before he grabbed her wrist and pulled her into the darkness. He shouted in Arabic-words she did not understand but whose cadence she would never forget-and then the motorcycle roared past, its engine drowning out her scream. She had not thought she could stop it. Somebody else would have, she later told herself, somebody braver or faster. She had frozen, and that failure became the story she told herself about who she now was.\n\nIn the weeks that followed, Leila found she could not control when the memory returned. A passing motorcycle on the street outside her apartment would bring it back without warning-the full sensory flood: the alcohol smell, the shouting, the vibration of the engine through her bones. Now, every street she had learned to avoid became a reminder in itself - the long way round she walked to the grocery store was its own daily acknowledgement of the alley, the shouting, the man who had been there. She would hear the man's voice in her head, the exact pitch and rhythm, as though he were still there. She began to avoid going out after dark, and she stopped looking at her own body in the mirror, because seeing the faint bruise that had long since faded made her feel the grip on her wrist again. She also avoided the date-September 14th-as though the calendar itself was a trap.\n\nHer husband, Omar, worked the evening shift at a warehouse, and Leila spent her nights alone in their small apartment. She listened constantly for sounds that might mean someone was entering: the creak of the hallway floorboards, the jingle of keys, the click of the lock. Every noise seemed intentional. She would get up three or four times to check the chain, and when she finally lay back down, the memory would surge again-the alley, the shouting, the smell-and she would be certain that she was no longer capable of the simple things that had once defined her: walking home, trusting a quiet street, feeling safe in her own skin. Without ever staying in a situation long enough to find out it was safe, without ever walking past the alley in daylight to see that it was just a passage between two buildings, her body had never received the evidence it needed - the threat remained as high as the night it was set. The more she checked, the more the memories intruded, and the more she believed that someone else would have handled it better, that she had been weak.\n\nShe began to look behind her constantly, even in daylight, even inside the grocery store. She told herself it was caution, but the checking fed something darker: each time she saw nothing, she felt relief, but the relief never lasted, and the next glance confirmed that danger was always possible. The fact that she still needed to do all of this - the checking, the looking, the constant vigilance - confirmed, in some wordless way, that she wasn't getting better, that she was exactly as fragile and incapable as she feared. The world had become a place where a man could appear from nowhere, and her beliefs about how things worked-that people were basically good, that bad things happened to other people-had been destroyed. She started to hear the shouting in her head more often, triggered by nothing she could name, and then she would smell the alcohol again, and the cycle would tighten.\n\nBy the time winter came, Leila had not left the apartment after four in the afternoon for three months. She had stopped answering calls from her mother, who did not understand why her daughter had become so distant. Omar had started sleeping on the couch because she would wake him at 2 a.m. to check the door. She knew this was not normal, but she also knew that if she stopped listening, stopped checking, stopped avoiding, something terrible would happen. It was Omar who finally found a clinic number and handed it to her. She took it because she was exhausted, but what frightened her most was the thought that even therapy could not undo what she had become.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

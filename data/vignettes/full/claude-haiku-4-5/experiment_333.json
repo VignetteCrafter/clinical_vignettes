@@ -1,0 +1,173 @@
+{
+  "persona_id": 333,
+  "source_persona_id": 333,
+  "experiment_timestamp": "2026-05-02 15:06:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-haiku-4-5",
+      "persona_crafter": "claude-haiku-4-5",
+      "vignette_crafter": "claude-haiku-4-5",
+      "vignette_validator": "claude-haiku-4-5"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 27,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Sexual assault",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Sexual Situations",
+        "value": "Sexual situations or intimacy"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociation",
+        "value": "I pretend it happened to someone else"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Body Shame",
+        "value": "I feel ashamed of what happened to my body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.112,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6031,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8707,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8383,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7268,
+    "Maladaptive Strategies -- Threat": 0.2592
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5788285714285715,
+  "edge_density": 0.35,
+  "vignette_word_count": 735,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3921,
+    "output": 1010,
+    "total": 4931
+  },
+  "vignette": "Khalid's Story\n\nKhalid was twenty-four when it happened. He had been working as a physical therapist at a clinic in Boston for two years, a job he loved-the precision of it, the way he could see a patient's pain diminish under his careful hands. One evening in late March, after closing up the clinic, he stayed to finish some documentation. A man he did not know well, a senior colleague who had occasionally supervised his work, offered him a ride home. Khalid accepted. In the car, the colleague's demeanor shifted. What began as conversation became coercive, then violent. Khalid was pinned in the passenger seat, overpowered, and assaulted. The man wore a heavy cologne-something woody and expensive-smelling that filled the enclosed space. When it was over, Khalid was dropped on a quiet street three miles from home. He walked in a fog, not fully believing what had occurred, telling himself it was a misunderstanding, that he had misread the situation. He did not report it. He told no one.\n\nFor the first few weeks, Khalid functioned. He went to work, treated his patients, came home to his wife Amira. But something had fractured inside him. By summer, he had begun to notice that certain smells-a patient's cologne, a colleague's perfume-would trigger a cascade of panic and disorientation. The scent would transport him back to that car, to the feeling of helplessness, and he would become convinced that his body was no longer safe, that he could not trust his own judgment or physical integrity. When a client wearing a familiar fragrance came in for a session, Khalid would find himself scrutinizing his own body afterward, running his hands over his arms and torso, checking for injury or contamination, as though the assault was still somehow happening to him. He had come to believe that his body had been permanently altered, marked by what had been done to him, and that no amount of washing or checking would ever make him feel whole again.\n\nBy autumn, the hypervigilance had intensified. Any unexpected movement in his peripheral vision-a patient shifting position on the treatment table, a colleague approaching from behind-sent a jolt of alarm through him, as if danger were imminent. When Amira reached for him in bed, even gently, he would flinch violently, his nervous system interpreting her touch as a threat. She had begun to withdraw, confused and hurt by his reactions. Khalid found himself retreating into a kind of detachment, a way of stepping outside himself when intrusive memories surfaced. He would think, That happened to someone else, not to me, a mental trick that provided momentary relief but left him feeling hollowed out, disconnected from his own life. Yet the detachment never lasted. The moment would pass, and he would be back in his body, hyperaware of every sensation, every potential danger.\n\nWhat frightened him most was the conviction that he had lost something irreplaceable-that the person he had been before, capable of feeling joy or desire or trust, was gone forever. This belief fed a vicious cycle. Convinced that he could not rely on himself to stay safe, Khalid began avoiding situations that might trigger memories: he stopped going to the clinic's team lunches, made excuses when Amira wanted to be intimate, and took longer and longer routes home to avoid the street where he had been left. Each avoidance reinforced his sense that the world was dangerous and that his body was a liability. The startle responses grew worse, his body now primed to detect threat everywhere. And when he caught a whiff of cologne on a stranger passing him on the street, or when his own vigilance made him acutely aware of a pain in his shoulder, the cycle would tighten again: the trigger would pull him back into the conviction that his body was permanently damaged, that he could never feel normal again, and that he had to remain hyperalert, constantly monitoring for signs of danger, checking and rechecking his own skin.\n\nThree weeks ago, Amira found him sitting in the dark in their bedroom, unable to articulate what was wrong. She insisted he speak to someone. Khalid finally disclosed the assault to her, and then, reluctantly, to a therapist. He came to this first session carrying the weight of eighteen months of silence, still uncertain whether he could trust anyone-even himself-to help him find his way back.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

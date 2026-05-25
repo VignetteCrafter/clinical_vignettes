@@ -1,0 +1,193 @@
+{
+  "persona_id": 271,
+  "source_persona_id": 271,
+  "experiment_timestamp": "2026-05-02 20:12:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Policy Analyst",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Smoke)",
+        "value": "Smoke or fire smell"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1756,
+    "Negative Appraisals -- Maladaptive Strategies": 0.103,
+    "Negative Appraisals -- Threat": 0.7388,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.7375,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4916,
+    "Threat -- Triggers": 0.0234,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7131,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42614285714285716,
+  "edge_density": 0.35,
+  "vignette_word_count": 793,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": false
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6951,
+    "output": 8817,
+    "total": 15768
+  },
+  "vignette": "Carol, a 61-year-old policy analyst, presented as meticulously composed, her words chosen with the same precision she applied to her professional briefings. Yet, beneath the calm exterior was a pervasive sense of dread that had governed her life for the past eight months. The trauma was not an event of sudden violence, but of insidious contamination. It began on a Tuesday evening when a strange, acrid smell, like burning plastic and chemicals, seeped into her home. A fire had broken out at a nearby industrial plant. For hours, confusion reigned. Official instructions were contradictory, and a panicked neighbour, smelling of whiskey, kept knocking on her door with conflicting news reports. Carol remembers freezing, overwhelmed by the smell and the uncertainty, unable to decide whether to flee or shelter in place. By the time the evacuation order came, the air was thick with a toxic haze, and the memory of her own paralysis became as searing as the chemical stench itself.\n\nIn the months that followed, the world transformed into a landscape of olfactory threats. The smell of a neighbour's barbecue or burnt toast from the office kitchen could trigger a cascade of physical reactions-her heart would pound, a cold sweat would break out across her skin, and the room would feel unstable. These potent physical surges only served to confirm her deepest fears about herself. She had come to believe that she was fundamentally broken, that she could never trust her own judgment again. The intense somatic response to a simple smell felt like proof that she couldn't rely on her own body or mind, cementing the conviction that she would never be able to feel normal emotions again. This conviction that she was fundamentally unreliable made the world feel inherently dangerous; if she couldn't trust herself to react appropriately, then any situation, no matter how benign on the surface, could hold a hidden threat.\n\nThis profound self-doubt reshaped her behaviour, creating a prison of her own making. Believing she couldn't trust herself to do the right thing in a crisis, she felt compelled to compensate with constant vigilance. At her office, a place once defined by intellectual focus, she now found herself endlessly scanning her surroundings for signs of threat. During meetings, she would no longer engage fully with policy discussions; instead, her attention was fixed on locating all the exits as soon as she entered the room. Her choice of seat became a matter of survival, always needing her back to a wall with a clear line of sight to a door. This constant threat monitoring was exhausting, and the failure of these strategies to bring any lasting peace only reinforced her negative self-appraisal. If she were a capable person, she reasoned, she wouldn't need to live like this. The very act of scanning for danger became daily evidence of her own inadequacy.\n\nThe feedback loop tightened its grip over time. Her pervasive sense of being under threat made her hyper-attuned to the environment, which in turn made her more likely to detect the very triggers she feared. The faint scent of alcohol on a colleague's breath after a lunch meeting, or the smell of smoke clinging to a coat on the bus, would instantly snag her attention. Each trigger would then plunge her back into the narrative of her own failure: \"I can't rely on myself.\" This core belief acted like a filter, priming her to notice anything that might confirm it; smells she once would have ignored now seemed to leap out at her, each one a potential signal of the danger she was certain she couldn't handle. This belief that she was untrustworthy and unsafe in the world made her ruminate for hours on the night of the fire, replaying her hesitation, convinced that a better, more decisive person could have prevented the terror her family experienced. She began avoiding the news and certain TV shows, unable to bear any story involving industrial accidents or fires, further shrinking her world.\n\nCarol finally sought therapy after an incident at work. During a fire drill, the smell of the artificial smoke used in the alarm test sent her into a full-blown panic attack, forcing her to flee the building and hide in her car, trembling and unable to breathe. The professional embarrassment was acute, but the terror was worse. It was the moment she realized she was not getting better, and that her carefully constructed life was beginning to unravel. She explained in our first session that her greatest fear is that this diminished version of herself is permanent, that the capable, confident woman she once was is lost for good. Her hope is not just to feel less afraid, but to one day be able to trust herself again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

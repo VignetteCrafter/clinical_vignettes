@@ -1,0 +1,210 @@
+{
+  "persona_id": 42,
+  "source_persona_id": 42,
+  "experiment_timestamp": "2026-05-03 14:18:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 20,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Interior Designer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Offender Cues",
+        "value": "Seeing the offender"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Circumstances",
+        "value": "Being in circumstances that remind me of the event (eg, being in the dark)."
+      },
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7383,
+    "Triggers -- Threat": 0.3931,
+    "Triggers -- Memory": 0.2692,
+    "Triggers -- Negative Appraisals": 0.4518,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9173,
+    "Negative Appraisals -- Memory": 0.1314,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8997,
+    "Memory -- Threat": 0.0969,
+    "Memory -- Negative Appraisals": 0.8471,
+    "Memory -- Triggers": 0.354,
+    "Threat -- Maladaptive Strategies": 0.5467,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7958,
+    "Maladaptive Strategies -- Triggers": 0.1301,
+    "Maladaptive Strategies -- Threat": 0.1475
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47992142857142855,
+  "edge_density": 0.7,
+  "vignette_word_count": 497,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2719,
+    "output": 614,
+    "total": 3333
+  },
+  "vignette": "At twenty years old, Taneika's life fractured the winter her husband Kai escalated his physical abuse, culminating in a night he slammed the interior door so hard the frame splintered, then dragged her into the unlit laundry room until she could no longer breathe. The specific combination of that concussive thud, the suffocating dark, and Kai's commanding voice still dictate her daily experience. When a hardware supplier drops a metal pipe at her interior design studio, or when a male contractor stands too close in a client's foyer, Taneika's nervous system immediately fires, muscles locking into a rigid state of readiness as she scans the perimeter. Those sudden sounds and the proximity of men do not merely startle her; they pull up a fragmented guilt she cannot verbally process, leaving her with a wave of emotion so intense it bypasses clear recollection and leaves her breathless. When those triggers activate, she is immediately convinced her future has been dismantled beyond repair and that she no longer belongs anywhere, a conviction that quickly hardens into a deep suspicion that no one can be trusted to keep her safe. Because she cannot explain what happened without losing the thread of the story, Taneika has constructed a life of careful retreat, insisting her husband remains in the same building whenever she works, refusing to enter darkened showrooms, and constantly replaying the past in her mind while blaming herself for every misstep. The unresolved guilt itself keeps her body permanently coiled and watchful, forcing her to frequently look over her shoulder as she moves through the studio. When she fixates on self-blame or steers clear of triggering spaces, she is left with the conviction that her life has been ruined and that she belongs nowhere, interpretations that seep back into her physiology and amplify her state of constant alertness. This hypervigilance in turn pushes her to demand closer supervision and avoid any environment that feels unsafe, ensuring the internal alarm never deactivates and keeps her hyper-aware of male presence and sudden noises, which then fuels further self-blame and sustained bodily tension. The habits formed over months have quietly reshaped her marriage and her career. She stopped attending site visits because the isolation and potential for confrontation felt unbearable, delegating all client meetings to junior staff and watching her professional confidence erode. Taneika's husband, initially supportive, grew distant as her refusal to let him out of her sight and her need to avoid any environment that felt even remotely like their old apartment strained their partnership. She finally sought therapy after a client's loud office chair rolled backward with a sharp crack, sending her into a panic where she could not speak or move for twenty minutes, terrified that the past had finally caught up to her. What frightens her most is the certainty that she will never feel safe again, though she hopes treatment might finally help her understand why her own mind feels like a locked room she cannot open.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

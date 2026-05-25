@@ -1,0 +1,175 @@
+{
+  "persona_id": 422,
+  "source_persona_id": 422,
+  "experiment_timestamp": "2026-05-02 20:29:30",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 36,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Tax Consultant",
+    "trauma_type": "Military",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Conflict",
+        "value": "Confrontations"
+      },
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Feeling Ill",
+        "value": "Feeling physically unwell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2826,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2128,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1106,
+    "Memory -- Threat": 0.1172,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4686,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1786,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0239,
+    "Maladaptive Strategies -- Memory": 0.1013,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8224,
+    "Maladaptive Strategies -- Threat": 0.1906
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.25085999999999997,
+  "edge_density": 0.5,
+  "vignette_word_count": 726,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2994,
+    "output": 896,
+    "total": 3890
+  },
+  "vignette": "The convoy had been moving through a narrow alley in Fallujah when the IED detonated. For Marcus, a 36-year-old tax consultant living in a quiet suburb of Denver, the memory is not a sequence of images but a sensory event. When it returns-and it returns often-he can taste the acrid, metallic dust that filled his mouth as the blast wave threw him against the armored vehicle's interior. He remembers the silence that followed, a dense, unnatural quiet before the shouting began, and how that silence felt like a held breath before something worse. That specific quality of silence has never left him. Now, years later, when his wife goes quiet during an argument or when the office falls into a lull, Marcus feels his chest tighten. Unusual silence makes him feel something dangerous is about to happen, and he finds himself scanning the room for exits, noting the quickest path to the door before he can even think about what he is doing. He always identifies escape routes before he feels comfortable anywhere, a habit that has become as automatic as breathing.\n\nThe memory itself is overwhelming. When it surfaces, usually triggered by an unexpected confrontation or a conversation that veers too close to the war, Marcus feels so flooded with emotion that he has to stop whatever he is doing. He will excuse himself from a meeting, go to the bathroom, and press his palms against the cool tile until the taste of dust fades. But the memory is inconsistent. Sometimes he can recall what happened but feels completely numb, as if it happened to a stranger. That detachment is almost worse, because it makes him feel broken, like a man watching his own life from a distance. He has come to believe that his emotions are dangerous, that feeling anything strongly-even happiness-is a trap. He pushes away positive emotions because they feel unsafe, a conviction that has made him distant from his wife and young daughter. He avoids talking with others about the event or its aftermath, and he has learned to steer conversations away from anything military, anything loud, anything that might pull the memory forward.\n\nThe triggers are specific and inescapable. Confrontations at work, even mild disagreements with a client about a tax deduction, feel like an ambush. Certain conversation topics-politics, news from the Middle East, even discussions about safety-send his mind reeling back to the alley. When he feels physically unwell, even a mild headache or an upset stomach, he immediately feels the threat of the memory closing in, as if his body is telling him that something is about to go wrong. In response, he has developed a strategy of avoidance that governs his daily life. He avoids any form of physical contact with others. When a colleague claps him on the shoulder, he reacts with alarm, his body jerking before his mind catches up. He has stopped shaking hands at networking events, a professional liability for a tax consultant who needs to build trust with clients. He has started working from home whenever possible, but even there, the silence of the house can feel threatening. He finds himself planning escape routes in restaurants, in the grocery store, in his own living room.\n\nThe cycle is tight and self-reinforcing. The triggers bring the memory, and the memory makes him feel threatened, which makes him hypervigilant to the next trigger. His avoidance strategies-pushing away feelings, avoiding touch, steering conversations-paradoxically make the triggers more potent because he never learns that they are safe. The taste of dust returns when he is stressed, and the stress of avoiding the memory makes the taste more vivid. He has begun to avoid his wife's touch entirely, and she has started to ask him what is wrong. He cannot tell her. He does not have the words. What finally brought him to seek help was the moment his daughter, age four, reached for his hand and he flinched. He saw her face fall, and he knew that something in him was broken in a way that silence and escape routes could no longer hide. He is terrified that he will lose his family the way he lost his sense of safety, but he is equally afraid that talking about the memory will make it real again, that the taste of dust will never leave his mouth.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

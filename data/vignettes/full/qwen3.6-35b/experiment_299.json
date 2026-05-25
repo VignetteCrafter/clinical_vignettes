@@ -1,0 +1,208 @@
+{
+  "persona_id": 299,
+  "source_persona_id": 299,
+  "experiment_timestamp": "2026-05-03 20:07:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Shopowner",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0229,
+    "Triggers -- Negative Appraisals": 0.6507,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4043,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0667,
+    "Memory -- Maladaptive Strategies": 0.0401,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6115,
+    "Memory -- Triggers": 0.182,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5501,
+    "Threat -- Negative Appraisals": 0.3758,
+    "Threat -- Triggers": 0.7162,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8524,
+    "Maladaptive Strategies -- Triggers": 0.8357,
+    "Maladaptive Strategies -- Threat": 0.4489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44286923076923074,
+  "edge_density": 0.65,
+  "vignette_word_count": 700,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2955,
+    "output": 830,
+    "total": 3785
+  },
+  "vignette": "The night her twenty-nine-year-old son, Aris, collapsed at a family dinner, Linh had never imagined how quickly a quiet evening could fracture. She watched his chest hitch against the carpet, heard the wet gasp of a collapsing airway, and rushed him to the emergency ward. The paramedics worked with frantic efficiency, but their clipped instructions never included her, leaving her standing alone in a corridor that smelled of antiseptic and dread. When the needle pierced his vein and the nurses attached medical equipment to his arms, the sheer visual weight of the scene immediately stripped her of the ability to picture his face; the memory refused to hold still, slipping behind a mental wall she built so she wouldn't have to search for the exact words of his panic. The visual cues of the needles and drips directly forged her belief that the institution had failed to protect him, a profound sense of injustice that the system had simply abandoned her. That rupture in her recall instantly cemented her conviction that she was responsible for the loss, a feeling of failed protection that deepened her distress. The inability to access those moments, the fragmented memory itself, made the sight of any medical equipment feel like an open wound, causing the triggers to strike with renewed force whenever she passed a clinic. Over the following months, the constant physical reactivity of her heart racing whenever she spotted a first-aid kit or a pharmacy sign kept her body locked in alarm. She found she was unable to relax even when she knew she was in the safety of her own shop, the commercial space where she arranged inventory now feeling perpetually fragile. This chronic inability to relax directly poisoned her ability to retrieve even fragments of the hospital nights, leaving the memory perpetually out of reach. Her heightened scanning for danger made her interpret the hospital staff's silence during the crisis as institutional failure, a negative appraisal that then amplified her scanning for any medical symbols in her neighborhood. She simply could not separate her body's alert signals from the past, so the physical reactivity continuously fed the very triggers that told her the world was still unsafe. Convinced by her appraisals that she was fundamentally compromised, she began actively avoiding anything that could cause negative or positive feelings, turning down dinner invitations and leaving the register too soon when customers asked questions. The persistent inability to access the past, the fragmented memory itself, directly drove her to keep asking others to reassure her that she was okay. She would also keep asking for validation, but their calm answers only reinforced her negative appraisal that she was fundamentally compromised, a feeling of failed self-trust that deepened her sense of injustice. Trying to erase the memory of the event became a daily ritual of distraction, yet the effort to suppress the past only ensured the memory remained inaccessible, which in turn kept her triggers sharp and unfiltered. When she finally tried to look away from the street, the strategy of avoidance actually tightened her physical reactivity, leaving her shoulders knotted and her breath shallow by closing time. Now at fifty-seven, her daily routine inside the shop has grown increasingly circumscribed. The bell above the door still startles her into a full-body scan for exits, and she now stocks only the basics, fearing that a sudden customer request might demand a medical procedure-like precision she no longer trusts. Her husband notices how she flinches at the sight of the cash drawer's plastic receipt roll, mistaking its white paper for medical forms, and how she now cancels their weekly theater trips because the lobby's first-aid cabinet feels like a trap. The strain is visible; she has stopped discussing her son's recovery because the conversation inevitably surfaces her belief that she should have protected him, a guilt that now dictates her avoidance. What frightened her most was the realization that the cycle she had built to stay safe was actually keeping her trapped, yet she finally walked into the clinic asking for help. She hopes to find a way to breathe through the scanning and finally forgive herself for a failure she can no longer remember.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

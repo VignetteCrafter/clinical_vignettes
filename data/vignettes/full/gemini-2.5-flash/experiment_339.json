@@ -1,0 +1,175 @@
+{
+  "persona_id": 339,
+  "source_persona_id": 339,
+  "experiment_timestamp": "2026-05-02 19:34:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 55,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Counselor",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Olfactory (Smoke)",
+        "value": "Smoke or fire smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7217,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9479,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7072,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4576,
+    "Memory -- Triggers": 0.6779,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5742,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6810833333333334,
+  "edge_density": 0.3,
+  "vignette_word_count": 760,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6681,
+    "output": 10537,
+    "total": 17218
+  },
+  "vignette": "Arthur, a 55-year-old single man, had built a quiet, purposeful life as a counselor, guiding others through their struggles. But the events of three years ago shattered his sense of safety and left him navigating a landscape of internal chaos. He had been volunteering at a local community center during a fundraiser when a faulty gas line ruptured, causing a violent explosion and partial collapse of the building. The immediate aftermath was a blur of smoke, screams, and the frantic, desperate sound of people throwing debris to clear pathways, a cacophony that seared itself into his mind. He escaped, physically unharmed, but the world had irrevocably shifted.\n\nIn the months that followed, Arthur found himself increasingly on edge. The smell of smoke from a neighbor's barbecue, or even the faint whiff of burnt toast, would instantly transport him back, triggering a profound sense of dread. These olfactory danger cues were particularly potent. Just last week, during a session with a particularly animated client, a sudden, clumsy gesture sent a stack of books tumbling from a shelf, the sound of objects throwing echoing with the collapse he'd witnessed. In that instant, his heart hammered, and he felt a cold sweat break out, his body reacting as if he were still amidst the disaster. These triggers, whether a sound or a smell, often led Arthur to implement his maladaptive strategies, causing him to cancel subsequent social plans and avoid seeing friends, retreating further into himself. He'd often find himself walking out of a room rather than engaging in conversation, anything to escape the potential for another jolt.\n\nThe problem wasn't just the triggers themselves; it was what they did to his internal world. When confronted with the pungent odor of smoke, for instance, Arthur would experience an immediate, vivid olfactory recall of the event, the metallic tang of burning plastic filling his senses. More unsettlingly, sometimes he would be hit by the full emotional intensity of the event - pure terror, gut-wrenching grief - without any clear image or memory to accompany it. The memory itself often felt alien, as if it belonged to someone else rather than to him, a horrifying story he'd heard rather than lived. This fragmented, disembodied memory, particularly its visceral yet imageless quality, cemented his negative appraisals. He had come to believe that his body was his enemy, constantly reacting as if he were still in danger even when he knew intellectually he was safe, leading him to feel a constant vigilance because you never knew what could happen next. This profound distrust in his body's responses, coupled with the belief that his internal world was inherently unsafe, subtly warped his perception of the past, making the event itself feel even more unreal and fragmented, as if it couldn't possibly have happened to him.\n\nThis persistent sense of threat and his body's unpredictable responses, born from the raw emotional surges of his memory, only reinforced his conviction that he had to be especially careful. He began to constantly monitor his own thoughts for signs of going crazy, scrutinizing every fleeting sensation or unusual thought. What frightened him most was the idea that if he allowed himself to think about the event, he would not be able to handle it; the sheer intensity of the emotion without image, coupled with the feeling that the memory wasn't even truly his, made him certain of this. This pervasive thought avoidance, a key maladaptive strategy, paradoxically made his memory even more fragmented and difficult to integrate. By actively pushing away any emerging details or reflections, he perpetuated the strange, disembodied quality of his traumatic recall. The more his memory felt alien and uncontrolled, the more sensitive he became to triggers, and the more he relied on his avoidance strategies, tightening the grip of his distress.\n\nHis once thriving social life had dwindled to almost nothing, as his avoidance of friends became a default. His work, too, had changed; while he still provided compassionate care, the constant thought monitoring and the effort it took to suppress his own internal chaos left him drained and less present, his empathy sometimes feeling hollowed out. Arthur was exhausted, living in a state of perpetual alert. He finally sought help, driven by the profound fear that he was losing his mind, that these disembodied smells and emotions were symptoms of a breakdown he couldn't stop. He desperately wanted to regain a sense of control, but the terror of what might surface if he dared to truly confront the memory kept him on the precipice of despair.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

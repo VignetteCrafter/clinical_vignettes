@@ -1,0 +1,196 @@
+{
+  "persona_id": 6,
+  "source_persona_id": 6,
+  "experiment_timestamp": "2026-05-03 13:31:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Animator",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Photos)",
+        "value": "Related photos"
+      },
+      {
+        "key": "Auditory (Sounds)",
+        "value": "Related sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Future Plans",
+        "value": "Making any plans for the future"
+      },
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Low Coping",
+        "value": "I can't deal with even the slightest upset"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.924,
+    "Triggers -- Threat": 0.8627,
+    "Triggers -- Memory": 0.0601,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4908,
+    "Memory -- Threat": 0.407,
+    "Memory -- Negative Appraisals": 0.3852,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7862,
+    "Threat -- Memory": 0.4288,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.7212,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3037,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5468
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5378636363636363,
+  "edge_density": 0.55,
+  "vignette_word_count": 517,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2684,
+    "output": 633,
+    "total": 3317
+  },
+  "vignette": "Valeria Morales was twelve when her stepfather hurled a heavy ceramic vase across their cramped living room, the shattering glass and sudden rush of air freezing her in place. Years later, the specific sight of a thrown object, a related photograph on a gallery wall, or even a sharp clatter in her animation studio would instantly trigger that same visceral freeze. The moment the visual cue registered, her mind was flooded with the exact scene, complete with the sharp tang of the old fireplace and the sour note of fermented grapes. This sudden immersion in the past immediately spiked her physiological alarm, sending her heart hammering and muscles locking tight against an imminent threat. Because the trigger felt so overwhelming, she felt compelled to cancel her studio deadlines and withdraw from her peers, convincing herself that isolation was the only way to stay safe. The memory's raw intensity made her startle at a colleague's dropped keys or the sudden opening of an office door, as if the violence might reoccur at any second. She knew Roberto had moved away without ever facing consequences for the shattered glass, and this absence of accountability cemented her quiet certainty that she lacked the capacity to manage even minor disruptions. Her body's constant readiness to fight or flee soon made her snap at supervisors who asked for revised frames, and the chronic tension drained her until she began restricting her food intake to a few plain crackers a day. The rigid control over her eating provided a narrow pocket of stability, yet the hunger only magnified her irritability, making her hypervigilance even more difficult to regulate. As she avoided perpetrator cues and future commitments, her nervous system lost the chance to habituate, ensuring that the traumatic memories remained unprocessed and perpetually primed to surface. This cycle of avoidance has hardened into a rigid routine that defines her present days. When the studio's open-plan layout grows too loud, her hypervigilance keeps the memory raw and unblended, preventing it from settling into ordinary recollection. The more she starves herself to maintain a fragile sense of order, the more her body bristles at sudden movements, creating a feedback loop where exhaustion and hyperarousal bleed into every waking hour. Her rigid avoidance deepened her belief that she was fundamentally helpless, and the absence of future plans only reinforced her conviction that she could not cope with stress. She has come to see her own reactivity as a permanent flaw, convinced that staying withdrawn is the only reliable shield against the chaos that once filled her childhood home. Over the past two years, her digital tablets have gathered dust, her color palettes drained, and her social calendar emptied, mirroring the emotional flatness she cultivates to survive the day. Now, at twenty-one, the mounting weight of her isolation and the near-constant state of alarm have finally pushed her to seek therapy. What she hopes to find is a way to quiet the internal siren without losing herself, and what she fears most is returning to a place where she feels utterly powerless to stop what comes next.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

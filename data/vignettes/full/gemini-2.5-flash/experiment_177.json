@@ -1,0 +1,206 @@
+{
+  "persona_id": 177,
+  "source_persona_id": 177,
+  "experiment_timestamp": "2026-05-02 17:40:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 54
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8255,
+    "Triggers -- Threat": 0.3069,
+    "Triggers -- Memory": 0.3202,
+    "Triggers -- Negative Appraisals": 0.2588,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6748,
+    "Negative Appraisals -- Threat": 0.8821,
+    "Negative Appraisals -- Memory": 0.5211,
+    "Negative Appraisals -- Triggers": 0.5042,
+    "Memory -- Maladaptive Strategies": 0.8257,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6415,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2086,
+    "Maladaptive Strategies -- Negative Appraisals": 0.248,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5181166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 829,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10960,
+    "output": 19958,
+    "total": 30918
+  },
+  "vignette": "Elena, a 57-year-old detective, had always prided herself on her composure, but the incident at the abandoned chemical plant had shattered it. She had been leading a raid on a suspected clandestine lab when an unexpected breach released a potent neurotoxin. The memory of the acrid smell, the sudden, searing pain in her lungs, and the desperate scramble for air as her vision blurred was fragmented, coming back to her in disconnected pieces that did not fit together, yet felt terrifyingly present, as if it were still happening. She often found herself pushing these fragments away before she could fully recall them, desperate to escape the visceral horror.\n\nIn the months that followed, Elena's world began to shrink. The lingering difficulty breathing or feeling short of breath, even when physically at rest, became a potent somatic trigger. A whiff of sweat or body odour from a colleague in the tight confines of the precinct, or the antiseptic smell of a hospital corridor during an evidence drop, would instantly activate her, causing her body to feel constantly tense and ready to react to danger. Each such encounter solidified her conviction that the world remained a perilous place, perpetually on the brink of another unforeseen catastrophe. Crucially, these sensory cues, along with the physical sensations of breathlessness, ripped through her defenses, bringing back vivid, fragmented flashes of the chemical plant, making her relive the terror of that moment. She found herself on high alert when she heard unexpected or loud sounds, her senses constantly scanning her surroundings for signs of danger, convinced that another threat was always just around the corner. These sudden surges of physiological arousal, coupled with the intrusive, fragmented memories, reinforced her belief that she had to be on guard all the time, a profound sense of hypervigilance that permeated every aspect of her life.\n\nThis pervasive sense of hypervigilance, a core negative appraisal, made Elena incredibly sensitive to any potential threat, causing even subtle somatic cues or innocuous environmental smells to trigger intense fear responses. Her persistent belief that she had to be on guard, coupled with the conviction that the world remained a dangerous place, meant that the traumatic memory never felt like a past event, but an ever-present threat, always ready to erupt in its terrifying, fragmented form. This constant expectation of danger meant that everyday occurrences-a sudden gust of wind, a car door slamming, or even an unfamiliar reflection in a window-were now processed as potential warnings, transforming them into fresh sources of immediate alarm. She had come to believe that the people and institutions that should have protected her, particularly the department's faulty intelligence and inadequate hazard protocols, had let her down, fueling a deep distrust. When a trigger like the faint smell of antiseptic would hit, the ensuing wave of panic would often lead her to instinctively cover her face with her hands, a desperate attempt to shield herself from the perceived danger, or she would deliberately redirect her thoughts, forcing herself to think of something else entirely to escape the distress. This pattern of pushing away the memory before she could fully recall it, through redirection, only served to keep her memories fragmented and unresolved, preventing them from integrating into her past.\n\nElena's conviction that she would never be able to feel normal emotions again, a deeply painful negative appraisal, further complicated her attempts to cope. This belief, combined with her intense hypervigilance, made it difficult for her to process her experiences or engage in meaningful ways. She found herself increasingly avoiding authority figures, particularly those in uniform, a direct consequence of her perception of institutional failure and a strategy to minimize potential re-traumatization. Such avoidance, however, only solidified her sense of isolation and reinforced the idea that she was fundamentally broken, deepening her appraisal of having lost her normal emotional range. Her constant vigilance, a manifestation of her core belief that she had to be on guard, kept her body perpetually on alert, leading to chronic tension and exhaustion, further confirming her fear that she was permanently damaged.\n\nThe cumulative effect of these interwoven patterns began to take a heavy toll on Elena's career. Her reluctance to engage with superiors, her frequent need to step away from intense situations, and her visible distress when confronted with triggers made her a less effective detective. She felt herself becoming a shadow of her former self, increasingly isolated from her colleagues. The constant effort to redirect her thoughts and block out the distressing memories, while offering momentary relief, paradoxically ensured that those memories remained vivid and present, rather than receding into the past. This cycle of avoidance and fragmented recall solidified her negative appraisal that she was stuck, unable to move past the trauma, and that her emotional life was permanently diminished. She knew she couldn't continue like this, exhausted by the relentless internal battle and terrified that the woman she once was had vanished forever, which finally led her to seek help.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

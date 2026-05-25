@@ -1,0 +1,183 @@
+{
+  "persona_id": 239,
+  "source_persona_id": 239,
+  "experiment_timestamp": "2026-05-02 19:41:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Dentist",
+    "trauma_type": "Terrorism",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Authority Figures",
+        "value": "People in uniform"
+      },
+      {
+        "key": "Military Topics",
+        "value": "Talks about military"
+      },
+      {
+        "key": "Auditory/Threat",
+        "value": "Gunshot noise"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      },
+      {
+        "key": "Carry Weapon",
+        "value": "carry weapon"
+      },
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6011,
+    "Triggers -- Threat": 0.4854,
+    "Triggers -- Memory": 0.0918,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6214,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2883,
+    "Threat -- Maladaptive Strategies": 0.2709,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4349,
+    "Maladaptive Strategies -- Memory": 0.7849,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7332,
+    "Maladaptive Strategies -- Threat": 0.1968
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.45087,
+  "edge_density": 0.5,
+  "vignette_word_count": 804,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7043,
+    "output": 8526,
+    "total": 15569
+  },
+  "vignette": "Jorge is a 70-year-old dentist who has maintained a successful solo practice for over four decades. He presented for therapy at the urging of his daughter, reporting overwhelming anxiety and intrusive memories that have become unmanageable since his wife's death two years ago. The origins of his distress trace back fifty years to his time as a university student in his home country. He was participating in a peaceful student protest for democratic reforms when the military was dispatched to disperse the crowd. Without warning, the soldiers opened fire. Jorge remembers the sudden, deafening crack of rifles, the chaos, and the feeling of being utterly powerless as he watched friends and classmates fall. He managed to escape physically unharmed, but the event has shadowed his entire life.\n\nFor many years, Jorge's life in America-his marriage, his children, his meticulous work as a dentist-acted as a bulwark against the past. After his wife passed, however, the structure of his life weakened, and the memories began to intrude with a new and terrifying intensity. Now, when a memory returns, it is not a thought but a full sensory hijacking. He reports that it feels \"completely real,\" the sterile scent of his dental office replaced by the smell of gunpowder and the quiet hum of his equipment drowned out by the remembered sounds of gunfire and screaming. The experience is so emotionally overwhelming that he has to stop what he is doing, often gripping the dental chair in his operatory until the episode passes. He finds he cannot put the event into words, the horror of it residing in a place beyond language. The vividness of these sensory fragments has left him on high alert, constantly scanning his environment for anything-a sudden movement, a sharp sound-that might signal the memory's return.\n\nThis re-experiencing is now easily set off by a range of cues. The sight of any person in uniform, from a police officer to a postal worker, can trigger a jolt of panic. This has made navigating daily life a constant exercise in threat assessment. He finds himself watching other people closely, scanning their hands and faces for any sign that they might pose a danger. Living with this constant background hum of danger has primed him to interpret neutral events as warnings; the sound of a car backfiring or even a dropped tool in the clinic now feels like a direct confirmation of the threat he constantly anticipates. Upon entering any building, including his own office each morning, his first instinct is to locate all the exits. The sound of a car backfiring or even a dropped tool in the clinic can send him into a state of high alert that lasts for hours. These triggers not only activate his sense of imminent threat but also frequently plunge him directly back into the nonverbal, sensory horror of the memory itself.\n\nIn response to this constant state of fear, Jorge has developed a rigid set of behaviours he believes are necessary for his survival. He has begun carrying an old, unloaded handgun-a keepsake from his late brother-in his briefcase, convinced that he must be prepared for violence at any moment. This act of carrying a weapon, meant to increase his safety, instead primes him to see threats everywhere, sharpening his hypervigilance and making him even more sensitive to potential triggers like loud noises or authority figures. He assiduously avoids all news reports, especially those concerning political unrest or violence, fearing they will trigger another overwhelming memory. Perhaps most corrosively, he spends hours each evening lost in rumination, replaying the events of the protest and blaming himself for what happened, convinced that if he had been braver or faster, he could have saved someone. This cycle of self-blame serves only to keep the memory emotionally raw and readily accessible, ensuring that the slightest trigger can bring it rushing back with full force.\n\nThe closed loop of his experience has tightened over the past year. A trigger, like a patient mentioning their military service, reactivates the memory. The raw, sensory horror of the memory reinforces his conviction that the world is a dangerous place and that he is unsafe. This intense feeling of threat drives his coping strategies-scanning exits, avoiding the news, carrying the weapon. These strategies, in turn, amplify his sense of threat and make him more likely to notice triggers in his environment, creating a self-sustaining cycle of fear. He finally sought help after an incident last month when a patient arrived in his Army Reserve uniform, triggering a flashback so intense that Jorge had to abruptly end the appointment, retreating to his private office, shaking and unable to speak. He is terrified of losing the practice he built over a lifetime and fears he is becoming trapped permanently in the worst day of his life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

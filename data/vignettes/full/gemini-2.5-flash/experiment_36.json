@@ -1,0 +1,177 @@
+{
+  "persona_id": 36,
+  "source_persona_id": 36,
+  "experiment_timestamp": "2026-05-02 15:56:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.3707,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7549,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2468,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.6815,
+    "Maladaptive Strategies -- Threat": 0.4462
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5000199999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 597,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2821,
+    "output": 6249,
+    "total": 9070
+  },
+  "vignette": "Eleanor, a 65-year-old retired military medic, found herself seeking help after years of quiet struggle. The turning point had been a multi-car pile-up on a rain-slicked highway five years prior. She remembered the sudden screech of tires, the horrifying sight of cars crumpling into each other in her rearview mirror, and then the sickening impact as her own vehicle was struck from behind, sending her careening into the median. Though she walked away with only minor physical injuries, the mental scars ran deep. She had spent a career patching up others, but now she was the one whose internal alarms wouldn't quiet.\n\nIn the aftermath, Eleanor noticed an insidious shift in her daily life. The simple act of driving became a minefield. When she encountered similar cars to those involved in the accident, or saw crash imagery on the news, her system would immediately respond. Her body would feel constantly tense and ready to react to danger, a pervasive state of high alert when she heard unexpected or loud sounds, even just a car horn. These triggers consistently ignited a deep-seated threat response within her.\n\nRecalling the accident itself was equally fraught. When she attempted to make sense of the events, the memory would return with such intensity that she would feel like it was happening right now, a vivid, terrifying reliving event. This overwhelming sensation often left her unable to find words to describe it, and the sheer emotional burden meant that when the memory returns, she felt so overwhelmed by emotion that she had to stop. This profound difficulty in processing the event only intensified her feeling that her body was constantly tense and ready to react to danger, reinforcing the pervasive threat.\n\nTo cope with this relentless internal state, Eleanor developed several maladaptive strategies. The constant sense of threat, the feeling of her body on alert, made her desperate for relief. She began to eat excessively to manage distress, finding temporary solace in food. She would also deliberately distract herself with something else, turning on the television or burying herself in crossword puzzles whenever the uncomfortable feelings surfaced. Most profoundly, she would try hard not to think about the trauma, pushing away any intrusive thoughts or images.\n\nThese strategies, while offering momentary respite, inadvertently perpetuated her distress. Her attempts to suppress thoughts about the accident made her more vulnerable; the thoughts would often resurface unexpectedly, and finding herself caught off guard, she would experience an even greater sense of discomfort, which in turn acted as a potent trigger. The overeating, too, had its own cost. Feeling sluggish and out of control after eating excessively to manage distress, she found her baseline body on alert state only worsened, exacerbating her sense of threat. She felt less capable, less resilient, and therefore more vulnerable to future dangers.\n\nEleanor's once active social life began to shrink. She stopped driving long distances, avoiding highways altogether. Her garden, once a source of immense joy, now felt like another place where unexpected sounds could pierce her fragile calm. She found herself retreating more and more into her home, seeking to minimize exposure to any potential triggers. But the isolation only amplified her internal struggles. She came to understand that her strategies, meant to protect her, were instead tightening the invisible chains of her past. She decided to seek help, weary of the constant vigilance and the fear that she would never truly escape the shadow of that dreadful day. What frightened her most was the feeling that the accident was slowly but surely taking away her present, piece by piece.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

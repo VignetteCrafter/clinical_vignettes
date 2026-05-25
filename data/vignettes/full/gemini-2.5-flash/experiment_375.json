@@ -1,0 +1,202 @@
+{
+  "persona_id": 375,
+  "source_persona_id": 375,
+  "experiment_timestamp": "2026-05-02 19:59:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Train Conductor",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Busyness",
+        "value": "I work hard at keeping busy with other things"
+      },
+      {
+        "key": "Counterfactual Thinking",
+        "value": "I think about how life would have been different if the event had not occurred"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0131,
+    "Triggers -- Negative Appraisals": 0.4408,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2399,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4497,
+    "Memory -- Threat": 0.8892,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7674,
+    "Threat -- Memory": 0.6766,
+    "Threat -- Negative Appraisals": 0.8764,
+    "Threat -- Triggers": 0.0305,
+    "Maladaptive Strategies -- Memory": 0.394,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2134,
+    "Maladaptive Strategies -- Triggers": 0.0866,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42313333333333336,
+  "edge_density": 0.6,
+  "vignette_word_count": 934,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7944,
+    "output": 15042,
+    "total": 22986
+  },
+  "vignette": "Sofia was only seven years old when the world, as she knew it, shattered. Hiding under her bed, curled into a tight ball, she could vividly recall the metallic, coppery taste in her mouth - perhaps from biting her lip, or just the sheer terror - as her parents' argument escalated into terrifying shouts and crashing sounds. The darkness under the bed, punctuated by flashes of light from the hallway, was suffocating. Her small heart pounded against her ribs, a drumbeat of fear that she was certain everyone could hear. What she remembered most acutely was the overwhelming feeling that she should have protected her younger brother, who was asleep in the next room, but she was utterly helpless to stop the violence unfolding above her. This belief, that the event happened because of her inaction, because of the way she acted by hiding, has haunted her ever since. This deep-seated conviction that she should have protected her brother, and her helplessness to do so, keeps the memory of that night on a constant loop in her mind, as if she needs to revisit it repeatedly to understand her perceived failure and the confused sequence of events.\n\nNow, at nineteen, Sofia finds herself a train conductor, a job that often plunges her into situations eerily reminiscent of that night. When her train plunges into a dark tunnel, or she's on a late-night shift, the darkness of the cabin can instantly transport her back. The loud noises of the train's horn or the screech of the brakes, or even just the sudden heart racing she experiences during a busy shift, act as potent triggers, pulling fragments of that memory to the surface. She often feels as though the memory is not something that happened long ago, but rather feels like it is happening right now, a visceral, present-tense replay, making it hard to follow the actual sequence of events from that night because of its confused sequence. Each time these triggers strike, a familiar thought tightens its grip: she is still that same helpless child, unable to protect herself or others from the chaos, confirming her belief that she can't stop bad things from happening to her. This vivid, intrusive recalling of the past leaves her feeling profoundly helpless once more, convinced she can't stop bad things from happening to her.\n\nThe constant internal replay of the event, especially how it feels present not past, makes her feel profoundly unsafe, constantly on edge. This memory then fuels a pervasive sense of threat. She is perpetually vigilant, especially with a heightened sense of threat in sounds - every unexpected bang or shout on her route, every creak in her apartment, makes her jump. She finds it much harder to feel safe at night than during the day, a feeling that leads her to compulsively check that doors and windows are locked multiple times before bed, convinced that danger lurks just beyond her control. This pervasive, hypervigilant sense of threat keeps her mind constantly tethered to that original traumatic moment, as if reviewing the confused sequence of events will somehow help her anticipate and avoid future dangers.\n\nThis pervasive sense of threat pushes Sofia into a cycle of coping strategies. The constant hypervigilance and the feeling that she can't stop bad things from happening reinforces her belief that she is helpless, a belief that seems confirmed by her inability to truly relax. To manage this relentless anxiety, she works hard at keeping busy with other things, often picking up extra shifts, ensuring her mind is constantly occupied. Yet, this very strategy of busyness paradoxically makes the fragmented memories even harder to process, contributing to their confused sequence and persistent, intrusive nature. She also finds herself avoiding eating or restricting food as a way of coping, a measure of control in a world that feels out of control. These maladaptive strategies don't offer true relief; instead, they reinforce her conviction that she failed to protect herself from the lingering effects of the trauma, and strengthen her self-blame for her current state.\n\nMoreover, her constant engagement in maladaptive strategies, like her relentless busyness, keeps her exhausted and on edge, making her even more susceptible to triggers. A sudden loud noise on the train, which she might otherwise filter out, becomes a piercing reminder, intensifying her threat response. This heightened state of threat, in turn, makes her even more sensitive to potential triggers in her environment, such as the sudden darkness of a tunnel or the thumping of her own heart during a stressful moment at work. She often thinks about how life would have been different if the event had not occurred, a counterfactual rumination that, while offering momentary escape, ultimately reinforces her sense of regret and the idea that she is helpless to change her past or present.\n\nThe continuous loop of threat, memory intrusions, and her attempts to cope has taken a toll. Her supervisor has noticed her exhaustion, and her friends have started to comment on her withdrawn nature. It was after a particularly harrowing night shift, where the train's rhythmic clatter and the tunnel's darkness had left her trembling and unable to sleep, that Sofia finally decided to seek help. She's tired of feeling like a terrified child under a bed, constantly bracing for the next loud noise, desperately hoping she can find a way to make the past truly feel like the past. To escape these relentless, present-tense replays, Sofia learned to keep busy with other things, finding that constant activity was the only way to momentarily drown out the intrusive images and sounds.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

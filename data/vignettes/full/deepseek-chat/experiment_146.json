@@ -1,0 +1,183 @@
+{
+  "persona_id": 146,
+  "source_persona_id": 146,
+  "experiment_timestamp": "2026-05-02 19:22:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7861,
+    "Triggers -- Threat": 0.7452,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7277,
+    "Negative Appraisals -- Threat": 0.5405,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6886,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9699,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0409,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.844
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6678625,
+  "edge_density": 0.4,
+  "vignette_word_count": 745,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3038,
+    "output": 935,
+    "total": 3973
+  },
+  "vignette": "The accident happened on a rainy Tuesday evening in March, two years ago. Samir was driving home from a long day of audits, his briefcase full of tax returns on the passenger seat, when a drunk driver ran a red light and T-boned his sedan at an intersection. The smell of alcohol from the other driver's breath, mixed with the acrid scent of deployed airbags and hot metal, was the first thing Samir registered before the pain in his ribs and the sight of blood on his hands. He spent three days in the hospital with a fractured sternum and whiplash, but the physical wounds healed faster than anything else.\n\nIn the months that followed, Samir found himself unable to drive. The mere sight of a car that resembled his own-a silver four-door sedan of the same make and model-sent a cold spike of fear through his chest. He began taking the bus to work, but even that was not safe. Whenever the bus passed an intersection, or when he heard a sudden loud sound-a car backfiring, a construction worker's hammer, a door slamming-his heart would hammer and he would find himself scanning the road for oncoming headlights. He became hypervigilant on the street, always watching, always waiting, convinced that another collision was just around the corner. The world felt dangerous in a way it never had before, and Samir had come to believe that he could not trust himself to navigate it. He told his therapist that he felt no longer capable of doing the things that defined him-driving his son to soccer practice, meeting clients across town, even just running a simple errand. He had lost his confidence, and with it, the sense that he would ever feel normal emotions again. What frightened him most was the certainty that something inside him was permanently broken.\n\nTo cope, Samir developed a set of strategies that made sense to him at the time. He stopped eating regular meals, skipping breakfast and lunch because the act of sitting down to eat felt too exposed, too vulnerable. He would come home from work and immediately retreat to his phone, spending hours scrolling through social media or playing mindless games, anything to avoid the intrusive crash imagery that surfaced whenever he closed his eyes. The most significant change was his complete avoidance of driving. He would not get behind the wheel, and he refused to be a passenger in anyone else's car, even his own brother's. This meant he could no longer visit his parents, who lived forty minutes away, and he had to ask his ex-wife to handle all drop-offs and pick-ups for their seven-year-old son. The shame of this dependency only deepened his belief that he could not rely on himself.\n\nThe smell of alcohol became a particular torment. One evening, walking home from the bus stop, Samir passed a bar and caught a whiff of beer on the night air. Instantly, he was back in the car, the smell of the drunk driver's breath filling his nostrils, his ribs aching with phantom pain. He froze on the sidewalk, his pulse roaring in his ears, before turning and walking a full mile out of his way to avoid that block ever again. He began to notice the smell everywhere-on a stranger's breath in the grocery store, at a neighbor's barbecue, even faintly on his own hands after using hand sanitizer. Each time, the threat response surged, a full-body alarm that left him trembling and exhausted. And each time, he retreated further into his routines: more screen time, less food, narrower paths through the city.\n\nOver time, the cycle tightened. The more he avoided, the more he came to believe that he was incapable of handling the world. The more he hypervigilantly scanned for threats, the more triggers he found-a car that looked like his, a sudden sound, a whiff of alcohol. By the time he walked into a therapist's office, he had lost twelve pounds, his social circle had shrunk to almost nothing, and he had been written up at work for repeatedly refusing to attend field audits that required him to ride with a colleague. He was terrified that he would never be the father, the professional, the person he used to be. But what finally brought him through the door was a simple, desperate hope: that maybe, if he could learn to trust himself again, he might one day drive his son to school.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

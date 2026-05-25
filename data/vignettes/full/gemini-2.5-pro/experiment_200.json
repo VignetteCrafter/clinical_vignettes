@@ -1,0 +1,168 @@
+{
+  "persona_id": 200,
+  "source_persona_id": 200,
+  "experiment_timestamp": "2026-05-02 18:56:47",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 31,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Social Media Manager",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9594,
+    "Negative Appraisals -- Memory": 0.9149,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.923,
+    "Memory -- Negative Appraisals": 0.0142,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.1818,
+    "Threat -- Negative Appraisals": 0.6995,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6154666666666667,
+  "edge_density": 0.3,
+  "vignette_word_count": 734,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10343,
+    "output": 9485,
+    "total": 19828
+  },
+  "vignette": "Layla, a 31-year-old social media manager, traces the rupture in her life back to a specific moment eight months ago. Driving home on a hot afternoon, she glanced at a work notification on her phone-a brief, reflexive action that ended in a sickening thud. The image of the cyclist crumpled on the asphalt, and the coppery smell of blood mixing with the scent of hot pavement, became the anchor points of her new reality. The man survived, but with injuries that would permanently alter his life, a fact Layla carries with an unbearable weight of guilt. In the weeks that followed, the event refused to settle into a coherent memory. Instead, it replayed in jarring fragments. Sometimes, she could see the scene unfold with a profound numbness, as if watching a film about a stranger who shared her face. At other times, a scent-the smell of rain on hot concrete outside her office window-would plunge her back into the moment with such visceral force that she could almost taste the metallic tang of horror in her mouth. Once the intrusive image faded, a raw sense of physical danger would remain, leaving her feeling exposed and unsafe at her own desk, her body braced for an impact that had already happened. When her then-husband would ask her to talk about it, she found she couldn't; she knew precisely what happened, but the words would catch in her throat, a physical blockage against the shame of giving it voice.\n\nEach intrusive sensory flash and each numb, detached replay of the accident served as evidence for a devastating verdict she was slowly passing on herself. The memory wasn't just a memory; it was proof that she was reckless, dangerous, and irrevocably broken. This growing conviction that she had permanently changed for the worse became the lens through which she viewed everything. The belief that she was now a fundamentally dangerous person kept pulling her mind back to the moment of impact, as if her brain was compulsively re-examining the evidence of her failure. She began to feel like an imposter in her own life, a stranger looking out from behind her eyes. The competent, easy-going woman she once was seemed to have died on that stretch of road, replaced by this haunted, fragile version she no longer recognised. Her self-doubt metastasized, moving from the specific act of looking at her phone to a global belief that she simply couldn't trust herself to do the right thing in any situation.\n\nThis profound distrust in her own character and judgment fuelled a constant, humming state of threat. Convinced she was a walking hazard, Layla began to see danger everywhere, not from the world, but from herself. Her body was a coiled spring of anxiety. At her open-plan office, a colleague placing a hand on her shoulder to get her attention would cause her to flinch violently, her heart hammering against her ribs as if she'd been assaulted. This persistent state of high alert only served to make the memories more potent and accessible. The adrenaline of a false alarm-a sudden panic when she saw a cyclist from her window-would sear the traumatic memory deeper, making it feel less like a recollection and more like an imminent warning. The physical sensations of fear became their own feedback loop, confirming her worst beliefs about herself. Each startled jump or wave of shame was fresh evidence for her internal verdict: she was broken, her instincts were shot, and she was fundamentally unsafe.\n\nThe marriage buckled under the strain of the woman she had become. Her husband saw withdrawal and irritability where there had once been warmth, and eventually, he left, confessing he no longer knew the person he was married to-a statement that painfully echoed her own internal sense of being an unrecognisable self. Her work, once a source of pride, is now a minefield. Her primary tool, her smartphone, feels like a weapon in her hand, and every notification chime sends a jolt of anxiety through her. She came to therapy after a performance review where her boss noted her \"jumpiness\" and inability to focus. What terrified Layla most was not the criticism, but the chilling realisation that she agreed. She feels trapped inside this damaged version of herself, and she is desperate, and deeply afraid, to find out if there is anything left of the person she used to be.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

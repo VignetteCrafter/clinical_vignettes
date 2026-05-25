@@ -1,0 +1,198 @@
+{
+  "persona_id": 375,
+  "source_persona_id": 375,
+  "experiment_timestamp": "2026-05-03 21:52:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Train Conductor",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Busyness",
+        "value": "I work hard at keeping busy with other things"
+      },
+      {
+        "key": "Counterfactual Thinking",
+        "value": "I think about how life would have been different if the event had not occurred"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0131,
+    "Triggers -- Negative Appraisals": 0.4408,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.2399,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4497,
+    "Memory -- Threat": 0.8892,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7674,
+    "Threat -- Memory": 0.6766,
+    "Threat -- Negative Appraisals": 0.8764,
+    "Threat -- Triggers": 0.0305,
+    "Maladaptive Strategies -- Memory": 0.394,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2134,
+    "Maladaptive Strategies -- Triggers": 0.0866,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42313333333333336,
+  "edge_density": 0.6,
+  "vignette_word_count": 572,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2771,
+    "output": 688,
+    "total": 3459
+  },
+  "vignette": "Valeria was eight when the shouting in her parents' apartment finally gave way to the sickening crunch of a heavy wooden chair striking flesh. She had hidden under the narrow dining table, her small hands clamped over her ears, but the sudden, sharp crack of impact and the heavy silence that followed immediately pushed the memory into a place where it felt like it was happening right now rather than something over. That darkness and those loud noises now directly fuel her belief that she is completely powerless to stop bad things from happening. Over the years, her inability to process the event's confused sequence-never knowing whose fist moved first or which door was kicked in-became a tangled knot she could not untangle. Because she believes she is fundamentally helpless, the memory returns with equal vividness, trapping her in the hallway. Because the memory feels so present, Valeria developed a rigid routine of keeping busy with endless shifts and avoiding meals as a way of coping. This vivid recall directly generates her night vigilance, forcing her to lie awake listening for every creak in her apartment building. When the memory feels present, her threat system activates, which in turn sharpens her sensitivity to the taste of copper, ensuring the memory returns even when she tries to look away. The fear of another unseen attack directly convinces her that she is fundamentally helpless, deepening her negative appraisals, and the dread she carries directly makes her hyperaware of every sudden sound, turning ordinary hallway footsteps into potential triggers. To cope with the way her threat system keeps the past alive, Valeria avoids eating and restricts food because she cannot bear the thought of a full stomach when her chest is knotted with dread. Her habit of restricting her intake directly fuels her tendency to check door and window locks three times before sleep, as her depleted state leaves her with no energy to process the threat that she is still unsafe. When she finally lies down in the dark, her relentless checking of the locks ensures that any imagined breach of security immediately resurrects the memory of the broken chair, which then convinces her that the violence was her fault. The exhaustion from her busyness amplifies her negative appraisals, making her feel even more broken and responsible for her own paralysis. Valeria's constant busyness directly triggers her own heart to race and pound, as her nervous system, deprived of rest, overreacts to the slightest ambient noise. Her avoidance has quietly reshaped her daily existence; she misses family dinners and stops answering her mother's calls, fearing that any moment of stillness will cause the memory to flood back. The more she ruminates on what could have been, the more vividly her mind replays the confused sequence, locking the trauma into her present awareness. Valeria finally sought help after her conductor supervisor noted her increasingly erratic pace during inspections and her frequent panic attacks when the tunnel lights flickered. What frightened her most was not the memories themselves, but the terrifying realization that her own coping mechanisms were slowly eroding her capacity to work or connect with anyone. She hopes to find a way to quiet the constant threat monitoring that has held her hostage for eleven years, longing for a future where she can stand on a platform without her heart pounding or her mind racing back to a hallway she can no longer escape.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

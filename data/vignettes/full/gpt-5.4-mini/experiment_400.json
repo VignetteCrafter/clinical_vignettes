@@ -1,0 +1,179 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-02 12:05:17",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 1209,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 8223,
+    "output": 2024,
+    "total": 10247
+  },
+  "vignette": "Ethan was 29, a North American Jewish man who lived alone and worked as a jeweler in a small storefront district, the kind of job that required him to spend long hours bent over a counter under bright lights, handling tools and inspecting fine details. He had gone overseas as a relief worker into a war zone, telling people at the time that he could tolerate the chaos because he was useful there, because someone had to sort supplies, carry water, and help get children and families to safer ground. The day that changed him came when he was moving through a damaged school building that had been turned into a shelter. In the crush of bodies and shouting, he suddenly heard children crying from a back room, saw men carrying long metal objects that could have been tools or weapons, and felt an unexpected hand clamp onto his shoulder as someone tried to pull him aside. At the same instant, his own heart began pounding so hard that he could feel it in his throat. Since then, Ethan has said that even the smallest cue can drop him back into that moment without warning: the slam of a door near his apartment, a child wailing on the sidewalk, or the jolt of his pulse during an ordinary walk to work can bring the whole scene back with a force that feels immediate and overwhelming. He does not experience these memories as distant recollections. When one of those cues hits, it does not stay a cue for long; the sound or sensation itself seems to drag him straight back into the damaged school, and the memory arrives as if it is happening again rather than being remembered. He describes them as more real than his everyday life, vivid in their sounds and bodily sensations, and at times he feels the emotional intensity of the event flood him without any clear image at all, as if terror arrives first and the picture follows, if it follows at all. Because the memory comes back so vividly, he starts noticing reminders everywhere - a child crying outside the storefront, a hard jolt in his chest, a stranger's hand near his shoulder - and each one gets read as another sign that the event is close behind him.\n\nWhat has made those intrusions so hard to escape is the way Ethan now watches the world. Since returning home, he has been on constant alert for potential weapons or dangerous objects in any environment, and he cannot settle unless his back is against a wall where he can see the room. Even when friends or coworkers tell him he is safe, he finds it impossible to believe them. Living at that pitch of threat keeps the school memory active in his mind; the more dangerous the world feels, the more readily the scene returns, as though his body has to keep revisiting it to stay prepared for what might happen next. In his mind, safety is something other people can afford to assume, not something he is allowed to trust. That vigilance has made ordinary places feel full of hidden threat, and it also keeps the war zone memory close at hand, because every knife on a restaurant table, every heavy tool in the jewelry shop, every sudden movement near him seems to confirm that danger can appear anywhere. Once he is in that threat state, almost anything can turn into a reminder - the metal edges of a ring tray, a customer shifting too quickly at the counter, a door opening behind him - and the world around him starts to look arranged around the event. When he is scanning for threats, small physical sensations become loaded too. If his heart starts racing while he is leaning over a display case, he notices it instantly, and that pounding body sensation can pull the entire memory back into the room with him. Likewise, the sound of children crying outside the storefront or in the apartments above his shop can do the same. It does not matter that he knows he is in his own neighborhood; the fear in his body makes the past feel present.\n\nEthan has tried hard to manage this by talking himself down. He reminds himself that it could have been worse, that other people had it far worse, and he forces himself to think only positive thoughts when the images or feelings rise up. He tells himself to be grateful that he made it home, that he has work, that he is not in a bombed-out school anymore. But the effort of pushing it away has not emptied it out; keeping himself from thinking about it has only left the memory intact and waiting, so that when his guard slips the scene comes back louder and more forceful than before. But these efforts have not given him relief for long. Instead, they often seem to push the memory sideways rather than away, leaving him with the same violent emotional charge and, paradoxically, more scanning. When he tells himself to stay positive, he becomes even more determined not to look at what is wrong, and then the memory returns with its full force in some stray detail-a child's cry, a shoulder brush from a stranger, his own pulse thudding in his chest. At those moments he begins checking the surroundings all over again, reading every corner of the room for danger, and the more he searches, the more dangerous the world appears. The habits built out of trying to manage his fear have also drawn a map of reminders around him, so that every route he avoids in the neighborhood, every place he chooses not to stand in the shop, and every hand he keeps at arm's length becomes its own signal that the attack still matters. The shop has become especially difficult because he cannot control where customers stand or where their hands move, and an unexpected touch from behind the counter can make him jump hard enough that he has embarrassed himself in front of clients. Over time he has started choosing positions in the shop and in restaurants that let him keep his back protected, and he has cut short social outings because he cannot relax enough to stay.\n\nThe cost has been growing. Ethan has become quieter with friends, less willing to meet people after work, and increasingly isolated in his apartment, where he still finds himself scanning the rooms before he can sit down. His days are organized around not being startled, not being cornered, not hearing children cry if he can help it. He finally sought help after a morning in the shop when his heart began racing as a parent and child passed outside, the child crying against the glass while a customer touched his arm from behind to ask a question. The memory hit him so fully that he had to step into the back room and sit on the floor until he could breathe. He came to treatment afraid that his body and mind were no longer obeying him, and most afraid that he would keep living as if the war were still happening, unable to trust that he is truly home.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

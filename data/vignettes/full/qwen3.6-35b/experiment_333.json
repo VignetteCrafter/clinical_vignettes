@@ -1,0 +1,173 @@
+{
+  "persona_id": 333,
+  "source_persona_id": 333,
+  "experiment_timestamp": "2026-05-03 20:52:19",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 27,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Sexual assault",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Sexual Situations",
+        "value": "Sexual situations or intimacy"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociation",
+        "value": "I pretend it happened to someone else"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Body Shame",
+        "value": "I feel ashamed of what happened to my body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.112,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6031,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8707,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8383,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7268,
+    "Maladaptive Strategies -- Threat": 0.2592
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5788285714285715,
+  "edge_density": 0.35,
+  "vignette_word_count": 633,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2683,
+    "output": 758,
+    "total": 3441
+  },
+  "vignette": "Amir remembered the hotel ballroom as a blur of polished marble and low jazz, the night of the regional therapy conference bleeding into an unmarked elevator ride. The man who cornered him against the service corridor did not speak much; he just pressed a heavy, familiar blend of sandalwood and amber cologne into Amir's face, the scent so thick it felt like wool stuffed in his nose. When Amir tried to push him away, a sharp, twisting pain bloomed across his right ribs, a somatic anchor that would never truly fade. The forced sexual contact lasted only minutes, but it left a hollow, burning awareness in his pelvis that turned every subsequent moment of physical closeness into a trap, making the olfactory, somatic, and intimate cues he later encountered feel inescapably tied to that original violation. In the weeks that followed, the rehabilitation clinic where Amir worked as a physical therapist became a minefield. When a senior colleague leaned over his desk to discuss a treatment plan, wearing a similar citrus-and-woods fragrance, Amir's chest tightened until he had to excuse himself to the restroom. The heavy cologne and the familiar ache in his ribs did not just remind him of the night he was violated; they confirmed his worsening belief that he could never rely on himself to stay safe, that his body was permanently marked with shame, and that he would never feel normal emotions again. That conviction did not remain passive. It fed directly into a state of perpetual alarm, his shoulders hiking to his ears the moment a patient's gurney rolled too quickly down the hall or a colleague reached to pat his shoulder without warning. Because his nervous system constantly braced for sudden impacts, Amir found himself retreating into his own skull. He began pretending these violent encounters were happening to other therapists at conventions, carefully steering his thoughts away from the event while constantly scanning his own frame for new twinges of injury. Every unexpected jolt-the drop of a chart, the sudden turn of a partner in bed-ripped through him as if he were still backing into a wall, and because he could not trust his own reactions to make sense, he began to treat every familiar scent and every shift in physical proximity as an immediate threat, a feedback loop that tightened with every missed shift and every evening spent lying rigid beside his wife, his hand hovering over her arm but never landing. His belief that he was fundamentally damaged did not just spark alarm; it recalibrated his perception, ensuring that ordinary clinic interactions continued to detonate his startle response. The sheer frequency of these false alarms kept his nervous system in overdrive, ensuring that every familiar scent and every shift in physical proximity continued to register as an immediate threat. Avoiding the memory and dissociating from daily sensations meant that no safe experiences could overwrite the trauma, so ordinary cues continued to detonate his startle response, a minor but persistent static that barely registered beneath the louder machinery of his fear. Six months into his marriage, the silence in their bedroom had grown louder than the trauma itself. He had come to believe he would never feel normal emotions again, that any attempt at intimacy would only confirm his damage. The final push to seek treatment came when he dropped a sterile tray during a routine assessment, watching it scatter across the tile while his own heart hammered against his bruised ribs, realizing he was no longer capable of holding his patients or his own life together. He had come to the clinic not to dissect the past, but to find a way to stop flinching from a touch that meant care, hoping, against all his current evidence, to finally trust his own body again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

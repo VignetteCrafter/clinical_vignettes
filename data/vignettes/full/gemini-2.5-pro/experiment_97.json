@@ -1,0 +1,210 @@
+{
+  "persona_id": 97,
+  "source_persona_id": 97,
+  "experiment_timestamp": "2026-05-02 17:05:41",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 52,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Widowed",
+    "occupation": "Actor",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Media Exposure",
+        "value": "Related media content"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Auditory (Sounds)",
+        "value": "Related sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Avoid Crowds",
+        "value": "Crowded places such as shopping centres or public events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1376,
+    "Triggers -- Threat": 0.5928,
+    "Triggers -- Memory": 0.8256,
+    "Triggers -- Negative Appraisals": 0.2979,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.3445,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.9024,
+    "Memory -- Threat": 0.1965,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2361,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7367,
+    "Threat -- Triggers": 0.1773,
+    "Maladaptive Strategies -- Memory": 0.654,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8778,
+    "Maladaptive Strategies -- Triggers": 0.5394,
+    "Maladaptive Strategies -- Threat": 0.9947
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5366642857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 957,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11807,
+    "output": 14534,
+    "total": 26341
+  },
+  "vignette": "Omar was an actor who had spent his life commanding attention, but for the last eighteen months, he had been trying to disappear. The trauma arrived on a warm summer evening at an outdoor music festival, the kind he and his wife, Layla, had always loved. He remembers the music, the scent of food from the stalls, and the press of the happy crowd. Then, the blast. It wasn't the sound he remembered most clearly, but the silence that followed it, a split second before the screaming began. In the chaos, he was separated from Layla. His memory of that time is not a film but a series of horrifyingly still photographs: a dropped teddy bear on the dusty ground, the face of a terrified child, a flash of Layla's blue scarf in the distance. He found her near a collapsed vendor tent, and the minutes that followed before the paramedics arrived are a void, a space filled only with a guilt so profound it felt like a physical weight. He will never forgive himself for not reaching her sooner, for not doing more.\n\nIn the weeks that followed, the world became a minefield of reminders. Every news report about the attack, which officials were slow to label and for which no one was ever arrested, felt like a personal accusation. This media exposure would bring back those disconnected, photographic pieces of memory, each image reigniting the intense horror and shame he felt that night. He came to believe that the institutions meant to protect them had failed utterly, and the lack of accountability was a constant, simmering source of anger. The memories themselves were a source of torment; when they surfaced, they brought with them a fresh wave of guilt over his perceived inaction, a feeling that cemented itself as a core part of his identity.\n\nThis potent combination of fragmented memories and corrosive self-blame nourished a pervasive sense of threat. Omar began to feel that safety was an illusion; even when friends assured him he was okay, he found it impossible to believe them. Feeling this afraid all the time, he had eventually come to accept the conclusion his body kept offering: that he was permanently broken, fundamentally changed for the worse by his failure to protect Layla. This constant state of high alert made it impossible to focus, and he found himself unable to learn lines or concentrate during auditions. The strong negative emotions-fear, guilt, and a deep, chilling horror-were always just beneath the surface. This ever-present threat drove him to systematically dismantle his own life. He began avoiding crowded places, turning down roles that required performing in large theatres or on busy film sets. He developed an acute fear of being by himself, certain that something terrible would happen if he were alone in his apartment.\n\nThe triggers were everywhere. The sound of a child crying in the grocery store sent a jolt of adrenaline through him, instantly conjuring a photographic recall of the terrified child at the festival and flooding him with a sense of imminent danger. This surge of fear was so overwhelming that he would abandon his cart and flee the store, reinforcing his decision to avoid public spaces. By never staying long enough to see that the danger would pass, his nervous system only learned one lesson: flight was what had saved him, confirming that the threat must have been real and severe. Each retreat solidified his negative appraisals of himself as a coward who had failed to act. The sound didn't just bring fear; it brought a fresh wave of certainty that he was to blame, that he should have been able to protect everyone.\n\nHis world has now shrunk to the four walls of his apartment, though he is rarely there alone. He arranges for friends to visit constantly, going along with whatever they want to do just to keep them from leaving. This people-pleasing is exhausting, and the constant presence of others gives him more time to ruminate on his failures, reinforcing the guilt that gnaws at him. His avoidance of crowds and public life has made him hyper-vigilant to triggers within his own home; the sound of a siren from the street or a news segment on his friend's laptop can send him into a panic. In direct response to these now-familiar sounds, he has developed rigid rules for anyone visiting, such as keeping the television permanently off and insisting friends use headphones, strategies that have begun to strain even his closest relationships. This constant fear, fed by his belief that the world is fundamentally unsafe and that he is unforgivably culpable, has become its own trigger, making him scan every room and every face for danger. When a memory fragment does break through-a snapshot of Layla's smile from earlier that day-he immediately starts a conversation or suggests an activity, a desperate strategy to push the image away. This avoidance ensures the memories remain disconnected and toxic, unable to be processed or integrated.\n\nOmar came to therapy after his agent of twenty years told him he was becoming unemployable. The call came just after a close friend had gently remarked that being with him felt like being with a ghost. He realized his strategies were not preserving his safety; they were dissolving his identity. He is terrified of the silence of being alone, but he is now just as frightened by the person he has become in the company of others. He hopes therapy can offer some relief, but he is deeply afraid of confronting the belief that has become his truth: that he failed the person he loved most, and that no amount of forgiveness, from himself or anyone else, could ever change that.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

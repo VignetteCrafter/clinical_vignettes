@@ -1,0 +1,173 @@
+{
+  "persona_id": 222,
+  "source_persona_id": 222,
+  "experiment_timestamp": "2026-05-02 23:40:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Social Media Manager",
+    "trauma_type": "Police violence",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1092,
+    "Negative Appraisals -- Threat": 0.7013,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6059,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7023,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6222,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4804,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1961,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4882,
+  "edge_density": 0.35,
+  "vignette_word_count": 618,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2852,
+    "output": 2879,
+    "total": 5731
+  },
+  "vignette": "Karim is fifty-six and works as a social media manager for a regional news outlet. The violence happened on a Tuesday night, after a long shift monitoring trending feeds. A police officer pulled him over for a broken taillight, and within minutes Karim was on the ground, his face pressed into the asphalt, a knee grinding into his back. He tasted blood from his split lip-metal and salt-and felt an explosion of rage that he could not act on. When the officer finally let him go without charges, Karim drove home in silence, his hands shaking on the wheel. He had not fought back; he had stayed still, said \"yes sir,\" and that felt like a betrayal of everything he believed about himself.\n\nIn the weeks that followed, the world rearranged itself. Karim came to believe that people are not what they seem, that danger hides behind uniforms and polite routines. He was certain the world is a dangerous place, and that he had acted in ways that go against who he is-that he had been weak, complicit. These appraisals became the lens through which he saw every interaction. He began to feel a constant thrum of fear and shame, and even at home, behind locked doors, he could not relax. Before sitting down in any room, he would note where the doors were, which windows opened, which direction led to the street.\n\nHis job required him to scroll through dozens of news clips and user-generated videos each day. The sight of a police cruiser or a raised voice in a clip would spike his heart rate, and he learned to avoid entire categories of content-anything about police brutality, protests, even crime dramas. He told himself he was being practical, but he also began to avoid strong feelings altogether, staying emotionally flat because he was afraid that one sharp emotion might tip him into the rage that still lived under his ribs. The avoidance, however, only made the memory more stubborn. When the taste of blood returned-sometimes without warning, in the middle of a meeting or while brushing his teeth-he would push the memory away before it could fully form, but the rage always arrived first, hot and familiar, and then he would be scanning the room again, checking for exits, unable to focus on anything else.\n\nOver months, these patterns tightened. The threat he felt-the constant scanning, the inability to relax, the sense that he was never truly safe-confirmed his original appraisals: yes, the world is dangerous, and no, he cannot trust anyone. Each time he avoided a feeling or a video, he reinforced the belief that he could not handle what was inside him, that he had become someone who acted against his own values by staying silent and passive. The very strategies he used to protect himself made the memory more intrusive and the rage more volatile, and that in turn kept his threat system lit up every hour of the day.\n\nHis wife noticed he had stopped watching television with her, that he flinched at the sound of sirens, that he checked the street before leaving for work. At work, his supervisor mentioned that his curated feeds had become narrow, too safe. Karim knew he was falling behind, but the thought of accidentally seeing a video of police violence made his mouth go dry. He came to therapy because his sleep had fractured and his wife had said, gently, that she missed him. What frightened him most was not the memory itself, but the possibility that the rage he felt on recall might one day erupt in a way he could not control-that he might become the person the officer had assumed he was.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

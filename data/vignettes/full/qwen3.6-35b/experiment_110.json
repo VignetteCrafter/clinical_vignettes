@@ -1,0 +1,210 @@
+{
+  "persona_id": 110,
+  "source_persona_id": 110,
+  "experiment_timestamp": "2026-05-03 15:48:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6746,
+    "Triggers -- Memory": 0.2923,
+    "Triggers -- Negative Appraisals": 0.2016,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3351,
+    "Negative Appraisals -- Threat": 0.6965,
+    "Negative Appraisals -- Memory": 0.5712,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3201,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2839,
+    "Threat -- Memory": 0.6828,
+    "Threat -- Negative Appraisals": 0.4852,
+    "Threat -- Triggers": 0.777,
+    "Maladaptive Strategies -- Memory": 0.1177,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0912,
+    "Maladaptive Strategies -- Triggers": 0.8282,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4541,
+  "edge_density": 0.7,
+  "vignette_word_count": 640,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2903,
+    "output": 784,
+    "total": 3687
+  },
+  "vignette": "At sixty, Eleanor Vance, a recently divorced state representative, sat in my office trembling as she recounted how her political career unraveled. Three years ago, she was behind the wheel of her campaign coordinator's silver sedan, rushing to catch a train for a district fundraiser. The rain slicked the intersection when her foot slipped on the wet brake pedal, sending the car careening into the side of a delivery truck. The crunch of metal, the shriek of tearing glass, and the sudden, suffocating silence that followed are etched into her mind. She had accidentally caused a severe cervical injury to the truck driver. Now, every time Eleanor hears voices raised in a packed campaign office or on the evening news, the memory of that impact floods back before she can shield herself. The sound of shouting immediately pulls her mind back to the exact moment the cars collided, and the vivid images of crushed bumpers and shattered windshields do not just remind her of the past; they instantly provoke a wave of nausea, a racing heart, and a cold dread that steals her ability to focus on the budget proposal she is supposed to be debating. Because she interprets these intrusions as proof that she is permanently humiliated and will never forgive herself for not steering away sooner, the mere sound of raised voices quickly hardens into a heavy conviction that the disaster was entirely her fault. As the months passed, the memories themselves began to dictate her physiology. When the auditory recall of screeching tires and a passenger's sharp gasp intruded during her town halls, Eleanor's body reacted as if the collision were happening again. Her shoulders locked, her breath hitched, and the familiar storm of guilt, horror, and self-directed anger rose unbidden. As her heart hammered and her neck seized, her mind struggled to access the deliberate narrative of the event, leaving only the raw, painful fragments. Each physiological surge only reinforced her catastrophic self-judgments, convincing her that if she could not control her own reactions, she was fundamentally broken. This constant physical dread and emotional flooding trained her nervous system to mistake ordinary stimuli for imminent danger, so that every shout or sudden movement instantly became a new trigger. The heavier her conviction of self-blame became, the more sharply the fragmented scenes of the crash surfaced in her mind, refusing to be buried. Because she believed she was permanently humiliated and would never forgive herself for her inaction, her mind continuously manufactured feelings of horror and shame, which immediately spiked her pulse and tightened her chest. This conviction, in turn, compelled her to withdraw completely from stressors and to suppress every emotion, lest they reopen the wound. She stopped driving entirely, avoiding vehicles as both driver and passenger, a choice that quickly isolated her from her constituents and cost her a key committee chairmanship. During a packed committee hearing last autumn, a lobbyist's raised voice at the microphone sent her scrambling to the stairwell, convinced the room was about to collapse. The physical reactivity and emotional overwhelm became so exhausting that she had to abandon driving and shun stressors to survive the day. The unprocessed memories grew louder, the self-recriminations deepened, and her hyper-vigilance sharpened until even the rustle of a campaign brochure or the sudden click of a car door triggered the same visceral alarm. Eleanor sat in my office now, her hands trembling around a paper cup of water, afraid that if she ever stepped behind the wheel again or allowed herself to feel the full weight of her guilt, she would permanently lose her career. Yet, beneath the terror, she was quietly hoping that someone could finally help her untangle the past from the present, so she might speak on the floor of the statehouse without bracing for a crash that had already happened.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

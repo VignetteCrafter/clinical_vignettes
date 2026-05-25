@@ -1,0 +1,173 @@
+{
+  "persona_id": 222,
+  "source_persona_id": 222,
+  "experiment_timestamp": "2026-05-02 18:12:34",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Social Media Manager",
+    "trauma_type": "Police violence",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1092,
+    "Negative Appraisals -- Threat": 0.7013,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.6059,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7023,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6222,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4804,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1961,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4882,
+  "edge_density": 0.35,
+  "vignette_word_count": 596,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2841,
+    "output": 4808,
+    "total": 7649
+  },
+  "vignette": "Omar, a 56-year-old social media manager, sought help after months of escalating distress had begun to unravel the fabric of his once-stable life. The precipitating event, a harrowing encounter with police violence, had occurred nearly a year prior. He had been driving home from a late shift, a routine commute, when he was pulled over. What began as a seemingly innocuous stop quickly escalated into a violent and dehumanising ordeal, leaving Omar pinned to the ground, his face pressed against the asphalt. He vividly recalled the metallic tang of blood in his mouth mixed with the gritty taste of the pavement, a sensation that would later return with startling clarity whenever the memory resurfaced. The profound sense of powerlessness and injustice he experienced that night left an indelible mark, shattering his former sense of security.\n\nIn the aftermath, Omar found himself grappling with an overwhelming tide of negative emotions - a potent cocktail of fear, horror, shame, and a simmering rage that felt alien to his usual calm demeanour. He had come to believe, with a chilling certainty, that the world was a dangerous place and that people, especially those in positions of authority, were not what they seemed. This conviction that the world was inherently dangerous and people were not to be trusted led him to adopt a rigid approach to his emotions, actively suppressing both positive and negative feelings, hoping to numb himself to the pain. These beliefs kept him in a perpetual state of hyper-vigilance, making it impossible for him to relax, even within the supposed safety of his own home. He would constantly scan his environment for signs of threat, and whether at his office or a restaurant with his wife, he always identified potential escape routes before he could even begin to feel comfortable.\n\nWhenever the memory of that night surged back, often with the metallic taste of blood and dust, this immediate, visceral recall would plunge him into a state of intense threat. He would feel an intense rage on recall, a burning anger that consumed him, making true relaxation an impossibility. The constant, exhausting feeling of being under threat drove him further into his maladaptive strategies. He started avoiding all media, unable to bear the news stories or fictional depictions of similar events, fearing they might trigger another flashback. This unceasing vigilance and the pervasive sense of threat only served to solidify his conviction that the world was indeed a perilous place, and that his own values had been violated by the actions he was forced to endure, leaving him feeling less than himself.\n\nHis determination to avoid all feelings and media, while offering a temporary reprieve from the immediate distress, also meant he was constantly pushing the memory away before he could fully recall it, leaving it fragmented and unprocessed. This avoidance became particularly challenging in his role as a social media manager, where he found himself unable to engage with certain news cycles or trending topics, directly impacting his job performance and creating tension with his team. Paradoxically, these very attempts to avoid distress, by keeping him isolated from new experiences and perspectives, reinforced his deep-seated negative appraisals about the untrustworthiness of others and the inherent danger of the world. He realised that his constant state of unease and his inability to truly connect with his wife, who felt increasingly shut out, was unsustainable. He was seeking help because he was tired of living in a world he perceived as a constant threat, desperate to find a way back to the man he was before that night.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

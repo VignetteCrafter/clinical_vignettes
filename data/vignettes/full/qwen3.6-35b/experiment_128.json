@@ -1,0 +1,181 @@
+{
+  "persona_id": 128,
+  "source_persona_id": 128,
+  "experiment_timestamp": "2026-05-03 16:11:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Widowed",
+    "occupation": "Social Worker",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 45
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      },
+      {
+        "key": "Thought Suppression",
+        "value": "I try to push them out of my mind"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.5473,
+    "Triggers -- Negative Appraisals": 0.571,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3304,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.869,
+    "Negative Appraisals -- Triggers": 0.862,
+    "Memory -- Maladaptive Strategies": 0.5358,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.8212,
+    "Memory -- Triggers": 0.4595,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7363,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6369444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 754,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2894,
+    "output": 911,
+    "total": 3805
+  },
+  "vignette": "Thirty years earlier, the pediatric intensive care unit had held a sharp, unyielding scent of antiseptic, a smell that would forever anchor Layla to the night her son's breathing failed. She had watched nurses thread IV drips into his fragile arms, the glint of needles and the rhythmic beaming of monitors becoming inseparable from the moment his life hung in the balance. Now, at eighty, the same clinical odor drifting from a community center's cleaning cart, or the sight of a physical therapist's tubing, instantly pulled the old emergency forward in her mind. Rather than a coherent scene, the recollection arrived as a suffocating wave of emotion without a clear image, uncontrolled access that flooded her chest before she could even brace herself. The sensory cue did not merely remind her of the past; it actively forced the memory forward, stripping her of the present moment and leaving her breathless in the middle of a mundane afternoon. As the unbidden recollection rose, Layla's own narrative quickly shaped it into evidence of her unraveling. The sudden appearance of loss themes in a neighbor's quiet conversation did not just stir sadness; it activated her core belief that she was permanently changed for the worse, stripped of the capable woman she once knew. She recognized this pattern well: the sensory intrusion first delivered the raw emotional recall, and that same recall then cemented her judgment that she had violated her deepest values by failing to shield her child. Every time the memory surfaced, it did not simply exist alongside her; it actively reinforced the conviction that she was fundamentally altered and powerless to prevent catastrophe. The appraisal did not linger in isolation; it directly fed back into her nervous system, ensuring that each future encounter with medical equipment or hospital-adjacent spaces felt dangerously immediate. Convinced that she was broken and helpless to halt life's sudden blows, Layla began to construct a careful perimeter around her daily existence. The conviction that she had acted against her own moral compass did not sit quietly; it directly dictated her retreat from going out and her steadfast refusal to enter hospitals, ambulances, or even routine physical examinations. When the overwhelming grief on recall became too heavy, she learned to push the thoughts out of her mind, not because they faded, but because she could no longer tolerate the weight of feeling them. This thought suppression, paired with her physical withdrawal, gave her a temporary sense of control, yet each avoided doctor's visit and each time she turned away from stepping outside served not as relief, but as active fuel for her self-judgment. The more she insulated herself, the more her professional identity as a social worker faded into the background, replaced by a quiet, persistent dread of the very environments she once navigated with ease. Her belief in her own permanent damage did not remain abstract; it actively shaped how the past returned, ensuring that each recollection arrived stripped of context and loaded with the same suffocating dread. Layla began to notice how the appraisal of her own powerlessness actively recalibrated her perception of the present, transforming routine hospital odors and passing conversations about loss into immediate threats. The memory's sudden intrusion did not stay contained; it directly amplified her physiological response to needles and clinical spaces, making each visual cue feel dangerously familiar. These sharpened triggers then reached back to hijack her recall, delivering that same emotion without image, which in turn magnified the grief on recall. The cycle tightened over the years: each suppressed thought and each retreated room reinforced the appraisal, which birthed new triggers, which fed the memory, which justified further avoidance. Now, at eighty, widowed and living alone, Layla found herself standing outside her primary care clinic, her hand gripping a paper cup of cold tea as the antiseptic scent from the adjacent pharmacy window caught her breath. A recent fall had forced her into physical examinations she had spent decades avoiding, and the uncontrolled access of her son's final days would surface so violently that she could no longer pretend to hold it back. What frightened her most was not the memories themselves, but the certainty that she had permanently damaged her capacity to live, that she had violated the values of care she once taught others. She had finally come to the intake room hoping for a way to step outside without feeling the floor give way, desperately seeking a path back to the life she had convinced herself she could no longer inhabit.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

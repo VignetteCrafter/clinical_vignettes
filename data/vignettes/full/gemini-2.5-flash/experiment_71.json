@@ -1,0 +1,175 @@
+{
+  "persona_id": 71,
+  "source_persona_id": 71,
+  "experiment_timestamp": "2026-05-02 16:17:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Welder",
+    "trauma_type": "Torture",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Entrapment",
+        "value": "Having no options"
+      },
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Auditory/Threat",
+        "value": "Gunshot noise"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Memory Detachment",
+        "value": "I detach myself from the memories"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2146,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0688,
+    "Triggers -- Negative Appraisals": 0.2883,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3304,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2747,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.1043,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.2135166666666667,
+  "edge_density": 0.3,
+  "vignette_word_count": 670,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6383,
+    "output": 10554,
+    "total": 16937
+  },
+  "vignette": "Ricardo, a 70-year-old man with hands calloused from decades as a welder, carried a past that felt as immediate as the sparks flying from his torch. He had been a young man in his home country when the paramilitary forces swept through his village. He remembered the rough hands that seized him, the suffocating darkness of the makeshift prison, and the chilling certainty that he had no options, utterly trapped. The violence was relentless, punctuated by the terrifying crack of gunshots nearby, each sound a stark reminder of the fragile line between life and death. He vividly recalled the desperate pleas of others, and his own inability to intervene, a frozen terror that left him with a gnawing guilt. He was certain the event happened because of his perceived inaction, a deep-seated conviction that he should have done more to stop what happened, a self-blame that had festered for decades.\n\nNow, years later and widowed, the world outside his welding shop in America held its own dangers. A sudden, sharp clang of metal, the backfire of a truck, or even the insistent ringing of a phone could plunge Ricardo back into that past. These auditory triggers, reminiscent of the gunshots he endured, immediately caused the memory to feel as if it were happening right now, the sounds echoing the very moment of his capture. When these triggers struck, the intense rage he felt during the torture would surge through him, an uncontrollable fury directed at his tormentors and, often, at himself. The memory's visceral presence, coupled with this intense rage on recall, made him hypersensitive to anything that might bring it forward, effectively turning the memory itself into a potent trigger for further distress.\n\nThe constant threat of these re-experiencings shaped his daily life. When a trigger occurred, such as the loud, unexpected bang of a dropped pipe at work, Ricardo's mind would instantly detach himself from the memories, a desperate attempt to create distance from the terrifying immediacy. Each of these sudden sensory assaults deepened his pervasive negative appraisal that you can never know who will harm you, reinforcing his conviction that danger was ever-present and unpredictable. He would also try hard not to think about the trauma at all, pushing any intrusive thoughts deep down. These maladaptive strategies, however, offered only temporary respite. His pervasive negative appraisal that you can never know who will harm you made him constantly vigilant, turning innocuous situations into potential threats. This heightened state of alert inadvertently increased the frequency of triggers; a casual glance from a stranger, or a sudden movement, could be misinterpreted, activating his underlying fear.\n\nThis deep-seated fear that you can never know who will harm you also dictated his interactions. He found himself becoming overly compliant when feeling even slightly threatened, whether by a demanding customer or a frustrated colleague. He would acquiesce to avoid any potential conflict, believing it was safer to appease than to assert himself. This fawning response, coupled with his ingrained inaction guilt, meant that any situation where he felt he had not adequately protected himself or others would compel him to suppress thoughts of the trauma, believing that dwelling on it only intensified his self-reproach.\n\nRicardo's life had become a series of careful manoeuvres to avoid his triggers. He had grown increasingly isolated since his wife's passing, finding solace only in the repetitive, solitary work of welding. Yet, even there, the sudden sparks and metallic noises could be overwhelming. When he tried to explain to his doctors or a sympathetic neighbour what had happened to him, he would lose the thread and simply couldn't finish, the words getting stuck, the narrative too fragmented and painful to articulate coherently. This inability to clearly explain what happened only deepened his sense of isolation and reinforced his belief that no one could truly understand the horror he carried. He had finally sought help, exhausted by the relentless cycle of fear and rage, hoping to find a way to quiet the past that refused to stay there.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

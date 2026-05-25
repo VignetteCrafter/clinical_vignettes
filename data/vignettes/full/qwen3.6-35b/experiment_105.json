@@ -1,0 +1,177 @@
+{
+  "persona_id": 105,
+  "source_persona_id": 105,
+  "experiment_timestamp": "2026-05-03 15:41:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 78,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Widowed",
+    "occupation": "Potter",
+    "trauma_type": "Assault",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Mirror Checking",
+        "value": "keep checking mirrors"
+      },
+      {
+        "key": "Checking Locks",
+        "value": "repeatedly check locks, doors, or windows"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7527,
+    "Negative Appraisals -- Threat": 0.2937,
+    "Negative Appraisals -- Memory": 0.841,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3022,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.8159,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8694,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2452,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5885857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 668,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2755,
+    "output": 801,
+    "total": 3556
+  },
+  "vignette": "Zola was seventy-eight when the old fear finally cracked her resolve, but the fracture began fifteen years prior, on a rain-slicked Tuesday in her Charleston pottery studio. She had been alone at the wheel, knees wide in the damp clay, when the back door yielded to a forced pry. A man had slipped through the shadows, his breath hot against her neck as he pinned her wrists to the spinning wheel. He had dragged her toward the full-length mirror mounted above the glaze shelf, pressing a knife to her throat while the wheel's rhythm matched the frantic drum of her pulse. \"If you make a sound, you lose it,\" he had whispered, the cold metal tracing her jawline until she froze completely. That night, her body had betrayed her. Because she was certain the world was a dangerous place where violence could bypass any threshold, her nervous system remained locked in high gear, and she was unable to relax even when she knew she was in a safe place. Her heart continued to hammer against her ribs as though the stranger were still looming in the doorway. Over the following months, the intrusion of the past fractured her routine. She would wake during the night to check whether she was safe, padding to the hallway to count every deadbolt before returning to bed. Because she believed that if she thought about the event, she will not be able to handle it, she tried hard not to think about the trauma, burying the experience beneath forced breathing exercises. That suppression, however, only acted as a pressure valve, making the memory force its way into her mind when she do not want it to. Each time she remembered the frightening event and felt like it was happening right now, the recurrence cemented her fear that the world was a dangerous place and her body kept reacting as if she were still in danger even when she was safe. The relentless threat monitoring in her waking hours-constantly listening for sounds that might mean someone is entering my home-left her frayed, and this perpetual state of alert directly fueled her need to repeatedly check locks, doors, or windows long after she had settled for the evening. As the cycle tightened, her livelihood and relationships began to fray. The pottery wheel, once her sanctuary, became a trap of hyperawareness. She could no longer center the clay without scanning the studio's glass front door, her hands trembling so badly that her work collapsed repeatedly. Former students stopped visiting after she began apologizing for her constant interruptions to check the peephole, her isolation deepening as she refused to leave the property. The visual memories soon dictated her daily movements, and when those images, mostly pictures or images, forced their way into her mind, the visceral pull drove her to rush to the door, her fingers fumbling over the deadbolts until the memory passed. The endless cycle of keep checking mirrors and suppress thoughts only deepened her conviction that she could not handle the event if her guard dropped, trapping her in the very vulnerability she sought to avoid. Every completed circuit of lock checks and every flash of the glaze shelf reinforced the idea that her own body was an enemy she could never control. Over the subsequent years, the loop tightened into an inescapable rhythm. Her mirror checking had become a reflexive ritual, especially when the uncontrolled memories surfaced, and the more she relied on these behaviors to keep the terror at bay, the more she internalized the conviction that the world remained dangerous. Now, standing in her quiet studio with the kiln cold, Zola had finally come to the therapist's office. She had stopped teaching, her hands stained with dried clay and her nights broken by waking alert, and she was seeking help most because she was terrified she would never feel safe in her own home again. She hoped, with a fragile certainty, that someone might finally help her quiet the alarms.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "persona_id": 365,
+  "source_persona_id": 365,
+  "experiment_timestamp": "2026-05-02 19:52:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Dancer",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Certain Songs",
+        "value": "Certain songs"
+      },
+      {
+        "key": "Crowding/Overstimulation",
+        "value": "Crowded spaces"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Failed Role",
+        "value": "I have failed in my most important role in life"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3482,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7473,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9775,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8252,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5244
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.68452,
+  "edge_density": 0.25,
+  "vignette_word_count": 667,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2899,
+    "output": 6189,
+    "total": 9088
+  },
+  "vignette": "Arthur, a 56-year-old married dancer, had always found solace and expression in movement. His life revolved around the rhythm of rehearsals and the quiet dedication of his craft until a harrowing evening two years ago. Driving home late after a particularly demanding performance, exhaustion had blurred his focus for a fatal second. His car struck another, and the image of the crumpled vehicles, the blare of sirens, and the knowledge that he had accidentally caused serious injury to the occupant became an indelible scar on his memory. Immediately, an overwhelming sense of guilt consumed him; he was certain that he had failed in his most important role in life, not just as a dancer, but as a responsible human being. He felt he should have protected others, and he had catastrophically failed, a belief that hardened into an unyielding conviction that he would never forgive himself for not doing more to stop what happened.\n\nIn the months that followed, Arthur found his world shrinking. The constant internal dialogue of his \"Inaction Guilt\" and the profound belief that he had \"failed to protect others\" meant that even the most innocuous stimuli could plunge him back into despair. He became acutely sensitive to \"certain songs,\" especially those that had been playing on the radio during the accident or in the immediate aftermath, and the sudden appearance of any \"crash imagery,\" even a fleeting news report of cars hit by accident, would send a jolt of dread through him. The profound shame and self-reproach stemming from his conviction that he had \"failed in his most important role in life\" meant these triggers immediately pulled him back into the overwhelming feeling that he \"will never forgive myself for not doing more to stop what happened,\" each encounter reinforcing his negative appraisals.\n\nTo cope with this relentless internal torment, Arthur developed a series of maladaptive strategies. The weight of his guilt and the belief that he had \"failed to protect\" others became so unbearable that he started to actively \"suppress thoughts\" about the trauma, pushing them away whenever they threatened to surface. He also began to \"avoid the location\" of the accident, taking long, circuitous detours even if it meant significant inconvenience. In his quiet moments, however, he couldn't help but \"dwell on how I used to be before the event,\" constantly comparing his present, burdened self to his past, unburdened existence. Yet, this constant mental effort to suppress thoughts, combined with the energy spent navigating his life around avoided places, paradoxically kept him on edge. The more he tried to push away the memories and avoid reminders, the more he felt an underlying sense of dread, finding himself \"unable to relax even when I know I am in a safe place.\" His body remained tense, and he started having \"difficulty falling asleep because I need to stay alert,\" as if guarding against the return of the thoughts or another catastrophe.\n\nThis pervasive sense of \"threat,\" the constant feeling of needing to stay alert and his inability to relax, made Arthur incredibly sensitive to his environment. His nervous system remained on high alert, meaning that even a subtle snatch of a \"certain song\" or the slight jostle of a \"crowded space\"-like the theatre lobbies he once navigated with ease-would instantly register as a significant threat, triggering a cascade of distress and intrusive memories. His occupation as a dancer became increasingly fraught; the \"crowding\" of a stage or a busy rehearsal hall felt suffocating, and his \"concentration\" during intricate choreography suffered, leading to mistakes and frustration. He found himself withdrawing from public performances, the thought of being in a \"crowded\" theatre filled with an audience becoming a source of intense anxiety. His wife, noticing his increasing isolation and constant tension, urged him to seek help. Arthur now felt trapped in a tightening loop, exhausted by his efforts to escape a past he couldn't outrun, and terrified that he would never again find peace or joy in the dance that had once defined him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

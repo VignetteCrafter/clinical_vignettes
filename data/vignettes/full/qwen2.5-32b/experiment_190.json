@@ -1,0 +1,179 @@
+{
+  "persona_id": 190,
+  "source_persona_id": 190,
+  "experiment_timestamp": "2026-05-04 04:30:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Editor",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Being Criticised",
+        "value": "Being criticised or corrected"
+      },
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Offender Cues",
+        "value": "Seeing the offender"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Dehumanization",
+        "value": "I feel like an object, not like a person"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5918,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9225,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8843,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4227,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3667,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9712,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2151,
+    "Maladaptive Strategies -- Triggers": 0.0953,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5587,
+  "edge_density": 0.4,
+  "vignette_word_count": 519,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2595,
+    "output": 645,
+    "total": 3240
+  },
+  "vignette": "John, a 74-year-old Oceania male, has lived through significant trauma that continues to affect his daily life. As an editor, John's world is filled with constant scrutiny and critique, which are potent triggers for him given the history of physical abuse he endured at the hands of his ex-partner. The experience left deep scars both emotionally and mentally. John's memories of the traumatic event are fragmented and alienating. He recalls specific moments in vivid snapshots but feels detached from them, as if they belong to someone else. This detachment makes it difficult for John to process or integrate these memories into a coherent narrative. When he tries to recall the events, intense rage surges through him, compounding his distress. Being criticized at work, which is an occupational trigger for John, often sends him spiraling back into those fragmented memories. Each critical remark from colleagues triggers not just recollections of past abuse but also feelings of rage and dehumanization. He has come to believe that he is merely an object, not a person worthy of empathy or understanding. This sense of character blame further exacerbates his trauma response. To cope with the intense distress caused by these memories and negative appraisals, John employs maladaptive strategies such as distraction. He often buries himself in work, immersing himself deeply into editing projects to avoid feeling any strong emotions. This avoidance mechanism inadvertently reinforces his memory alienation; he remains disconnected from his feelings, which prevents him from truly processing the trauma. John's tendency to avoid situations or cues related to his ex-partner also serves as a maladaptive strategy. He meticulously avoids places and activities that might remind him of his abuser. However, this avoidance has consequences in his personal life. His fear of seeing his ex-partner at community events leads him to isolate himself socially, further exacerbating his feelings of dehumanization. The intense rage he feels when triggered also contributes to his negative appraisals. John is certain that the event happened because of who he is-a belief that keeps him trapped in a cycle of self-blame and emotional numbness. Over time, this cycle has tightened around him, making it increasingly difficult for him to function without feeling overwhelmed by the memories and subsequent emotions. Recently, John's work performance has suffered significantly due to his inability to concentrate. He has become so consumed by his need to avoid certain triggers that he is often distracted during important meetings or editorial tasks. This occupational impact finally pushed him to seek help. John is most afraid of continuing to live in a state where his memories feel detached and alien, and the trauma continues to dictate his life. Yet, he also harbors a glimmer of hope-that with support, he can begin to integrate his experiences into a more coherent narrative and reclaim some semblance of emotional normalcy. Through therapy, John hopes to navigate these intense triggers, memory distortions, and negative appraisals in a way that allows him to regain control over his life. He is determined to break the cycle of avoidance and distraction, and instead find healthier ways to process and integrate his traumatic experiences.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

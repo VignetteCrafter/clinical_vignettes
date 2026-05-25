@@ -1,0 +1,206 @@
+{
+  "persona_id": 14,
+  "source_persona_id": 14,
+  "experiment_timestamp": "2026-05-02 15:41:02",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Combat Engineer",
+    "trauma_type": "Military",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Fire/Flames)",
+        "value": "Fire or flames"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9517,
+    "Triggers -- Memory": 0.8366,
+    "Triggers -- Negative Appraisals": 0.7515,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9524,
+    "Negative Appraisals -- Threat": 0.0779,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0407,
+    "Memory -- Maladaptive Strategies": 0.8408,
+    "Memory -- Threat": 0.2462,
+    "Memory -- Negative Appraisals": 0.1232,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2637,
+    "Threat -- Memory": 0.6098,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3179,
+    "Maladaptive Strategies -- Triggers": 0.9296,
+    "Maladaptive Strategies -- Threat": 0.9089
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5607785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 861,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7405,
+    "output": 7579,
+    "total": 14984
+  },
+  "vignette": "For Sergeant Elena Robles, the world had fractured nineteen months ago on a dusty road outside Kandahar. She was a Combat Engineer, a master of routes and clearance, but the IED that hit her convoy's lead Humvee was perfectly placed. The blast was a physical blow, a wave of pressure that slammed her against the vehicle's interior. What followed was not a clear sequence but a sensory assault: the searing heat as the vehicle caught fire, the acrid smell of burning fuel and electronics, and the frantic, desperate shouting of her squad. She remembers the specific feeling of intense, dry heat on the left side of her face and the sound of one of her men screaming. Then, nothing coherent. Back home in Texas, the triggers were everywhere. A family barbecue became a minefield. The sight of flames licking the grill sent a jolt of raw adrenaline through her, her body instantly tensing as if for an impact (Triggers -> Threat). The sound of her nephews shouting in the yard wasn't the sound of play, but a phantom echo of panicked voices from the wreckage, pulling the fragmented memory of the attack to the surface without warning (Triggers -> Memory). These moments left her with a profound sense of injustice; she had served her country, yet was now tormented by the very things that should bring joy, a feeling that only deepened her conviction that the world was an unforgiving, dangerous place (Triggers -> Negative Appraisals). The memory itself is a hostile fragment, refusing to form a complete narrative. Elena can't tell the story of what happened, not even to herself. There is only the blast of heat, the sound of shouting, and then a confusing gap. This inability to piece it all together has become a constant source of shame, a private confirmation of her deepest fear: that the explosion had broken something inside her permanently (Memory -> Negative Appraisals). To manage the terror these fragments evoke when they surface, she finds herself constantly scanning her surroundings, her head on a swivel even in the grocery store, looking for threats that aren't there (Memory -> Maladaptive Strategies). The auditory replay of the shouting leaves her body humming with a high-frequency tension for hours, a readiness for a fight that is long over (Memory -> Threat). This core belief-that she is defective and the world is dangerous-now governs her life (Negative Appraisals). It's why her body remains on a constant war footing, muscles tight and breath shallow, braced for disaster (Negative Appraisals -> Threat). To cope with this overwhelming state, she has systematically begun to dismantle her life, avoiding anything she deems potentially stressful, from crowded restaurants to phone calls with old friends (Negative Appraisals -> Maladaptive Strategies). She has also learned to numb her feelings, creating a glassy distance between herself and her husband, a silence that she hopes will keep the chaos at bay. These strategies, however, have only tightened the trap. The constant environmental scanning makes her hyper-aware, far more likely to notice a flicker of flame from a cigarette lighter or a sudden shout from across the street, which in turn activates the entire cycle again (Maladaptive Strategies -> Triggers). Her avoidance of connection has only reinforced her belief that she is fundamentally broken and unable to function like a normal person (Maladaptive Strategies -> Negative Appraisals). The relentless physical tension has become its own engine of distress. It makes it almost impossible to concentrate on the complex engine schematics she once navigated with ease in the motor pool at Fort Hood (Threat). This feeling of being constantly on alert makes her mind more susceptible to the intrusive memories; a moment of unusual silence is all it takes for the phantom shouts to rush back in (Threat -> Memory). To escape this unbearable state of alert, she doubles down on her avoidance, calling in sick to work and withdrawing even further from her husband, who she can see is becoming increasingly worried and distant (Threat -> Maladaptive Strategies). The emotional numbing she relies on often fails, leaving her feeling even more exposed and on edge than before (Maladaptive Strategies -> Threat). Her conviction that the world is an inherently unsafe place means that she now interprets ambiguous sensory information through a lens of threat, turning once-neutral cues like a sudden loud noise or the smell of smoke into potent triggers. The breaking point came last week. While trying to light their small backyard fire pit, a simple pleasure she and her husband used to share, the first flare of the flame sent her staggering backward. The memory fragment hit with such force that she cried out, swatting at the side of her face where she felt the ghost of the heat. It was the look of fear and confusion on her husband's face that finally broke through her wall of avoidance. Elena sought help because she feels she is disappearing, being replaced by a hyper-alert ghost. She is terrified that she has become permanently damaged, but a small part of her hopes to one day sit by a fire with her husband and feel nothing but warmth.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

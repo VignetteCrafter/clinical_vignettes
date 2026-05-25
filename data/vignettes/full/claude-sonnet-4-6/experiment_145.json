@@ -1,0 +1,154 @@
+{
+  "persona_id": 145,
+  "source_persona_id": 145,
+  "experiment_timestamp": "2026-05-02 14:32:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "IT Support",
+    "trauma_type": "Combat",
+    "pcl5": 40
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      },
+      {
+        "key": "Auditory (Helicopter)",
+        "value": "Helicopter or aircraft sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm Distraction",
+        "value": "I hurt myself physically to stop thinking about the event"
+      },
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      },
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.3405,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6411,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2092,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7923,
+    "Maladaptive Strategies -- Threat": 0.5116
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.49894,
+  "edge_density": 0.25,
+  "vignette_word_count": 692,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3703,
+    "output": 961,
+    "total": 4664
+  },
+  "vignette": "Linh is a 49-year-old Vietnamese-American woman, divorced, who works in IT support at a mid-sized logistics company. She presented for therapy reporting a PCL-5 score of 40, describing a persistent and exhausting state of vigilance that had, over the preceding months, begun to erode her ability to function at work and in daily life.\n\nLinh served as a military interpreter embedded with a combat unit during a deployment in her late thirties. During one operation, her unit came under sustained fire in a narrow corridor; a vehicle ahead of hers was struck and caught fire, and the air filled almost immediately with the acrid, greasy smell of burning metal and flesh. A medevac helicopter arrived while the engagement was still ongoing, its rotors audible before it was visible, and Linh spent what she later described as the longest minutes of her life crouched behind cover, certain she would not survive. She did survive, but several colleagues did not, and she carried the memory of that smell, that sound, and the helplessness of waiting in a way that never fully resolved.\n\nIn the years since, Linh has found that the world occasionally reassembles itself into fragments of that corridor. The smell of something burning in the office break room - a forgotten microwave meal, a scorched coffee pot - can stop her mid-step, her body flooding with the same physical reactivity she felt under fire: heart hammering, hands cold, breathing shallow. When these physical reactions erupt, she becomes immediately convinced that the environment around her is dangerous, scanning the open-plan office floor with the certainty that someone approaching her desk is a threat. She began checking behind her when walking between workstations, and colleagues who noticed started giving her a wider berth, which only deepened her sense of being surrounded by unpredictable strangers. The triggers, in this way, reliably produce the full architecture of threat - and once that threat-state is active, she becomes hyperattentive to sounds, which means the routine noise of a helicopter ferrying medical staff to the hospital two blocks from her office building can re-ignite the cycle entirely, pulling her back into sensory proximity with the original event.\n\nThe threat-state itself has become a driver of further exposure. When Linh is already scanning for danger, ordinary sounds and smells acquire significance they would otherwise lack - a maintenance worker's radio, the ventilation system cycling on - and so the threshold at which a trigger registers drops considerably. She had come to understand, without quite articulating it, that being on guard made her more vulnerable to being ambushed by memory, not less.\n\nWhat frightened her most, however, was losing control of herself in public. To forestall this, Linh developed a set of strategies that she experienced as necessary rather than harmful. She stopped attending team meetings where emotional conversations might arise, citing scheduling conflicts. She deflected every colleague who asked how she was doing with brief, closed answers, and she had not spoken to her ex-husband or her adult daughter about anything connected to her service in over two years. When the physical reactions became unbearable and none of these avoidances had contained them, she began, quietly and with considerable shame, hurting herself - small, precise injuries to her forearm that she described as \"resetting\" her mind. These strategies, while providing momentary relief, kept her in a state of chronic arousal: the self-harm and the emotional suppression left her body never fully returning to baseline, so that she woke each morning already primed, the threshold for the next trigger lower than the day before. The avoidance of emotional stress meant she never processed what had happened, which in turn meant the threat-state never resolved - it merely waited.\n\nBy the time Linh sought help, she had received a formal warning at work for missing a critical project meeting she had avoided because the agenda included a difficult conversation with a client. She sat across from the intake clinician looking composed but exhausted, and what she said she most wanted was simply to be able to smell coffee burning without believing, for those terrible seconds, that she was about to die.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-03 02:50:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 715,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6589,
+    "output": 7431,
+    "total": 14020
+  },
+  "vignette": "Peter is a 66-year-old software engineer who has been married for over forty years, but the architecture of his inner life was laid down decades earlier, in a childhood he rarely speaks about. He grew up with a father whose discipline came unpredictably and violently. He remembers one winter evening in particular: he had left a bicycle in the driveway, and his father yanked him inside by the arm, slammed him onto the cold linoleum floor, and beat him with a leather belt. The details that stay with Peter are not the blows themselves but the sensation of the icy floor against his cheek, the smell of stale beer on his father's breath, and the frantic pounding of his own heart in his ears. That memory still arrives without warning-often when his skin touches a cold surface, or when his heart starts racing from even mild exertion. Each time, his body reacts before his mind has a chance to catch up: his muscles lock, his breath shortens, and he feels an urgent need to scan the room for anything that could be used as a weapon. The startle response has become so ingrained that when a colleague claps him on the shoulder in greeting, Peter jerks away, his pulse already hammering.\n\nThese episodes reinforce a conviction that has taken root over a lifetime: people cannot be trusted, and he is permanently an outsider. Peter believes that if he lets his guard down for a moment, danger will find him. Once he had concluded that people could not be trusted, ordinary cues began to feel like warnings-a colleague pausing in the hallway, the unexpected ring of a phone, the jingle of keys in a pocket-each one demanding his eyes dart toward it before his mind could decide whether it mattered. This constant vigilance colors his every interaction. At work, he keeps his desk turned so that he can see the door; in meetings, he notices the sharp corner of a letter opener or the weight of a paperweight. He has come to view his own body as a liability-its reactions betray him, and he avoids paying attention to it whenever possible. When he catches a glimpse of himself in the mirror, he looks away, unsettled by the vulnerability he sees. He has also withdrawn from the small circle of friends he once had, convinced that no one could understand what he carries, and that socializing is simply an invitation to be caught off guard. His wife has learned not to touch him from behind, but even her hand on his arm in the kitchen can trigger a flinch. He does not like the way his body feels under her touch; it reminds him of the cold floor, of being pinned down, of his own helplessness.\n\nOver the years, Peter's avoidance has deepened the very beliefs it was meant to manage. By steering clear of others, he confirms his sense of being apart. By not looking at his body, he avoids confronting the shame and fragility he associates with it-but the heart still pounds, and the cold still prickles, and each physical sensation becomes another proof that danger is imminent. He has noticed that the more he tries to ignore his bodily signals, the more they intrude. His heart races on a quiet walk; the cold of a glass of water brings the memory crashing back. And each time, the world feels a little more threatening, and he retreats a little further. He is exhausted by the effort of staying on guard. That unrelenting hum of threat made anything with a sharp edge or a sudden sound into a potential signal-the scrape of a chair leg, a car door slamming outside, even the way a coat hung on a hook could catch his attention and hold it until he forced himself to look away. What finally brought him to seek help was a moment last month when he found himself staring at a pair of scissors on his desk, his breath shallow, his fists clenched, unable to remember how long he had been frozen there. He is afraid that one day he will not be able to pull himself back, and that the outsider he feels himself to be will become permanently locked inside his own body.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

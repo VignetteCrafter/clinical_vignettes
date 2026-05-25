@@ -1,0 +1,198 @@
+{
+  "persona_id": 177,
+  "source_persona_id": 177,
+  "experiment_timestamp": "2026-05-04 04:27:14",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Detective",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 54
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8255,
+    "Triggers -- Threat": 0.3069,
+    "Triggers -- Memory": 0.3202,
+    "Triggers -- Negative Appraisals": 0.2588,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6748,
+    "Negative Appraisals -- Threat": 0.8821,
+    "Negative Appraisals -- Memory": 0.5211,
+    "Negative Appraisals -- Triggers": 0.5042,
+    "Memory -- Maladaptive Strategies": 0.8257,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6415,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2086,
+    "Maladaptive Strategies -- Negative Appraisals": 0.248,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5181166666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 727,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2974,
+    "output": 877,
+    "total": 3851
+  },
+  "vignette": "María, a 57-year-old Latina detective, has been haunted by her traumatic experience of toxic chemical exposure since it occurred two years ago. The event left an indelible mark on her life, causing her to be perpetually vigilant and avoidant. Her memory of the incident is fragmented and disjointed, with pieces that feel disconnected from each other, making it difficult for her to process what happened fully. María vividly recalls the day she responded to a chemical spill at an industrial facility. The air was thick with noxious fumes, and despite wearing protective gear, she felt an overwhelming sense of breathlessness as if she couldn't draw in enough oxygen. This experience has led her to be hypersensitive to any whiff of sweat or body odour, even the antiseptic smell reminiscent of hospitals where emergency medical treatment was provided after the exposure. Her triggers are deeply ingrained in her daily life. When she smells something that reminds her of the chemical spill, María's breath catches in her throat and her heart rate spikes. She immediately covers her face with her hands, a maladaptive strategy to shield herself from these distressing sensations. This reaction is not just physical; it's also mental as she diverts her thoughts to something else entirely, often replaying mundane tasks or scenarios that feel safe. The memory of the event itself is fragmented and distorted. The pieces that come back to her are disjointed and do not form a coherent narrative. When she tries to fully recall the incident, she finds herself pushing the memory away before it can be complete. This fragmented recollection contributes to her hypervigilant state, as she constantly scans her surroundings for any signs of danger, believing that her body must remain on high alert. Her sense of security has been profoundly shaken by this experience. María feels that institutions and people who should have protected her failed her, which amplifies her belief that the world is an inherently dangerous place. This institutional failure has cemented in her mind the idea that she will never be able to feel normal emotions again. The feeling of breathlessness serves as a constant reminder of her vulnerability and loss. The cycle of María's symptoms becomes self-reinforcing. Her triggers, such as the smell of sweat or antiseptic, immediately set off a cascade of reactions that include covering her face with her hands and thinking about something else to distract herself. These maladaptive strategies are not just fleeting; they have become ingrained habits that further disrupt her ability to function normally in her daily life. In her role as a detective, María has found it increasingly challenging to interact with authority figures, such as other officers or colleagues in uniform. The constant tension and hypervigilance make these interactions stressful and uncomfortable for her. She feels like she cannot trust anyone fully, leading her to avoid situations where she might encounter them. The fragmented nature of her memory exacerbates the situation. Each time a piece of the traumatic event comes back to her, it triggers not only physical reactions but also deep emotional distress. Her belief that she will never feel normal emotions again is reinforced each time these memories intrude on her thoughts, pushing her further into isolation and avoidance. María's hypervigilance extends beyond just her senses; it affects how she interprets everyday situations. The sound of a car backfiring or an unexpected loud noise can send her into a panic as she scans her surroundings for danger signs that others might overlook. Her body feels constantly tense, ready to react at any moment. The cumulative effect of these symptoms has taken a toll on María's personal and professional life. She is exhausted by the constant state of alertness and finds it difficult to engage in activities or relationships that used to bring her joy. The fear that something similar could happen again looms large in her mind, making it hard for her to trust others or feel safe. What finally brought María to seek help was a recent encounter where she was overwhelmed by the smell of antiseptic at a crime scene. She broke down and realized that she needed professional support to break this cycle. She is most hopeful that therapy will allow her to regain some sense of normalcy in her life and reduce the overwhelming feeling of vulnerability that haunts her every day.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

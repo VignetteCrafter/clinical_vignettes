@@ -1,0 +1,210 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-02 01:42:53",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 1251,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 13101,
+    "output": 2430,
+    "total": 15531
+  },
+  "vignette": "David is a 57-year-old tutor who came to treatment after years of arranging his life around not being caught off guard. The assault happened when he was in his forties. He described being cornered by another man in a private setting and overpowered, the worst part not only the sexual violation but the moment he realized he could not stop what was happening. What has stayed with him most sharply is the combination of forced physical contact and the absolute loss of control over his own body. Even now he can say certain sensory details with painful precision-the feel of a hand pinning him, the closeness of a male body, the trapped certainty that saying no made no difference-while other parts seem to fall away. He knows there are missing pieces, and when he tries to explain the event aloud, he often stops, frustrated, saying he knows what happened but cannot find words for it. When those sharp fragments break through, they leave him thinking not just that the assault was terrible, but that something in him remains damaged and unreliable if the memory can still seize him so completely. After these intrusions, he is often left with the same bleak conclusion: if the memory can overtake him this fast, then he must still be fundamentally unsafe in his own body.\n\nIn the months afterward, David did not simply feel upset; he came to believe the world had changed into a place where safety depended on constant caution. He was certain he had to be especially careful because you never know what can happen next. Once he was looking at life that way, ordinary ambiguities stopped feeling ordinary: a man pausing in a doorway, a shift in someone's tone, or the prospect of being alone in a room all began to register as possible signs that something was about to go wrong. Holding that conviction seemed to pull him back toward the assault itself; the more certain he became that he was living in a world of hidden danger, the more easily the trapped physical details of what had happened rose up in his mind as if to prove he was right. Once he saw ordinary life through that lens, more and more things began to snag his attention as possible warnings; a man lingering in a doorway, an unexpected touch, even being alone in a room no longer felt neutral enough to ignore. That belief settled alongside another, more painful one: that his own body had become unreliable, something that had failed to protect him and could not be trusted to warn him in time. The memories fed that conclusion. Their clarity made the assault feel undeniable and close, but the blank spaces left him feeling even less secure, as if danger could come from what he did not fully remember as much as from what he did. Over time he also felt increasingly set apart from other people, especially from other men, as though he had been pushed into a private world no one else could quite enter.\n\nThose meanings now shape what catches him in daily life. Because he has come to expect danger and to doubt his own capacity to stay safe, physical touch startles him immediately, being directed or pressured by someone can feel intolerably charged, and being alone with a man is often enough to make his body tense before anything has actually happened. In those moments, the trigger does not stay a neutral alarm; it lands as a verdict, and David finds himself thinking that this is evidence of how vulnerable he still is and how little he can rely on himself to be safe. Each time one of these moments catches him, the same conclusion lands with it: that he is still vulnerable, still unable to trust his own body to protect him, and still largely on his own with this. At the tutoring center where he works, he pays close attention to who is in the room and where they are standing. If a male student arrives early and he finds himself alone with him, David begins scanning for signs of threat in the student's posture, tone, and movements. When parents or staff reach out casually to pat his shoulder in thanks, the contact can pull up the assault with startling force: a vivid flash of the physical restraint, followed by the sickening sense that parts of the memory are still out of reach. In those moments he feels again how little he trusts his body, and the old conviction returns that he is fundamentally alone in managing this.\n\nThe memories and the sense of current threat now reinforce each other. The more closely David watches other people for signs they might harm him, the more readily details of the assault spring up. Living in that level of alarm has itself become proof to him that his life is no longer fundamentally safe and that he is not someone who can afford to let his guard down. Feeling this threatened so often has become, in his own mind, confirmation that something lasting was taken from him and that he is now the kind of person who has to live braced for danger. He chooses seats in waiting rooms, classrooms, and coffee shops with almost ritual precision, always locating the chair that feels most protected and gives him the clearest view of the room. He avoids unfamiliar places because he cannot quickly assess the danger there. That constant surveillance leaves him primed; a man standing too near in a hallway, an unexpected brush of arms, or a situation in which someone else seems to be deciding for him can bring back the assault in sharp fragments. Each resurgence of memory confirms his belief that the threat is still immediate and that vigilance is necessary, while each episode of vigilance seems to sharpen the memory again.\n\nFrom those beliefs, a pattern of coping has narrowed his life. Because he feels isolated, unable to trust his body, and convinced that strong emotion will overwhelm him, David avoids situations likely to stir much feeling. He keeps conversation with students focused tightly on coursework and declines social invitations from colleagues. He has become notably rigid about physical boundaries, stepping back from handshakes or finding ways to keep a desk between himself and others. Smoking has become another way he manages the internal surge; he describes slipping outside between sessions not for pleasure but to settle himself, to do something familiar when his chest tightens and his thoughts start racing. His monitoring of exits and strangers makes him choose routines over spontaneity, and his avoidance of touch has affected even benign contact, contributing to a life that feels controlled but increasingly small.\n\nWhat finally brought him in was a recent incident at work when a male student, trying to show him something on a screen, leaned in and touched his forearm. David froze, lost the thread of the lesson, and afterward sat in his car chain-smoking, shaken by how immediately the memory had returned and how complete his fear felt. He was frightened by how powerfully these moments still govern him and by the possibility that he will keep retreating from work and from people until there is very little left. At the same time, he said quietly that he hopes for something simple: to sit in a room without calculating danger, to teach without bracing for touch, and to feel that his body belongs to him again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

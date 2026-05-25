@@ -1,0 +1,183 @@
+{
+  "persona_id": 423,
+  "source_persona_id": 423,
+  "experiment_timestamp": "2026-05-04 05:18:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Stalking",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Proximity",
+        "value": "Physical proximity"
+      },
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6403,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.9278,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4835,
+    "Negative Appraisals -- Threat": 0.8623,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9013,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8095,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7669,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1522,
+    "Maladaptive Strategies -- Triggers": 0.1792,
+    "Maladaptive Strategies -- Threat": 0.3558
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.60788,
+  "edge_density": 0.5,
+  "vignette_word_count": 578,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2658,
+    "output": 699,
+    "total": 3357
+  },
+  "vignette": "Samantha, a 33-year-old married graphic designer of European descent, has been struggling with persistent anxiety and fear since she was stalked last year. The traumatic event involved her ex-boyfriend repeatedly following her to work, home, and other places she frequented. Despite reporting the incidents to the police multiple times, he continued his behavior, which left Samantha feeling helpless and scared. The stalking began shortly after they broke up, when Samantha's ex-boyfriend started showing up at unexpected moments-parked outside her house or waiting near her workplace. One particularly frightening encounter occurred while she was cycling home from work one evening; she felt someone was tailing her and turned to see him riding behind her in silence. This experience triggered intense fear, leaving her convinced that he would harm her. Since then, any physical proximity, being followed, or even just seeing a bicycle can trigger Samantha's sense of danger. When such triggers occur, they often lead her to believe she is once again under threat and react as if she were in imminent danger, despite there being no actual threat present. For example, while riding the bus to work one morning, she felt someone was following her, leading her to jump out of her seat and feel jumpy throughout the day. Samantha's negative appraisals have become central to how she interprets her experiences. She is certain that since her ex-boyfriend has faced no consequences for his actions, he could easily continue stalking her at any time. This belief that the world is dangerous and distrust in others adds to her sense of vulnerability. These thoughts often lead her to avoid places where the traumatic events occurred or where she might encounter someone resembling her ex-boyfriend. Her constant scanning of the environment for signs of threat has become a habit, making it difficult for her to focus on her work at times. Samantha always makes sure to stay near an exit in any new place and identifies escape routes before feeling comfortable anywhere. For instance, during team meetings at work, she finds herself constantly glancing around the room, looking for potential exits or signs that someone might be watching her. These maladaptive strategies have further reinforced her negative appraisals by making her feel more vulnerable and distrustful of others. Samantha's tendency to avoid locations where the traumatic events occurred has made it difficult for her to engage in activities she once enjoyed, such as visiting local cafes or walking through parks near her home. This avoidance behavior has also strained her relationship with her husband, who feels concerned about her isolation. What frightens Samantha most is that she will never feel safe again. She had come to believe that others can't be trusted and that the world is indeed a dangerous place. Her constant monitoring for threats often leads to false alarms, where small incidents like hearing footsteps or seeing someone glance at her trigger intense anxiety. The cycle of fear and avoidance has tightened around Samantha over time. The more she feels threatened by triggers and engages in maladaptive strategies, the more her negative appraisals are reinforced, leading to a self-perpetuating loop. This cycle has left her feeling isolated and fearful, unable to fully engage with daily life without constantly monitoring for signs of danger. It was this unrelenting fear that finally drove Samantha to seek help. She hopes to regain control over her life and find ways to feel safe again in the world she once navigated with ease.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 238,
+  "source_persona_id": 238,
+  "experiment_timestamp": "2026-05-02 11:39:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 49,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "City Council Member",
+    "trauma_type": "Combat",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Sensory Distraction",
+        "value": "I put on loud music or TV"
+      },
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2768,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.445,
+    "Memory -- Threat": 0.7496,
+    "Memory -- Negative Appraisals": 0.8847,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2921,
+    "Threat -- Negative Appraisals": 0.4268,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0413,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9489,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50815,
+  "edge_density": 0.4,
+  "vignette_word_count": 786,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3016,
+    "output": 925,
+    "total": 3941
+  },
+  "vignette": "Daniel Mercer, a 49-year-old European American city council member, first noticed that the war had not ended for him in the years after his deployment when ordinary life began to feel arranged around danger. During a convoy mission in Afghanistan, an explosion tore through the vehicle ahead of his, leaving him pinned under shouting, dust, and the metallic smell of blood while he tried to make sense of broken radio calls and flashes of bodies moving in and out of view. What stayed with Daniel was not a clean story but fragments: the blast itself, a gloved hand, someone screaming his name, and then gaps he could not fill. Even now, when he tries to explain what happened, he loses the thread halfway through and is left embarrassed and angry with himself. Remembering it brings back the same terror he felt in the moment, and the missing pieces make him feel as if the danger is still unfinished, still waiting to be identified.\n\nIn the years that followed, Daniel came to believe that his own body had betrayed him. He described it as reacting before he could think, jerking hard when a spouse brushed past him unexpectedly in the kitchen or when staff in the council office came up behind his chair. He had become convinced that the world was a dangerous place and that he had to be on guard all the time, because even when others assured him he was safe he could not believe it. That conviction sharpened every jolt of alarm: a sudden touch, a slammed door in City Hall, footsteps in a hallway after a late meeting. Those moments sent him back to the same half-remembered terror, and the alarm made the gaps in his memory feel more ominous, as though the missing details must contain something he had failed to notice.\n\nTo keep himself from being swallowed by that uncertainty, Daniel developed a set of habits that shaped his days. He put on loud music or left the television on for hours, filling the house with noise so there was less room to notice the images that came up when things were quiet. He monitored his thoughts constantly for signs that he was \"going crazy,\" checking himself for drift, for images, for any hint that he might be losing control. He also avoided being touched in almost any form, pulling away from his wife when she reached for his arm and stiffening when constituents tried to shake his hand at public events. At first these strategies gave him a brief sense of control, but they also made the memory more slippery. When he drowned out silence and kept scanning his mind, the fragments of the blast never settled into a coherent account, and the story remained broken in the same places. The less he could tell clearly, the more certain he became that something was badly wrong with him, that his body's reactions and his fragmented recall meant he was still unsafe, still damaged.\n\nThat conviction fed the vigilance. Daniel started watching doorways, parking lots, and the expressions of people around him with the seriousness of someone on patrol, and he slept badly, lying awake after council meetings or waking at 3 a.m. with his heart racing and the television still murmuring in the next room. The poor sleep left him more on edge the next day, and the added strain made every unexpected touch or sudden noise feel sharper. In turn, those alarms brought the battlefield back into his mind in flashes, and with each return he felt again that same hot surge of fear, followed by the thought that his body was still stuck in the war. He found himself retreating further into noise, into thought-checking, into distance from others, and each retreat made it harder for him to gather the memory into words or to trust that the present day was different from the one he survived overseas.\n\nBy the time he sought help, the cost had become hard to ignore. At home, his wife had stopped trying to comfort him by touch because he flinched so often; at work, he had begun avoiding crowded receptions and staying close to exits at public meetings, which colleagues noticed but did not understand. Daniel was not asking for reassurance so much as for relief from the exhausting certainty that he was permanently on guard. What frightened him most was the fear that this pattern was becoming his new normal, and what he hoped for, though he struggled to say it plainly, was to sleep without scanning, to remember the event without being pulled back into its terror, and to believe that safety could feel real in his body again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

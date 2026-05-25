@@ -1,0 +1,198 @@
+{
+  "persona_id": 490,
+  "source_persona_id": 490,
+  "experiment_timestamp": "2026-05-04 05:32:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 68,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Psychologist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Female Presence",
+        "value": "Being alone with women"
+      },
+      {
+        "key": "Crowding/Overstimulation",
+        "value": "Crowded spaces"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2859,
+    "Triggers -- Threat": 0.8291,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3635,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4449,
+    "Negative Appraisals -- Threat": 0.0343,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.524,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9216,
+    "Memory -- Negative Appraisals": 0.6856,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.1944,
+    "Threat -- Memory": 0.8482,
+    "Threat -- Negative Appraisals": 0.4312,
+    "Threat -- Triggers": 0.2344,
+    "Maladaptive Strategies -- Memory": 0.7938,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.404,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.49963571428571424,
+  "edge_density": 0.7,
+  "vignette_word_count": 589,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2822,
+    "output": 720,
+    "total": 3542
+  },
+  "vignette": "John, a 68-year-old European American psychologist, has been struggling with symptoms of post-traumatic stress since experiencing severe physical abuse from his romantic partner. The traumatic event occurred in their home, where John was violently assaulted by his then-partner while she demanded absolute control over every aspect of his life. This experience has left indelible marks on his psyche and daily functioning. John's triggers are particularly potent: the mere sight of a bicycle or being alone with women can provoke intense anxiety and distress. The event took place in a crowded room, which now makes John feel overwhelmed by any crowding or overstimulation, such as parties or public gatherings. These triggers have led to significant avoidance behaviors; he tries hard to control his emotions and never allows himself to feel or express anger, fearing it might escalate into another violent episode. John's vigilance is heightened at night; he wakes up frequently to check if the house is secure. This constant threat monitoring stems from a deep-seated belief that people are not what they seem and that danger could lurk around every corner. He watches others closely for signs of potential harm, making it difficult for him to feel safe in public spaces or social settings. The memory of the traumatic event haunts John like photographs; he can vividly recall the frightening moments with photographic clarity, yet he struggles to form a coherent narrative of what happened. This fragmented recollection often leaves him feeling emotionally overwhelmed without any clear image to anchor his experience. The intensity of these memories has led to a pervasive sense that his beliefs about how the world works have been completely shattered. He feels inadequate and believes that people are inherently untrustworthy. The interplay between John's triggers, threat perceptions, and negative appraisals creates a self-reinforcing cycle. When he encounters a trigger, such as being in crowded spaces or seeing a woman alone, his heightened sense of danger intensifies his emotional control and avoidance behaviors. This, in turn, reinforces his belief that the world is unsafe and unpredictable, further fueling his threat monitoring. John's efforts to control his emotions are compounded by his inability to express anger, which stems from the traumatic event itself where expressing any form of dissent led to severe punishment. He has come to believe that anger is dangerous and must be suppressed at all costs. This belief system not only exacerbates his emotional dysregulation but also interferes with his ability to process the trauma through memory recall. His work as a psychologist has been profoundly affected by these symptoms. John finds it increasingly difficult to engage in professional interactions without feeling anxious or hyper-vigilant, which has strained his relationships at work and home. The cumulative effect of these experiences has left him feeling isolated and inadequate. John's wife has noticed the significant changes in his behavior and has encouraged him to seek help. Despite his fears about reopening old wounds, John is hopeful that therapy might provide a way to regain some control over his life and find relief from the constant fear and anxiety. The realization that he cannot continue living in this state of heightened alertness and avoidance has finally brought him to consider professional intervention. In summary, John's journey with PTSD is marked by a complex interplay between triggers, threat perceptions, negative appraisals, and maladaptive strategies. Each element feeds into the other, creating a self-reinforcing cycle that has significantly impacted his daily life. Seeking help now feels like a critical step towards reclaiming his sense of safety and adequacy.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

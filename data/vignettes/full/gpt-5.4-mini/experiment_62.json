@@ -1,0 +1,162 @@
+{
+  "persona_id": 62,
+  "source_persona_id": 62,
+  "experiment_timestamp": "2026-05-02 11:10:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Agricultural Worker",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Never Alone",
+        "value": "make sure never to be alone with another person"
+      },
+      {
+        "key": "Rumination: Revenge",
+        "value": "ruminate about how to get even with assailant"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1155,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3152,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.2771,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1955,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5592
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.29250000000000004,
+  "edge_density": 0.25,
+  "vignette_word_count": 787,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2938,
+    "output": 933,
+    "total": 3871
+  },
+  "vignette": "Darnell was 45, an agricultural worker who spent his days moving between rows of crops and his evenings in a small house on the edge of town with the woman he had been seeing for two years. The trouble had begun much earlier, in the cramped home where he grew up, when as a boy he repeatedly witnessed his father strike his mother during arguments that started over money or another perceived slight. He remembered the sound of dishes hitting the floor, his mother's voice going tight, and the sickening stillness that followed when he froze instead of stepping between them. What haunted him most was not only what he saw, but the certainty that he had failed her. He had come to believe he was weak, that he had lost whatever happiness he once had, and that he would never forgive himself for not doing more to stop what happened. Over the years, those beliefs hardened into a broader loss of faith in people and in life itself; he told himself that if violence could live inside a home, then nowhere was truly safe. That conviction kept his body on edge even in ordinary moments. At work, when a foreman raised his voice across the field or a tractor backfired near the packing shed, Darnell's attention snapped outward immediately, scanning for danger before he could think of anything else. At night, especially, he found it harder to relax; every sound in the dark made him feel exposed, and he slept lightly, listening.\n\nAs his sense of danger grew, Darnell organized his life around preventing it. He made sure never to be alone with another person if he could avoid it, positioning himself in doorways, staying near open spaces, and declining invitations that would leave him isolated with coworkers or neighbors. He kept his distance even from people who meant him no harm, because being caught alone with someone felt, to him, like losing control. He also tried hard not to think about the violence he had witnessed, pushing memories away whenever they surfaced and forcing himself into work, television, or chores. Yet the more he watched for signs of threat, the more he found them. A slammed truck door, footsteps on gravel after dark, a sudden argument heard through thin walls - each one confirmed his sense that danger was close. His vigilance at night became particularly intense: he checked locks repeatedly and lay awake alert to every movement outside. Those habits kept him braced for harm, and the bracing itself made him feel increasingly trapped and depleted.\n\nOver time, the way he lived began to deepen the very beliefs he feared. Because he stayed guarded and avoided being alone with others, he felt cut off and different from the people around him, which fed his sense that he had lost happiness and would not find it again. His distance also strained his relationship; his partner noticed that he seldom fully relaxed, never seemed to trust reassurance, and often sat silent when she tried to comfort him. Even when she told him he was safe, he found it impossible to believe it, and her frustration at his withdrawal only seemed to confirm his belief that people could not be trusted. When he caught himself replaying the childhood scenes, his thoughts often drifted toward revenge, imagining how he would get even with the man who had hurt his mother. He hated that this was where his mind went, but the fury kept returning, and it left him feeling ashamed and more convinced that something was broken in him. In that way, his efforts to suppress the memories and keep himself protected had become part of the misery: the more he pushed the past away and lived on guard, the more miserable, alone, and distrustful he felt.\n\nBy the time he came for help, Darnell was exhausted by the narrowness of his life. He still worked in the fields, but he moved through the day as if braced for a blow, and he avoided after-hours gatherings because they might leave him alone with someone in a closed room. He finally sought treatment after his partner told him she could no longer bear how distant and tense he had become, and after one evening at the farm when an argument between two workers sent him into such a state of watchfulness that he could barely finish his shift. He came hoping to sleep without listening for danger and to stop feeling that he had lost himself forever. What frightened him most was that the old scenes still ruled him so completely, and what he hoped for, however cautiously, was to believe that safety and trust might be possible again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-04 04:58:25",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 626,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2854,
+    "output": 770,
+    "total": 3624
+  },
+  "vignette": "Thuan, a 46-year-old South Eastern Asian man, is a firefighter who has served his community for nearly two decades. However, his most challenging assignment was not in his hometown but as part of a relief team deployed to a war zone in Southeast Asia. Thuan's experiences there have left deep scars that have slowly eroded his sense of self and daily functioning. One particular incident stands out vividly in his memory: the explosion that killed several civilians while they were seeking shelter from the fighting. The blast was followed by silence, an eerie quiet that filled him with a profound sense of dread and horror. This event has left Thuan with triggers such as people misbehaving, comments on sexual violence, and loud bangs or explosions. These triggers have been reactivating his memory of the traumatic event, making it difficult for Thuan to distinguish between past and present. He often relives the scene in his mind, feeling the same physical pain he experienced during the blast. This replay of the trauma through vivid memories leads him to question his values and actions, further exacerbating his feelings of guilt and shame. Thuan's sense of self has been profoundly shaken by these experiences. He feels that his life has been irrevocably altered, and he no longer belongs anywhere. These negative appraisals have made it increasingly difficult for him to navigate daily life. He has come to believe that his actions during the war were in direct opposition to who he is as a person, which adds another layer of distress. These negative appraisals are reinforced by the triggers he encounters. For instance, hearing comments about sexual violence often remind him of the trauma and deepen his feelings of guilt and violation. As a result, Thuan has developed several maladaptive strategies to cope with these overwhelming emotions. He sometimes resorts to self-harm, hurting himself physically as a way to release the intense negative feelings he experiences. Additionally, Thuan engages in mental rituals, believing that performing these actions can prevent bad things from happening again. He also tries to suppress thoughts about the trauma, but this suppression often leads to an even more vivid replay of the memories, which causes him immense emotional pain and confusion. Thuan's irritability and angry outbursts are frequent, and he feels that unusual silence makes him anticipate something dangerous is about to happen. These feelings of threat are exacerbated by his inability to put the traumatic event in a coherent sequence, leaving him feeling disoriented and lost. His occupation as a firefighter has become particularly challenging. The loud sirens and explosions during emergency calls trigger intense flashbacks, making it difficult for Thuan to focus on his duties. He often finds himself withdrawing from social interactions with colleagues and family members, further isolating himself. The cycle of distress is self-reinforcing: the more he suppresses thoughts about the trauma, the more vividly they return, leading to increased feelings of threat and maladaptive coping strategies. This vicious loop has left Thuan feeling hopeless and disconnected from his life before the war zone. What finally brought Thuan to seek help was a particularly severe outburst at work that led to a temporary suspension. He is most afraid that he will never be able to escape these overwhelming feelings of guilt, shame, and fear. At the same time, he is hopeful that therapy can provide him with tools to manage his symptoms and regain a sense of control over his life. Thuan's journey towards healing requires addressing the complex interplay between his triggers, memories, negative appraisals, threat perceptions, and maladaptive strategies. The goal is to help him navigate these experiences without feeling overwhelmed by them, ultimately allowing him to reconnect with his values and find meaning in his life once again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

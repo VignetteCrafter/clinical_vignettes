@@ -1,0 +1,210 @@
+{
+  "persona_id": 110,
+  "source_persona_id": 110,
+  "experiment_timestamp": "2026-05-03 11:50:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen2.5-32b",
+      "persona_crafter": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6746,
+    "Triggers -- Memory": 0.2923,
+    "Triggers -- Negative Appraisals": 0.2016,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3351,
+    "Negative Appraisals -- Threat": 0.6965,
+    "Negative Appraisals -- Memory": 0.5712,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3201,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2839,
+    "Threat -- Memory": 0.6828,
+    "Threat -- Negative Appraisals": 0.4852,
+    "Threat -- Triggers": 0.777,
+    "Maladaptive Strategies -- Memory": 0.1177,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0912,
+    "Maladaptive Strategies -- Triggers": 0.8282,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4541,
+  "edge_density": 0.7,
+  "vignette_word_count": 637,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2880,
+    "output": 761,
+    "total": 3641
+  },
+  "vignette": "Vignette for Ms. Maria Lopez Ms. Maria Lopez, a 60-year-old divorced politician from North America, has been grappling with intense distress following an incident where she inadvertently caused serious injury to another individual. The traumatic event left her feeling permanently humiliated and consumed by guilt over not preventing the accident. As a result of this experience, Ms. Lopez has developed a complex set of symptoms that have significantly impacted her daily life. The incident occurred during a political rally in her constituency, where she was addressing an audience of supporters. During her speech, a sudden, loud shout from someone in the crowd startled Maria, causing her to veer off course and accidentally hit another individual with her vehicle. The injured person suffered severe neck injuries that required immediate medical attention. This event has become seared into Maria's memory, particularly through vivid crash imagery of cars colliding. Since then, any sound similar to shouting triggers strong physical reactions in Maria, such as heart palpitations and sweaty palms. These triggers not only evoke the traumatic memory but also deepen her sense of humiliation and self-blame, reinforcing her belief that she was responsible for the accident due to her actions. As a result, every time she hears a shout or experiences neck pain reminiscent of the event, she feels overwhelmed by fear, guilt, and anger. Maria's distress is further compounded by her difficulty in deliberately recalling specific details of the incident. When she does manage to access these memories, they are accompanied by auditory hallucinations of the shouting and intense physical pain in her neck. These memory intrusions often occur spontaneously during the day or while driving, leading her to avoid all forms of vehicles altogether. Her efforts to avoid stressors have only exacerbated her condition. She has become extremely cautious about any situation that could potentially be stressful, avoiding not just driving but also social gatherings and public appearances where she might face similar triggers. This avoidance strategy has taken a toll on both her professional life as a politician and her personal relationships. Her colleagues often notice her reluctance to engage in public events or even attend routine meetings, which has strained her work environment. The negative appraisals Maria holds about herself have become deeply entrenched over time. She is certain that she will never forgive herself for not doing more to stop the accident, and this guilt fuels her constant vigilance against any reminders of the event. Her self-blame and sense of humiliation lead her to avoid any feelings altogether-both negative and positive. This avoidance has created a cycle where her fear of triggers intensifies her physical reactivity and negative emotions. In recent weeks, Maria's symptoms have become so severe that she finds it increasingly difficult to concentrate on her work or maintain social connections. Her constant state of hypervigilance means that any sound or sight reminiscent of the accident can trigger a cascade of overwhelming emotions and intrusive memories. These experiences make her feel like she is trapped in a cycle of distress, where her efforts to avoid stressors only reinforce her negative appraisals and intensify her threat responses. The culmination of these factors finally brought Maria to seek help when she realized that her avoidance behaviors were significantly impacting her ability to function as a politician and maintain meaningful relationships. She is most afraid of being reminded of the accident and feeling permanently humiliated, yet she also hopes for a way to regain control over her life and find peace with what happened. Maria's journey toward healing will involve addressing these intertwined symptoms-understanding how triggers activate her negative appraisals, which in turn lead to maladaptive strategies that further exacerbate her condition. By working through these interconnections, Maria can begin to break the cycle of distress and regain a sense of control over her life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

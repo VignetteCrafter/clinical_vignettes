@@ -1,0 +1,177 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-04 05:09:41",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 547,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2634,
+    "output": 654,
+    "total": 3288
+  },
+  "vignette": "John, a 66-year-old European American software engineer, has been struggling with persistent memories and physical sensations that remind him of his childhood trauma. As a child, he endured severe physical abuse at the hands of his caregiver, an experience that has left lasting emotional scars. The specific triggers that set off John's distress are often tied to tactile sensations or bodily reactions. For instance, feeling sudden warmth on his skin or noticing his heart racing can immediately bring back vivid memories of the abusive episodes. These memories are intrusive and often occur spontaneously, disrupting his daily life. He has come to believe that these triggers are not mere coincidences but harbingers of danger, which heightens his sense of threat. John's constant vigilance is a direct result of these negative appraisals; he feels like an outsider who cannot trust others. This mistrust extends to his social interactions, making him avoid seeing people with whom he used to socialize before the traumatic event. He also avoids any form of physical contact because it often leads to startling reactions and alarms. For example, a casual touch from his wife can trigger a visceral response that makes him feel like he's in immediate danger. The cycle of John's distress begins when a memory or sensation triggers a flood of anxiety. This anxiety is intensified by the belief that he must be constantly on guard because anything could happen next. As a result, he actively avoids situations where he might encounter these triggers, such as avoiding social gatherings or being touched. However, this avoidance reinforces his negative beliefs and increases his sense of mistrust and outsider status. John's workplace environment has also been affected by his symptoms. He often finds himself distracted during meetings if someone touches him unexpectedly or if the temperature in the room feels warm to him. These triggers make it challenging for him to focus on work, leading to increased stress and a sense that he is not fully present at his job. His fear of being touched has also impacted his relationship with his wife. Despite her understanding and support, John avoids physical intimacy, which has led to feelings of isolation in their marriage. He had come to believe that people can't be trusted, and this belief makes him wary even of those closest to him. John's avoidance behaviors further exacerbate his negative appraisals and the sense of threat he feels. For instance, avoiding social contacts increases his feeling of being an outsider, while his constant vigilance about potential dangers reinforces his mistrust in others. This cycle has become self-perpetuating, with each component intensifying the other. Ultimately, what brought John to seek help was a growing realization that these symptoms were interfering with his daily life and relationships. He is most afraid of continuing to live in this heightened state of anxiety and being unable to reconnect with people he cares about. However, he also hopes for a way to regain control over his reactions and find peace from the constant vigilance. John's journey toward recovery involves understanding that while these triggers and negative beliefs have served as protective mechanisms, they are no longer necessary in his current life. With support, John aims to break this cycle and live without the constant shadow of fear and mistrust.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

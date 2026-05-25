@@ -1,0 +1,183 @@
+{
+  "persona_id": 59,
+  "source_persona_id": 59,
+  "experiment_timestamp": "2026-05-04 04:02:45",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Nurse",
+    "trauma_type": "Combat",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Exercise",
+        "value": "Exercise"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.815,
+    "Triggers -- Threat": 0.8081,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1054,
+    "Memory -- Threat": 0.2,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.8171,
+    "Threat -- Maladaptive Strategies": 0.4029,
+    "Threat -- Memory": 0.412,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9903,
+    "Maladaptive Strategies -- Memory": 0.6872,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8596
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.60976,
+  "edge_density": 0.5,
+  "vignette_word_count": 608,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2692,
+    "output": 742,
+    "total": 3434
+  },
+  "vignette": "Malia, a 21-year-old nurse of Oceania descent, has recently returned from serving in combat. Her experiences have left her with a profound sense of fear and unease that permeates every aspect of her life. The event itself was a harrowing battle where she witnessed intense violence and loss, leaving deep scars on her psyche. Since returning home, Malia has been plagued by auditory triggers such as sirens and loud noises. These sounds often send her into a panic, causing her heart to race uncontrollably. Each time this happens, she feels like the combat scenario is unfolding again before her eyes-a flashback that leaves her feeling irritable and angry. The memory of that traumatic event has become overwhelming for Malia. When it returns, she feels an intense rage that makes her act aggressively towards those around her. This rage often results in verbal outbursts, making interactions with her colleagues at the hospital tense and difficult. She knows what happened but struggles to find words to describe the intensity of those moments, which only adds to her frustration. To cope with these overwhelming emotions, Malia has adopted several maladaptive strategies. One of them is avoiding exercise, as physical exertion often leads to an accelerated heart rate that triggers memories and flashbacks. Additionally, she avoids situations that might make her feel happy or hopeful, believing that such positive events will be short-lived and overshadowed by the looming fear of another trigger. Malia constantly scans her surroundings for signs of danger, a behavior that has become second nature since her return from combat. This constant vigilance exacerbates her irritability, as she perceives threats in everyday situations that others might not notice. Her partner has noticed this change and expressed concern about how it affects their relationship, but Malia's fear makes it difficult for her to relax. The more Malia avoids certain activities and scans her environment, the more intense her memories become. Each time she encounters a trigger or feels overwhelmed by a memory, she retreats further into these coping mechanisms, creating a self-reinforcing cycle of avoidance and heightened threat perception. For example, during one particularly busy shift at the hospital, the sound of an ambulance siren outside sent Malia into a state of panic. Her heart raced as flashbacks consumed her, and she found herself feeling irritable and on edge for hours afterward. This episode made her even more wary of loud noises and sirens, leading her to avoid areas where such sounds might occur. The cumulative effect of these symptoms has taken a toll on Malia's daily life. She has become increasingly isolated, both at work and in her personal relationships. Her partner is growing concerned about how she seems distant and irritable most of the time, and colleagues at the hospital have noticed her avoidance of certain activities that were once routine. What finally brought Malia to seek help was a recent incident where her aggressive outburst during a shift led to a tense confrontation with another nurse. She realized then that her condition was no longer something she could ignore. While she hopes for relief from her symptoms, what frightens her most is the thought of not being able to control these overwhelming feelings and continuing to push away those who care about her. In summary, Malia's experience of PTSD is characterized by a cycle of triggers, maladaptive strategies, memory recall, and heightened threat perception. Each component reinforces the others, leading to a complex web of symptoms that have significantly impacted her life. Her current state reflects both a desire for relief from these overwhelming feelings and an acknowledgment that she needs professional help to break this cycle.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

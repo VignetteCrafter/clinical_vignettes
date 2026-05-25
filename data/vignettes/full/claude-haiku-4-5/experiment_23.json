@@ -1,0 +1,210 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-02 13:33:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-haiku-4-5",
+      "persona_crafter": "claude-haiku-4-5",
+      "vignette_crafter": "claude-haiku-4-5",
+      "vignette_validator": "claude-haiku-4-5"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 1500,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 17732,
+    "output": 3510,
+    "total": 21242
+  },
+  "vignette": "Clinical Vignette: Dr. Aroha T.\n\nAroha was fifty-eight when a delivery truck ran a red light and struck her sedan broadside at an intersection in Portland. She remembered the sound-a terrible, metal-on-metal shriek-and then nothing coherent. The hospital records documented a fractured clavicle, a concussion, and lacerations, but what remained with her was not a narrative arc. It was fragments: the windshield exploding into her peripheral vision, the sickening tilt of the car, someone screaming-she could not later say if it was her. When she tried to reconstruct the sequence for the police report, the moments refused to order themselves. What came first, the impact or the spinning? Had she braced herself, or had she been thrown forward? Even now, months later, she could not tell a clear story of what happened, even to herself. The memory did not live in her mind as a sequence but as shards of sensation that erupted without warning-a flash of chrome, the smell of hot rubber, the pressure of the seat belt-appearing fully formed and visceral whenever some detail in her surroundings triggered them. A car alarm in the parking lot at the hospital where she worked sent her entire body into a state of recognition, as though the accident were happening again in real time. Each time the alarm sounded, it arrived paired with a thought that felt less like interpretation and more like simple fact: this is what her life was now-a body that could not distinguish between past and present, a mind permanently rewired to expect catastrophe. The delivery truck she glimpsed turning onto her street that week confirmed what the car alarm had whispered: the world had not changed; she had simply seen its true face. Each time the alarm sounded, the thought arrived with it, automatic and unshakeable: this is what her life was now-a body that could not distinguish between past and present, a mind permanently rewired to expect catastrophe. The delivery truck she glimpsed turning onto her street that week confirmed what the car alarm had whispered: the world had not changed; she had simply seen its true face.\n\nAroha had spent thirty years as a psychiatrist, trained to understand the architecture of trauma, yet she found herself unable to apply that knowledge to her own mind. The accident had revealed something she had come to believe was immutable: she was permanently changed for the worse. Because she was certain she was broken and the world fundamentally hostile, she began to avoid the very situations that had once defined her competence. She stopped driving on main roads, then highways, then anything but the quietest residential streets-not because she was consciously choosing avoidance, but because the belief that she could not trust her own judgment made staying home feel like the only rational response. The woman who had driven to that intersection-competent, measured, someone others relied upon-no longer existed. In her place was someone who could not trust her own judgment. This conviction-that she was damaged and unreliable-meant that the world revealed itself as dense with threat. Every unexpected noise, every car that moved too quickly through an intersection, became evidence that danger was everywhere and she was powerless to perceive it until it was too late. She had been hit by a truck she never saw coming; what else might she miss? What other dangers was she failing to perceive? The world revealed itself as fundamentally dangerous, and her own capacity to navigate it safely had been shattered. This conviction-that she was damaged in ways that could not be repaired-seemed to generate a cascading certainty: every unexpected noise, every car that moved too quickly through an intersection, became evidence of threat. The more she believed herself broken and the world hostile, the more she scanned for danger. Her eyes tracked vehicles with an intensity that exhausted her. She avoided driving on main roads, then on highways, then on anything but the quietest residential streets. Living at that pitch of alertness, she found the world had become dense with reminders she could not stop reading-a delivery truck parked at an odd angle, brake lights flashing in sequence, the metallic gleam of chrome. Already running on threat, she found that almost anything could tip into a signal: the sound of a car backfiring three blocks away sent her heart into her throat; certain angles of light through a windshield made her breath catch. Eventually she stopped driving altogether.\n\nThe fragmented quality of her memory seemed to feed this cycle. Because she could not construct a coherent narrative of the accident, she could not contain it. Her growing certainty that she was fundamentally broken kept pulling her back to the moment of impact, as if she needed to locate exactly where she had been lost, which made the memory feel fresher and more vivid each time she approached it. It lived in her body as raw sensation, triggered without warning by the most mundane stimuli-a car backfiring, the sight of a delivery truck, even certain angles of light through a windshield-and each time it was triggered, the memory felt fresh and uncontrollable, reinforcing her sense that the world was unsafe and she was powerless within it. Her inability to order what had happened meant she could not reassure herself that the accident was over, that she had survived, that she was safe now. The memory's formlessness kept the threat alive.\n\nBy autumn, Aroha had developed rigid rituals to manage the terror that seemed to live just beneath her skin. She could not go to sleep without checking every lock twice, and she could not lie in the dark-the darkness itself became a threat, a space where she could not see what was coming. The persistent sense of danger that lived in her body had made these rituals feel not like symptoms but like survival; without the checking and the vigilance, the threat felt as immediate as the moment the truck struck. She would lie awake for hours, her heart racing, waiting for dawn. When exhaustion finally claimed her, she would jolt awake in the small hours, her body drenched in sweat, and she would rise to walk through her house, checking that her back was never exposed to an open doorway. Never having stayed in a situation long enough to find out it was safe, her body had never received the evidence it needed-the threat remained as high as the day the truck struck, and the memory surfaced most vividly on the nights when the danger felt highest, pulling her back to the moment of impact fully formed. At work, she repositioned her chair so that she sat with her back against the wall, able to see the entire office. Her colleagues noticed but said nothing. She tried to suppress the fear, to control it through sheer force of will-she was a psychiatrist, after all, and she understood the pathology-but the effort of emotional containment only seemed to exhaust her further, leaving her more vulnerable to the intrusive thoughts that came unbidden: images of impact, of metal folding, of her own fragility. The effort of keeping the memory at a distance had paradoxically kept it close-she had thought about not thinking about the accident every day for months, which meant it remained in her, undisturbed and intact, exactly where she had left it. The more she tried not to think about the accident, the more insistent those thoughts became. The more she tried to control her fear, the more it leaked out in other ways-she could not bear to be touched, could not imagine intimacy, and had withdrawn from her ex-husband's attempts at friendship. Sex had become unthinkable, a vulnerability she could not permit herself.\n\nWhat brought Aroha to seek treatment was not the fear itself-she had learned to live with that-but the recognition that the woman she had been was disappearing into the structures she had built to survive. She could no longer see her patients with the presence they deserved. She was failing at the very work that had defined her. She sat in the intake session with her back to the wall, her hands folded tightly in her lap, and said quietly: \"I need to know if I can come back from this. I need to know if I'm still a doctor.\" Once she had concluded that she was fundamentally broken and the world fundamentally hostile, almost anything could confirm it-a figure moving too quickly in her periphery, the wrong angle of a parked vehicle, the sound of an engine accelerating blocks away. Her conviction that her judgment could not be trusted meant that things she would once have registered and dismissed now snagged and held her attention, amplifying into warnings; the belief came first, and then the world seemed to arrange itself to prove it correct. Her conviction that her judgment could not be trusted meant that things she would once have registered and dismissed now snagged and held her attention, amplifying into warnings.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 10
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

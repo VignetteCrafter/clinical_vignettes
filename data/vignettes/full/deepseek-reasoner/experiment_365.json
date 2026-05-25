@@ -1,0 +1,177 @@
+{
+  "persona_id": 365,
+  "source_persona_id": 365,
+  "experiment_timestamp": "2026-05-03 02:32:14",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 56,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Dancer",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Certain Songs",
+        "value": "Certain songs"
+      },
+      {
+        "key": "Crowding/Overstimulation",
+        "value": "Crowded spaces"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Failed Role",
+        "value": "I have failed in my most important role in life"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.3482,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7473,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9775,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8252,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5244
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.68452,
+  "edge_density": 0.25,
+  "vignette_word_count": 572,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2742,
+    "output": 2045,
+    "total": 4787
+  },
+  "vignette": "Mark is a 56-year-old professional dancer who has performed with a regional company for over three decades. He lives with his wife in a quiet suburb, and until six months ago, he considered himself lucky-a man who had built a career doing what he loved. Then, one evening on the way to a rehearsal, a familiar song came on the radio, and he glanced down to adjust the volume. In that split second, his car drifted across the lane and struck a cyclist at the edge of the road. The man was airlifted to the hospital with a traumatic brain injury and multiple fractures. Mark was not charged, but he has not been the same since.\n\nCertain songs now stop him cold. When that same melody drifts from a passing car or a coffee shop speaker, his chest tightens and he is immediately back in the moment-the jolt, the thud, the silence afterward. He has come to believe that he will never forgive himself for not doing more to stop what happened. He should have been paying attention; he should have swerved differently, hit the brakes sooner. The guilt is so sharp that it reshapes everything: he sees the accident as proof that he failed to protect someone who needed protecting, and that he has failed in his most important role in life-the role of a person who causes no harm. Those appraisals amplify the triggers. Now he is hyperaware of any sound that could be a crash, any sudden movement near the road, and he interprets these as fresh reminders that he is a person who hurt another.\n\nTo manage the unbearable feelings, Mark tries not to think about the trauma. He changes the station when certain songs play, and he refuses to drive past the intersection where it happened. He also dwells on how he used to be before the event-the dancer who moved with confidence, who could relax after a show, who trusted his own reactions. This dwelling creates a hollow ache, and the effort of suppression keeps his nervous system on edge. He has difficulty falling asleep because he needs to stay alert, listening for sounds he might have caused, even at home where he knows he is safe. His wife has noticed he cannot relax, and his focus in rehearsals has all but vanished; he misses counts, loses his balance, and the director has started giving him simpler roles.\n\nThe constant threat monitoring feeds back into the triggers. Because Mark is always scanning for danger, he is more likely to notice crowded spaces and interpret them as suffocating, more likely to flinch at a car braking too hard, more likely to be flooded by guilt when that song inevitably comes on. The cycle tightens: a trigger sparks the appraisal that he failed; the appraisal drives him to avoid and suppress; avoidance maintains his hypervigilance; hypervigilance makes him more sensitive to triggers. He feels trapped.\n\nLast month, after he left a dress rehearsal early because a dancer backstage played a playlist that included the song, his wife insisted he see someone. Mark is afraid that if he stops suppressing, he will fall apart. But he is also terrified of losing his career-dancing is all he has known-and of the widening distance between him and the man he used to be. He wants to feel safe in his own body again, and to believe he deserves to move forward.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

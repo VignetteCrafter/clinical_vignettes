@@ -1,0 +1,179 @@
+{
+  "persona_id": 86,
+  "source_persona_id": 86,
+  "experiment_timestamp": "2026-05-02 16:54:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Police violence",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.732,
+    "Triggers -- Memory": 0.0213,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6962,
+    "Memory -- Threat": 0.7891,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4438,
+    "Threat -- Memory": 0.1747,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.883,
+    "Maladaptive Strategies -- Memory": 0.3816,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5152125,
+  "edge_density": 0.4,
+  "vignette_word_count": 850,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3142,
+    "output": 5055,
+    "total": 8197
+  },
+  "vignette": "Elena, at seventy-nine, carried herself with a ramrod straight posture that spoke of her past life flying combat missions, a discipline that now felt like a cruel joke. She had navigated storms and enemy fire but found herself defeated by the two blocks between her apartment and the local market. A widow for a decade, she had prided herself on her resilience, but the last six months had dismantled it piece by piece. The incident itself had been a blur of noise and confusion. She had been with her granddaughter, Sofia, at a daytime protest in the city square-a peaceful gathering about zoning laws that turned chaotic in an instant. She remembered the press of the crowd becoming a suffocating force, the sudden shriek of sirens, and the sight of police officers moving through the throng. An officer had shoved her hard, not out of malice, it seemed, but out of a brutish impatience. She fell, the impact jarring her bones. What remained in her mind was not a continuous film, but a series of stark, silent photographs: the distorted reflection of the sky in a helmet's visor, the geometric pattern of the paving stones rushing toward her face, the specific shade of blue of the jacket she had been wearing.\n\nIn the weeks that followed, the city's soundscape became a minefield. The wail of a distant siren (Trigger) no longer faded into the background but instead sent a shockwave through her body, her heart beginning to pound against her ribs as if trying to escape. In these moments, she was certain that danger was not just possible, but imminent and aimed directly at her (-> Threat). She could not relax for hours afterward, every muscle tensed for an assault. The sound would also rip a snapshot from that day and project it onto her mind's eye (Trigger -> Memory): the flash of a baton against the afternoon sun, a young woman's mouth open in a silent scream. These fragments felt so intensely present that they confirmed her feeling of immediate danger, making her believe the event wasn't over but was, in fact, happening all over again (Memory -> Threat). This overwhelming sense that the world was fundamentally unsafe drove her to action; she began checking the locks on her front door and windows obsessively, a ritual that offered only fleeting relief (Threat -> Maladaptive Strategies).\n\nThe memories themselves became an enemy within. An intrusive image of the officer's impassive face, or the sudden, phantom smell of hot asphalt and sweat while she was making coffee (Memory), would leave her feeling so helpless that she had to do something. This is when she started avoiding sleep, staying up until three or four in the morning, hoping that sheer exhaustion would grant her a dreamless oblivion (-> Maladaptive Strategies). The blue jacket from that day was relegated to a bag in the back of her closet, its very existence a source of shame and fear. Her constant state of physical arousal and perceived threat seemed to recalibrate her senses, making her hyper-attuned to any sign of authority (Threat -> Triggers). She began to spot police cars from blocks away, her gaze locking onto them until they disappeared, leaving her breathless.\n\nThe very strategies she employed for protection became the gears of a machine that ground her down. The long, sleepless nights she engineered to fend off the memories only left her more vulnerable; in the profound quiet of her apartment before dawn, her exhausted mind had fewer defenses, and the fragmented images would pierce through with startling clarity (Maladaptive Strategies -> Memory). Her relentless scanning of her surroundings for anything that could be used as a weapon-a heavy lamp, a letter opener-seemed to keep the threat network in her brain perpetually activated. This state of high alert, in turn, seemed to dredge up the memories more frequently, as any sudden noise could be misinterpreted as a precursor to violence, triggering another snapshot from the square (Threat -> Memory). The woman who once commanded the skies was now trapped in her own home. A trip to the grocery store became an impossibility; the dense crowds (Trigger) felt like a physical pressure, and she would have to flee, leaving her cart in the aisle.\n\nIt was Sofia who convinced her to seek help. She had come to visit and found Elena standing perfectly still in the middle of her living room, staring at the street, her expression vacant. A patrol car had passed by twenty minutes earlier. \"Abuela,\" Sofia had whispered, \"you're not here. You're back there.\" For Elena, a woman defined by her capacity and control, this was the final humiliation. She confessed to the therapist that her deepest fear was not of being harmed again, but that her own mind had betrayed her, trapping her in a loop of the worst moments of her life. She did not want to be fearless, she explained, just present. She wanted to walk with her granddaughter in the park without mapping escape routes, to once again feel like the pilot of her own life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

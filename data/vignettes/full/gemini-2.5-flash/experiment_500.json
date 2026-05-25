@@ -1,0 +1,152 @@
+{
+  "persona_id": 500,
+  "source_persona_id": 500,
+  "experiment_timestamp": "2026-05-02 21:24:10",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Midwife",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 54
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Violence",
+        "value": "Violence"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Feeling Ill",
+        "value": "Feeling physically unwell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Therapy Content",
+        "value": "avoid thinking about anything discussed in therapy"
+      },
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      },
+      {
+        "key": "Avoid Future Plans",
+        "value": "Making any plans for the future"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      },
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8194,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8835,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9344,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.1661,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.70085,
+  "edge_density": 0.2,
+  "vignette_word_count": 649,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2816,
+    "output": 6081,
+    "total": 8897
+  },
+  "vignette": "Sarah, a 60-year-old midwife, had always been known for her steady hands and compassionate demeanor, qualities she had cultivated over decades in the demanding environment of the delivery ward. Her world, however, irrevocably shifted during a mass casualty event years ago, when a chemical plant disaster led to a surge of critically ill patients at her hospital. She was on duty, directly exposed to the noxious fumes, and witnessed firsthand the horrific, \"violent\" impact on human bodies - people convulsing, bleeding internally, their organs failing. She herself felt acutely \"physically unwell\" during and after the exposure, a profound nausea and burning in her lungs that lingered. The sight of blood, usually a familiar and manageable aspect of her work, became deeply unsettling, now synonymous with the uncontrolled, brutal harm she had witnessed.\n\nIn the years that followed, Sarah found her once-unshakeable resilience eroding. Now, even routine aspects of her work could trigger a cascade of distress. A patient's sudden, unexpected complication or the sight of blood, especially when accompanied by a sense of urgency or pain, would instantly transport her back to that night. The rush of nausea and dizziness, a familiar \"feeling physically unwell,\" would wash over her, solidifying her conviction that \"I am a weak person\" unable to cope with the demands of her profession or life itself. Each such encounter chipped away further, leaving her with the pervasive sense that \"nothing in my life feels meaningful anymore,\" as the joy and purpose she once found in her calling seemed to evaporate under the shadow of past trauma.\n\nThis profound belief in her own \"weakness\" and the crushing feeling that \"nothing in my life feels meaningful anymore\" fundamentally reshaped Sarah's daily existence. She found herself increasingly engaging in \"people pleasing,\" constantly deferring to her colleagues and even her partner, David, going along with whatever they wanted out of a desperate, unspoken need to feel safe and avoid any potential conflict or perceived failure that might expose her perceived inadequacy. Consequently, the thought of \"making any plans for the future\" became unbearable; if her life lacked meaning and she was weak, what was the point of planning for a future she couldn't envision or control?\n\nWhen a patient's sudden, violent contraction or a family's heated argument on the ward acted as a trigger, Sarah would instinctively recoil, her mind racing to find an escape. In these moments, she would quickly agree to whatever was suggested, \"people pleasing\" to avoid further distress, or simply shut down, mentally \"avoiding thinking about anything discussed in therapy\" or any other difficult topic that might prolong the feeling of threat. This general mental avoidance extended beyond work, making her reluctant to engage in self-reflection or process difficult emotions.\n\nHer deep-seated \"identity loss,\" the feeling that \"I don't know myself anymore,\" also played a subtle but powerful role in her heightened sensitivity. Without a stable sense of self, Sarah became acutely vulnerable, more prone to interpreting routine physical sensations as \"feeling physically unwell,\" or perceiving minor workplace disagreements as evidence of \"violence\" against her or her values, thereby inadvertently increasing the frequency and intensity of her triggers. Her once vibrant career, a source of immense pride, now felt like a constant battle, and the demands of her role became overwhelming. At home, David noticed her increasing passivity and her reluctance to discuss their retirement dreams, which she dismissed with a shrug, saying, \"what's the point?\"\n\nIt was David's quiet, persistent concern that finally led Sarah to seek help, though she arrived with a deep-seated fear of engaging with the process, already anticipating \"avoiding thinking about anything discussed in therapy\" if it touched too close to her core beliefs. She yearned for her old self, the competent, purposeful Sarah, but was terrified that confronting the trauma would only confirm her deepest fear: that she was truly weak, and that nothing could ever feel meaningful again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

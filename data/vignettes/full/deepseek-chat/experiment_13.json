@@ -1,0 +1,173 @@
+{
+  "persona_id": 13,
+  "source_persona_id": 13,
+  "experiment_timestamp": "2026-05-02 18:47:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 32,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Tutor",
+    "trauma_type": "Stalking",
+    "pcl5": 59
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      },
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      },
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8819,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4822,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3961,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7373,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.2802
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5555399999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 814,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7010,
+    "output": 1316,
+    "total": 8326
+  },
+  "vignette": "Damian, a 32-year-old tutor, had been married for four years when the stalking began. It started subtly-a former student, a young man whose anger over a poor grade had been intense but seemed to blow over. Then came the late-night emails, the car idling outside their home, the figure he'd glimpse in his peripheral vision while walking to the grocery store. The worst moment was the night he found a note on his windshield, written in a jagged hand, telling him he would be sorry. Damian's heart had seized; he'd felt watched, pinned, as if the world had shrunk to a single, threatening point. The police were called, a restraining order was filed, and the man eventually stopped. But for Damian, the world never quite expanded back to its normal size. Months later, the smallest things could pull him back into that night. Hearing a motorcycle revving on his street-the same sound that had preceded the idling car-would make his stomach clench, and he would immediately feel a familiar, creeping certainty that people are not what they seem, that anyone could be hiding a dangerous agenda. When a colleague expressed frustration about a scheduling conflict, even calmly, Damian's mind would race: He's angry. He's not what he seems. I can't trust that I will do the right thing. This self-doubt, this corrosive mistrust, had become a constant companion. He had come to believe that his own judgment was fundamentally broken-after all, he had once trusted that student. Because he was now certain that he couldn't trust his own judgment, almost anything could become a signal - a door that closed too loudly, a stranger who glanced his way a moment too long, a car that slowed even slightly near his home. Because he was certain he couldn't trust his own perceptions, Damian began to avoid anything that felt like a test of his judgment. He stopped accepting new tutoring clients who lived in parts of town he didn't know, reasoning that he simply could not assess the danger in unfamiliar places. He told his wife he was too tired for date nights, avoiding the emotional closeness that might force him to reveal how broken he felt. Even relaxing felt dangerous, a lapse in vigilance that could invite another threat. He had started telling himself, late at night when sleep wouldn't come, that he deserved to suffer for having been so naive. He would lie awake, his ears straining for the sound of an engine, his body braced for a threat that wasn't there. This constant hypervigilance took a toll. He often reacted as if he were in danger even when nothing was actually wrong-a sudden knock at the door would send his heart racing, and he'd freeze, scanning the room for exits. His wife had started sleeping in the guest room because his constant tossing and his whispered alarms about noises she couldn't hear left them both exhausted. The sleep problems became a cycle of their own: the more tired he was, the more his mind wandered back to the note on the windshield, and the more he felt that he was being followed-even when he was alone in his own living room. That feeling of being tracked would then spike his distrust again, confirming his belief that the world was full of hidden threats. Living in that constant state of felt threat, he found that ordinary things became triggers he couldn't ignore - a mailbox he'd left open, a neighbor's footsteps on the stairs, a shadow that passed across the window. But because he had never once stayed in a situation long enough to discover it was safe, his body had never learned that the danger was over - the threat remained as high and real as it had been the night he found the note. He had, on more than one occasion, cancelled a tutoring session last minute because he convinced himself he saw the former student's car down the block, even though he knew, logically, the man was in another state. He had also stopped driving near the community college where it had all started. What finally brought Damian to seek help was a moment that frightened him more than the original stalking. Last week, he had snapped at a student who asked a simple question, his voice sharp and accusatory. The student, a kind young woman, had looked hurt and confused. Damian had seen his own fear in her eyes, and he had realized, with a sickening clarity, that the person he had become was someone he didn't recognize. He is terrified that his marriage is fraying beyond repair, and that his career-the one thing he had always been good at-is now a source of daily dread. He is hoping, more than anything, to learn how to stop feeling like a target in a world that has, objectively, moved on.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

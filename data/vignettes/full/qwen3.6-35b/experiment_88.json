@@ -1,0 +1,187 @@
+{
+  "persona_id": 88,
+  "source_persona_id": 88,
+  "experiment_timestamp": "2026-05-03 15:18:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "In a relationship",
+    "occupation": "Hotel Manager",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6042,
+    "Negative Appraisals -- Threat": 0.0355,
+    "Negative Appraisals -- Memory": 0.2989,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8453,
+    "Memory -- Threat": 0.4035,
+    "Memory -- Negative Appraisals": 0.6644,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5487,
+    "Threat -- Memory": 0.8866,
+    "Threat -- Negative Appraisals": 0.4513,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4704,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2759,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.7547
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.51995,
+  "edge_density": 0.6,
+  "vignette_word_count": 630,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2771,
+    "output": 738,
+    "total": 3509
+  },
+  "vignette": "Five years ago, a ruptured cooling line at his old industrial facility unleashed a plume of toxic chemical vapor while Dat Nguyen was reviewing inventory. The acrid burn filled his throat, forcing him to cough until his lungs spasmed, while he watched the thick yellow cloud swallow the loading dock. He had screamed for his supervisor to open the bay doors, but the heavy steel gates remained locked until the air scrubbers finally kicked in, leaving him gasping on the concrete. The sudden, inescapable weight of the fumes made the open space of his current hotel lobby feel perpetually hazardous, as any lingering scent or mechanical hum could instantly pull him back to that locked bay. When the memory forced its way into his mind during night shifts, the uncontrolled intrusion and vivid taste of the vapor immediately flooded his system with false alarms, making him assume that invisible fumes were already spreading through the lobby. This threat perception drove him to escalate his avoidance of coworkers who mentioned old industrial news, while his body remained locked in a state of readiness that left no room for rest. In turn, the relentless bodily readiness and the dread of delayed maintenance reports fed the memory's power, causing the vivid taste of the acrid vapor to surface unbidden whenever his pulse quickened, proving to him that the past was not past at all. This chronic anticipation of danger slowly hardened into a fixed belief that he could not stop bad things from happening to him, and his growing sense of helplessness amplified every physiological cue until ordinary delays felt like immediate threats. Believing he could no longer trust his own body and that he belonged nowhere in the hospitality industry, Dat found himself compelled to adopt rigid safety behaviors. He began constantly scanning the hotel's ventilation shafts and service corridors for any sign of a leak, and he would run his hands over his own arms and chest to check for burns that never appeared. This constant checking of the hotel's mechanical rooms and his own skin for hazards amplified his sense of impending danger, making every unfamiliar hum sound like a ruptured line. His conviction that he belonged nowhere narrowed his focus inward, turning his negative appraisals into a lens that magnified and summoned each traumatic recall. The habit of avoiding coworkers who mentioned old industrial news further cemented his belief that he was utterly powerless, making helplessness a quiet but constant companion. Over the past two years, the loop tightened relentlessly. When the memory forced its way into his mind during night shifts, the uncontrolled intrusion and vivid taste of the vapor immediately compelled Dat to abandon his duties and pace the service corridors, checking his own skin for burns. This memory-driven restlessness made him scan every vent and doorway for threats, establishing the very routines he now relied on to feel safe. Every time he focused so intently on monitoring his own breathing for irritation or scanning the lobby for unfamiliar odors, the effort to stay vigilant became a trigger in itself, forcing the traumatic memory to resurface with the same vivid taste and physical pressure he had felt during the exposure. The relentless recurrence of these involuntary recollections convinced him that his own physical reactions were proof of a broken system that could no longer be trusted. It was this suffocating recurrence that finally brought Dat to my office, where he admitted he was exhausted from guarding a hotel that no longer felt like a workplace but a minefield. He feared that if he stopped checking, a silent leak would eventually poison him or his partner, but he hoped that speaking about the exposure might at least restore some sense of control over his own mind and breath.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

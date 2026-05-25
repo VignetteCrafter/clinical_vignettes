@@ -1,0 +1,216 @@
+{
+  "persona_id": 299,
+  "source_persona_id": 299,
+  "experiment_timestamp": "2026-05-02 19:09:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Shopowner",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0229,
+    "Triggers -- Negative Appraisals": 0.6507,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4043,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0667,
+    "Memory -- Maladaptive Strategies": 0.0401,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6115,
+    "Memory -- Triggers": 0.182,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5501,
+    "Threat -- Negative Appraisals": 0.3758,
+    "Threat -- Triggers": 0.7162,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8524,
+    "Maladaptive Strategies -- Triggers": 0.8357,
+    "Maladaptive Strategies -- Threat": 0.4489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44286923076923074,
+  "edge_density": 0.65,
+  "vignette_word_count": 875,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11278,
+    "output": 20082,
+    "total": 31360
+  },
+  "vignette": "Lina, a 57-year-old South Eastern Asian woman, sought therapy feeling increasingly trapped by a fear that had shadowed her for years. It began over a decade ago when her youngest daughter, Mei, then just nine, was rushed to the hospital with a sudden, aggressive infection. Lina remembered the blur of flashing lights, the frantic medical staff, and the stark reality of Mei's tiny body hooked up to countless machines in the ICU. For weeks, Mei's life hung by a thread, a period marked by the constant sight of blood being drawn, the glint of needles and drips, and the endless medical procedures needed to keep her alive. In the immediate aftermath, Lina found it hard to recall deliberately the specifics of those agonizing weeks. When she tried to piece together the events, she often couldn't find words to describe it, leaving her with a sense of mute terror. Yet, sometimes, a wave of intense emotion without image would crash over her, a visceral panic that made her feel as though she was back in that sterile room. This fragmented, overwhelming memory solidified her belief that what had happened was deeply unfair; she felt a profound sense of injustice that her child had suffered so terribly. The inability to fully grasp the narrative of the event, coupled with this sense of injustice, led Lina to believe that she should have protected others and she failed. In response to these crushing feelings, she began to actively engage in memory erasure, pushing away any thought or image of the hospital, hoping to simply forget. Over time, this fragmented memory and the desperate attempts at memory erasure shaped her world. Lina found herself constantly scanning her surroundings for signs of danger, even in the familiar aisles of her small grocery shop. She was unable to relax, even when her husband assured her everything was fine, her body held in a perpetual state of readiness. This pervasive sense of threat meant that the smallest thing could trigger a powerful physical reactivity: a customer's conversation about a recent doctor's visit, or a fleeting glimpse of a medical drama on the TV in the breakroom, would send her heart racing. These triggers would frequently dissolve any coherent memory of the past, leaving her with only that gut-wrenching emotion without image. The constant vigilance and scanning for danger also reinforced her conviction that the world was an unsafe place, feeding her negative appraisal that what happened was deeply unfair and that she had failed in her fundamental role to protect her child. Her deep-seated belief that she should have protected others and she failed made her exceptionally sensitive to anything that might hint at danger, inadvertently making her more susceptible to triggers. A band-aid on a child's knee, the sight of a discarded syringe in a news report, or even the sound of an ambulance siren would become a potent trigger, instantly pulling her back into a state of alert. To manage this relentless anxiety, Lina intensified her maladaptive strategies: she started trying to avoid all feelings, both good and bad, fearing that any strong emotion might crack open the painful memories. This strategy of avoiding all feelings, however, paradoxically made her more vulnerable to the very threat she was trying to escape, as she felt less equipped to handle everyday stressors, which in turn kept her in a state of high alert. This pervasive sense of threat solidified her belief that the world was a dangerous place and that she had failed in her fundamental duty to protect her child, deepening her conviction that the trauma was a profound injustice. The more Lina tried to erase the memory and avoid all feelings, the more sensitive she became to anything that might remind her of the trauma, making triggers appear in unexpected places and with greater intensity. The constant feeling of impending danger further fragmented her recollections, making the original event feel even more elusive and terrifying, often leaving her with only the raw emotion of the memory. This fragmented, emotionally charged memory made her particularly vulnerable to environmental cues, turning otherwise innocuous sights or sounds into powerful triggers. Her maladaptive strategies of memory erasure and avoiding all feelings also prevented her from processing the event, leaving her stuck in the belief that the people or institutions that should have protected her let me down, deepening her negative appraisals of her experience and the world. Her husband grew accustomed to her frequent reassurance seeking, asking him repeatedly if their children were truly safe, a habit that, while born of love, created distance between them. Lina finally sought help because the constant fear and the effort of maintaining her avoidance had become exhausting, leaving her feeling disconnected from her life and her family, desperate to find a way to live without the shadow of the past dictating her every moment. Each instance solidified her belief that the world was fundamentally unsafe and that she had failed to protect her daughter, reinforcing her conviction that she was helpless against such dangers. Each such instance of being triggered solidified her belief that the world was fundamentally unsafe and that she had failed to protect her daughter, reinforcing her conviction that she was helpless against such dangers.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

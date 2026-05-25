@@ -1,0 +1,202 @@
+{
+  "persona_id": 363,
+  "source_persona_id": 363,
+  "experiment_timestamp": "2026-05-02 01:17:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Unemployed",
+    "trauma_type": "Assault",
+    "pcl5": 61
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory/Mechanical",
+        "value": "Motorcycle noise"
+      },
+      {
+        "key": "Auditory (Language)",
+        "value": "Shouting in Arabic"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Night",
+        "value": "Going out at night or being outside after dark"
+      },
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Others-Would-Cope",
+        "value": "Somebody else would have stopped the event from happening"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4289,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4233,
+    "Triggers -- Negative Appraisals": 0.7727,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.2701,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9202,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0401,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0242,
+    "Threat -- Negative Appraisals": 0.2425,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5619,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7058,
+    "Maladaptive Strategies -- Triggers": 0.7341,
+    "Maladaptive Strategies -- Threat": 0.0745
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43319166666666664,
+  "edge_density": 0.6,
+  "vignette_word_count": 1048,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7867,
+    "output": 1652,
+    "total": 9519
+  },
+  "vignette": "At nineteen, Emily had been married less than a year when she was assaulted, and she still describes her life as divided into before and after. The assault happened at night as she was walking back from a convenience store near her apartment. She remembers hearing a motorcycle idling nearby before it came closer, and then men's voices, one of them suddenly raised in Arabic. The sharp smell of alcohol hit her before she fully understood what was happening. What stayed with her most was the combination of those sensations-the engine noise, the shouting, the stale liquor on someone's breath-so that the event now lives in her as much through sound and smell as through images.\n\nIn the weeks afterward, those cues began to pull the memory back with shocking speed. A motorcycle passing her street could bring back the whole scene without warning, and if she heard men shouting in Arabic from a passing car or from a phone video somewhere in public, she would freeze and feel the assault rush back in full force. When the memory came, she did not just think about what happened; she heard the voices in her head as if they were happening again and sometimes caught the smell of alcohol so vividly that she would look around to see where it was coming from. Over time, the memories themselves seemed to make the world more densely packed with danger cues. After one of these episodes, even ordinary sounds and smells seemed to acquire the shape of the assault, so that a revving engine half a block away or liquor on a stranger in line could feel newly charged, as if the memory itself had taught her what else to fear. She had become so sensitized to engine noise, raised male voices, and the smell of liquor that she noticed them everywhere, and ordinary surroundings began to feel littered with traps.\n\nEmily came to believe that what happened had destroyed her basic assumptions about how the world worked. Before the assault, she said, she had assumed that if she was careful and did the right things, she would be safe; now she was certain that safety could vanish instantly and for no reason. She also judged herself harshly. She was convinced that somebody else would have stopped the event from happening, that another woman would have fought back, run faster, or somehow known what to do. Hearing a motorcycle rev or catching alcohol on a stranger's breath did not just trigger fear; it also brought a flood of self-condemning thoughts about being weak and no longer capable, as if those sensations proved again that she had been changed into someone less competent than she used to be.\n\nThose beliefs fed directly into the way she now watches for danger. She listens at home for any sound that might mean someone is entering, especially at night, and she checks behind her repeatedly when she does go out, certain that if she misses one sign she will be caught off guard again. What frightened her most was not only the possibility of another assault but the conviction that she would fail again if something happened. When she had a flashback, that sense of present danger intensified; her body reacted as if the assault were happening again, and she would scan doors, windows, and hallways with desperate concentration. The more she monitored for threat, the more easily fragments of the assault broke through-voices, the engine, the smell-and each recurrence seemed to confirm for her that the world was unsafe and that she was no longer able to manage it. Living with that level of alarm day after day became, in her mind, its own proof: if she felt this unsafe all the time, she took it as evidence that the assault had permanently damaged her and that she was no longer the kind of person who could cope.\n\nHer avoidance developed gradually but has become the structure of her days. She refuses to go out after dark, because nighttime feels inseparable from what happened and because every motorcycle or distant shout seems amplified once the sun goes down. She avoids dates connected to the assault, becoming tense and withdrawn as they approach, staying home and trying not to think about the calendar. She also avoids looking at or paying attention to her own body; even catching her reflection while dressing can stir up the memory too abruptly. At first these strategies felt like the only way to prevent being overwhelmed, but they have narrowed her life. Because she is unemployed, much of her time is spent inside the apartment, where she tries to control what she hears and smells, yet that has made her more reactive when she does encounter those cues. The strategies themselves had begun to mark the world with reminders: every evening she refused to step outside, every route she would not take, and every mirror she hurried past became another way the assault was kept present in daily life. The more thoroughly she organizes life around avoiding night, anniversaries, and her own body, the less chance she has to learn that a motorcycle passing by or alcohol on someone in a grocery line is not the assault happening again. Instead, each avoidance seems to preserve the rawness of the memory and strengthen her belief that she cannot cope. And because she leaves situations early, checks repeatedly, and structures her life around preventing the next jolt, she never remains anywhere long enough to discover that the danger her body predicts may not materialize, which keeps her sense of threat high.\n\nHer husband has become used to finding her checking the locks repeatedly or pausing mid-conversation because she has heard a sound outside. She knows how young she is to feel this defeated, and that thought shames her further. By the time she sought help, she was spending most evenings braced for danger, scanning for noises, and dreading sudden sensory jolts that could pull her back into the assault. She came in because she feels her world shrinking and because she is terrified that this is permanent-that she will always live as if the next motorcycle, the next shouted phrase, or the next trace of alcohol means she is back there again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "persona_id": 11,
+  "source_persona_id": 11,
+  "experiment_timestamp": "2026-05-02 15:37:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 43,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Chef",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Physical Vulnerability",
+        "value": "My body has been permanently damaged by what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4356,
+    "Negative Appraisals -- Threat": 0.6582,
+    "Negative Appraisals -- Memory": 0.4477,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.4785,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0939,
+    "Threat -- Memory": 0.6366,
+    "Threat -- Negative Appraisals": 0.8202,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2324,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0342
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.42636666666666667,
+  "edge_density": 0.45,
+  "vignette_word_count": 839,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7224,
+    "output": 12047,
+    "total": 19271
+  },
+  "vignette": "Sarah, a 43-year-old chef known for her meticulous palate and calm demeanor, first noticed the shift in her world after the anaphylactic shock that nearly claimed her life in her own kitchen. One moment, she was perfecting a new sauce; the next, her throat was closing, her vision tunneling, and the familiar sounds of clanking pots and sizzling oil became a terrifying cacophony. The memory of that collapse, the desperate gasping, and the sterile hum of the ICU where she lay intubated for days, often strikes her as a full sensory reliving - the metallic taste of adrenaline, the suffocating pressure, the feeling of being utterly helpless. Sometimes, the sheer extremity of it makes the story feel unreal to her, as if it couldn't possibly have happened, leaving her with an overwhelming grief for the person she was before.\n\nIn the months that followed, Sarah became convinced that her body had been permanently damaged by what happened, a sense of physical vulnerability that permeated her every thought. This deep-seated belief that her body was now fundamentally broken was a significant contributor to her growing habit of delaying sleep, often staying up until very late, checking her breathing, or simply trying to outrun the silence where her thoughts would inevitably return to her fragility. This constant sleep deprivation significantly heightened her baseline anxiety, making her even more prone to her body reacting to danger before she even had time to think, a pervasive inability to relax that kept her system on high alert. Her conviction that she would never be able to feel normal emotions again often colored how she processed the full sensory reliving of her trauma, making the story feel unreal in its intensity, a past so distant from her current emotional landscape that it was hard to integrate.\n\nSarah's conviction that her body keeps reacting as if she is still in danger even when she is safe became a self-fulfilling prophecy. A sudden unexpected noise in the restaurant kitchen, a strong aroma, or even the feeling of being slightly out of breath would trigger an immediate, visceral response - her heart pounding, her breath quickening - which would then confirm her terrifying appraisal that her body was indeed an enemy, unreliable and dangerous. This constant state of physiological arousal, where her body reacted to danger before her mind, pushed her further into emotional numbing. This pervasive sense of impending threat also made her memories of the event feel more immediate and intrusive, often manifesting as vivid flashbacks that intensified her fear. She would often withdraw, focusing intently on repetitive tasks, trying to shut down the overwhelming internal sensations, desperate to escape the constant feeling that she cannot relax.\n\nThe belief that she would never be able to feel normal emotions again led Sarah to actively numb her feelings, avoiding any situation that might stir strong emotions, positive or negative. She started to avoid positive events - turning down invitations from her partner to go to the farmers market, a place she used to love, or declining opportunities to experiment with new recipes, fearing the joy might be fleeting or that her body would betray her again. This deliberate emotional numbing then paradoxically strengthened her original appraisal that she had indeed lost her emotions, creating a tight, self-reinforcing loop. The vividness of her flashbacks, where she would suddenly feel as if the stressful experience were happening again, also contributed to her difficulty in engaging with her memories. These intense relivings made the story feel unreal at times, blurring the lines between past and present, further complicating her ability to process what had happened. When these overwhelming memories would surface, especially the full sensory reliving of her collapse, the immediate response was to numb her feelings, pushing them down, desperate to escape the intense grief on recall.\n\nSarah's once vibrant relationship with her partner began to strain under the weight of her avoidance of positive events and her constant need to delay sleep, which left her exhausted and irritable. Her performance at work, too, suffered. The demanding, high-pressure environment of the kitchen, once her sanctuary, now felt like a minefield. The unexpected clang of a dropped pan or the sudden rush of steam from a pot could trigger a flashback, making her disoriented and forcing her to retreat. She found herself less creative, less engaged, and increasingly isolated, believing that her life, like her body, was irrevocably broken. This pervasive sense of lost emotions made her believe there was no point in even trying to feel better, reinforcing her emotional numbing.\n\nShe finally sought help, her partner's quiet despair having become too loud to ignore. Sarah still struggles with the fear that her body has been permanently damaged and that she will never be able to feel normal emotions again. What frightens her most is the tightening grip of these cycles, feeling her capacity for joy and connection slowly fade, replaced by a constant, exhausting vigilance and a profound sense of grief for the person she used to be.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

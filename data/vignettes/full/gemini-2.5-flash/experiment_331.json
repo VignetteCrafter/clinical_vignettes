@@ -1,0 +1,199 @@
+{
+  "persona_id": 331,
+  "source_persona_id": 331,
+  "experiment_timestamp": "2026-05-02 19:28:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Painter",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8604,
+    "Triggers -- Memory": 0.9313,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9556,
+    "Negative Appraisals -- Memory": 0.2102,
+    "Negative Appraisals -- Triggers": 0.9695,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3959,
+    "Memory -- Negative Appraisals": 0.4271,
+    "Memory -- Triggers": 0.3287,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5736444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 832,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10881,
+    "output": 15682,
+    "total": 26563
+  },
+  "vignette": "Eleanor, a 73-year-old painter, first sought therapy after her daughter expressed concern about her increasing isolation and agitation. The defining event in Eleanor's recent life was the gas explosion that ripped through her local community art gallery two years ago, claiming the life of her beloved husband, Arthur. She had been standing right beside him, admiring a new exhibit, when the building shuddered and then collapsed around them. In the chaos, she was pinned, hearing the screams of others and the desperate, gurgling sounds from Arthur, just out of reach. She vividly recalled the acrid smell of burning debris mixed with spilled wine from the reception, and the frantic, rough touch of a first responder pulling her away from the wreckage, even as she fought to stay with Arthur. Now, these sensory echoes of the disaster have become potent reminders. The scent of alcohol, even from a casual glass of wine in a restaurant, can instantly transport Eleanor back, triggering a flood of distress and making her body feel rigid, as if she were once again pinned beneath the rubble. When memories come to mind of what happened, she often feels her body is in the same strained position as when the frightening event occurred, a visceral re-enactment that leaves her breathless and disoriented. These vivid, bodily sensations of the past frequently lead to intense irritability; a sudden noise or an unexpected touch from a grandchild can elicit an angry outburst, something entirely uncharacteristic of her prior gentle nature. What frightens her most is that when she remembers the event, she feels an overwhelming, crushing guilt, a conviction that she should have done more, that she somehow failed Arthur. This persistent sense of guilt, coupled with the belief that her life is not worth living anymore without Arthur, casts a long shadow over her daily existence, making her feel profoundly vulnerable. This pervasive feeling of vulnerability means that she is constantly on edge, listening for any sounds that might mean someone is entering her home, convinced that danger lurks everywhere. This constant perceived threat reinforces her deep-seated conviction that her beliefs about how the world works - about safety, about love, about justice - have been completely destroyed, leaving her adrift in a dangerous and meaningless existence. Her constant state of hypervigilance, combined with the disturbing feeling that she will never be able to feel normal emotions again, significantly exacerbates her trouble falling and staying asleep. She lies awake for hours, her mind replaying the horror, convinced that her beliefs about how the world works - about safety, about love, about justice - have been completely destroyed, leaving her adrift in a dangerous and meaningless existence. This deep-seated conviction that the world is now inherently unsafe also makes her acutely sensitive to any potential triggers. A child crying in the grocery store, for instance, can evoke the memory of the screams she heard that day, instantly launching her into a state of intense apprehension and vigilance. This profound conviction that she had failed Arthur, that her life was now irrevocably broken, relentlessly pulled her back to the moment of the explosion, the memory replaying itself as if to confirm her deepest fears. The vividness of her memories, especially the photographic recall of Arthur's face amidst the debris, reinforces her belief that her life is no longer worth living. These memories are so clear, so painful, that she sees them just like looking at photographs in her mind, and they solidify her conviction that the world is a broken place. The relentless clarity and intrusiveness of these images meant that Eleanor began to perceive echoes of them everywhere, making her acutely vulnerable to even subtle cues in her environment that might otherwise go unnoticed. The constant struggle to manage these overwhelming feelings and memories has led her to develop certain habits. She tries hard not to think about the trauma, pushing away any intrusive thoughts about Arthur or the explosion. She also keeps her mind occupied all the time, compulsively cleaning her studio or starting new canvases, anything to avoid quiet reflection. Furthermore, she actively avoids news reports about events similar to what happened to her, turning off the television or radio if she hears anything that might echo her own experience. Eleanor's once vibrant painting career has suffered. While she still goes to her studio, she finds herself unable to capture the light and joy she once did, her canvases now often dark and abstract, reflecting her internal turmoil. Her increasing irritability and angry outbursts have strained relationships with her children and grandchildren, who are hesitant to visit, leaving her feeling more isolated. The constant vigilance and the persistent belief that she has lost her capacity for normal emotions have left her exhausted and profoundly lonely. She finally sought help, her daughter having gently but firmly insisted, because she found herself staring at blank canvases, unable to find any purpose or beauty in a world she was certain had been irrevocably shattered.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

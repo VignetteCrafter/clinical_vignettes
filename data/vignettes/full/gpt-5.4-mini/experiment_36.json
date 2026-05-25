@@ -1,0 +1,177 @@
+{
+  "persona_id": 36,
+  "source_persona_id": 36,
+  "experiment_timestamp": "2026-05-02 11:06:54",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.3707,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7549,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2468,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.6815,
+    "Maladaptive Strategies -- Threat": 0.4462
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5000199999999999,
+  "edge_density": 0.25,
+  "vignette_word_count": 724,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2854,
+    "output": 848,
+    "total": 3702
+  },
+  "vignette": "Marianne had spent most of her adult life as a military medic, a role that trained her to move toward emergencies rather than away from them. After her husband's death, she kept working and tried to hold her routines together, but the accident that changed things for her happened on an ordinary afternoon drive home from base. A car ahead of her was struck hard in an intersection, metal folding in on itself with a brutal suddenness, and for a moment she was back in the confusion of sirens, impact, and urgent movement. She was close enough to see the damage, close enough to smell the sharpness of airbag dust and burned rubber, and that scene lodged in her mind with such force that later she could not describe it cleanly; she knew what had happened, but when she tried to tell it, the words would not come. Even thinking about it brought a wave of feeling so intense that she had to stop, and when the memory surfaced it did not feel like something in the past so much as something happening again, right there in front of her. At times, when a memory came unbidden, she found herself suddenly acting as if the crash were unfolding all over again.\n\nIn the weeks that followed, Marianne noticed how easily her attention snapped toward anything that seemed to resemble that day. A similar car model in a parking lot, the sight of a crumpled bumper, even an uncomfortable feeling in her own body could set her on edge. Unexpected or loud sounds made her hyperaware in an instant, and her body stayed braced, tense, as though it were waiting for the next impact. The more those reminders appeared, the more her mind and body seemed to prepare for danger, and she began to experience moments of sudden fear and alarm that felt startlingly immediate. What she hated most was how ordinary things could hook her back into that state. She came to dread driving past intersections, and she scanned traffic with a vigilance that left her exhausted. When a memory of the crash broke through, the alarm in her body intensified; and when her body was already wound tight, even a minor sound in the environment could make her jump and believe something bad was about to happen.\n\nMarianne tried to manage this by not letting herself think about it. She pushed the event away, distracted herself with television or chores, and often ate excessively in the evening to blunt the distress that built up during the day. For a while, these habits gave her a sense of control, but they also kept her from settling the experience in any way that might have made it less raw. Because she worked long shifts and moved through the ward and parking lot on alert, she often ate in private to get through the tension, then returned to work feeling unsettled and vaguely ashamed. The more she worked to suppress the memory, the more forcefully it seemed to return, and the more overwhelmed she became when it did. In turn, those bursts of alarm made her even more likely to seek distraction, to eat past the point of comfort, and to avoid letting herself sit quietly with what had happened. That pattern had an unintended cost: the very things she used to steady herself kept the accident feeling close, and each new reminder in daily life seemed to find her already braced and ready to panic.\n\nBy the time she sought help, Marianne had become wary of simple discomforts in her own body, of loud noises in her environment, and of anything that looked too much like the cars she saw each day on her commute from the hospital. She was still functioning, but only by constantly tightening her grip on herself and then feeling guilty for how often she needed to eat or distract herself just to get through a shift. She came in because she was tired of living as though one sound, one image, or one unexpected memory could pull her back into the wreck. What frightened her most was the fear that this would keep worsening, leaving her permanently on guard, and what she hoped for was a way to remember the accident without feeling as though she were back there again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

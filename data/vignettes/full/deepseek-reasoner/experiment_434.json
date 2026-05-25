@@ -1,0 +1,175 @@
+{
+  "persona_id": 434,
+  "source_persona_id": 434,
+  "experiment_timestamp": "2026-05-03 03:54:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 31,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Divorced",
+    "occupation": "Paramedic",
+    "trauma_type": "Police violence",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5893,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2439,
+    "Threat -- Maladaptive Strategies": 0.2441,
+    "Threat -- Memory": 0.6568,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.5818,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5604
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.47938333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 892,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7179,
+    "output": 4712,
+    "total": 11891
+  },
+  "vignette": "Anna Kowalski was thirty-one years old, a paramedic with seven years on the job, when a domestic disturbance call on a humid August night rewired her nervous system. Police had arrived first; she came in behind them, medical kit in hand, and before she could assess the injured man on the floor an officer grabbed her arm to pull her back. The touch was sudden, the grip hard, and she was spun around, face-to-face with someone shouting orders she could not process. She felt a wave of nausea rise as she tried to explain what she was doing, but the words came out in the wrong order, the sequence of the scene blurring into a tangle of blue uniforms, raised voices, and the smell of sweat. That night she went home unable to tell her then-husband what had happened-the thread kept breaking, and the memory felt more real than the kitchen she was standing in, as if she were still pinned in that hallway.\n\nIn the weeks that followed, Anna found that any stress at work-a pileup on the interstate, a code blue that went wrong-brought back the same visceral nausea and the same electric startle response when someone touched her unexpectedly. She began to scan every room she entered: the ambulance bay, the hospital corridor, the grocery store. She always sat with her back to a wall, eyes on the door, and she stopped lingering in the breakroom because too many people moved behind her without warning. The memory itself continued to intrude not as a clear story but as a fragmented flash of a hand on her arm and a face she could not fully remember; it felt as though it were happening right now, in the present tense, and every time it surfaced she flinched, her body bracing for another grab. This, in turn, made her more vigilant-if the memory could appear without warning, then danger was everywhere, and she needed to stay ready. Because the memory came back so vividly, she began to see threads of it everywhere: in the way a stranger's hand moved, in the sound of a door slamming, in the quality of amber light at dusk.\n\nHer hypervigilance shaped what she did. She never allowed herself to feel or express anger about what had happened; she told herself that getting angry would make her lose control, and losing control meant she might not see the next threat. She avoided all reminders of the officer who had grabbed her-she took a different route past the precinct, left the room if someone mentioned police on the news-and she began to avoid authority figures altogether. At work she went out of her way to minimize contact with supervisors, and she requested assignments that kept her away from any scene where uniforms might be present. Keeping her anger buried and her distance from police cues meant she never had to confront the memory directly, but it also kept that memory stuck in a loop-fragmentary, timeless, and always on the verge of breaking through. Each time she deliberately turned away from a reminder, the confusion about what had actually happened deepened, and the event felt less like a story she could tell and more like something she was still inside.\n\nThe cycle tightened over months. When she did have to interact with an authority figure-a fire chief at a multi-casualty incident, an ER attending physician who raised his voice-her scanning intensified and she found herself watching for any sudden moves, her heart racing. That state of high alert, in turn, would trigger the memory again, not as a clear recall but as a physical sensation of being gripped and spun, her stomach lurching. She started suppressing her startle to touch at work, forcing herself not to flinch when a colleague tapped her shoulder, but the suppression itself made her more sensitive-she grew vigilant about where people's hands were, and the safe seats she chose became rigid routines: only the corner chair in the briefing room, only the left-side seat in the ambulance so no one could approach from her blind side. Her marriage frayed; her husband complained she was distant, jumpy, that she never wanted to be touched anymore. She filed for divorce quietly, without much anger, because she had decided long ago that anger was not allowed.\n\nWhat finally brought Anna to a therapist's office was a moment at work three weeks ago. She was restocking the trauma bay when a uniformed police officer walked in to drop off a report. Anna froze, dropped a blood-pressure cuff, and felt the room tilt. The memory rushed over her, not as a thought but as a visceral now-the nausea, the grip, the confusion-and she had to excuse herself to the bathroom, where she vomited and could not stop shaking. Afterward, she could not explain to her shift leader what was wrong; the words tangled again. She knew then that something had broken that she could not fix on her own. She is afraid that seeking help will mean talking about the event, and talking about it might make it more real, more present. But she is also tired of choosing seats, of scanning every face, of flinching when a friend touches her arm. She hopes that someone can help her put the memory back in the past, where it belongs.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

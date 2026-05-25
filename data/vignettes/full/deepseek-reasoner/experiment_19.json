@@ -1,0 +1,158 @@
+{
+  "persona_id": 19,
+  "source_persona_id": 19,
+  "experiment_timestamp": "2026-05-02 19:08:16",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 45,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Plumber",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 69
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Medical Care",
+        "value": "Seeking medical or psychological help"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.5238,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2854,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8161,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5417666666666667,
+  "edge_density": 0.15,
+  "vignette_word_count": 548,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2655,
+    "output": 1729,
+    "total": 4384
+  },
+  "vignette": "Priya was forty-five, a plumber in a small city in the Midwest, and had been single for most of her adult life. Two years earlier, a sudden pulmonary embolism had nearly killed her. The event itself was brief-a crushing pressure in her chest, frantic gasping for air, the antiseptic burn of an ER bay, and then weeks in a hospital where every beeping monitor and masked face felt like a countdown. What stayed with her was not the clot itself but the aftermath: the terrifying sensation of her own body turning against her, the vertigo that sent the room spinning whenever she sat up too fast, and the smell of hand sanitizer and bleach that clung to every corridor.\n\nIn the months that followed, Priya began to notice that certain physical sensations-a fluttery breathlessness while carrying a heavy pipe wrench, a moment of dizziness when she bent over a sink-would instantly flood her with the raw panic she had felt in the ICU. Each trigger, whether a faint hospital odour from a cleaning product or a sudden catch in her breathing, told her the same story: something is wrong again, you are not safe, you cannot trust your own body. She started to avoid anything that might bring those sensations on. When a job required climbing a tall ladder, she made excuses. When a colleague offered to cover a shift at a nursing home, she jumped at the chance to swap. She stopped scheduling annual physicals and ignored the persistent cough that followed a winter cold, reasoning that doctors could not be relied upon to catch things in time anyway.\n\nPriya's avoidance became a way of life. At work, she stuck to small residential repairs-leaky faucets, clogged drains-that demanded little physical strain. She turned down commercial contracts that involved boiler rooms or underground pipes, telling herself the extra money was not worth the risk. Slowly, her income shrank, and she began to rely on a part-time gig at a hardware store, where the dusty air sometimes reminded her of a hospital waiting room and sent her heart racing. Yet each retreat confirmed the underlying belief that she was fragile, that no one else could understand or help, and that constant vigilance was the only thing standing between her and another collapse. The more she avoided, the more she felt she had to avoid-because every time she gave in to a trigger, the world seemed a little more dangerous, and her body a little less reliable. Her relationship with her sister, a nurse who kept urging Priya to see a pulmonologist, frayed under the weight of refusals and angry silences.\n\nWhat finally brought Priya to seek help was a panic attack in the middle of a hardware-store aisle, triggered by a customer's cough. She was convinced she was dying again, and afterward she sat on a curb, ashamed and terrified, realizing that her self-imposed isolation had made her life unbearably small. She found a therapist through a community clinic and, with deep reluctance, described the cycle she felt trapped in. Her greatest fear was that she would never feel safe again, but what she hoped for most was simply to climb a ladder without the world spinning-to trust her body enough to do the work she had once loved.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

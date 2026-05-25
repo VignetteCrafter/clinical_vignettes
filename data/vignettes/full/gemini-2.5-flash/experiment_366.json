@@ -1,0 +1,191 @@
+{
+  "persona_id": 366,
+  "source_persona_id": 366,
+  "experiment_timestamp": "2026-05-02 19:53:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Call Center Agent",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Auditory (Babies)",
+        "value": "Babies"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9167,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3135,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2172,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.952,
+    "Maladaptive Strategies -- Memory": 0.0261,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.215,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4400833333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 713,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6431,
+    "output": 10124,
+    "total": 16555
+  },
+  "vignette": "Lina, at sixty, carried the weight of a grief that had never truly settled since the sudden, unexpected death of her infant grandson two years prior. The memory of that day, when she received the call about his unexplained passing, was a landscape of stark contrasts in her mind; some moments were extremely clear, like the sterile white walls of the hospital waiting room or the look on her daughter's face, while others were completely blank, lost in a fog she couldn't penetrate. This fragmented recall meant that when sudden pieces of the memory would appear without warning, often when she least expected them, she would be plunged into a terrifying state, suddenly feeling or acting as if the stressful experience were actually happening again, overwhelmed by strong negative feelings of horror, fear, and profound guilt. It was this elusive and unintegrated nature of the memory that made seemingly innocuous external stimuli, like the distant cry of a baby or the mention of medical emergencies, instantly potent and overwhelming triggers.\n\nThese disorienting shifts in her internal world made her daily life, particularly her work as a call center agent, a constant minefield. The sound of babies, even a distant cry on a customer's line, or any mention of trauma-related events, like a caller discussing a medical emergency, became potent triggers. Because Lina found herself pushing the memory away before she could fully recall it, the incomplete and elusive nature of the event itself meant that even indirect reminders, such as seeing an advertisement for baby products or the thought of funerals, acted as powerful catalysts for her distress, her mind grappling with the unintegrated trauma. The intense negative emotions, particularly the fear and horror she experienced during these flashbacks, significantly contributed to her struggle with memory, making her push away any recall before it could be complete, and maintaining the partial clarity and sudden, disappearing fragments.\n\nTo cope, Lina had developed a series of maladaptive strategies. She began actively avoiding anything that reminded her of her grandson, carefully putting away photos, donating baby clothes, and even changing her route to work to avoid a park she used to visit with him. This active avoidance of grief reminders, including her tendency to push the memory away, prevented her from fully integrating the event, leaving her with a memory that was blocked before complete, with only partial clarity and sudden, fleeting pieces. Her constant experience of strong negative feelings like fear and horror, especially when having flashbacks, had made her hyper-vigilant, causing even minor sensory inputs, such as the sound of babies or the mention of any trauma-related event, to become overwhelming triggers.\n\nShe stopped talking with others about the event or its aftermath, even with her husband, fearing she would burden them or that their words would inadvertently unlock more of her painful memories. This silence extended to her social life; she started avoiding seeing people she socialised with before, particularly friends who had met her grandson or knew her daughter well. By avoiding these social contacts and discussions, Lina inadvertently narrowed her world, making her more susceptible to triggers; previously neutral environments or social interactions now felt fraught with potential grief reminders, making her retreat further and thus reinforcing the power of these triggers. Her once vibrant social circle diminished, and her husband often found her awake in the middle of the night, staring at the ceiling, battling trouble falling or staying asleep, her mind replaying fragments of that terrible day.\n\nThe cumulative effect of her avoidance and the persistent intrusive memories was a profound sense of isolation. Lina's performance at work suffered as her sleep problems made her increasingly fatigued, and her need to avoid certain calls, particularly those that might involve children or medical emergencies, became a source of anxiety. She felt trapped in a tightening loop of fear and avoidance, her world shrinking with each passing month. It was the growing distance she felt from her daughter, who had gently suggested that Lina might need help, that finally prompted her to seek support. Lina came to therapy exhausted, hoping to find a way to remember her grandson with love, rather than just horror and guilt, and to reclaim some semblance of her former self before the grief consumed her entirely.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

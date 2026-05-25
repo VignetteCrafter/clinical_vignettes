@@ -1,0 +1,202 @@
+{
+  "persona_id": 10,
+  "source_persona_id": 10,
+  "experiment_timestamp": "2026-05-02 12:51:25",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Plumber",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5143,
+    "Triggers -- Threat": 0.8452,
+    "Triggers -- Memory": 0.0373,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.5848,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6006,
+    "Threat -- Memory": 0.7886,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9844,
+    "Maladaptive Strategies -- Memory": 0.9005,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0539,
+    "Maladaptive Strategies -- Threat": 0.5247
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.58343,
+  "edge_density": 0.5,
+  "vignette_word_count": 1338,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 26067,
+    "output": 3161,
+    "total": 29228
+  },
+  "vignette": "Talia, a 30-year-old plumber of Oceanic descent, had lived through a childhood that left invisible scars, the consequences of which she felt acutely in her daily life. Growing up, she had endured physical abuse at the hands of her caregiver, a reality that haunted her in myriad ways. The echoes of shouting from her past still reverberated in her mind, and even the calmest expressions of anger from those around her could send her heart racing. Talia often felt as if she were being watched, a sensation that seemed to cling to her, making her acutely aware of every gaze in her work environment. Each time a colleague raised their voice or a customer expressed frustration, it felt like a dagger to her chest, triggering memories she had tried so hard to suppress. In her struggle to cope, Talia had developed maladaptive strategies that only deepened her pain. She often found herself undereating, believing that if she could restrict her food intake, she could somehow gain control over a life that felt overwhelmingly chaotic. When memories of her past surfaced, she would try to divert her attention, keeping her mind occupied with work tasks or mindless distractions. This constant mental busyness, however, only served to amplify her anxiety. The more she tried to suppress her memories, the more they clawed their way back into her consciousness, louder and more vivid, as if her avoidance had only strengthened their hold on her. This effort to control her intake had paradoxically kept her memories vivid and acute; the more she avoided confronting them, the more intense and fragmented they became, echoing in her mind with fresh urgency. For Talia, the act of suppressing thoughts of the trauma was not just a coping mechanism; it had become a necessary shield against the emotional turmoil that threatened to overwhelm her. However, these maladaptive strategies only reinforced her perception of danger, leading her to feel that the threats were not only real but also ongoing, as if she were still in the midst of the trauma itself. The effects of her trauma were palpable. Talia often felt her body on high alert, tense and ready to react at any moment. Living at that pitch of alertness, she found the world had become dense with reminders she couldn't stop reading. Even innocuous sounds or movements, like her colleague's laughter or the rustling of papers, could set off a cascade of anxiety, making her feel as if she were surrounded by threats lurking just out of sight. Unexpected movements nearby would send her heart racing, and she would startle as if in imminent danger. This hypervigilance not only affected her interactions with others but also her ability to concentrate on her work. As memories of her past began to surface, they intensified her perception of danger, making her feel as though the threats she had faced were still lurking just beneath the surface, waiting to strike again. Each time a memory broke through, it left her with an acute sense of threat, as if the danger of her past had seeped into her present, making her hypervigilant and on edge. She found simple plumbing tasks increasingly difficult, as her mind would drift back to fragmented, unfamiliar memories of her abuse. When these memories surfaced, they triggered a wave of anxiety that compelled her to engage in frantic tasks, believing that staying busy would shield her from the overwhelming emotions that threatened to engulf her. Some moments were painfully clear, while others slipped away into a fog, leaving her with an incomplete picture that haunted her thoughts. It was as if those memories belonged to someone else, an alien experience that she struggled to reconcile with her present self. Talia's triggers were omnipresent, infiltrating both her work and home life. In these moments, she found herself slipping into avoidance, telling herself that if she could just keep busy with tasks, she could stave off the feelings of panic that threatened to engulf her. At the plumbing shop, the sound of a customer raising their voice could send her spiraling, igniting a wave of fear that left her struggling to focus. In these moments, she would often retreat into herself, busying her mind with tasks, convinced that if she could just keep moving, she could outrun the feelings of panic. When a customer raised their voice or expressed frustration, it felt overwhelming, pushing her to push down her feelings even further, so she would often find herself working faster to drown out the memories that threatened to surface. Yet, the more she tried to avoid the memories, the more potent they became, intertwining with her sense of threat. Her coping strategies began to map out a landscape of avoidance, creating a web of places and situations she felt compelled to steer clear of, reinforcing her sense of danger with each path she chose not to take. This cycle of avoidance only reinforced her perception of danger, making her feel as if she were constantly being pursued by shadows of her past. As weeks turned into months, Talia noticed her coping strategies becoming less effective. The memories she fought so hard to push away only seemed to resurface with greater intensity. The more she restricted her food intake, the more she felt her energy dwindle, leaving her physically drained and emotionally vulnerable. It was a vicious circle that left her trapped, her maladaptive strategies fueling her sense of threat while simultaneously muddling her memories. \"When a customer raised their voice or expressed frustration, she would often work faster to drown out the memories that threatened to surface, believing that staying busy would keep her from feeling overwhelmed.\" Every time she felt the need to suppress her thoughts, her mind would retaliate, forcing her to confront the very fragments she wished to forget. \"Once the memories surfaced, she couldn't shake the sense that the danger was still present; it felt as if the threats from her past had simply moved into her body, manifesting in her heightened anxiety.\" Finally, the weight of her experience became too heavy to bear alone. \"Already running on threat, she discovered that even the slightest sounds could trigger a flood of anxiety, as the background hum of danger made ordinary cues feel like urgent warnings.\" Talia sought help, driven by a desperate hope that perhaps, with guidance, she could untangle the web of trauma that had ensnared her. What frightened her most was the idea of reliving her past, yet the thought of remaining in this cycle of fear and avoidance was unbearable. \"The more she engaged in these maladaptive strategies to keep the memories at bay, the more fragmented and intense her recollections became, as if the act of suppression had only preserved them in her mind.\" Talia found herself yearning for a semblance of peace, a chance to reclaim her life from the clutches of memories that felt both familiar and foreign. \"Her avoidance had kept her from confronting the truth of her experiences, which only reinforced her perception of threat, making her feel that the danger was as real as ever.\" With each passing day, she hoped that perhaps there was a path toward healing, one that could lead her out of the shadows. \"The more she engaged in her maladaptive strategies, the more her mind insisted that the threats were real and ongoing, reinforcing a sense of peril that never seemed to dissipate.\" \"Each raised voice felt like a direct threat, compelling her to engage in these frantic tasks, as if staying busy would somehow protect her from the emotional turmoil that threatened to breach her defenses.\" \"When those memories broke through, it was as if the danger was not just a remnant of the past but a current, living threat, leaving her in a constant state of vigilance and fear.\" \"This effort to control her intake, however, only served to keep her memories vivid and acute, as the suppression of her feelings meant they remained ever-present in her mind.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

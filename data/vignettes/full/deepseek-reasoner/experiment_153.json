@@ -1,0 +1,198 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-02 22:00:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 663,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3057,
+    "output": 2549,
+    "total": 5606
+  },
+  "vignette": "Priya was twenty-two and working as a delivery driver for a regional courier service when she was mugged one evening in a strip-mall parking lot. A man approached her as she unlocked her car, told her to hand over her wallet and phone, and pressed something hard against her ribs. She complied instantly, frozen. The man fled, and she stood there for a long moment before calling the police. When they arrived, she could barely speak; she kept thinking she should have done something-shouted, run, fought back. That feeling of having been forced into helpless obedience lodged itself inside her, and the image of the man's hand on her shoulder remained as a single snapshot that replayed without warning.\n\nIn the weeks that followed, Priya became acutely sensitive to any situation where she felt pressured or controlled. Being told what to do by a manager, or even having a customer hurry her, sent a spike of alarm through her chest. This loss of autonomy was her most potent trigger. She also began to react to the presence of authority figures: seeing a police car in her rearview mirror made her heart race, even when she had done nothing wrong. And she started scanning crowds for people who looked suspicious-anyone loitering, anyone who made eye contact a second too long. Each perceived threat ignited not only fear but also an involuntary return to that parking lot moment. Sometimes she would hear the man's low voice in her head, a fragment of auditory recall layered over an emotion so intense that her body reacted before her mind caught up.\n\nThese triggers drove her maladaptive strategies. To avoid the feeling of being forced into submission, she began refusing deliveries to unfamiliar addresses and eventually stopped driving altogether. She told herself the robbery was not that bad, that she was overreacting, a form of magical thinking that let her push the memory away for a few hours. At night, when she could not relax and woke repeatedly to check her locks, she smoked marijuana to dull the hypervigilance. The escape route planning she did before entering any building-scanning exits, noting escape paths-only reinforced her sense that danger was everywhere, and that isolation was safer than being with others who might not understand. Her inaction guilt was relentless: she could not forgive herself for not fighting back, and this self-blame made her more likely to avoid driving, because every time she got behind the wheel she replayed her inaction and felt the shame all over again. The helplessness she now carried-a conviction that she could not stop bad things from happening-deepened her threat perception, making her perpetually alert for signs of coercion or hostility.\n\nOver the months, the vicious cycles tightened. Memory triggered threat: whenever the auditory recall surfaced, she would wake in the night to check the apartment. Threat then amplified negative appraisals: her constant scanning made her feel isolated, set apart from friends who could relax. The threat also generated new triggers-her hyperawareness of suspicious behavior made her see suspicious behavior everywhere, feeding the loop. In turn, her maladaptive strategies, especially avoidance of driving, made her more dependent on family for rides, which meant more authority figures telling her what to do, which triggered her again. She began using marijuana heavily to numb the guilt and the 4 a.m. replays, but the drug use also left her groggy and more vulnerable to perceiving threats in ordinary sounds.\n\nWhat finally brought Priya to a clinic was a near-collision: she had driven for the first time in two months to attend a family dinner, saw a police car, panicked, ran a red light, and barely avoided an accident. She now fears that her own mind is conspiring against her-that she will never feel safe again, that she will always be trapped by the moment she did nothing. What she hopes for, quietly, is to be able to deliver a single package without needing to map three exits first.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

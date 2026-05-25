@@ -1,0 +1,206 @@
+{
+  "persona_id": 126,
+  "source_persona_id": 126,
+  "experiment_timestamp": "2026-05-02 11:20:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 47,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Clergy/Pastor",
+    "trauma_type": "Torture",
+    "pcl5": 53
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.718,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1592,
+    "Triggers -- Negative Appraisals": 0.3485,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8015,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7935,
+    "Negative Appraisals -- Triggers": 0.8451,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7779,
+    "Memory -- Negative Appraisals": 0.4754,
+    "Memory -- Triggers": 0.8431,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7705,
+    "Threat -- Triggers": 0.7735,
+    "Maladaptive Strategies -- Memory": 0.7402,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4662,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9823
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6782071428571428,
+  "edge_density": 0.7,
+  "vignette_word_count": 975,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7528,
+    "output": 1258,
+    "total": 8786
+  },
+  "vignette": "Amina Rahman was 47 and had been a pastor in a South Asian immigrant congregation for more than a decade when she finally agreed to seek help. She had been divorced for three years, living alone in a small apartment above the church office, and most people in the congregation still saw her as composed and steady. That was how she had wanted it. During a period of political detention in her earlier life, she had been tortured for information she did not have, and the memory of that time had never settled into a single story. What she carried instead were disconnected pieces: one moment of fluorescent light above her head, then hands gripping her wrists, then the wet heat of a room she could not place. Some parts of the event were startlingly clear, like the exact sharp taste that filled her mouth during interrogation; other stretches were blank, and the blanks frightened her almost as much as the images. When the memory surfaced, guilt rushed in with it. Amina was tormented by the feeling that she should have protected others, that she had failed in some essential way, even though she could not fully reconstruct what had happened. She had come to believe that if she let herself think about it directly, she would not be able to handle what came next, and that belief hardened into the conviction that she had no future and was no longer capable of doing the work that once defined her.\n\nAt first the trouble announced itself through specific moments. A cup of tea with a familiar bitter taste could pull her back without warning, and if a congregant cried in her office while talking about grief, Amina would feel her own throat tighten and her mind scatter. When someone asked her about \"that time\" and wanted her to talk about the detention, she would lose her footing internally; even after the conversation ended, she found herself restricting her eating that evening, cutting portions smaller and smaller because controlling food gave her the illusion that she could control something. Those moments also brought the old fragments into sharper focus, not in order but in flashes, and the clearer pieces only made the missing parts more upsetting. She would sit at her kitchen table, remembering the taste on her tongue, and then feel certain that the rest of the memory must be worse than what she could tolerate. The more she feared that, the more she concluded that she was breaking down and that the safe, capable self her community relied on was gone.\n\nThat sense of danger followed her into ordinary life. Even when people told her she was safe now, she could not believe it. Her body reacted before her mind could catch up: her chest would tighten, her shoulders lift, and her eyes would scan the room for dangerous people before she had fully registered who was there. In the church foyer she watched newcomers' hands, exits, and tone of voice; in the grocery store she avoided standing too long near men who looked stern or impatient. That constant sense of danger quietly hardened into self-doubt, and Amina began to read her own fear as evidence that she had been permanently changed, no longer the kind of person who could hold herself together or lead others with the steadiness her congregation expected. At home, talking herself out of the memory was never enough, because trying hard not to think about it only seemed to leave her more alert for signs that it could happen again. The more she watched for threat, the more every harsh expression or sudden movement became a possible warning. And the more unsafe she felt, the less she trusted her own mind or her own future. She began to think that her fear meant she was permanently altered, no longer capable of pastoral leadership, no longer capable of the calm presence that had once come naturally.\n\nIn the months that followed, her attempts to cope narrowed her life. She avoided thinking about the torture with increasing effort, but the effort itself kept the event alive in bits and pieces, never allowing the memory to settle. She restricted eating whenever she felt out of control, telling herself that discipline was the only thing still left to her, yet the hunger and strain left her more jumpy and more convinced that danger was near. Her vigilance for dangerous people deepened, and each time she scanned a room she seemed to confirm her own belief that safety could not be trusted. The cycle fed on itself: the fragmented memory made the world feel threatening, the feeling of threat made her search harder, and the search kept her tied to the event she was trying to outrun. She had stopped inviting conversation about her past, especially after noticing that talking about it could bring on tears she could not contain and then a cascade of images she could not organize. Even in sermons, when scripture touched on captivity or suffering, she would feel a brief internal recoil and wonder whether she was fit to stand at the pulpit at all.\n\nBy the time she presented for treatment, Amina was exhausted by living as if the danger had never ended. What finally brought her in was the fear that she was shrinking out of the life she had built: avoiding meals with others, withdrawing from ministry tasks that required openness, and feeling increasingly certain that she had no future beyond managing the next surge of alarm. She hoped someone might help her understand why a taste on her tongue, a conversation, or even tears in another person could send her back to that cell, and whether she could ever trust safety again long enough to resume the work and relationships that still mattered to her.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

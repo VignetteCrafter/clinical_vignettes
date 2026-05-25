@@ -1,0 +1,179 @@
+{
+  "persona_id": 201,
+  "source_persona_id": 201,
+  "experiment_timestamp": "2026-05-02 17:56:08",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 70,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Fashion Designer",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 71
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      },
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9369,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2293,
+    "Triggers -- Negative Appraisals": 0.2883,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0991,
+    "Negative Appraisals -- Triggers": 0.3101,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4989,
+    "Memory -- Triggers": 0.2879,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2041,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.356825,
+  "edge_density": 0.4,
+  "vignette_word_count": 726,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6792,
+    "output": 10962,
+    "total": 17754
+  },
+  "vignette": "Elena, a 70-year-old fashion designer, vividly remembers the day five years ago when her vibrant life was consumed by a different kind of fire. She had been working late in her atelier, adjacent to a large garment factory, when a catastrophic blaze erupted. Elena watched in horror as flames engulfed the building, trapping many of her colleagues and friends inside. The acrid smell of smoke, the desperate cries that echoed through the night, and the searing heat on her face as she stood by, utterly helpless, became an indelible scar on her memory.\n\nNow, any subtle change in her environment can instantly plunge Elena back into that inferno. A specific dryness in the air on her skin, or even the warmth from a steam iron in her workshop, can instantly trigger a full sensory reliving of the event. These tactile triggers, or the sudden, overwhelming sensation of losing control during a busy design deadline, violently force the memory into her mind without warning, making her feel the heat, smell the smoke, and hear the screams as if it were happening all over again. These uncontrolled intrusions are terrifyingly real, a relentless torment.\n\nThese vivid, unwelcome memories bring with them a crushing weight of negative appraisals. Elena is consumed by the belief that she failed to protect those trapped inside, certain that the tragedy happened because of the way she acted, or rather, failed to act. The raw injustice that the people she believes responsible have faced no consequences only deepens her despair and self-blame. Her conviction that she should have acted differently kept pulling her back to the memory, replaying the scene as if searching for the exact moment of her perceived failure. Her conviction that she failed to protect others makes her constantly on edge, hyper-vigilant to any situation that might lead to a loss of control, effectively turning these situations into potent triggers that keep her trapped in a state of fear.\n\nThe constant threat of being triggered has led Elena to adopt a series of maladaptive strategies to cope. She meticulously avoids news reports about any similar tragedies, quickly changing the channel or discarding newspapers if she spots a related headline. This avoidance, while offering temporary relief from the immediate threat of a trigger, has subtly made her more vulnerable by narrowing her world and increasing her internal fragility. Over time, these very avoidance behaviours, like the detours she took to bypass the factory's ruins, became their own daily, painful reminders of what she was trying to escape, turning the act of avoiding into a new kind of trigger. She also pushes away positive emotions, finding joy unsettling, a dangerous precursor to inevitable loss, especially when she is reminded of those she lost in the fire. Anything that reminds her of her lost colleagues, even a shared memory with her husband, is carefully sidestepped, creating an unspoken distance between them.\n\nThe loop of her suffering tightens with each passing day. When a news report, even a tangential one, bypasses her defenses, it doesn't just trigger the memory; it instantly fuels her belief that those responsible have faced no consequences, deepening her sense of injustice and helplessness. Conversely, her persistent self-blame, the conviction that she should have protected others, makes her particularly susceptible to being triggered by any situation where she feels a lack of control, exacerbating her distress. The full sensory reliving of the factory fire, so vivid and real, makes her hypersensitive to any environmental cue that was present during the trauma, turning them into potent triggers for further reliving.\n\nElena's once vibrant career as a fashion designer now feels constrained. The heat from a steam press in her atelier can instantly transport her back to the inferno, leading her to delegate tasks she once loved and excelled at. Her avoidance of grief reminders means she rarely speaks of her former colleagues, creating a quiet distance between her and her husband, who struggles to understand her sudden withdrawals and her reluctance to engage in joyful family moments. Exhausted by the relentless cycle, Elena finally sought help at her husband's urging. She hopes to find a way to escape the constant haunting, to feel safe enough to embrace joy again, but she is terrified that addressing the past will only plunge her deeper into the flames she has fought so hard to outrun.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

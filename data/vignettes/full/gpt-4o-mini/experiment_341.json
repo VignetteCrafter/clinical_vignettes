@@ -1,0 +1,202 @@
+{
+  "persona_id": 341,
+  "source_persona_id": 341,
+  "experiment_timestamp": "2026-05-02 20:49:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 51,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "School Principal",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Isolate Completely",
+        "value": "cut off all contact with friends and family"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.802,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.3811,
+    "Triggers -- Negative Appraisals": 0.1807,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5032,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.976,
+    "Negative Appraisals -- Triggers": 0.6863,
+    "Memory -- Maladaptive Strategies": 0.3804,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4463,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8162,
+    "Maladaptive Strategies -- Triggers": 0.6259,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.5798099999999999,
+  "edge_density": 0.5,
+  "vignette_word_count": 1911,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 31104,
+    "output": 5097,
+    "total": 36201
+  },
+  "vignette": "Thomas, a 51-year-old school principal, found himself grappling with a reality that felt increasingly unrecognizable. After a life-threatening illness last year, he was left with the haunting memories of his hospital stays, where the antiseptic smell still seemed to linger in the air around him. Those scents now triggered a visceral response - a tightening in his chest and a wave of anxiety that made him want to retreat into the safety of his home. He had begun to avoid any environment that reminded him of the hospital, cutting off contact with friends and family as a way to shield himself from the pain of those memories. As he isolated himself, each reminder of his trauma only deepened his conviction that he was fragile, leading him to adopt even more strategies to avoid situations where he might feel vulnerable or exposed. Every time he experienced a trigger, like the scent of antiseptic, he felt a strong urge to withdraw and avoid those situations altogether, reinforcing the maladaptive strategies he had started to rely on. With every encounter that reminded him of his hospital experience, he felt compelled to withdraw further; it was easier to avoid the discomfort than to confront the anxiety that arose from those memories. Each time he caught a whiff of alcohol, whether from a passing colleague or a bottle left unopened in his kitchen, it sent him spiraling into a state of distress that led him to isolate completely. Thomas often felt trapped in a loop of rehearsing conversations in his mind, agonizing over how to respond if he had to interact with anyone. The idea of a medical exam or procedure filled him with dread, a reminder of the vulnerability he had experienced during his illness. The anticipation of these interactions became a trigger, deepening his resolve to avoid medical cues altogether. Each time he encountered a reminder of his hospital experience, whether it was the scent of antiseptic or the sound of a medical device, he found himself retreating further into avoidance - convinced that he was too fragile to face the world. The intensity of these reminders made the memories of his hospital stays flood back, causing him to relive the panic he had felt at that time, which reinforced his desire to stay away from anything that might trigger those feelings again. As he recalled those overwhelming memories, the emotional weight of the past solidified his negative appraisals, causing him to believe even more strongly that he was incapable of coping with anything that reminded him of those experiences. He believed that if he could just steer clear of hospitals, ambulances, and even the faintest scent of antiseptic, he could keep the memories at bay. But every time he chose to avoid a reminder, it reinforced his belief that he was incapable of facing his trauma, leading him to feel even more fragile and reinforcing his negative self-appraisal. This belief that he was weak and vulnerable led him to feel threatened by even benign reminders, as he interpreted them as signals that he was in danger of experiencing the same trauma again. The memories of his hospital experiences only served to amplify his self-doubt, making him feel as though he was perpetually on the edge of another breakdown, thus increasing his sensitivity to triggers that might evoke those memories. Once he concluded that the world was filled with potential threats, even ordinary situations began to feel perilous, making him hyper-vigilant to reminders that could trigger his anxiety. This conviction that he was weak warped his perception of ordinary situations, where he began to view benign reminders as threats, reinforcing his anxiety and deepening his resolve to avoid them. Each time he avoided these triggers, he felt a fleeting sense of relief, but he soon found himself using this avoidance as a crutch, reinforcing the idea that he was too fragile to face the world. Yet, each time he tried to forget, the bodily reenactments emerged, causing him to feel as if he were reliving those moments of panic - his heart racing, palms sweating, as if he were lying in a hospital bed once more. Each act of avoidance just confirmed to him that he was unable to cope without it, further entrenching his belief that he was unworthy of support and reinforcing a sense of inadequacy. His struggle with memory was profound. Thomas found it difficult to deliberately recall the specifics of his illness; the effort only brought a flood of emotion without clear images or context, leaving him feeling vulnerable and exposed. He would sit for hours, lost in thought, unable to grasp the fluidity of his past while simultaneously feeling the weight of its emotional intensity. With each struggle to recall his experiences, he felt the memories come rushing back with an emotional weight that intensified his sense of inadequacy, making him believe he was permanently changed and unable to reconnect with who he once was. The more he struggled to recall the specifics of his illness, the more he felt the urge to escape into avoidance, believing that disengaging from the world was the only way to shield himself from the painful memories. Each time he was confronted with those memories, he found himself retreating further into avoidance, convinced that staying away from reminders would prevent the emotional turmoil from resurfacing. The fear of not being able to trust his own body loomed large in his mind, further complicating his attempts to engage with the world. This conviction that he could not rely on himself made it difficult for him to remember times when he had felt strong or capable, leading him to focus only on moments of perceived failure and reinforcing his negative self-view. This conviction that he was weak made him hyper-aware of any physical discomfort, turning every ache or twinge into a reminder of his vulnerability and triggering a rush of anxiety. Every time he felt unwell, a familiar panic would rise, confirming his belief that he could no longer rely on himself. The body that had once been a source of strength now felt like a traitor, reinforcing his negative self-appraisal. Every time he recalled the memories of feeling weak and unwell, he could not shake the feeling that he was permanently altered, which only solidified his negative beliefs about himself and his inability to cope with life's demands. Each instance of physical discomfort became a reminder of the frailty he perceived in himself, making the memories of his illness more vivid and reinforcing the idea that he was no longer the person he used to be. As Thomas's negative appraisals deepened, he found himself spiraling further into maladaptive strategies. The person he had become felt unrecognizable, a shadow of his former self, and the isolation became a coping mechanism. He could hardly endure the thought of explaining his situation to others, fearing their pity or misunderstanding. Each act of avoidance reinforced his belief that he was unworthy of support, creating a cycle where his loneliness confirmed his negative self-image and further distanced him from those who might offer help. With every time he chose to withdraw rather than reach out, he felt the weight of his belief that he was incapable of being understood or accepted grow heavier, further entrenching his negative self-view. This belief that he was unworthy of support made him withdraw even more, resulting in a self-fulfilling cycle of loneliness and despair. His interactions with others diminished, and he began to see triggers everywhere, from patients in the waiting room at his doctor's office to the faint smell of disinfectant in the school corridors. The more he engaged in avoidance behaviors, the more he realized how many situations had become triggers, reinforcing his belief that he was unable to participate in life without feeling overwhelmed. This avoidance not only deepened his isolation but also created a landscape of triggers that loomed larger in his mind, as he became increasingly aware of every situation he could no longer face. His belief that he was fundamentally fragile made him interpret everyday cues, like a colleague's cough or the sound of a siren, as immediate threats, leading him to engage in avoidance strategies that further isolated him from his surroundings. As he continued to avoid these interactions, the growing list of things he could no longer face became a constant reminder of his trauma, reinforcing his belief that he was unworthy of support and further isolating him from potential sources of comfort. With every encounter that reminded him of his trauma, he felt the world closing in, confirming his belief that he was unworthy of support and fueling his desire to retreat further into isolation. Each time he chose to engage in avoidance, he told himself it was necessary to protect his fragile state, but this only deepened his conviction that he was incapable of facing the world, further entrenching his negative self-image. Over time, the avoidance strategies he adopted led to a further entrenchment of his negative appraisals. He would sit alone in his home, ruminating on how profoundly different he felt, questioning whether he would ever regain a sense of normalcy. The memories of his illness haunted him, and each time he attempted to engage with the world, he felt a mixture of dread and disconnection. These haunting memories consistently reminded him of his perceived fragility, which made him lean more heavily on avoidance strategies to escape the pain, further entrenching his feelings of inadequacy. These haunting memories not only solidified his fears of inadequacy but also made him question whether he could ever truly be free from the shadow of his trauma, leading him to seek refuge in avoidance. These haunting memories served as a constant reminder of his perceived fragility, and he found himself increasingly relying on avoidance strategies to escape the pain, which only deepened his feelings of inadequacy. His thoughts spiraled, reinforcing the narrative that he could no longer trust himself or his body. This cycle of self-doubt and negative appraisals kept drawing him back to the painful memories, as he found himself constantly reliving moments that confirmed his perception of being broken. The once-vibrant principal who led his school with confidence now felt like a ghost, an unrecognizable figure struggling to reclaim his life. Seeking help felt like an insurmountable challenge, but after months of isolation, Thomas finally reached a breaking point. He realized that he could no longer bear the weight of his memories and fears alone. What he feared most was the possibility that he would remain trapped in this cycle forever, but the hope of reclaiming his identity, of reconnecting with his life and his loved ones, pushed him to seek professional support. In that moment of vulnerability, he recognized that seeking help might be the first step toward finding himself again. This overwhelming emotional response made it hard for him to confront the past, reinforcing the notion that he was permanently changed and unable to engage meaningfully with his life. But with each instance of avoiding social interactions, he could feel the weight of his self-doubt grow heavier, as if he was continuously reinforcing the idea that he could no longer trust himself to connect with others. This persistent avoidance only solidified his belief that he was fundamentally flawed, making him even more reluctant to confront the memories that haunted him, as he feared they would only confirm his worst fears about himself.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

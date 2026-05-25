@@ -1,0 +1,183 @@
+{
+  "persona_id": 152,
+  "source_persona_id": 152,
+  "experiment_timestamp": "2026-05-02 16:29:18",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Widowed",
+    "occupation": "Tailor",
+    "trauma_type": "Military",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.6374,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0622,
+    "Negative Appraisals -- Triggers": 0.7807,
+    "Memory -- Maladaptive Strategies": 0.5175,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7365,
+    "Memory -- Triggers": 0.961,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.045,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Memory → Triggers"
+  ],
+  "edge_coverage_rate": 0.14285714285714285,
+  "mean_required_edge_weight": 0.5343285714285714,
+  "edge_density": 0.35,
+  "vignette_word_count": 1706,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 29898,
+    "output": 4620,
+    "total": 34518
+  },
+  "vignette": "Evelyn, a 79-year-old widow and skilled tailor, often found herself lost in thought as she stitched delicate fabrics in her small shop, tucked away in a quiet corner of her town. The rhythmic sound of her sewing machine usually brought her comfort, but these days, it was interrupted by unwelcome memories of her time as a nurse during the war. She had witnessed unimaginable suffering, with vivid images of blood and chaos that haunted her. Whenever she encountered the color red, whether through a vibrant fabric or a passing conversation about medical emergencies, Evelyn was transported back to those harrowing days. The intensity of these memories left her feeling trapped, leading her to believe that nothing good could come of her life anymore. She often told herself, \"I used to be a happy person, but now I am always miserable,\" a narrative that clung to her thoughts like a shadow. As recollections of the war surged, they stirred a storm of emotions within her that she couldn't quite articulate. The memories often felt jumbled and confused, as if the sequence of events had been scrambled in her mind. Each time a memory surged, it solidified her belief that she was irreparably damaged, leading her to think that recalling her past would only bring more pain rather than healing. These disordered recollections led her to think that perhaps she was permanently broken, reinforcing the belief that she would never be able to find peace. This disarray left her feeling overwhelmed, fueling a deep-seated rage that bubbled to the surface whenever she tried to recount her experiences. The anger felt like a betrayal of the tenderness she had once known, intensifying her sense of emotional numbness. She had come to believe that expressing these feelings or even recalling the details of her past would only lead to further pain, reinforcing her conviction that she was better off keeping these thoughts buried. This belief made her memories feel like a relentless tide, washing over her and reminding her that she was permanently changed, as if she were forever marked by her experiences. Each time she recalled the harrowing moments from her time as a nurse, the thought that she was irreparably damaged would surface, deepening her conviction that she could never reclaim the happiness she once knew. Her coping strategies had shifted drastically over the years. Each time she chose to isolate herself instead of confronting her past, she felt the weight of her memories pressing down on her, reinforcing her belief that she was incapable of finding joy in life. Evelyn found herself pushing away any situation that might spark hope or joy, convinced that happiness was a dangerous illusion. She had learned that keeping herself busy with her tailoring work was the only way to avoid confronting her memories, even if this constant distraction only deepened her feelings of despair and helplessness. Her belief that she was unworthy of happiness made even the smallest moments of joy feel threatening, as if they were reminders of a happiness forever out of reach. Each time she withdrew from potential joy, it reinforced her negative appraisals, convincing her that she was incapable of forming meaningful connections and solidifying her sense of being unworthy of love. Social gatherings that once brought laughter now felt threatening, so she began avoiding her friends, isolating herself in her home. She justified her withdrawal by thinking that it was safer to remain alone, away from conversations that might trigger those painful memories. \"What's the point?\" she would muse quietly, dismissing invitations and turning down heartfelt attempts at connection. This avoidance deepened her conviction that life had nothing positive to offer, further entrenching her in a cycle of despair. Evelyn's inner world had become a tangled web of triggers and negative appraisals. This conviction that she was fundamentally flawed made her more prone to being triggered by reminders of her past, as every flashback felt like a confirmation of her worst fears. Her belief that she would never truly be free from her past meant that even the most mundane reminders, like a red fabric or a medical discussion, would trigger deep-seated anxiety, reinforcing her sense of being trapped. \"These moments of isolation often left her reflecting on her worth, leading her to think that perhaps she was undeserving of happiness, which, in turn, made her feel even more vulnerable to triggers that reminded her of her pain.\" The sight of blood, whether on television or in discussions about health, would ignite her memories of the war, leading her to experience a profound sense of dread. \"Every time she felt this fear, it heightened her sensitivity to reminders in her environment, as even the smallest sounds or sights could trigger memories she desperately tried to suppress.\" This dread reinforced her belief that the world was unsafe, leading her to think with a quiet certainty that she would never truly be free from her past. This dread only deepened her belief that the world was unsafe, making her feel trapped in a cycle of fear that confirmed her conviction that she would never truly be free from her past. Conversations about health or even cheerful topics felt like landmines in her everyday life, a reminder that she was forever haunted by her past. The belief that she would be overwhelmed by her memories meant that even the most innocuous discussions could trigger anxiety, making her acutely aware of her fragility. Each time she braced herself for these encounters, she became increasingly convinced that they would only pull her deeper into her suffering. The emotional toll was heavy, and she felt as if she were carrying a weight that she could no longer bear. This emotional burden led her to withdraw further and further into isolation, reinforcing her belief that she was unworthy of joy and connection. Each instance of avoidance further convinced her that she was incapable of forming meaningful connections, deepening her sense of being unworthy of love and happiness. Despite her efforts to shield herself from discomfort, the isolation was suffocating. Evelyn's tailoring shop became a sanctuary of solitude, yet it was also a prison of her own making. As she avoided the painful memories that emerged while she worked, she felt increasingly convinced that she was unable to cope with her emotions, which only reinforced her belief in her fragility. As memories rose to the surface while she worked, she often felt compelled to shut them down through avoidance, telling herself that staying busy would keep her feelings at bay, even if it only deepened her sense of helplessness. In her attempts to evade these painful memories, she inadvertently reinforced her belief that she was unable to cope, further entrenching her sense of fragility. She had learned that avoiding her memories not only kept her feelings suppressed but also reinforced her belief that she was incapable of facing her past, confirming her sense of helplessness. As she worked, her thoughts would drift to the war, and she would feel that familiar surge of rage and helplessness. This surge of emotion would leave her on high alert, causing her to perceive everyday situations as potential threats, reinforcing her belief that the world was unsafe. The memories, once suppressed, clawed their way to the surface, leaving her in a state of emotional paralysis. Each flashback made her feel that her inability to cope with them was evidence of her weakness, further entrenching the belief that she was fragile and forever burdened by her experiences. These memories fueled her negative appraisals, leading her to believe that she was destined to be trapped in her pain, with healing feeling more and more unattainable. The weight of these memories and her subsequent avoidance filled her with a quiet certainty that she would never reclaim her happiness, deepening her conviction that she was forever marked by her past. With each intrusion of memory, she would find herself spiraling into negative thoughts, convinced that these flashbacks were proof of her weakness and that she would never be able to heal. She often reflected on how she had lost a sense of happiness, feeling as if joy had slipped through her fingers like sand. This sense of loss made her increasingly fearful of engaging with the world, leading her to believe that every attempt to reconnect would only end in disappointment and further suffering. Every stitch she made was a reminder of what she had lost, cementing her belief that nothing good could happen to her anymore. It was this crushing weight of despair that finally prompted Evelyn to seek help. She had realized that her avoidance strategies were only reinforcing her belief that she was unworthy of happiness, and she was terrified that without help, she would remain trapped in this cycle forever. \"However, each time she engaged in avoidance, she felt the quiet weight of evidence piling up that suggested she was incapable of facing her past, reinforcing her belief that she was fundamentally fragile.\" She had reached a point where the isolation felt unbearable, and the burden of her memories was too heavy to carry alone. As she sat in the waiting room of the clinic, she felt a flicker of hope mixed with trepidation. What frightened her most was the thought that perhaps she would have to confront the very memories she had spent a lifetime trying to avoid. Yet, in the depths of her heart, she also longed for the possibility of rediscovering happiness and connection in her life once more. \"Each time the anger surfaced, it made her memories feel sharper and more vivid, as if they were tangible proof of her inability to cope, reinforcing her negative view of herself.\" \"Each time these memories emerged, they left her with the haunting thought that she was forever broken, deepening her conviction that healing was unattainable.\" \"She noticed that each time she braced herself for these conversations, they often led to vivid recollections of her past, reinforcing her belief that she was constantly on the brink of being consumed by her memories.\" \"With each recollection, she would catch herself thinking that if she couldn't escape these memories, it must mean that something was fundamentally wrong with her.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

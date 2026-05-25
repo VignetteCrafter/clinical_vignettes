@@ -1,0 +1,206 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-06 19:00:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 779,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7142,
+    "output": 8554,
+    "total": 15696
+  },
+  "vignette": "For the past six months, Mark's world had been shrinking. It began the night an acquaintance from his apartment building forced his way into Mark's home. The memory of it was not a story he could tell; he knew what had happened, but the words to describe the sequence of events simply would not form. Instead, it existed as a collection of searingly vivid, disconnected images: the pattern on the man's shirt, the pressure of a hand on his chest, the chilling realization that he had no control over what was happening to his own body. Between these razor-sharp fragments, there was only a confusing blankness, a sense that crucial parts of the picture were missing, which left him feeling perpetually disoriented and untethered from his own past.\n\nThese fragments now governed his life. A casual touch on the arm from a student's parent was enough to send a jolt of ice through his veins, bringing back the suffocating pressure on his chest. Being alone with any man, even a teenage student in a tutoring session, would trigger a cascade of fear that felt completely out of his control. This immediate, visceral reaction would instantly confirm his deepest beliefs about himself: that his body was unreliable, a traitor that could no longer be trusted, and that he was fundamentally set apart from others, living in a different, more dangerous reality. This conviction that he was irrevocably altered would drag his mind back to the assault, forcing him to sift through the searing fragments as if searching for the precise moment he had been broken. This feeling of isolation was profound; he felt like he was watching the world through thick glass, seeing others interact with an ease he could no longer remember. The conviction that he had to be constantly vigilant became his new baseline, a grim certainty that danger was everywhere.\n\nThe internal sense of threat dictated his every move. At the library where he often met students, he no longer sat at the open tables but sought out the single carrels in the corner, his back always pressed firmly against a solid wall. He found himself watching other people constantly, scanning their faces and posture for any sign that they might mean him harm. This unrelenting hypervigilance made venturing into new places unbearable; he began avoiding any unfamiliar cafes or libraries, feeling that he couldn't properly assess the danger. The memories were a constant accomplice to this fear. When a sensory fragment of the assault surfaced-the smell of stale beer, the sound of a raised voice in the hallway-it didn't just feel like a memory; it felt like a present-day threat assessment, a warning that it was all about to happen again. After one of these fragments blindsided him, his senses would be left raw and heightened for hours, making him see potential threats in the most innocuous interactions and turning every man on the street into a possible assailant.\n\nThis potent combination of intrusive memory and pervasive threat led him to systematically dismantle his life. The belief that he was irrevocably damaged and unsafe made connection feel impossible. He began canceling tutoring sessions with his male high school students, telling their parents he was overbooked. He started smoking again after a decade, the ritual of lighting a cigarette a small, controllable action in a life that felt utterly hijacked by fear. He learned to keep his hands in his pockets to avoid the possibility of a handshake, and when a friendly neighbor tried to offer a comforting pat on the shoulder after noticing his weight loss, he flinched so violently that she recoiled, hurt and confused. This constant avoidance of touch and any situation that might provoke strong emotions only deepened his isolation, proving to him that he was truly alone.\n\nThe cycle had become self-sustaining. The more he believed he was unsafe, the more he scanned his environment for threats. The more he scanned, the more neutral events-a man walking too closely behind him, a sudden loud noise-seemed to confirm his fears, which in turn would trigger a memory fragment. Each intrusive image reinforced the terrible appraisal that he was broken and alone, which then fueled his need to withdraw further. His tutoring income had dwindled, and the silence in his apartment had grown cavernous. He finally sought help after realizing he hadn't had a meaningful conversation or shared a moment of physical warmth with another human being in over two months. He came to therapy not with a clear story, but with a desperate plea to quiet the alarms ringing inside him, terrified that he would never feel safe in his own skin again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

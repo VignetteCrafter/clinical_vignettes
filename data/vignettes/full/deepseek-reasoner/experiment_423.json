@@ -1,0 +1,183 @@
+{
+  "persona_id": 423,
+  "source_persona_id": 423,
+  "experiment_timestamp": "2026-05-03 03:43:06",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Stalking",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Proximity",
+        "value": "Physical proximity"
+      },
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6403,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.9278,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4835,
+    "Negative Appraisals -- Threat": 0.8623,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9013,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8095,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7669,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1522,
+    "Maladaptive Strategies -- Triggers": 0.1792,
+    "Maladaptive Strategies -- Threat": 0.3558
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.60788,
+  "edge_density": 0.5,
+  "vignette_word_count": 679,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2949,
+    "output": 3059,
+    "total": 6008
+  },
+  "vignette": "The stalking began quietly. A stranger she had briefly exchanged words with at a neighborhood café began appearing on her bicycle commute home. At first, it was coincidence-she told herself. Then he was outside her building, on the same bike, watching. He followed her for weeks, always on that bicycle, never speaking, never close enough to confront. She reported him, but without identifiable threats or direct contact, the police filed it as suspicious behavior, not a crime. He was never charged. She moved to a new apartment across town, but the damage had already taken root.\n\nAs a graphic designer, she now works in a bustling open-plan studio downtown. Every day, she enters the office and instinctively takes a desk near the emergency exit, always facing the door. If a coworker approaches from behind, her body tenses before her mind registers the sound. She scans the room repeatedly, cataloging faces, bags, anything unusual. On a recent walk during lunch break, a parked bicycle a block away made her freeze, heart hammering, before she realized it was just a bike leaning against a rack. These startle reactions-false alarms-happen several times a week. She has come to believe that the world is simply dangerous, that people are not what they seem, and most of all that the person who stalked her faced no consequences. This injustice feels like a permanent stain on her sense of safety.\n\nHer husband notices she no longer wants to go to the park or walk to the corner store. She avoids the neighborhood where the stalker first appeared, but her avoidance has spread: she now checks her surroundings before leaving any building, and she maps escape routes even in familiar places like the grocery store. The more she scans, the more potential threats she spots-a man walking too slowly, a cyclist approaching from behind-and each one reinforces her belief that she cannot trust her environment. She feels certain that if she lets her guard down, something terrible will happen. This vigilance also feeds back into her threat system: her constant planning and checking keep her on edge, so a sudden noise or a bicycle whizzing past triggers a full startle response, as if the danger were immediate.\n\nShe has begun to feel followed again in daily life, even when logically she knows no one is there. A car slowing near her as she walks home from the train-she is sure it is tracking her. A person lingering at a bus stop-she interprets it as surveillance. Her negative appraisals shape her perception; because she believes the world is dangerous and people are deceptive, she reads ambiguous cues as evidence of being targeted. This, in turn, feeds additional triggers: each time she feels followed, that feeling itself becomes a trigger, launching another cycle of hypervigilance.\n\nHer maladaptive strategies have become second nature. At work, she scans the studio so relentlessly that she misses conversations around her. She always chooses a seat with a clear sightline to the door, and she plans which way she would run if someone entered with hostile intent. Those very behaviors-the scanning, the planning-keep her in a constant state of alert, making her more reactive to benign sounds and more likely to misinterpret a colleague's sudden approach as a threat. And they also deepen her conviction that the world is unsafe: if she has to act this way, the danger must be real.\n\nWhat finally brought her to therapy was an evening walk with her husband. A teenager rode past on a bicycle, and she gasped, grabbed her husband's arm, and insisted they turn back. She could not explain why a bicycle still terrified her. She knew the stalker was long gone, but the feeling was as vivid as the first day. She is exhausted. She wants to stop scanning, stop flinching, stop believing that everyone around her is a potential predator. But more than anything, she needs to believe that the world can feel safe again, and that the person who hurt her will not continue to control her life from a distance.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

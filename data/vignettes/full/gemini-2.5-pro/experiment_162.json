@@ -1,0 +1,150 @@
+{
+  "persona_id": 162,
+  "source_persona_id": 162,
+  "experiment_timestamp": "2026-05-02 18:17:21",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 76,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Radiologist",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 63
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Future Plans",
+        "value": "Making any plans for the future"
+      },
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.107,
+    "Memory -- Threat": 0.0923,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.4126,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.3648,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.999
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.39514,
+  "edge_density": 0.25,
+  "vignette_word_count": 845,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3038,
+    "output": 4140,
+    "total": 7178
+  },
+  "vignette": "Eleanor, at seventy-six, possessed a mind once renowned for its meticulous precision. As a radiologist, she had spent a lifetime finding clarity in shadows, tracing the subtle architecture of the human body on film. Now, her own inner world was a place of impenetrable fog and sudden, blinding flashes of terror. The change began eight months ago, following a trip to visit extended family in a country that descended into violent, regional conflict while she was there. She and her husband were caught in the city during a week of intense street fighting before their evacuation. The event she cannot speak of, the one that lives not in words but in the rigid set of her jaw, happened at a makeshift checkpoint. A young, nervous soldier, his face slick with sweat, had forced her from their car, shouting in a language she didn't understand. He'd pushed her to her knees in the dusty road, the rough fabric of his uniform scratching her arm, his rifle pressed against her neck. The memory is not a story she can tell; it is a physical sensation of grit in her teeth and a wave of shame so profound it feels like drowning. When these fragments surface, she feels an intense, scalding humiliation for her own paralysis in that moment.\n\nThis wordless, shame-soaked memory dictates her present. Any unexpected, sharp noise-a car backfiring, a dish clattering in the kitchen-can bring back the feeling of the dusty road, and with it, a surge of absolute certainty that she is in mortal danger. This feeling transforms her quiet suburban street into a landscape of imminent threat. A delivery driver approaching the door is not a courier but an unknown man whose intentions are suspect. She finds herself constantly scanning her surroundings, her eyes darting between windows, her body tensed for an attack that her rational mind knows is not coming. The world outside her home has become a map of potential ambushes, so she has stopped going to any unfamiliar places. The new cafe her husband suggests, the library exhibit her friends are visiting-all are rejected. She cannot assess the danger, and the thought of being caught off guard again is unbearable.\n\nThe persistent sense of threat has, in turn, reshaped her memory of the trauma. When she is already on high alert, jumpy from a knock at the door, the fragmented images from the checkpoint become more vivid and harder to push away. The feeling of danger acts like a magnet, pulling the worst moments to the surface. This vicious cycle, where the memory fuels her fear and the fear brings back the memory, has driven her into a state of managed retreat. To escape the overwhelming feelings of terror and shame that ambush her, Eleanor has constructed a fortress of avoidance. She spends upwards of six hours a day on her tablet, lost in the predictable patterns of sudoku and matching games. This digital absorption is a shield, preventing any stray thought or feeling, good or bad, from taking hold. She has become adept at avoiding not just the memory, but emotion itself.\n\nHer strategies for survival have come at a cost, calcifying the trauma. By spending her days in a state of digital distraction, she starves her mind of the processing time it needs. The memory, never confronted, remains a raw, non-verbal horror, impossible to place into a narrative of the past. Her husband's gentle attempts to get her to talk about it are met with a frustrated shake of her head; she literally cannot find the words, and the effort itself brings the shame rushing back, which in turn sends her reaching for her tablet. This deliberate avoidance of feeling also reinforces her perception of threat. By refusing to plan for the future-even for something as simple as a weekend trip-she implicitly confirms her belief that the world is too dangerous to make commitments in. Her life has shrunk to the size of her living room, a space she can control, and her avoidance of the outside world means she never has the chance to learn that a stranger walking down the street is just a person, not an impending disaster.\n\nThe loop is now almost seamless. A glimpse of a uniform on the news channels a feeling of threat, which makes the memory of the young soldier's face intrude. The shame of that memory is so acute that she immediately retreats into her phone for hours, avoiding her husband's concerned gaze. This escape prevents any processing of the event, leaving it as potent as ever, ready to be triggered again. It was after she refused to attend her grandson's college graduation, terrified by the prospect of the unfamiliar campus and the crowds, that her husband finally insisted she seek help. Eleanor agreed, not out of hope, but out of a deep fear that the sharp, analytical mind she once took for granted was being erased, leaving only a terrified shell who could no longer distinguish shadows on a film from the ghosts in her own head.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

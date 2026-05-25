@@ -1,0 +1,177 @@
+{
+  "persona_id": 485,
+  "source_persona_id": 485,
+  "experiment_timestamp": "2026-05-02 21:15:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 78,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Call Center Agent",
+    "trauma_type": "Terrorism",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Avoid Anniversaries",
+        "value": "Dates or anniversaries connected to the event"
+      },
+      {
+        "key": "Avoid Intimacy",
+        "value": "Being emotionally close or intimate with others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Memory Gaps",
+        "value": "There are parts of the event that I simply cannot remember no matter how hard I try"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Failed Role",
+        "value": "I have failed in my most important role in life"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.271,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.3454,
+    "Triggers -- Negative Appraisals": 0.1426,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.372,
+    "Memory -- Triggers": 0.5363,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2681,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8171,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3932142857142857,
+  "edge_density": 0.35,
+  "vignette_word_count": 673,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6398,
+    "output": 9558,
+    "total": 15956
+  },
+  "vignette": "Elena, now 78, still vividly recalled the day her life cleaved in two. She had been at the bustling outdoor market with her husband, Mateo, enjoying a rare afternoon off from their busy schedules, when the explosion ripped through the air. The chaos that followed, the screams, the dust, the searing pain in her neck from flying debris - it was all a blur. Mateo was gone, and Elena survived, but the memory of that day remained fragmented. She often felt she knew what had happened but was utterly unable to find words to describe it, a frustrating nonverbal memory that made recounting the event almost impossible. There were parts, too, that simply vanished, memory gaps she couldn't fill no matter how hard she tried.\n\nThese fractured recollections were a constant source of distress. The sheer effort of trying to piece together the past meant that any attempt at event recall, even in her own mind, quickly became a potent trigger. It was a cruel loop: the very act of engaging with her memory brought back the overwhelming disorganization, reinforcing her sense of helplessness. These triggers would instantly plunge her back into the very fragmented and nonverbal state of the memory itself, highlighting the frustrating gaps she couldn't bridge. As the years passed, the pain in her neck, a constant somatic reminder of the blast, also became a trigger, tightening into a knot whenever she felt overwhelmed. But what truly plunged her into despair were the conversations at her call center job. When callers spoke about losing loved ones, these loss themes resonated with her own profound grief, instantly flooding her with anxiety and a deep sense of hopelessness about her own future.\n\nTo cope with these relentless triggers, Elena developed a series of rigid maladaptive strategies. The moment a conversation veered towards loss, or she felt the familiar tension in her neck, she would quickly try to end the call, or become emotionally distant and avoid intimacy with her colleagues and remaining family. She had stopped going to the market where the event happened years ago, making sure to avoid the location altogether. Every year, as the anniversary of Mateo's death approached, she would isolate herself, avoiding anniversaries and any reminders, convinced that she couldn't bear the pain. These avoidant behaviours, while providing temporary relief, inadvertently perpetuated her fragmented memory; by never truly engaging with the past, the memory gaps and the inability to articulate what happened only deepened.\n\nThe constant struggle with her memory, coupled with her pervasive avoidance, began to solidify a profound sense of negative appraisals about herself and her world. The memory gaps, the inability to find words, the nonverbal memory - these weren't just frustrating, they became proof in her mind that she had failed in her most important role in life: to protect Mateo, to remember him clearly, to make sense of his loss. She believed that if she could not even articulate the event, she was somehow failing him again. This conviction fed her overwhelming sense of helplessness, a certainty that she couldn't stop bad things from happening to her, a belief reinforced every time a trigger brought back the familiar wave of panic. Her avoidance strategies, meant to protect her, only deepened this despair. By withdrawing from loved ones and meaningful activities, Elena found herself increasingly isolated, which in turn cemented her sense of hopelessness. What future could there be, she reasoned, if she was forever trapped in this cycle of fear and fragmented memories?\n\nElena's once-active social life had withered, and her work performance, though still functional, was marked by an emotional detachment that worried her supervisors. The tightening grip of these cycles, the sense that her life was shrinking, eventually led her to seek help. She arrived at the clinic, her shoulders hunched, the faint but persistent ache in her neck a constant companion, hoping that somehow, despite her entrenched belief that she had no future, someone might be able to help her find the words she had lost so long ago.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

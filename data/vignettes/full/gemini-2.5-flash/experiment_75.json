@@ -1,0 +1,196 @@
+{
+  "persona_id": 75,
+  "source_persona_id": 75,
+  "experiment_timestamp": "2026-05-02 16:19:47",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Cold Temperature",
+        "value": "Cold"
+      },
+      {
+        "key": "Dream Residue",
+        "value": "Waking up from a nightmare"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.448,
+    "Triggers -- Negative Appraisals": 0.8976,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1319,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.4351,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6482,
+    "Memory -- Threat": 0.605,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.9419,
+    "Threat -- Maladaptive Strategies": 0.8486,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6109,
+    "Threat -- Triggers": 0.3978,
+    "Maladaptive Strategies -- Memory": 0.786,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.392,
+    "Maladaptive Strategies -- Threat": 0.6417
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5988230769230769,
+  "edge_density": 0.65,
+  "vignette_word_count": 743,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3172,
+    "output": 9607,
+    "total": 12779
+  },
+  "vignette": "Eleanor, a seasoned combat pilot at 42, had volunteered for a relief mission in a war-torn region during a brutal winter. The incident that shattered her world occurred one frigid night when her convoy, laden with medical supplies, was targeted. The deafening explosion, the subsequent chaos, and the piercing cold as she lay trapped amidst the wreckage, listening to the distant, ominous rumble of approaching vehicles, became seared into her. She survived, but something fundamental shifted. In the immediate aftermath, she often found herself struggling to find words to describe the horror, even though she knew precisely what had transpired.\n\nBack home, the memories of that night felt more real and vivid than anything else, often replaying with an unsettling clarity that surpassed ordinary recollections. Yet, paradoxically, sometimes when she tried to recount the event, she felt completely numb, as if it had happened to a stranger, leaving her profoundly disconnected. This fractured experience of memory began to feed a pervasive sense of threat. She started waking during the night, her heart pounding, compelled to check whether she was safe, listening intently for sounds that might mean someone is entering her home.\n\nThese heightened threat responses made her acutely sensitive to anything that even remotely resembled the trauma. A sudden drop in temperature, the unexpected chill of an air-conditioned room, would instantly trigger a wave of panic, plunging her back into the frigid night of the ambush, amplifying those fragmented, vivid memories. Soon, even the mundane sound of cars passing her suburban home would send a jolt of fear through her, reminding her of the approaching vehicles she heard that night. These persistent intrusions, fueled by triggers, began to erode her core beliefs; she had come to believe that her understanding of how the world worked had been completely destroyed, reinforcing her self-blame and the feeling that nothing in her life felt meaningful anymore.\n\nIn an attempt to cope with the overwhelming vividness of her memories and the crushing weight of her self-blame, Eleanor started to avoid media entirely, especially any news or films depicting conflict, hoping to suppress the imagery that her mind so readily conjured. The belief that nothing in her life felt meaningful anymore and her profound sense of identity loss also contributed to her memories feeling more fractured and difficult to access coherently, sometimes leaving her numb, as if the event had happened to someone else. However, this avoidance of information only made her feel more vulnerable and unsafe, further intensifying her constant state of waking alert and her perception of threat from strangers, which in turn led her to compulsively spend money, seeking fleeting distractions from the pervasive danger she felt. This compulsive spending and media avoidance, while offering temporary relief, paradoxically made her memories feel even more fragmented and difficult to process, as if she were actively preventing them from resolving.\n\nAs a combat pilot, Eleanor's daily environment became a crucible for her symptoms. The intense focus required for her work, which had once been her sanctuary, was now constantly interrupted. The subtle hum of aircraft engines or the chill of a flight simulator could instantly become a trigger, bringing back the terrifying auditory and somatic memories of the ambush. Her avoidance strategies, such as meticulously planning her routes to avoid certain areas or sounds, and her increasing need for distraction through spending, inadvertently made her more reactive to these triggers, tightening the cycle. The constant intrusion monitoring and feeling of threat from strangers meant she was perpetually on edge, even in the secure environment of the airbase, which further reinforced her negative appraisals about the world's inherent danger. Her waking from nightmares, a direct consequence of her unprocessed memories, would often leave a residue of dread that made her even more susceptible to triggers throughout the day.\n\nEleanor's life had become a relentless battle against an invisible enemy. The self-blame and the belief that her life had lost all meaning led her to further withdraw, making her more susceptible to the constant feeling of threat, which in turn made her more reactive to any cold temperature or car sound. She knew she couldn't continue this way, especially with the demands of her profession. The cumulative effect of her avoidance, her fragmented memories, and the suffocating feeling that she was losing herself finally prompted her to seek help, desperately hoping to reclaim some semblance of the person she once was before the war zone stole her peace.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

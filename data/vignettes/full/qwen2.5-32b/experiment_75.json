@@ -1,0 +1,196 @@
+{
+  "persona_id": 75,
+  "source_persona_id": 75,
+  "experiment_timestamp": "2026-05-04 04:05:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Cold Temperature",
+        "value": "Cold"
+      },
+      {
+        "key": "Dream Residue",
+        "value": "Waking up from a nightmare"
+      },
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      },
+      {
+        "key": "Compulsive Spending",
+        "value": "I spend money impulsively to distract or comfort myself"
+      },
+      {
+        "key": "Rumination: Self-Blame",
+        "value": "repeatedly blame myself for what happened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Identity Loss",
+        "value": "I feel like I don't know myself anymore"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.448,
+    "Triggers -- Negative Appraisals": 0.8976,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1319,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.4351,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6482,
+    "Memory -- Threat": 0.605,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.9419,
+    "Threat -- Maladaptive Strategies": 0.8486,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6109,
+    "Threat -- Triggers": 0.3978,
+    "Maladaptive Strategies -- Memory": 0.786,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.392,
+    "Maladaptive Strategies -- Threat": 0.6417
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5988230769230769,
+  "edge_density": 0.65,
+  "vignette_word_count": 629,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2844,
+    "output": 754,
+    "total": 3598
+  },
+  "vignette": "Samantha is a 42-year-old combat pilot married to another military officer. She has recently returned from serving as a relief worker in a war zone where she witnessed and experienced horrific events that have left her struggling with intrusive memories and intense fears. One of Samantha's most potent triggers is the cold temperature, which often transports her back to those freezing nights spent in bombed-out buildings. Whenever the temperature drops below a comfortable level, she finds herself unable to shake off the visceral chill of those dark, dangerous nights. The sound of car horns or engines also jolts her from the present into a harrowing memory where vehicles were not just modes of transportation but potential threats carrying armed assailants. Waking up from nightmares about war-torn landscapes is another trigger that leaves Samantha feeling utterly drained and anxious. These dreams often blur the line between reality and nightmare, making her feel like she's reliving the horrors rather than simply remembering them. Samantha's memories are incredibly vivid; they feel more real and intense than any ordinary memory could be. When these memories surface, they bring with them a numbness that makes her feel as if she is observing someone else. Her inability to articulate what happened only adds to her distress-she knows the details but finds it impossible to put them into words. This difficulty in finding words and feeling detached when remembering has led Samantha to question her identity and purpose. She feels like she doesn't know herself anymore, which is compounded by a profound sense of lost meaning in her life. Her once-clear beliefs about the world have been shattered, leaving her with an overwhelming sense that nothing makes sense or matters. These negative appraisals are deeply intertwined with her maladaptive strategies for coping. When Samantha feels overwhelmed, she often turns to compulsive spending and watching TV programs or reading articles about similar events to distract herself from the pain. She spends money impulsively, buying things she doesn't need in an attempt to create a sense of control over something tangible. This behavior only exacerbates her distress because it keeps her mind fixated on war and violence. Each purchase or program watched serves as a reminder that the past is never far away, reinforcing her fear and guilt. She repeatedly blames herself for what happened, feeling responsible even when there was nothing she could have done differently. Samantha's heightened sense of threat also fuels her maladaptive strategies. She wakes up several times during the night to check if she is safe, listening intently for any sounds that might indicate an intruder. This constant vigilance makes it impossible for her to relax or feel secure. The presence of strangers in ordinary situations, like passing cars or people on the street, triggers intense feelings of fear and paranoia. These threats not only feed into her maladaptive coping mechanisms but also perpetuate her negative appraisals. Her belief that nothing matters anymore is reinforced every time she wakes up to check for intruders or feels threatened by a stranger. The cycle becomes self-reinforcing, with each trigger leading to another memory and then another fear. The weight of these experiences has taken a toll on Samantha's relationships and work life. She often avoids gatherings where she might encounter media coverage of similar events, which isolates her from friends and family. Her compulsive spending has strained her financial resources and marital relationship. Samantha is now seeking help because the cycle feels impossible to break. What frightens her most is losing control entirely-feeling like a stranger in her own life-and she hopes that therapy can bring back some sense of meaning and identity. She wants to find a way to reclaim her life, to feel grounded again amidst the chaos of her memories and fears.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

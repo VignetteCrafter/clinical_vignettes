@@ -1,0 +1,175 @@
+{
+  "persona_id": 192,
+  "source_persona_id": 192,
+  "experiment_timestamp": "2026-05-03 17:38:07",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Natural disaster",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Name Reminders",
+        "value": "Hearing related names"
+      },
+      {
+        "key": "Visual (Water/Flooding)",
+        "value": "Water, flooding, or large bodies of water"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8718,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3701,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2099,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8365,
+    "Maladaptive Strategies -- Memory": 0.2939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2734,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4759333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 625,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2648,
+    "output": 748,
+    "total": 3396
+  },
+  "vignette": "Elena stood ankle-deep in rising floodwater as the hurricane breached the levees. She shouted her daughter's name over the roar of collapsing roofs and the sudden, deafening crack of an uprooted oak. The icy water pressed against her chest, and a violent wave of nausea rolled through her as she waded toward higher ground, the sounds of splintering timber and desperate screams vibrating in her bones. In the weeks that followed, the storm's aftermath settled into a quiet but relentless vigilance. Elena found she could no longer sleep through the night; every rustle of tree branches against her window triggered a jolt of adrenaline, and the sudden crash of a cabinet door sent her heart hammering. She began confining herself to a safe zone only on the first floor of her house, refusing to venture beyond its boundaries as months stretched on. The intrusion of the past quickly rewired her daily life. When the clinic's irrigation tank leaked a few drops onto the treatment room floor, the sight of water immediately pulled the drowning memory back with it, stripping away the passage of time and leaving her gasping. Driven by that sudden return of the event's emotional weight, she began deliberately dissociating, mentally stepping back into a cold, blank space whenever the clinic's water bottles caught the light, and she retreated into long hours of past dwelling, comparing her present fragility to the active woman she had been before the storm. Because the memory demanded this escape, her avoidance of going out became absolute, a habit that slowly isolated her from her community until she could no longer sustain her practice. Over time, the cycle tightened. The lingering grief that surfaced when she finally allowed herself to recall the water's chill made every subsequent encounter with it more unbearable, so even a colleague's splash at the sink could trigger a fresh wave of nausea. Her chronic sleep problems and constant threat monitoring in sounds amplified this sensitivity; the simple patter of rain against the windowpane now felt as menacing as the hurricane's initial winds, pulling the event's memory forward with startling clarity. When she deliberately dissociated to numb the pain, the mental blankness only kept the fragmented images of the flood circling just beneath the surface, while her habit of dwelling on her past life prevented her mind from processing the present moment, leaving her acutely vulnerable to every sensory cue. Consequently, her avoidance of leaving the house meant that when she was forced back into her clinic to see patients, the unmanaged sensory load overwhelmed her, turning routine therapy fluid and passing conversations into unavoidable triggers. The memories themselves had grown distant, feeling like they belonged to someone else rather than her, yet the emotion without image would sometimes strike without warning, a sudden dread that hit her chest before any picture ever formed. At fifty-seven, Elena finally sat in my office after a particularly difficult session. She had spent the morning dissociating behind the water cooler in the breakroom, convinced that hearing a name related to the storm would send her straight back to the floodwaters. She sat on the very edge of my chair, her eyes darting toward the glass door whenever a patient's gait caused the floorboards to creak, terrified that a single loud noise would finally break through her carefully constructed walls. She was certain that only by shrinking her world could she survive, but the exhaustion of living in constant anticipation was finally too much to bear. What she hoped for now was simply a way to let her body believe the storm had truly passed, and to navigate the world again without the nausea of dread tightening her chest every time she looked at a glass of water.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

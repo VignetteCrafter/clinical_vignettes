@@ -1,0 +1,195 @@
+{
+  "persona_id": 1,
+  "source_persona_id": 1,
+  "experiment_timestamp": "2026-05-04 03:50:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Bomb Disposal Technician",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Children Present",
+        "value": "Being around children"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      },
+      {
+        "key": "Fear Going Crazy",
+        "value": "My reactions since the event mean that I am going crazy"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5103,
+    "Triggers -- Memory": 0.2068,
+    "Triggers -- Negative Appraisals": 0.5495,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5934,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8078,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3468,
+    "Memory -- Negative Appraisals": 0.9576,
+    "Memory -- Triggers": 0.1018,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.849,
+    "Threat -- Negative Appraisals": 0.8091,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.57321,
+  "edge_density": 0.5,
+  "vignette_word_count": 666,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": false
+    },
+    {
+      "attempt": 6,
+      "passed": false
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2794,
+    "output": 806,
+    "total": 3600
+  },
+  "vignette": "Rajiv is a 58-year-old South Asian man married with two children. He has worked as a bomb disposal technician for over three decades, but his life changed dramatically when his youngest child fell critically ill five years ago. The hospital stay was harrowing, marked by constant medical interventions and the ever-present antiseptic smell that Rajiv could not escape. The memory of those days still haunts him. Just walking past a hospital or even catching a whiff of antiseptic can instantly bring back the full weight of those memories. He recalls the sterile corridors, the beeping machines, and the faces of worried medical staff as though he were right there again. The visual imagery is vivid-images of his child hooked up to IV drips and surrounded by needles are particularly painful reminders. Rajiv's sleep has been severely disrupted since then. Each night, he tosses and turns, unable to fall asleep because a part of him remains vigilant, waiting for something terrible to happen again. He feels as though the trauma is still unfolding around him, making it impossible to relax. This constant state of alertness exacerbates his physical reactivity; whenever he encounters a trigger, his heart races, and he breaks into a cold sweat. His negative emotions are intense, and fear is at the forefront-fear that he won't be able to protect his child or any other child again. Rajiv has come to believe that he is weak, unable to handle such immense stress and responsibility. He is also deeply afraid that these reactions mean he's losing his mind, which only adds to his sense of vulnerability. The triggers serve as a constant reminder of the traumatic event, and they are intertwined with his negative appraisals and heightened threat perception. Whenever he sees needles or medical equipment, it brings back full sensory reliving of those moments in the hospital. The memory is so vivid that he can hear the beeps of the machines and feel the cold floor beneath him as though he were still there. Rajiv's fear of going crazy has only intensified this cycle. He believes his reactions to triggers are signs of a deeper psychological instability, making it harder for him to trust himself and his ability to manage such situations in the future. This belief feeds into his sense of helplessness, which in turn reinforces his threat perception. The event itself was so traumatic that even being around children now sets off these painful memories. The hospital stay and medical interventions were so intense that any reminder brings back a complete sensory experience-almost as if he is reliving it again. This makes everyday activities extremely difficult for him, especially given his occupation where the presence of medical equipment can be common. Rajiv's job often requires him to work in environments where antiseptic smells are prevalent and where medical supplies like needles and drips are commonplace. These triggers have made his work environment a minefield of emotional discomfort, leading to frequent absences and a gradual decline in performance. Over the past few months, Rajiv has noticed that these symptoms have become more persistent, affecting not just his work but also his home life. His wife is increasingly concerned about his state and encourages him to seek help. What frightens him most is the fear of being unable to protect his family and the constant worry that he might lose control again. Rajiv's negative appraisals have become deeply ingrained, making it hard for him to believe in any future where he can regain a sense of stability or strength. He hopes that with help, he can break free from this cycle and find a way to reconnect with his family without the constant fear overshadowing everything. His current state is a delicate balance between wanting support and fearing further weakness. Rajiv's journey towards seeking therapy marks a step towards reclaiming control over his life, hoping for relief from the relentless loop of triggers, memories, and negative beliefs that have come to define his daily existence.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

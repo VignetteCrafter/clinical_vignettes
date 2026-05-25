@@ -1,0 +1,160 @@
+{
+  "persona_id": 232,
+  "source_persona_id": 232,
+  "experiment_timestamp": "2026-05-02 18:18:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 28,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Prison Guard",
+    "trauma_type": "Unexpected or traumatic death of a loved one",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Dissociative Feeling",
+        "value": "Beginning to feel detached or unreal"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      },
+      {
+        "key": "Loss Themes",
+        "value": "Talk about people loosing loved ones"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Face Hiding",
+        "value": "cover face with hands"
+      },
+      {
+        "key": "Seeking Conflict",
+        "value": "I pick arguments or create drama to distract myself from the trauma"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3784,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8223,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4255,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9925,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0357,
+    "Maladaptive Strategies -- Triggers": 0.0867,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.45685,
+  "edge_density": 0.3,
+  "vignette_word_count": 715,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6577,
+    "output": 11596,
+    "total": 18173
+  },
+  "vignette": "Mateo, a 28-year-old prison guard, once found profound meaning in his work, a steady, reliable husband to his wife, Elena. That changed irrevocably a year and a half ago during a sudden, violent outburst at the correctional facility. He had been mentoring a younger, eager guard, Javier, just a few weeks on the job. When the riot erupted, Mateo was certain he could shield Javier, but the chaos was overwhelming. He remembered the sickening thud as Javier fell, separated from him in the crush, and Mateo's desperate, futile attempts to reach him. Javier died that night, and Mateo has carried the weight of it ever since, convinced that he should have protected Javier and he failed.\n\nIn the months that followed, Mateo found himself increasingly struggling with his own mind. The smallest things could now plunge him back into a familiar, unsettling state. Hearing news reports about prison violence or any unexpected death on the television became a potent trigger, immediately bringing a wave of detachment where he'd begin to feel unreal, as if he were observing his own life from a distance. The intense discomfort of these dissociative feelings, coupled with the crushing belief that he had no future, often led him to cover his face with his hands, a desperate attempt to shut out the world. Sometimes, the internal torment of believing he was a failure would become so unbearable that when Elena would innocently mention a distant relative who had passed, the talk about people losing loved ones would ignite a profound sense of despair in Mateo, making him feel even more detached from reality.\n\nThese moments of intense internal distress and the sudden onset of dissociative feelings, whenever he encountered a trigger, had profoundly altered Mateo's life. He started to actively avoid anything that reminded him of someone he had lost, steering clear of funerals, avoiding certain parts of the prison, and even changing the channel if a movie depicted grief. Each funeral notice he sidestepped, each part of the prison he detoured around, became its own silent testament to what he couldn't face, subtly adding to the growing list of things that now provoked his distress. This strategy, however, only seemed to reinforce his deep-seated conviction that he used to be a happy person but now he was always miserable. The more he pulled away, the more isolated he felt, and the more certain he became that he had no future. His pervasive sense of hopelessness and the belief that he had failed to protect Javier made him increasingly irritable, and he found himself picking arguments or creating drama with Elena over trivial matters. This seeking conflict was a maladaptive strategy, a raw attempt to distract himself from the gnawing guilt, but it only served to alienate Elena further, solidifying his negative appraisal that he had lost happiness.\n\nThe cycle tightened around him. His constant internal focus on his perceived failure and lost happiness made him hyper-vigilant to anything that might confirm these beliefs, effectively broadening the range of his triggers. Now, even a loud sudden noise at work could send a jolt of anxiety through him, making him feel detached and unreal. When these triggers hit, his first impulse was to retreat, to avoid grief reminders, or to lash out, creating more conflict. He began to believe that his maladaptive strategies, like avoiding difficult conversations or creating drama, were the only way to cope, but in reality, they only deepened his belief that he had no future and reinforced his sense of being a failure. His colleagues noticed his short temper and his tendency to pick arguments, making his shifts as a prison guard a source of constant tension, a stark contrast to his once calm demeanor.\n\nMateo knew things were spiraling. His marriage to Elena was strained, his work environment felt oppressive, and the constant internal battle was exhausting. He found himself hiding his face not just in moments of panic, but often, simply to escape the world. He was tired of feeling like he was always miserable and that he had no future, and he had finally sought help, hoping to find a way out of the suffocating grip of his past, but deeply afraid that his failure was an unchangeable part of who he had become.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

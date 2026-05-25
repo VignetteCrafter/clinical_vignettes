@@ -1,0 +1,177 @@
+{
+  "persona_id": 401,
+  "source_persona_id": 401,
+  "experiment_timestamp": "2026-05-02 16:33:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Dentist",
+    "trauma_type": "Police violence",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6991,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2075,
+    "Memory -- Threat": 0.8435,
+    "Memory -- Negative Appraisals": 0.5684,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4771,
+    "Threat -- Memory": 0.2524,
+    "Threat -- Negative Appraisals": 0.3428,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2488,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2353,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43054444444444445,
+  "edge_density": 0.45,
+  "vignette_word_count": 742,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3928,
+    "output": 973,
+    "total": 4901
+  },
+  "vignette": "Gerald is a 58-year-old dentist of Canadian descent, currently living with his long-term partner in a mid-sized American city. He was referred for psychological assessment following a significant decline in his professional functioning and a near-complete withdrawal from social life. His PCL-5 score of 77 places him in the severe range, and what emerges across the intake and early sessions is a man whose world has contracted almost beyond recognition since an encounter with police approximately fourteen months ago.\n\nGerald had been driving home from an evening continuing education seminar when he was pulled over in an unfamiliar neighbourhood. What began as a routine stop escalated within seconds: he was ordered out of the vehicle at gunpoint, forced face-down onto the asphalt, and held there - a knee pressed into the centre of his back - for what he estimates was close to eight minutes. He remembers the sound of radio static and shouted commands, and the specific sensation of gravel cutting into his cheek. No charges were ever filed. No apology was offered. The officers involved were not disciplined. Gerald drove himself home that night and told no one for three weeks.\n\nThe memory of the event has a quality he struggles to articulate - he describes it as feeling like it happened to someone else, a kind of footage from another person's life that nonetheless arrives with full sensory force. When it surfaces, he hears the radio static again, and he feels the pressure and pain across his upper back and ribs as though the weight has never fully lifted. These intrusive returns are not neutral. Each time the memory floods back, Gerald finds himself arriving at the same dark conclusion: that there must be something about him - some quality others can read - that invited what happened. He cannot fully articulate what that quality is, but the certainty that it exists has settled into him like a belief he never consciously chose. The memory does not simply replay; it prosecutes him. And because the prosecution never ends, he has come to feel that his life as he knew it has been destroyed - that the person who drove to that seminar no longer exists, and that nothing adequate has been done to account for what was taken from him.\n\nThe sense of injustice and self-blame that the memory generates feeds back into how he holds the memory itself: he ruminates on it, turns it over, searching for the moment he could have prevented it, and in doing so keeps the event perpetually present and unresolved. When the memory arrives, it also arrives as threat - the world it conjures is one in which danger comes without warning, from figures of authority, from strangers, from any situation he cannot fully control. He now feels threatened by strangers approaching him in ordinary situations, including, with increasing frequency, patients entering his operatory. He has begun positioning himself in his dental chair so that he always has a clear sightline to the door, and he scans the waiting room when he passes through it in a way his receptionist has quietly noticed.\n\nThe threat he carries with him has reshaped his behaviour across months. He avoids anything he anticipates might be stressful - he has declined two professional conferences, stopped attending his partner's family gatherings, and reduced his patient load by nearly a third. More broadly, he avoids any emotional activation at all, positive or negative, as though feeling anything risks opening a door he cannot close. He no longer watches films, avoids music he once loved, and has described meals with his partner as something he endures rather than enjoys. This emotional blunting has not protected him; instead, the avoidance has kept him from processing what happened, and the memory remains as raw as it was in the early weeks. The strategies that were meant to contain his distress have quietly confirmed his belief that he is permanently damaged - that a man who must manage his life so carefully must have something fundamentally wrong with him.\n\nWhat finally brought Gerald to seek help was his partner's direct statement that she no longer recognised him. He arrives at sessions sitting with his back to the wall, watching the door. What he most fears is that the clinician will confirm what he already suspects. What he most hopes - though he says it with little conviction - is that he is wrong.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

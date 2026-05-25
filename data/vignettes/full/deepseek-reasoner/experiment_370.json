@@ -1,0 +1,187 @@
+{
+  "persona_id": 370,
+  "source_persona_id": 370,
+  "experiment_timestamp": "2026-05-03 02:38:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Counselor",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Therapy Content",
+        "value": "avoid thinking about anything discussed in therapy"
+      },
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5641,
+    "Triggers -- Threat": 0.1559,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.7045,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0694,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6693,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0188,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9215,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.48
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4479375,
+  "edge_density": 0.4,
+  "vignette_word_count": 524,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2775,
+    "output": 4338,
+    "total": 7113
+  },
+  "vignette": "Liam was seventeen when a routine sore throat turned into sepsis, landing him in the ICU for three weeks. He remembered the first spinal tap-the needle sliding between his vertebrae, the antiseptic smell that filled his nostrils, the way his body had betrayed him overnight. He recovered physically, but something had lodged itself deep. Now, at nineteen, he worked as a peer counselor at a community youth center, a job that once gave him purpose. But lately, every session felt like walking a minefield.\n\nThe triggers were everywhere. A client mentioned having an IV, and Liam's chest tightened-his heart hammering, palms slick. That smell of hospital disinfectant, even diluted in hand sanitizer, made his stomach drop. He had come to believe his body was now an enemy, something that could turn on him without warning. When a colleague moved too quickly to grab a file, Liam flinched so hard he nearly knocked over his chair. The physical reactivity-the racing pulse, the dizziness-only reinforced that his body was unreliable. Nothing in his life felt meaningful anymore; he was just going through the motions.\n\nLiam developed strategies to cope, but they looped back on him. He avoided anything discussed in therapy-if a client brought up medical trauma, he'd steer the conversation elsewhere, or cut the session short. He started staying up until two or three in the morning, delaying sleep because he knew the nightmares would come. When his girlfriend reached for him in the dark, he'd startle, and that only made her more hesitant. He also avoided hospitals, ambulances, even routine physical exams-he hadn't seen a doctor in over a year. Each time he smelled antiseptic, he felt the old terror surge, and in response he'd leave the room or change the subject. That momentary relief came at a cost: the avoidance kept his belief that his body was a threat firmly in place.\n\nHis girlfriend, worried, asked why he couldn't sleep. Liam told her his body kept reacting as if he were still in danger even when he was safe. That conviction-that his body was forever broken-made hospital smells, needles, and procedures even more potent triggers. Every time he felt that startle response to an unexpected movement, he scanned the environment for more signs of danger, which made him more attuned to hospital-like cues. The threat itself drove his maladaptive strategies: to avoid the racing heart, he delayed sleep; to avoid the startle, he stayed home; but sleep deprivation only worsened his physical reactivity.\n\nLast week, a youth center visitor wore a hospital wristband from a recent visit. Liam saw it and felt his chest seize, then excused himself to the bathroom, where he nearly vomited. That evening, he ignored his girlfriend's texts and stayed up until dawn, scrolling aimlessly. She finally told him he needed to talk to someone. What frightened Liam most was the idea that if he couldn't handle a wristband, how could he ever be a counselor again? But he was also tired of living on guard. He came to the clinic hoping, against his own doubts, that he might one day trust his body enough to let himself sleep.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

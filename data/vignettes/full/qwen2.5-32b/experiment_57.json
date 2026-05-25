@@ -1,0 +1,198 @@
+{
+  "persona_id": 57,
+  "source_persona_id": 57,
+  "experiment_timestamp": "2026-05-03 11:39:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen2.5-32b",
+      "persona_crafter": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Electrician",
+    "trauma_type": "Assault",
+    "pcl5": 78
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Time of Day",
+        "value": "The same time of day the event occurred"
+      },
+      {
+        "key": "Dissociative Feeling",
+        "value": "Beginning to feel detached or unreal"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Substance Use",
+        "value": "I drink alcohol, take medication or use drugs"
+      },
+      {
+        "key": "Avoid Media",
+        "value": "Watching TV programmes/ films or reading about similar events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "Self-Comparison",
+        "value": "Somebody else would not have gotten into this situation"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.3945,
+    "Triggers -- Threat": 0.337,
+    "Triggers -- Memory": 0.4553,
+    "Triggers -- Negative Appraisals": 0.5403,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.3834,
+    "Negative Appraisals -- Memory": 0.0492,
+    "Negative Appraisals -- Triggers": 0.8066,
+    "Memory -- Maladaptive Strategies": 0.6747,
+    "Memory -- Threat": 0.2168,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.9099,
+    "Threat -- Maladaptive Strategies": 0.1981,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7067,
+    "Maladaptive Strategies -- Triggers": 0.2469,
+    "Maladaptive Strategies -- Threat": 0.2902
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4435428571428571,
+  "edge_density": 0.7,
+  "vignette_word_count": 619,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2869,
+    "output": 747,
+    "total": 3616
+  },
+  "vignette": "Clinical Vignette: John's Story John, a 42-year-old electrician of Oceania descent, has been struggling with persistent symptoms following an assault that occurred late one evening while he was working alone. The event left him feeling vulnerable and exposed, deeply altering his sense of safety and self-worth. On the day of the incident, John had stayed late at work to finish a job. As dusk approached, an assailant suddenly broke in, causing John immense fear and trauma. Since then, the exact time of day when the assault occurred triggers intense distress for him. The moment the clock approaches that hour, he begins feeling detached and unreal, as if he is slipping into another dimension where danger lurks around every corner. These triggers have led John to engage in several maladaptive strategies to cope with his anxiety. He spends long hours on his phone, playing games or browsing the internet to distract himself from thinking about the assault. Drinking alcohol has also become a common way for him to numb his emotions and avoid the memories that haunt him. Over time, this reliance on substance use has deepened his sense of hopelessness and character blame. John's guilt is palpable whenever he recalls specific snapshots of the event-the assailant breaking in through the door, the sudden movement causing him to freeze with fear. Each memory feels like a separate picture, fragmented and incomplete, leaving him wondering what else he might be missing. The guilt intensifies as he questions why this happened to him, believing it's because of something inherently wrong within himself. The feeling that his character is flawed has led John to perceive the world as more dangerous than before. He reacts with alarm at unexpected movements or touches from others, and this heightened state of alertness often makes social interactions difficult. His wife notices how he startsleasily when she approaches him unexpectedly, which has strained their relationship. In addition to avoiding unfamiliar places due to his fear of not being able to assess the danger, John also avoids watching TV programs or reading about similar events because they trigger flashbacks and overwhelming guilt. The memory of the assault continues to play a significant role in his life; he feels like he is stuck reliving the moments over and over again. John's maladaptive strategies have further contributed to his negative appraisals. Spending long hours on his phone distracts him from addressing his underlying fears, but it also reinforces his belief that he has no future or worth as a person. The substance use exacerbates this sense of hopelessness, making it difficult for him to see any positive outcomes. The cycle of triggers leading to maladaptive strategies and negative appraisals has created a self-reinforcing loop that tightens over time. John's memory fragments are constantly triggered by the same time of day or auditory cues like doors slamming, which then lead to feelings of hopelessness and character blame. These negative thoughts further heighten his sense of threat and drive him back into maladaptive coping mechanisms. Despite his efforts to manage through avoidance and substance use, the cumulative impact on John's life has become overwhelming. His work as an electrician is increasingly difficult because he avoids going to unfamiliar places or working late hours when the assault occurred. His wife is concerned about how much time he spends alone, often isolating himself from family activities. What finally brought John to seek help was his growing realization that these strategies were no longer sufficient to manage his distress. He fears continuing down this path will lead him further into isolation and despair. Despite the overwhelming sense of hopelessness, John is also hopeful for a future where he can feel safe and in control again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

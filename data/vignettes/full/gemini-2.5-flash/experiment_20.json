@@ -1,0 +1,183 @@
+{
+  "persona_id": 20,
+  "source_persona_id": 20,
+  "experiment_timestamp": "2026-05-02 15:43:55",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      },
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8707,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0637,
+    "Memory -- Threat": 0.6264,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4476,
+    "Threat -- Maladaptive Strategies": 0.2744,
+    "Threat -- Memory": 0.2951,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0386,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8013,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.427225,
+  "edge_density": 0.4,
+  "vignette_word_count": 640,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2878,
+    "output": 4637,
+    "total": 7515
+  },
+  "vignette": "Priya, a 44-year-old retail worker, initially dismissed the incident as a terrible but isolated event. It had been a busy Saturday morning when a customer, an elderly woman, had collapsed violently in the aisle, hitting her head with a sickening thud. Priya remembered the woman's husband crying hysterically over her, his grief a raw, piercing sound that echoed in the store. The shock of it all, combined with the stuffy air and the bright fluorescent lights, had left Priya feeling dizzy and lightheaded herself, a sensation that had lingered for hours. In the days that followed, the store manager had insisted on multiple debriefings, requiring staff to repeatedly talk about the event, recounting every detail, which only served to cement the horror in Priya's mind.\n\nAt first, Priya found herself unable to put the memories of the event in the right order; the sequence felt confused, a jumble of sights and sounds. When she did recall fragments, an overwhelming grief for the elderly woman and her husband would wash over her, a sorrow so profound that she'd have to stop whatever she was doing, completely overwhelmed by emotion. This persistent distress and the fragmented nature of her memories made her increasingly jumpy and easily startled by unexpected noises or movements in the store. She became hypervigilant, constantly scanning her surroundings for signs of danger, an intense watchfulness that left her perpetually exhausted. Because she felt so on edge and vulnerable, this heightened sense of threat directly led her to adopt certain maladaptive strategies; she would constantly check her surroundings, her eyes darting between customers and display shelves, convinced that if she was alert enough, she could prevent another catastrophe from unfolding.\n\nThe sound of a child crying in the next aisle or the sudden feeling of dizziness from standing too long on a busy shift would immediately trigger a vivid, distressing cascade of memories from that awful day. These intrusive recollections, particularly the overwhelming grief they brought, made her feel profoundly unsafe, as if the world was a dangerous place where disaster could strike at any moment. This pervasive feeling of threat, of being super alert and on guard, further intensified her memories, making them feel more current and vivid, as if the danger was ever-present. To cope with the emotional onslaught when the memory returned, Priya started to obsessively think about why the event had happened to her, searching for meaning or a reason to make sense of the senseless. She also developed a habit of people-pleasing, going along with whatever her colleagues or demanding customers wanted, believing that being agreeable would somehow keep her safe from conflict or further upset, hoping to avoid any situation that might lead to another distressing memory.\n\nHowever, her efforts to understand why the event happened often kept the traumatic details at the forefront of her mind, preventing the memories from fading or integrating. Her constant scanning for danger, while intended to protect her, inadvertently made her more sensitive to subtle cues, increasing the likelihood that she would perceive innocuous sounds or sensations as triggers, like a customer's sigh or a momentary lightheadedness. These persistent, fragmented, and distressing memories themselves made her incredibly vulnerable to being re-triggered; the raw emotional content meant she reacted with intense fear and grief whenever she encountered something reminiscent of the event. The fear of experiencing such overwhelming grief or dizziness again began to isolate her, as she started avoiding any situation that might lead to talking about the event, even with her husband. The cumulative effect was that her retail job, once a stable routine, had become a minefield of potential threats and triggers, leaving her drained and perpetually on edge. Priya finally sought help, her greatest fear being that she would never truly feel safe again, forever trapped in a cycle of fear and fragmented memories.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

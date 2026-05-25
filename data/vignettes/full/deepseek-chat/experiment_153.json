@@ -1,0 +1,198 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-02 19:24:21",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 701,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3081,
+    "output": 855,
+    "total": 3936
+  },
+  "vignette": "It had been six months since the night a man in a hooded jacket had pressed something hard into Priya's ribs behind a gas station, demanding her wallet and the keys to her delivery scooter. She had handed them over without a word, frozen, watching his face only as a blur of jawline and the glint of a streetlamp on what might have been metal. What stayed with her now was not the image of his face-she could not conjure it-but the sudden, suffocating wave of helplessness that would wash over her without warning, sometimes while she was standing in line for coffee, sometimes while she was lying in bed. The memory came as a snapshot: the cold pressure, the smell of damp asphalt, and then the sound of his voice, low and flat, which she would hear in her head at odd moments, as if it were playing on a loop she could not turn off.\n\nPriya had been certain, in the weeks afterward, that she should have done something-kicked, screamed, run. She could not shake the belief that her paralysis meant she had failed herself, and that failure proved something fundamental about her: she was the kind of person bad things happened to, and there was nothing she could do to stop them. This conviction had settled into her chest like a stone. She began to feel isolated from everyone around her, as though the event had cut a thread connecting her to ordinary life, and she could no longer pretend she was safe the way other people were.\n\nDriving became unbearable. As a delivery driver, Priya spent her shifts scanning the sidewalks for anyone who moved too quickly or stood too still, her eyes flicking from rearview mirror to side mirror, mapping every possible exit from the street she was on. She could not relax even when she was parked in a well-lit lot; her body stayed wired, waiting. At night she would wake at two or three in the morning, heart hammering, and get up to check the locks on her apartment door, even though she knew they were secure. She had started smoking cannabis most evenings to take the edge off, telling herself it was just to sleep, though she knew, somewhere beneath that thought, that the real reason was to stop the replaying of that night in her head. Sometimes, when the fear got too loud, she would tell herself it had not really happened-that she was overreacting, that the memory was not as bad as she thought-but the words never landed.\n\nThe more she avoided driving, the more her route planner at work started assigning her shorter, residential shifts, and the less money she made. But even the short routes felt dangerous now. Every time she saw a police car, her stomach dropped; she had come to associate authority with the moment after the mugging, when she had stood shaking on the curb and an officer had asked her, twice, whether she had gotten a good look at the man. She had not. She had not done anything. The guilt flared again, hot and familiar, and she would find herself scanning the street for escape routes, certain that something bad was about to happen again. What frightened her most was the way her own body seemed to have its own memory, flooding her with the full emotional intensity of the event even when she was not thinking about it-standing at a red light, or watching a customer approach her car, her heart would lurch before her mind had caught up.\n\nLast week, she had pulled over mid-shift and called her supervisor to say she was sick, then sat in the driver's seat for twenty minutes, unable to move, planning how she would get out if someone tried to open her door. That was when she finally called a clinic. She was afraid of what would happen if she kept going like this-afraid she would lose her job, afraid she would never feel safe again, and most of all afraid that the voice in her head was right, and that she really was the kind of person who could not stop bad things from happening.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "persona_id": 289,
+  "source_persona_id": 289,
+  "experiment_timestamp": "2026-05-04 04:50:41",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Student",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Event Site",
+        "value": "avoid site of the event"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9453,
+    "Triggers -- Threat": 0.3044,
+    "Triggers -- Memory": 0.5685,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8456,
+    "Negative Appraisals -- Threat": 0.3296,
+    "Negative Appraisals -- Memory": 0.1866,
+    "Negative Appraisals -- Triggers": 0.8158,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.5239,
+    "Memory -- Triggers": 0.6193,
+    "Threat -- Maladaptive Strategies": 0.2919,
+    "Threat -- Memory": 0.2811,
+    "Threat -- Negative Appraisals": 0.8865,
+    "Threat -- Triggers": 0.9185,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1496
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5476142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 519,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2728,
+    "output": 621,
+    "total": 3349
+  },
+  "vignette": "Sofía, a 26-year-old Latin American woman and student, experienced severe toxic chemical exposure during her internship at a laboratory. The incident left her with lingering psychological scars that have been affecting her daily life significantly. The night of the accident was the beginning of her descent into anxiety and fear. Sofía had come to believe there was something wrong with her as a person after the event. She recalled how the darkness enveloped her as she struggled to breathe amidst the noxious fumes, and this experience made dark spaces particularly triggering for her. Nighttime became an oppressive reminder of that moment when everything seemed to fall apart. Any trace of antiseptic smells from hospitals also sent her into a state of high alert. Sofía's fears were exacerbated by the realization that she could no longer trust her own body, which kept reacting as if she was still in danger even when she was safe. This belief led her to constantly scan her environment for signs of threat and avoid places associated with the incident. She had developed a sense of confusion about the sequence of events, often unable to put the memories in order, which further contributed to her anxiety. Her efforts to erase the memory of the event only deepened her distress. The more she tried to push away thoughts of that night, the more vivid and painful they became. Each time a trigger reminded her of the experience, her body reacted with strong physical sensations, leaving her tense and ready to react to any perceived danger. For example, when she smelled antiseptic at the hospital for her follow-up checkups, she would suddenly feel an overwhelming sense of panic, her heart racing as if she were back in that lab. The confusion surrounding the sequence of events made it difficult for Sofía to articulate what had happened. \"I know what happened but I am unable to find words to describe it,\" she often told herself. This inability to express her experience added to her sense of defectiveness, reinforcing her belief that there was something fundamentally wrong with her. Sofía's constant scanning of the environment for signs of threat only heightened her anxiety. Her body remained on high alert, reacting strongly even to unexpected touches from friends or colleagues. She had grown increasingly isolated as a result of these behaviors. For instance, she would avoid group outings and social gatherings at night, fearing that dark spaces might trigger intense panic attacks. Over time, Sofía's maladaptive strategies became more entrenched. Her attempts to erase the memory only led to fragmented recollections where she felt physical pain in the same parts of her body as during the event. This experience further fueled her negative appraisals and reinforced her belief that there was something fundamentally wrong with her. The cumulative effect of these symptoms finally prompted Sofía to seek help, driven by a deep-seated fear that she might never fully recover from the trauma. She hoped for relief from the constant tension and fear, seeking a way to reclaim control over her life and find peace amidst the chaos of her memories.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "persona_id": 196,
+  "source_persona_id": 196,
+  "experiment_timestamp": "2026-05-03 17:44:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "In a relationship",
+    "occupation": "Painter",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Freeze When Threatened",
+        "value": "freeze completely when feeling threatened"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      },
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2226,
+    "Triggers -- Threat": 0.6801,
+    "Triggers -- Memory": 0.5634,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6401,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9483,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.1712,
+    "Memory -- Negative Appraisals": 0.4899,
+    "Memory -- Triggers": 0.9684,
+    "Threat -- Maladaptive Strategies": 0.5338,
+    "Threat -- Memory": 0.4609,
+    "Threat -- Negative Appraisals": 0.1653,
+    "Threat -- Triggers": 0.9225,
+    "Maladaptive Strategies -- Memory": 0.8538,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3759,
+    "Maladaptive Strategies -- Triggers": 0.5275,
+    "Maladaptive Strategies -- Threat": 0.3119
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.552225,
+  "edge_density": 0.8,
+  "vignette_word_count": 873,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3166,
+    "output": 1035,
+    "total": 4201
+  },
+  "vignette": "At twenty-four, Julian's hands, usually steady with a brush, now trembled when he picked up a can of primer. Three months prior, the final weeks of his relationship had dissolved into a pattern of controlled aggression that culminated in a night of unrelenting violence in his own apartment. He remembered the hallway as a narrow tunnel of dim light, his partner's sudden shouts echoing off the plaster, the weight of a heavy hand pinning him against the wall. What frightened Julian most was the complete uncertainty of when the next strike would fall. That night left him with fragments rather than a coherent narrative; some moments of the event are extremely clear while others are completely blank, and he cannot put the memories of the event in the right order. When he remembered the frightening event, he feel like it is happening right now. The intrusive thoughts of that confinement followed him to work, where a dropped wrench on a job site instantly triggered a wave of dread, pulling the fragmented memories forward until he was once again mentally trapped in that hallway. As the partial clarity of his partner's snarling face sharpened, it amplified the unsettling sensation of being watched, making him acutely aware of every shift in the room. The reliving of the event, feeling it as if it were happening right now, immediately activated his scanning exits as soon as he entered any room or building. Every workplace, client's house, or coffee shop became a tactical map where he mapped escape routes before setting down his tools. This constant vigilance meant that when something takes longer than expected, he assume something bad is happening. His partner had used delays to isolate him, so waiting for paint to dry or for a contractor to return now felt like a prelude to another ambush. His belief that he was inadequate deepened this hypervigilance; once he accepted the conviction that he belonged nowhere, uncertainty became a lens that warped ordinary pauses into imminent threats. The memory of his own paralysis during the assault reinforced this appraisal, convincing him that his worth had been stripped away by his own perceived failures. As his sense of character blame took root, he was certain that his past behavior had invited the violence, which in turn made every delayed phone call or quiet moment feel dangerously charged. Intrusion monitoring kept his nervous system in overdrive, which in turn made the memory fragments less distinct and more fragmented. Constant scanning for exits convinced him he was inadequate, because he interpreted his own hyper-vigilance as proof of his brokenness. The urgency of scanning exits meant that any delay amplified his uncertainty, feeding the triggers directly. To manage the escalating threat, Julian developed rigid coping habits that quickly became his new normal. When the intrusive thoughts of confinement became overwhelming, he would immediately avoid dreams by forcing himself awake at the first sign of fatigue. To manage the escalating threat, he froze completely when threatened, his shoulders locking and his breath shallowing until the perceived danger passed. He avoid perpetrator cues by taking longer routes home, scrubbing his hands until the skin was raw, and refusing to go near any establishment where the lighting or architecture resembled the apartment where he was held. These avoidance strategies, while initially protective, began to fracture his own sense of continuity. By avoiding dreams, he denied his mind the chance to process the terror, which meant the unprocessed memory fragments grew denser and more vivid the next day. His refusal to process the past reinforced his conviction that he was inadequate, because he interpreted his own avoidance as proof that he lacked the resilience to face reality. This reinforced inadequacy, in turn, made him more sensitive to triggers; the uncertainty of navigating a world he felt he no longer belonged in kept his threat detection permanently dialed up. When he freeze completely when feeling threatened, the inability to act confirmed his threat in delays, convincing him the danger was real. As he avoid dreams and stay perpetually exhausted, the negative appraisals deepened, convincing him that he was fundamentally broken. This self-blame then fed his triggers, turning every unfamiliar sound into a confirmation that he was being monitored. Now, at his current job painting a community center, the weight of these patterns became unsustainable. He could no longer justify the repeated late arrivals or the way he would sit with his back to the wall, refusing to start until every door and window was accounted for. His girlfriend had gently asked him to seek help, not out of frustration, but because she saw how the constant scanning and sudden freezing were eroding his spirit. What he most hoped for was simply to stop bracing for a strike that no longer existed, to let his hands steady and trust that the future could hold peace rather than peril. He was terrified, though, that stepping into therapy would mean confronting the very memories he had spent months running from, or that his inadequacy would be confirmed by an audience. Still, he sat in the intake room today, waiting for his name to be called, hoping against his own ingrained fears that he might finally belong somewhere again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

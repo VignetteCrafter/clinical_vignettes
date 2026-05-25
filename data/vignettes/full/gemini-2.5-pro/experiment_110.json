@@ -1,0 +1,218 @@
+{
+  "persona_id": 110,
+  "source_persona_id": 110,
+  "experiment_timestamp": "2026-05-02 17:19:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6746,
+    "Triggers -- Memory": 0.2923,
+    "Triggers -- Negative Appraisals": 0.2016,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3351,
+    "Negative Appraisals -- Threat": 0.6965,
+    "Negative Appraisals -- Memory": 0.5712,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3201,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2839,
+    "Threat -- Memory": 0.6828,
+    "Threat -- Negative Appraisals": 0.4852,
+    "Threat -- Triggers": 0.777,
+    "Maladaptive Strategies -- Memory": 0.1177,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0912,
+    "Maladaptive Strategies -- Triggers": 0.8282,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4541,
+  "edge_density": 0.7,
+  "vignette_word_count": 799,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11071,
+    "output": 11921,
+    "total": 22992
+  },
+  "vignette": "Eleanor presents as a woman worn thin by a private shame that has, for the last eight months, systematically dismantled her public life. At 60, she has cultivated a career in local politics built on a reputation for being unflappable and decisive, an image she now finds impossible to maintain. The turning point was a rainy Tuesday in March. Engrossed in a heated phone call with her campaign manager while driving, she glanced away from the road for only a moment. That moment was enough to miss the car braking ahead of her. The sound of the impact-a sharp, metallic shriek followed by a sickening thud-is something she can recall with perfect, horrifying clarity. She remembers the jolt that sent a searing pain through her neck and the sight of the other driver, a young man, slumped over the wheel. He survived, but with injuries that have permanently altered his life, a fact Eleanor lives with every second.\n\nIn the immediate aftermath, she tried to carry on, believing her resilience would see her through. But the trauma began to curdle into something more insidious. The memory itself became fragmented and treacherous. When she tries to deliberately piece together the sequence of events, she finds the details hazy and difficult to access. Yet, it ambushes her without warning. Any sudden, loud voice-even an aide's raised in frustration down the hall-can bring back the sound of the other driver's scream, an auditory echo that is as real to her as the voice in the room. These moments are not just psychological; when a fragment of the memory does break through, a sharp, radiating pain shoots up her neck, a phantom of the whiplash she sustained, and her heart begins to pound uncontrollably. Each time it happens, the sharp, unexpected noise serves as a direct indictment, telling her with an authority she cannot question that she is a fundamentally careless person. This immediate, visceral terror serves as constant proof for what she has come to believe is an unalterable truth: the event happened because of her carelessness, and she is permanently humiliated by it. The shame is so profound that she feels it has irrevocably stained her character. This conviction that she is fundamentally and unforgivably flawed seems to demand constant re-examination of the evidence; the belief itself pulls the memory of the crash back into focus, forcing her to relive the moment her character was broken.\n\nThis deep-seated self-blame has become the organising principle of her life. The conviction that she is fundamentally at fault, and the guilt she feels for not being able to prevent the harm she caused, fuels an overwhelming sense of threat. Her days are now spent in a state of hypervigilance, her concentration shattered, constantly scanning her environment for anything that might trigger the cascade of shame and physical panic. The physical sensations of anxiety themselves have become triggers, with a racing heart or a twinge in her neck immediately bringing forth imagery of the crash. This unbearable state of internal alarm has led her to retreat from the world she once commanded. Believing she is too fragile and broken to handle the pressures of her job, she has begun a campaign of systematic avoidance.\n\nWhat started as a refusal to drive or even be a passenger in a car has metastasized. She now avoids anything that could be stressful, a death knell for a career in politics. She has cancelled town halls, delegated contentious debates, and finds excuses to miss public appearances, certain that any strong emotion, positive or negative, will make her lose control. This withdrawal has had devastating consequences. By avoiding her duties, she feels she is failing her constituents, which only deepens her sense of humiliation and reinforces the belief that she is an unforgivable failure. The more she avoids, the more isolated she becomes, leaving her with nothing but the echo of her own self-blame and the unprocessed, painful fragments of the memory. Her world has shrunk to her home and her office, and even there, she is not safe.\n\nEleanor sought therapy after her chief of staff confronted her, expressing that her avoidance was becoming professionally untenable. She feels trapped in a relentless cycle where a trigger, like a car horn outside her window, instantly conjures the memory, which unleashes a wave of physical panic and overwhelming guilt. This overwhelming threat response confirms her belief that she is a contemptible person, which in turn compels her to withdraw further, making her more sensitive to the next trigger. She came to therapy hoping to find a way to function again, but she is terrified that treatment will only confirm her deepest fear: that she is exactly the person she believes herself to be, and that some actions can never be forgiven.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

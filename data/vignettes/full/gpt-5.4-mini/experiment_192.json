@@ -1,0 +1,179 @@
+{
+  "persona_id": 192,
+  "source_persona_id": 192,
+  "experiment_timestamp": "2026-05-02 11:31:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Natural disaster",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Name Reminders",
+        "value": "Hearing related names"
+      },
+      {
+        "key": "Visual (Water/Flooding)",
+        "value": "Water, flooding, or large bodies of water"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociate Deliberately",
+        "value": "deliberately try to leave my body or blank out"
+      },
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Going Out",
+        "value": "Going out"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8718,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.3701,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2099,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8365,
+    "Maladaptive Strategies -- Memory": 0.2939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.2734,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4759333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 874,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6943,
+    "output": 1163,
+    "total": 8106
+  },
+  "vignette": "Marisol Vega was a 57-year-old divorced physical therapist who had lived most of her adult life in Houston, far from the coast, until the flood came through her neighborhood after the hurricane stalled inland. She had been at home alone that evening, already feeling uneasy as water began pushing up over the curb and then over the driveway, turning familiar streets into a moving sheet of brown water. By the time she and her neighbors were trying to wade toward higher ground, the scene had become chaotic enough that any sudden sound made her flinch, and she later described being on high alert whenever something unexpected cracked through the air. Living in that pitch of threat, Marisol found that almost anything could start to feel like a warning, so that even a smell, a street name, or the sight of water collecting after rain could suddenly register as a reminder of the flood. In the months after, sleep became difficult: she would lie down exhausted and then wake repeatedly, listening, as if the house itself might fill again. Even now, she said there were only a very limited number of places that felt safe, and she organized her life around them.\n\nWhat stayed with Marisol was not a complete, orderly memory but something that felt broken apart and strangely detached from her own life. When she tried to speak about the flood, she often said it felt as though the memory belonged to someone else, as if she were describing another woman who had watched water rising around her ankles and heard doors slamming in the dark. At times, she did not see a clear image at all; instead, the full emotional force would crash over her without a picture attached, leaving her stunned by the intensity of fear, helplessness, and overwhelming grief. It was the grief that surprised her most. She had lost furniture, photographs, and the ordinary shape of her home, and she found herself mourning not only what had been destroyed but the version of herself she had been before that night, the woman who moved through the world without calculating every exit and every threat.\n\nIn the weeks that followed, anything that resembled the flood pulled her back toward that alien, grief-stricken memory. The smell of stagnant water after heavy rain, a news clip of flooding, or even hearing the name of a local street where the levee had failed could suddenly make her stomach turn. Nausea became one of the clearest warnings in her body, and she began to dread the sensation because it seemed to announce the memory before she had time to prepare. Yet the more those reminders appeared, the more the memory returned in fragments, and the less it felt like something safely in the past. Hearing related names at work or in the neighborhood could be enough to send her mind back to that night, and the water itself-large bodies of it, floodwater, anything that spread and covered-became especially potent, not because she sought them out, but because they seemed to summon the scene and its emotion so abruptly.\n\nMarisol responded by trying to shut the experience down. She deliberately tried to leave her body or blank out when the feelings came, and she would sit very still, staring past people, waiting for the wave to pass. She also dwelled on how she used to be before the event, comparing her former steadiness to the woman who now startles at loud noises and checks windows after rain. But those efforts seemed to backfire. The more she blanked out, the more unfinished and unreal the flood memory felt when it returned, as though she had never fully possessed it in the first place. And because she was trying so hard not to feel it, ordinary reminders became even more charged; a patient mentioning water aerobics, a colleague saying a familiar surname, or the hiss of a sink in the clinic could catch her attention immediately and tighten her chest. What frightened her was how quickly these moments arrived, as if her own attempts to escape the memory had made her more vulnerable to the smallest cue.\n\nOver time, Marisol began avoiding going out unless she had to, especially on days when storms were predicted or when she knew she might encounter crowded places, loud unexpected sounds, or anything near water. Her work as a physical therapist, once the center of her social life, became narrower and more contained. She would take the shortest route through the clinic, avoid the courtyard where rain pooled, and feel safer only in a few specific rooms where she knew exactly what each sound meant. She had become less willing to drive across bridges or stop near the bay, and relatives noticed she declined invitations that would have taken her anywhere unfamiliar. By the time she came for help, she was tired of living in this shrinking world and increasingly afraid that every reminder, every moment of nausea, and every sleepless night was keeping the flood present in her body. What brought her in now was the fear that she would never again feel like herself, and the hope that she might learn how to remember without being swallowed by it.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

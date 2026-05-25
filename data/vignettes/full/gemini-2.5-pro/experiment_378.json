@@ -1,0 +1,177 @@
+{
+  "persona_id": 378,
+  "source_persona_id": 378,
+  "experiment_timestamp": "2026-05-05 11:24:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Software Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Intrusive Memory",
+        "value": "A memory of the event coming to mind suddenly"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Social Contacts",
+        "value": "Seeing people that I socialised with before the event"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1753,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.8481,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6129,
+    "Negative Appraisals -- Threat": 0.7853,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4604,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.61,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.983,
+    "Maladaptive Strategies -- Triggers": 0.2943,
+    "Maladaptive Strategies -- Threat": 0.4951
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5849333333333333,
+  "edge_density": 0.45,
+  "vignette_word_count": 773,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3083,
+    "output": 5729,
+    "total": 8812
+  },
+  "vignette": "Arthur is a 66-year-old software engineer who has been married for thirty-five years. He presented for therapy at the urging of his wife, Maria, who described him as having become a \"ghost in his own house\" over the past year. For most of his adult life, Arthur managed to contain the memories of his childhood. He rarely spoke of the years spent in his uncle's care, a period punctuated by unpredictable and violent punishments. One memory, however, remained particularly vivid: being locked in the cellar for hours, the damp, cold concrete floor pressed against his cheek, his small heart hammering against his ribs as he waited for the heavy footsteps to return. He learned early that the world was a place where you had to be especially careful, because you never knew what could happen next.\n\nFor decades, the structured logic of programming provided a refuge. In the clean, predictable world of code, there were no sudden threats. He built a quiet life with Maria, who understood his need for space and his aversion to large social gatherings. The past was a locked room he rarely entered. That changed at his retirement party last spring. A younger colleague, wishing him well, clapped him firmly on the back. The sudden, unexpected touch sent a jolt through Arthur's body. Before he could even process the man's friendly intention, his body had already reacted as if to a blow; his heart began to pound violently in his chest, and for a split second, he felt the chilling cold of the cellar floor on his skin. This sudden cascade of physical sensation and intrusive memory immediately activated a profound sense of threat, confirming his deeply held belief that people simply cannot be trusted and that safety is an illusion.\n\nIn the months that followed, this belief that he was fundamentally unsafe and that others were untrustworthy began to dictate his entire existence. To manage the overwhelming feeling of danger, Arthur began to systematically dismantle his life. He stopped attending the weekly breakfast club with other retired engineers, certain that any one of them could pose an unknowable risk. This avoidance of social contact was not just about others; he started avoiding his own reflection, refusing to look at his own body in the mirror, as if it too were a potential source of betrayal. Most painfully for Maria, he began to avoid any form of physical contact. A hand on his arm or a simple hug would cause him to flinch and pull away, leaving a chasm of silence between them. He had come to believe this was the only way to stay safe.\n\nThis new life of constant vigilance has only amplified his sense of ambient threat. His conviction that he must always be on guard means he is perpetually scanning his environment for danger. When sitting in his own living room, his eyes are drawn not to the family photos but to the heavy brass lamp on the end table, which his mind instantly catalogues as a potential weapon. This heightened state of alert makes him exquisitely sensitive to the very triggers he is trying to avoid. Because he is always listening for danger, he is constantly aware of his own heartbeat, and the slightest increase in its rhythm can send a fresh wave of panic through him, bringing with it the memory of the cellar. The avoidance itself has become a trap; by isolating himself in his study for hours on end, the silence and lack of external stimuli only make it more likely that an intrusive memory will surface, unbidden.\n\nThe strategies he uses to protect himself have, in a cruel irony, reinforced his most painful beliefs. Each time he declines an invitation or sidesteps Maria's touch, the momentary feeling of relief is quickly replaced by a profound sense of alienation. The isolation proves what he has long suspected: he is permanently an outsider, fundamentally different from everyone else. This withdrawal has also intensified his hypervigilance. Confined to his home, his world has shrunk, and every small stimulus within it feels magnified. The simple act of his wife touching his shoulder as he works at his desk now provokes an alarmed physical startle, a reaction that happens so fast it feels entirely outside his control. He came to therapy after Maria found him sitting alone in the dark, having refused to join her for dinner. He told her he just wanted to be left alone, but what he admitted in session was his deepest fear: that by trying so desperately to protect himself, he was ensuring he would end up completely, terrifyingly alone.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

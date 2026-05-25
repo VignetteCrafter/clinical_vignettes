@@ -1,0 +1,183 @@
+{
+  "persona_id": 3,
+  "source_persona_id": 3,
+  "experiment_timestamp": "2026-05-02 18:44:48",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 55,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Bomb Disposal Technician",
+    "trauma_type": "Natural disaster",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Unpredictability",
+        "value": "Unpredictable situations"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0729,
+    "Triggers -- Threat": 0.9962,
+    "Triggers -- Memory": 0.9714,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7235,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.5416,
+    "Threat -- Maladaptive Strategies": 0.6446,
+    "Threat -- Memory": 0.4404,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9543,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.5056,
+    "Maladaptive Strategies -- Threat": 0.9135
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6764,
+  "edge_density": 0.5,
+  "vignette_word_count": 711,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2983,
+    "output": 889,
+    "total": 3872
+  },
+  "vignette": "Kofi is a 55-year-old bomb disposal technician who was deployed to a coastal village in West Africa after a catastrophic earthquake triggered a tsunami. He spent thirty-six hours pulling bodies from the wreckage and debris, working in chest-deep water that kept rising without warning. What stayed with him most was the sound-the roar of the water followed by the screams, then the silence, then another wave. He had been trained to stay calm in controlled explosions, but this was chaos without a timer, without a plan, without any way to predict what would come next. In the months that followed, he found he could only recall fragments: the smell of wet concrete, a child's shoe floating past, the way his hands shook as he tried to lift a collapsed wall. The rest felt missing, like a film reel with whole sections cut out. He would start to remember, and then something in him would slam the door shut before the full picture could arrive. And when the fragments did surface, what rose in him was not sadness but a white-hot rage-at the ocean, at the government that had sent him, at himself for not saving more people.\n\nBack home in Chicago, Kofi returned to work but found the world had become a landscape of hidden dangers. Loud noises-a truck backfiring, a door slamming-sent his body into a full defensive posture before his mind could even register what had happened. His heart would pound, his muscles would lock, and for a split second he was back in the water. He started reacting as if he were in danger even when nothing was actually wrong, and the unpredictability of daily life-traffic jams, sudden schedule changes, a colleague raising his voice in a meeting-felt unbearable. The more his body reacted before he could think, the more he came to expect danger everywhere, scanning every room for exits, every conversation for the first sign of conflict. Shouting was the worst; it triggered a cascade of physical alarm that left him breathless and furious, and the memory of the tsunami would surge back, incomplete but overwhelming, and the rage would return.\n\nTo manage this, Kofi began avoiding anything that could be stressful. He stopped attending team briefings, stopped meeting friends, stopped driving on unfamiliar roads. He kept his mind occupied all the time-podcasts, audiobooks, constant music in his earbuds-so there was no silence for the memories to break through. But the constant mental distraction exhausted him, and when he was too tired to maintain it, he would overeat in the evenings, numbing himself with food until he could fall asleep. This avoidance, however, only made the world feel smaller and more dangerous. The less he confronted unpredictable situations, the more threatening they seemed when they did arise. A sudden noise on a quiet street would make him flinch, and the flinch itself would trigger a flashback-a full sensory return to the wave-and then the rage again, and then the shame of having lost control. He began to see threats everywhere, and every threat triggered a memory, and every memory made him more vigilant, and every moment of vigilance wore him down further.\n\nHis wife, Amina, noticed he had stopped laughing. He no longer wanted to go to their daughter's soccer games because the crowd noise felt unpredictable. He had started eating dinner alone in the basement, listening to a history podcast at full volume so he wouldn't have to hear the television from upstairs. He was certain that if he let his guard down for even a moment, the memories would flood back and he would drown in them. What finally brought him to seek help was a moment at the grocery store: a child dropped a glass jar, and Kofi hit the floor, covering his head, his heart slamming against his ribs. A security guard had to help him up. He could not stop shaking. He knew then that the world he was living in-a world of constant alarm, of fragmented rage, of hiding from his own mind-was no longer sustainable. He was afraid of what he might do the next time a sound surprised him, and he was desperate to find a way back to the person he had been before the water rose.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

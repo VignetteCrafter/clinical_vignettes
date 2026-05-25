@@ -1,0 +1,202 @@
+{
+  "persona_id": 35,
+  "source_persona_id": 35,
+  "experiment_timestamp": "2026-05-03 14:08:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Social Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6019,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0753,
+    "Triggers -- Negative Appraisals": 0.6816,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7265,
+    "Negative Appraisals -- Threat": 0.9073,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5869,
+    "Memory -- Maladaptive Strategies": 0.3563,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.398,
+    "Memory -- Triggers": 0.9386,
+    "Threat -- Maladaptive Strategies": 0.3829,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8307,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5311,
+    "Maladaptive Strategies -- Triggers": 0.4292,
+    "Maladaptive Strategies -- Threat": 0.369
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5582357142857143,
+  "edge_density": 0.7,
+  "vignette_word_count": 689,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2919,
+    "output": 813,
+    "total": 3732
+  },
+  "vignette": "Eleanor Vance still remembers the heavy oak door slamming shut behind them, a sound that instantly locked her joints. She had met him through a known acquaintance, a friend turned lover, which made his violence feel like a betrayal of reality itself. When he struck her, it was always in that narrow hallway, his familiar face contorted. Now, at eighty, the mere sight of a man standing too close in her social work office, leaning over a case file, instantly pulls up fragmented moments of that hallway, each stuck in her mind like a photograph, unable to be placed in sequence. The intrusion of those disjointed snapshots immediately deepened her conviction that the world's foundational rules had been obliterated, leaving her certain that people could not be trusted. She had come to believe that male presence and known faces were simply masks waiting to slip, and this sudden fear of a familiar person would immediately trigger a fresh wave of panic. To manage the rising panic, she began scanning every room and building for the nearest exit, her eyes darting to windows and fire doors before she even hung her coat. Her hypervigilance and chronic sleep problems meant she could not rest, so she adopted the habit of avoiding dreams by deliberately staying awake past midnight, sipping tea and reviewing old case files. Because she felt perpetually contaminated by the memory of his hands, she started actively erasing the memory of the event whenever it surfaced, forcing herself to look away from photographs or change the subject when colleagues mentioned domestic violence. The intrusive force of those disjointed snapshots directly prompted her to adopt memory erasure as a defense, while her conviction that she was fundamentally contaminated and that people could not be trusted kept her threat system locked in overdrive, manifesting as relentless scanning for exits and chronic sleep problems. Her conviction that the world's foundational rules had been obliterated drove her to adopt rigid coping rituals, specifically choosing to avoid dreams and actively erase the memory of the event whenever they surfaced. By preventing herself from processing the trauma, her active avoidance strategies ensured her threat system remained chronically activated, which meant her eyes stayed locked on the heavy oak door at the end of the corridor every time she entered a new room. Her reliance on these avoidance strategies actually amplified her triggers, ensuring that even minor cues like a slamming door or a familiar voice would bypass her filters and strike with full force. Every time a disjointed snapshot of that hallway surfaced, it would instantly reactivate her triggers, making her hyperalert to any familiar face or male presence. Her chronic threat state meant that even a mundane auditory cue like a door opening would instantly register as a signal of danger, bypassing reason and locking her into fight-or-flight. At her current outreach center, she would sit rigidly at her desk, unable to focus on client files until she had mentally mapped three possible exits. Over the decades, these habits calcified into an inescapable routine that isolated her from peers, as she declined social invitations to avoid known people and refused to let anyone sit on the side of the desk that blocked the exit. At eighty, the weight of this unbroken cycle finally broke her resolve. She walked into a community mental health clinic not for the first time, hoping a therapist might help her untangle the knot, though she remained terrified that seeking help would only force her to confront the truth that her beliefs had been destroyed and that no amount of scanning or erasure could ever make her feel clean again. She knew her avoidance strategies were keeping her trapped; by erasing the memory of the event and avoiding dreams, she had only ensured that the contamination and mistrust would fester, feeding back into her constant scanning and sleepless nights. Yet, for the first time, she brought her case files to a new intake session, hoping someone might finally help her find meaning in why the event had happened to her, rather than continuing to erase the memory of the event.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

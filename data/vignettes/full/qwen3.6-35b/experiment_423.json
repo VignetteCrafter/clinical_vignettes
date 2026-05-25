@@ -1,0 +1,183 @@
+{
+  "persona_id": 423,
+  "source_persona_id": 423,
+  "experiment_timestamp": "2026-05-03 22:53:35",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Stalking",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Proximity",
+        "value": "Physical proximity"
+      },
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6403,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.9278,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4835,
+    "Negative Appraisals -- Threat": 0.8623,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9013,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8095,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7669,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1522,
+    "Maladaptive Strategies -- Triggers": 0.1792,
+    "Maladaptive Strategies -- Threat": 0.3558
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.60788,
+  "edge_density": 0.5,
+  "vignette_word_count": 647,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2724,
+    "output": 765,
+    "total": 3489
+  },
+  "vignette": "Clara was thirty-three when the quiet unraveling finally forced her to sit down. Eight months prior, a stranger had begun tailing her through the cobblestone streets of the old quarter, matching her stride until he was close enough for her to hear the heavy drag of his boots behind her. She would turn sharply down a narrow alley, only to find him lingering beside a locked bicycle, his face hidden beneath a dark scarf, leaving her with nothing but the chilling certainty that she was being tracked. When the investigation stalled and the man's identity remained unknown, the absence of accountability hardened into a quiet conviction. She had come to believe the world was a dangerous place and that people were not what they seemed. The unresolved case did not fade; instead, it seeped into her daily routing, making the physical proximity of strangers and the sight of any bicycle suddenly feel like the return of the stalkers. In the months that followed, Clara's life contracted into a series of calculated precautions. Because she had come to believe people were not what they seemed, she began habitually scanning every room and street corner for signs of threat, always positioning her chair or herself where she could leave quickly. This vigilance was not a choice but a necessity; her distrust of others directly fed her need for control. When her nervous system flared with false alarms, reacting as if danger were present even when nothing was wrong, she compounded the panic by mapping her escape routes before she could even settle into a conversation. The jumpy startle response meant that a dropped coffee cup or a closing door made her shoulders jump, and this heightened alertness in turn made her interpret ordinary urban movements as confirmation that she was being followed. Her constant checking and proximity avoidance never allowed her to recover, so the false alarms and startle responses remained permanently primed. As her avoidance of the downtown district deepened, her avoidance only reinforced her certainty that ordinary spaces were unsafe, which then sharpened her sensitivity to approaching footsteps and parked bicycles. The exhausting cycle of scanning, route planning, and staying near exits drained her mental reserves, ensuring that even minor environmental shifts triggered immediate threat responses, which convinced her that the pursuit was still ongoing. Now working as a graphic designer, Clara found her profession narrowed by these self-imposed borders. She avoided the downtown gallery where the initial case had first been filed, and at her open-plan studio, she always requested a desk directly beside the double doors. The requirement to stay near the exit meant she could never fully immerse herself in a client layout, constantly checking the street below instead of focusing on the typography on her monitor. This occupational consequence compounded her isolation: she began declining in-person proof reviews, citing workload, while her husband noticed how her flinching and constant environmental scanning turned casual dinners into exercises in monitoring. What frightened her most was the certainty that stepping into unfamiliar territory would inevitably lead to being tracked again, so she retreated further into her routines of avoidance and route planning. The breaking point arrived when a client demanded a last-minute in-person review at a café in the exact district she had avoided for months. The prospect of navigating that proximity, combined with the dread of being followed back to her studio, left her unable to meet the deadline. Clara finally sat in a therapist's office, not because the fear had diminished, but because the exhausting architecture of escape planning and environmental scanning had begun to cost her everything she cared about. She hoped to untangle the certainty that the world remained a dangerous place, and that people were ultimately untrustworthy, but what she dreaded most was realizing that her precautions were no longer protecting her-they were merely keeping the stalkers alive in her memory.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

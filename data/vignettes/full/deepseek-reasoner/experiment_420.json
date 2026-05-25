@@ -1,0 +1,210 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-03 03:38:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 810,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11214,
+    "output": 12749,
+    "total": 23963
+  },
+  "vignette": "David was 54 when the assault happened, three years before he finally sat in a therapist's office. He had been working as a private tutor for over a decade, mostly meeting high school and college students in libraries or their homes. One of his regulars was a man in his twenties, someone David had tutored for months without incident. Then one evening, after a session that ran late, the man cornered him in the study, pressed him against the wall, and forced his hands onto David's body while demanding that David return the touch. David froze-his body would not move, would not shout. Later, he could describe only fragments: the weight of the man's chest, the carpet against his cheek, the sound of his own breathing. The rest was a cavern of missing seconds. For weeks he could not find words to explain what had happened, even to himself. He told no one.\n\nIn the months that followed, David began to notice that physical touch-a student's accidental brush on the arm, a handshake from a colleague-sent a jolt through him that felt like the start of the assault. The trigger would yank the memory back whole, vivid and sharp, and at the same time it would flood him with the conviction that his body could not be trusted, that it had failed him once and might fail again. That feeling of body unreliability made him even more watchful: he started scanning rooms for anyone who might stand too close, especially men. And that same belief-that his body had betrayed him-kept pulling him back into the memory, replaying the moment of his paralysis as though he needed to understand how his own flesh had turned against him. He became certain that he had to be constantly careful because danger could erupt from anywhere. The relentless sense of threat quietly confirmed what he had been dreading: that he was no longer the person he had been before, that the assault had changed something irreparable inside him. When he was in that hypervigilant state, the memory of the assault would often surface with it, as if his own heightened alert had opened a door to the past. The more he believed that, the more he avoided unfamiliar places-new coffee shops, the library annex-where he could not assess the exits or the people. At the same time, the memory itself, when it surfaced unbidden, would reignite the same threat monitoring, making him tighten his shoulders and search for the nearest door. He began always choosing a seat with his back to the wall, preferably near an exit, and he watched other people for signs of threat so closely that his eyes ached by the end of a tutoring session.\n\nHis negative appraisals-the isolation he felt, the sense that he was set apart from others because no one could understand-also drove his maladaptive strategies. Believing that his body was unreliable and that he had to be on constant guard made him avoid any situation likely to stir strong emotions, because he was afraid of losing control. The conviction that he was fundamentally different from others also meant that ordinary physical contact-a handshake, a pat on the back-now felt dangerous and likely to trigger him, so that even the slightest touch became a potential threat. He also avoided all forms of physical contact, turning down hugs from friends, stepping away when someone reached toward him. And he started smoking more-half a pack a day, then a full pack-because the ritual of lighting up gave him something to do with his hands when anxiety spiked, and the numbness felt like a small shield. The link worked the other way too: whenever a memory of the assault intruded-vivid, detail-laden, yet still fragmented-it strengthened his belief that he was fundamentally separate from other people, that his body had marked him as different. That same memory could also act as a trigger itself, making him feel a ghost of the forced touch, which then escalated his vigilance and sent him reaching for a cigarette.\n\nNow, at fifty-seven, David's world has narrowed almost entirely. He still tutors, but only female students, and he meets them in public libraries where he can scan the room before choosing a seat. Last month a male student accidentally brushed his shoulder, and David flinched so violently that the student asked if he was okay. David said nothing, but the moment replayed for days. What finally brought him to seek help was not the flinch itself but the loneliness: he realized he had not let anyone hug him in three years, and that the constant wariness was exhausting him. He is most afraid that talking about it will make the memories sharper, but underneath that he is equally afraid that he will never feel safe again-that his own vigilance has become the thing he cannot escape.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

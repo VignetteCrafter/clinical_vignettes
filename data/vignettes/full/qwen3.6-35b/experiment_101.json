@@ -1,0 +1,212 @@
+{
+  "persona_id": 101,
+  "source_persona_id": 101,
+  "experiment_timestamp": "2026-05-03 15:35:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.7699,
+    "Triggers -- Memory": 0.5694,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3449,
+    "Negative Appraisals -- Threat": 0.7036,
+    "Negative Appraisals -- Memory": 0.6651,
+    "Negative Appraisals -- Triggers": 0.3523,
+    "Memory -- Maladaptive Strategies": 0.391,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9879,
+    "Memory -- Triggers": 0.647,
+    "Threat -- Maladaptive Strategies": 0.8504,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4967,
+    "Maladaptive Strategies -- Memory": 0.9704,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2305,
+    "Maladaptive Strategies -- Triggers": 0.4092,
+    "Maladaptive Strategies -- Threat": 0.4645
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5901866666666666,
+  "edge_density": 0.75,
+  "vignette_word_count": 579,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2831,
+    "output": 700,
+    "total": 3531
+  },
+  "vignette": "Six months ago, Frank's sedan was T-boned at a busy intersection, rolling onto its roof while the guardrail groaned and the windshield spider-webbed. When he finally crawled from the twisted door, the sharp tang of ruptured coolant mixed with the acrid stench of scorched brakes, a sensory collision that immediately hijacked his nervous system. His heart hammered against his ribs, and the violent jolt of that impact left him permanently jumpy, so that even ordinary car horns now spiked his pulse into a frantic, breathless reaction. The memory of the crash refused to settle into a coherent narrative; whenever he tried to explain what happened to his son, he would lose the thread, and the fragmented audio of snapping seatbelts and grinding metal would echo in his head as if it belonged to someone else. This inability to piece the event together convinced Frank that he was fundamentally weak, that a competent military medic would never have misjudged that stop sign. That harsh self-judgment took root quickly, and he became convinced he could not trust his own judgment anymore. Determined to prevent another failure, Frank began constantly monitoring his own thoughts for any sign of mental unraveling. He started suppressing any memory of the collision, trying hard not to think about the trauma, which only forced the fragmented recollections deeper, making them feel even more alien and detached from his own life. Because he viewed himself as weak and blamed himself for the crash, he avoided driving and would not even ride as a passenger in a vehicle. This avoidance quickly bred profound physical reactivity; the mere thought of a steering wheel triggered a cold sweat and a trembling that made him feel utterly jumpy. The physical panic then acted as a beacon, pulling his attention straight back to the smell of alcohol on a colleague's breath or the sight of dented fenders on parked cars, convincing him that danger was everywhere. When he tried to push the triggers away, the suppressed memories surfaced with greater auditory clarity, and these loud, uncontrollable flashbacks reinforced his belief that he was losing control and could never be sure of his own instincts. The more he doubted his own competence, the more his body prepared for catastrophe, which in turn made ordinary noises trigger a violent startle response, ensuring that every reminder of the crash felt overwhelmingly potent. Now stationed at the community VA clinic as a senior military medic, Frank finds himself trapped in this tightening loop. Last Tuesday, a supply delivery truck idled outside his office window, its diesel fumes drifting through the cracked pane. The burnt smell instantly triggered a full-body tremor, which flooded his mind with the auditory recall of the original impact, stripping the event of any sense of ownership and leaving it feeling entirely alien. His immediate thought monitoring flagged the panic as a sign of impending collapse, driving him to suppress the memory again, which only deepened his conviction that he was too broken to care for patients. He has not driven or ridden in a car since the accident, isolating himself from the road and abandoning his favorite weekend walks through the downtown district. He finally scheduled this intake because the suppression is no longer holding, and the constant hypervigilance has left him exhausted and certain that he is losing his mind. He is most afraid of another collision, but he desperately hopes the treatment might finally help him trust his own hands again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

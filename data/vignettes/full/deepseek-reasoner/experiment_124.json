@@ -1,0 +1,183 @@
+{
+  "persona_id": 124,
+  "source_persona_id": 124,
+  "experiment_timestamp": "2026-05-02 21:25:29",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Single",
+    "occupation": "Pharmacist",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 58
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2371,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1351,
+    "Negative Appraisals -- Memory": 0.1789,
+    "Negative Appraisals -- Triggers": 0.3633,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.8722,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1438,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32173333333333337,
+  "edge_density": 0.3,
+  "vignette_word_count": 918,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11265,
+    "output": 8232,
+    "total": 19497
+  },
+  "vignette": "Keoni was twenty-two when his younger brother, Ikaika, was killed by a drunk driver who ran a red light on a Friday night. Ikaika had been a passenger in his own car, waiting to turn left; the impact crushed the driver's side door. Keoni arrived at the hospital just after Ikaika was pronounced dead, and he saw the sheet pulled over his brother's face. The driver survived and later pleaded guilty to vehicular homicide, but at the sentencing the judge imposed only a two-year sentence, and Keoni felt the system had failed everyone he loved. In the months that followed, he could not string together a clear sequence of that night-the phone call, the drive, the waiting room lights all bled into one another, and whenever he tried to tell himself what happened, the story dissolved into fragments, leaving only a hollow sense that he had missed some chance to prevent it. Sometimes, when he did remember, he felt nothing at all, as though the scene had happened to a stranger, and that numbness shamed him even more than the guilt that usually came with recollection. Because the night of Ikaika's death existed only as fragments he could not hold together, Keoni began to feel that nearly anything could be a sign of disaster-the sharp click of a car door, the scent of hand sanitizer, a delay at the register-and he scanned every aisle for these cues before they could ambush him.\n\nHe worked as a pharmacist in a busy retail chain, and the job that once felt orderly now felt like a minefield. The smell of alcohol on a patient's breath-a common occurrence at the pharmacy counter-sent his heart racing before his mind could register why, and he would find himself gripping the counter, certain that something terrible was about to happen. He had begun to notice that his body reacted to danger before he had time to think; his muscles stayed tense all day, braced for a threat that never arrived, and more and more frequently he reacted as though he were in danger even when nothing was wrong. A customer who raised his voice about a prescription delay was enough to make Keoni's hands shake. He started to believe that his life had been destroyed by the trauma, that he used to be a happy person but now was always miserable, and that nothing in his life felt meaningful anymore. That conviction made him see threats everywhere: a customer's flat tone, a squeal of brakes on the street, even a patient complaining about wait times now felt like confirmations that the world was falling apart, and each of these became a fresh trigger for intrusive images of the hospital room. These thoughts sat at the core of everything: because he saw his future as empty, his body stayed on high alert, and that constant alarm only confirmed that he was broken, deepening his conviction that happiness was lost for good.\n\nThat belief-that his life was ruined-also shaped how his memory worked. When he was convinced that nothing mattered, the story of Ikaika's death felt even more disjointed, harder to hold onto, as if the tragedy belonged to someone else's life. And the heavier the guilt he carried, the more powerfully certain triggers yanked him back into that fragmented memory. The smell of alcohol, a funeral procession he saw from the pharmacy window, even a customer who cut in line and behaved rudely-these moments flooded him with half-formed images of the hospital room, and each intrusion reinforced his certainty that the driver's moral failure had stolen not just Ikaika but Keoni's entire sense of purpose.\n\nOver the following year, avoidance became a quiet, daily habit. He stopped visiting the cemetery where Ikaika was buried because the sight of gravestones made his chest tighten and his memory fragment further. He asked to work only day shifts so he could avoid the evening customers who might have been drinking. He stopped attending family gatherings where people might talk about the accident. At work, he kept his head down and avoided engaging with any customer who complained or raised his voice, because those moments of moral violation-people misbehaving-triggered intrusive recollections of the driver's courtroom smirk. Each avoidance brought momentary relief, but it also narrowed his world. He began to feel trapped in a loop: a rude customer triggered his memory of the courtroom, which made him feel guilty and numb, which confirmed his appraisal that his life was over, which left his body tense and ready to react to the next trigger.\n\nWhat finally brought him to a therapist was an incident at the pharmacy. A man came to pick up a prescription reeking of alcohol, and Keoni froze at the register, unable to speak. The man snapped at him to hurry up, and Keoni's hands shook so badly he dropped the vial. His manager pulled him aside afterward and asked if he was okay. Keoni said he was fine, but that night he could not sleep; he lay awake replaying the moment, the smell, the anger, and the thought that he was falling apart and could not stop it. He made an appointment the next morning because he was afraid that if he did not, he would lose his job-and then truly have nothing left. He was most afraid that talking about it would make the memories worse, but he was also desperate to feel even a small piece of the happiness he had once taken for granted.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

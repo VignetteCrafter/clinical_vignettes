@@ -1,0 +1,191 @@
+{
+  "persona_id": 356,
+  "source_persona_id": 356,
+  "experiment_timestamp": "2026-05-03 02:17:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 77,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Politician",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Proximity",
+        "value": "Physical proximity"
+      },
+      {
+        "key": "Expressions of Anger",
+        "value": "Other people expressing anger, even calmly"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9899,
+    "Triggers -- Memory": 0.4054,
+    "Triggers -- Negative Appraisals": 0.7935,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.1811,
+    "Negative Appraisals -- Memory": 0.1921,
+    "Negative Appraisals -- Triggers": 0.3974,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3439,
+    "Memory -- Negative Appraisals": 0.3983,
+    "Memory -- Triggers": 0.9556,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.2355,
+    "Threat -- Negative Appraisals": 0.7265,
+    "Threat -- Triggers": 0.9479,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5472583333333333,
+  "edge_density": 0.6,
+  "vignette_word_count": 826,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11078,
+    "output": 19706,
+    "total": 30784
+  },
+  "vignette": "Ama was 34 when her first husband, a fellow politician, attacked her during a dinner party. She remembers the wine stains on the tablecloth and the blood from her split lip, but the sequence is fractured-she has never been able to recall how she got from the dining room to the floor. What she does remember, with crushing intensity, is the guilt: she should have known better than to contradict him when he was angry. That guilt has followed her for forty-three years. Whenever she hears someone express anger, even calmly, her stomach drops and she starts to push the memory away before it can fully take shape. The trigger of anger itself brings the incomplete picture, and with it the certainty that she was somehow at fault.\n\nOver the decades, Ama came to believe that the abuse had permanently damaged her. She tells herself she will never feel normal emotions again-joy feels hollow, fear feels like the only real thing. And people, she is certain, cannot be trusted. Even her second husband, a gentle man, she sometimes watches from across the room with cold wariness. This mistrust has seeped into her political work: when a colleague expresses anger calmly during a committee meeting, Ama's first thought is that violence is lurking beneath the civility. That proximity-someone standing too close, an angry tone-triggers a cascade: her heart pounds, she glances behind her, and she feels the old guilt rise. Her belief that people are dangerous makes every mild expression of anger a potential trigger, and each trigger reinforces her conviction that she cannot trust anyone.\n\nAt night, Ama finds it hardest to feel safe. She checks the locks twice, then a third time, and still she startles at the creak of the floorboards. Her hypervigilance is meant to keep danger at bay, but instead it brings the memory creeping back. The constant sense of danger was the most convincing proof she had that her life had changed beyond repair. Lying in the dark, the incomplete pictures force their way in: she sees the red, hears her own apologetic voice, but the scene cuts off before the blow lands. That gap fills with guilt, and the guilt reinforces her belief that she has lost something essential in herself. The more she feels she cannot trust her own mind, the more she scans the shadows, certain that someone is following her. Her constant vigilance at night also makes her hypersensitive to potential triggers during the day-she notices every flicker of anger in a face, every person who walks too close.\n\nBlood is the worst trigger. Once, at a campaign event, Ama saw a volunteer nick his finger on a paper cut. The tiny bead of red made her freeze; she immediately scanned the room for exits, her mind blank except for a surge of guilt she could not explain. That guilt, she now understands, is linked to the memory-she remembers the blood from her own face, but also the blood on his hands, and she feels responsible. The trigger of blood brings the memory rushing back, incomplete and agonizing, and then the threat response spikes. She has to leave the room. Her staff have learned to keep her away from first aid kits. Because she is always on guard, she spots blood from across a room before anyone else does, and the mere glimpse triggers the full cycle.\n\nAma's deep belief that she has permanently changed for the worse colors every recall. That conviction-that she was broken, that the abuse had rewritten her-was what brought the memory rushing back, not as a coherent story but as a raw, wordless scene she could not escape. When she does try to remember the full event, the guilt is so intense that she blocks it before the picture is complete. This incomplete memory then becomes a trigger in itself: the gaps feel like accusations, and she finds herself scanning her environment for something-an angry face, a sudden movement-that might fill in the missing pieces. The more she scans for threats, the more she encounters triggers: a colleague's raised eyebrow, a door slamming, someone standing too close in the elevator. These triggers, in turn, confirm her negative appraisals-yes, people cannot be trusted, yes, she is permanently damaged.\n\nLast week, at a city council meeting, a younger politician raised his voice in debate, and Ama felt the familiar surge of fear. She tried to push the memory away, but instead it lodged in her throat. She excused herself and sat in the restroom for thirty minutes, staring at her hands. Her husband has urged her to talk to someone. She is afraid that she will never feel safe again, but she is even more afraid that her mind is broken beyond repair. She comes to therapy hoping to understand why the gaps in her memory feel like accusations, and why, at 77, she is still running from a man who died years ago.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

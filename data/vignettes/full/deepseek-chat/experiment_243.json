@@ -1,0 +1,173 @@
+{
+  "persona_id": 243,
+  "source_persona_id": 243,
+  "experiment_timestamp": "2026-05-02 19:47:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Train Conductor",
+    "trauma_type": "Torture",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Silence)",
+        "value": "Sudden or complete silence"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Olfactory (Smoke)",
+        "value": "Smoke or fire smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Worst Case Rehearsal",
+        "value": "mentally rehearse worst case scenarios to feel prepared"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5088,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.854,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2758,
+    "Memory -- Threat": 0.2317,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2989,
+    "Threat -- Maladaptive Strategies": 0.9426,
+    "Threat -- Memory": 0.1416,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9802,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.125
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4842888888888889,
+  "edge_density": 0.45,
+  "vignette_word_count": 726,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2994,
+    "output": 910,
+    "total": 3904
+  },
+  "vignette": "Amina is a forty-two-year-old train conductor who was tortured during a period of political detention in her home country before immigrating to the United States a decade ago. The torture had been systematic and sensory: she was kept in a concrete room where guards would suddenly fall silent, then beat her without warning; she remembers the smell of her own burning skin from a heated metal rod pressed against her thigh, and the sight of blood pooling around another prisoner's head. These moments have never become a coherent story in her mind. When she tries to recall what happened, she cannot tell a clear sequence-instead, she is flooded with vivid, disjointed images: the glint of the metal rod, the silence before a blow, the smoke rising from her own flesh. The memories are not memories she can narrate; they are pictures that crash into her present, and when they arrive, she feels as though the torture is happening all over again. The reliving is so complete that she loses track of where she is, and afterwards she often finds herself lighting a cigarette, the act of smoking the only thing that seems to tether her back to now.\n\nAmina works long shifts on the commuter rail, a job that keeps her in constant motion but also exposes her to her most potent triggers. A passenger with a visible injury-a bandaged arm, a bruised face-can send her heart racing, and she has learned to look away quickly, but the image already burns into her mind. Worse is the silence. Sometimes, between stations, the train goes quiet for a few seconds, and in that stillness she hears the concrete room again; her chest tightens, and she finds herself mentally rehearsing worst-case scenarios-what she would do if someone attacked her in the aisle, how she would escape, where she would hide. She has come to believe that this mental rehearsal keeps her prepared, that if she imagines every possible danger, she might survive it. But the rehearsals themselves feed back into her memories: after a shift, she cannot stop seeing the images, and she often stays up late into the night, smoking one cigarette after another, checking her body for any new bruise or cut, convinced that something must be wrong.\n\nAt home, Amina is unable to relax. Even with her husband asleep beside her, she lies rigid, listening for sounds that might mean someone is entering the house. A creak in the hallway, a floorboard settling-each noise sharpens her attention, and she feels her body go tight, ready to fight or flee. This hypervigilance keeps her memory alive: the more she scans for threat, the more the images of the torture surface, and the more she relives the terror of being trapped. She has started to avoid sudden movements by others; when her husband reaches quickly for something on a shelf, she flinches, and the flinch itself reminds her of the guard who lunged without warning. In response, she smokes more, and she checks her body compulsively-running her hands over her arms, her ribs, her thighs-looking for any sign of injury that might confirm the danger she feels is always near. This body monitoring, she believes, is the only way to stay safe, but it also keeps her locked in the past, because every check reminds her of the wounds she once had.\n\nThe cycle has become relentless. The triggers-silence, smoke, visible injuries-pull her directly into reliving, and the reliving makes her more vigilant, and the vigilance demands more rehearsal, more checking, more smoking. She has lost weight; her husband has started to sleep in the other room because she wakes him with her pacing. What finally brought Amina to seek help was an incident on the train: a passenger collapsed, and someone shouted for a medic, and the shout was followed by a sudden, terrible silence as everyone waited. Amina froze at the controls, her hands shaking, convinced she could smell smoke. She could not move or speak for nearly a minute. Afterward, she understood that something was breaking inside her. She is afraid that if she does not get help, she will lose her job, and she is equally afraid that talking about the torture will make the reliving worse. But she is more afraid of what will happen if she keeps going as she is.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

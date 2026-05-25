@@ -1,0 +1,187 @@
+{
+  "persona_id": 402,
+  "source_persona_id": 402,
+  "experiment_timestamp": "2026-05-03 03:21:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "Widowed",
+    "occupation": "Project Manager",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 46
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Event Involvement",
+        "value": "People who are related to the event"
+      },
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8909,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9243,
+    "Negative Appraisals -- Threat": 0.1026,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6023,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4813,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1754,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5294666666666666,
+  "edge_density": 0.3,
+  "vignette_word_count": 793,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 10894,
+    "output": 10767,
+    "total": 21661
+  },
+  "vignette": "Koa is a 65-year-old widowed project manager of Māori descent, living in a quiet suburb of Honolulu. Nearly twenty years ago, his twelve-year-old son, Mana, was diagnosed with acute lymphoblastic leukemia. Koa had been the one to notice Mana's persistent breathlessness and fatigue, and he had insisted on taking him to the clinic. But when the diagnosis came, he was the one who signed the consent forms for chemotherapy, the one who sat through each procedure-the lumbar punctures, the port insertions, the blood transfusions. For months, he watched his son's body swell and shrink, saw him struggle for air during a febrile neutropenia crisis. Mana survived, but Koa never forgave himself. He became convinced that he had acted too slowly, that his own initial hesitation-waiting an extra day before driving to the emergency room-had made the illness worse. I should have known, he told himself. I failed to protect him. That self-blame hardened into a deep suspicion of his own judgment: he could no longer trust that he would ever do the right thing. Because he believed he had already failed Mana once, he now saw potential failure in every hesitation-a late bus, a slow response from his daughter, even his own pause before dialing a phone number became proof that he was about to let someone down again. Having concluded that his own judgment was fundamentally untrustworthy, Koa began to avoid any situation where a hesitation on his part could cause harm-and that meant suppressing thoughts of Mana's illness entirely, because even thinking about it risked reopening the question of whether he had done enough.\n\nIn the years that followed, Koa's world narrowed. He took early retirement from his project-management role, but even before that, his avoidance had become a problem at work. He could no longer sit through the quarterly health-and-safety briefings because the sight of a first-aid kit triggered a wave of nausea and a tightness in his chest-a physical reactivity that made him feel as if he were suffocating. He began to suppress any thought of Mana's illness, mentally distracting himself with crossword puzzles and administrative tasks. If I don't think about it, it can't hurt me, he told himself, but the effort left him drained and hollow. At home, he avoided any medical cue-he changed his primary-care doctor three times to avoid the hospital where Mana had been treated, and he refused routine physical examinations. When his wife was alive, she would nudge him to go for a checkup; since she passed two years ago, there has been no one to insist, and Koa has not seen a doctor for anything more than a flu shot at a pharmacy.\n\nThe self-doubt and the guilt, however, did not stay buried. The more he suppressed, the more he blamed himself for his own avoidance-if I were a stronger father, I would be able to face this-and the threat grew. Any small delay in daily life-a late bus, a slow email response-triggered an immediate assumption that something terrible was happening. Something bad, he would think, his heart racing, his breath catching. That physical reactivity in turn made him more vigilant for anything related to the event: the sight of a person in scrubs, the sound of an ambulance siren, or even the mild breathlessness he felt climbing stairs. He began to scan every room for medical equipment, and if he saw a hospital logo on a passing car, he felt a spike of fear that took hours to subside. The threat in delays became his constant companion: waiting in line at the grocery store felt unbearable, because his mind immediately jumped to Mana's last emergency-room waiting period, when every minute had felt like a countdown to loss.\n\nOnly a few weeks ago, Koa's daughter-Mana's older sister-noticed that he had lost weight and had stopped calling. She made an appointment for him at a small community clinic, and when the nurse asked him to step onto the scale, his chest tightened so violently that he had to sit down. He left before the doctor could see him. That evening, sitting alone, he felt the familiar shame and self-reproach: I can't even do this for myself. I'm failing again. It was this moment-the realization that his avoidance was now endangering his own health-that finally pushed him to reach out to a psychologist. What frightens him most, he says, is not the memory of the leukemia, but the certainty that if he ever lets himself think about it fully, he will be consumed by the guilt that he has been running from for two decades. He hopes that talking might loosen the grip, but he is terrified that the act of speaking will prove that he really is too weak to protect anyone-including himself.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

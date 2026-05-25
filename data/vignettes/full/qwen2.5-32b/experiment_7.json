@@ -1,0 +1,173 @@
+{
+  "persona_id": 7,
+  "source_persona_id": 7,
+  "experiment_timestamp": "2026-05-04 03:51:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 38
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Dream Residue",
+        "value": "Waking up from a nightmare"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Compulsive Cleaning",
+        "value": "I clean or organise things repeatedly to feel in control"
+      },
+      {
+        "key": "Worst Case Rehearsal",
+        "value": "mentally rehearse worst case scenarios to feel prepared"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Physical Vulnerability",
+        "value": "My body has been permanently damaged by what happened"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4018,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.307,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7543,
+    "Negative Appraisals -- Threat": 0.4637,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.221,
+    "Threat -- Triggers": 0.9339,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1662
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4639857142857143,
+  "edge_density": 0.35,
+  "vignette_word_count": 558,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2573,
+    "output": 660,
+    "total": 3233
+  },
+  "vignette": "Jin, a 33-year-old South Eastern Asian male and physical therapist, was involved in a life-threatening accident over six months ago that dramatically altered his daily experiences. Jin had been driving home from work when he lost control of his car on an icy patch, slamming into a tree at high speed. Since the accident, Jin has struggled with unwanted thoughts about the crash, often waking up from nightmares where he relives the moment of impact. The loud noises during those dreams and the subsequent intrusive thoughts have made him jumpy and easily startled in everyday life. Jin's body was severely injured in the accident, leaving him with a profound sense that his physical vulnerability has increased significantly. He now fears that any new pain or discomfort could be indicative of further damage he cannot trust his own body to reveal reliably. This fear is exacerbated by constant auditory triggers, such as loud noises from traffic or machinery at work, which often send Jin into a state of heightened alertness and concentration difficulties. These triggers have not only intensified Jin's sense of threat but also deepened his negative appraisals. He has come to believe that the world is unpredictable and dangerous, and you can never truly know who might harm you next. This belief has led him to adopt several maladaptive strategies as coping mechanisms. For instance, he compulsively cleans or organizes things repeatedly in an attempt to feel more in control of his environment. Jin also constantly scans his surroundings for potential weapons or signs of danger, mentally rehearsing worst-case scenarios to prepare himself. His negative appraisals have led him to adopt these maladaptive strategies as a means of dealing with the overwhelming sense of threat he experiences daily. For example, his compulsion to check and clean is driven by an intense need to mitigate the constant worry that another incident could happen at any moment. This cycle has further entrenched Jin's fear of harm, making it harder for him to trust even seemingly safe environments. At work as a physical therapist, Jin's heightened startle response and concentration difficulties have affected his ability to focus on patients' needs. He often finds himself checking the room for potential threats or cleaning supplies in between sessions, which has caused strain with colleagues who rely on his expertise and attention. His wife also notices that he becomes easily startled by loud noises at home, which sometimes leads to intense arguments as she tries to understand why such minor disturbances can trigger such strong reactions. Jin's sense of threat is exacerbated by these maladaptive strategies, as they serve to reinforce his negative appraisals about the world and his own vulnerability. For example, his constant scanning for potential weapons in any environment has made him more anxious and less able to relax or trust others, further entrenching his fear that harm can come from anywhere. What finally brought Jin to seek help was a particularly distressing incident at work where he had a panic attack while treating a patient. He realized then that these strategies were not just hindering his professional life but also straining his marriage and overall well-being. Jin is most afraid of never feeling safe again, but he hopes therapy will provide him with tools to manage his fears and regain trust in both himself and the world around him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

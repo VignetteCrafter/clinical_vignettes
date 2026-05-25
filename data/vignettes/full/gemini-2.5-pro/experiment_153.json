@@ -1,0 +1,202 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-02 18:07:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 866,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7422,
+    "output": 8454,
+    "total": 15876
+  },
+  "vignette": "Priya was six months into her job as a delivery driver when her route took her to a quiet industrial park just after dusk. She remembers it not as a continuous film, but in a series of stark, disjointed snapshots: the two men leaning against a wall, their sudden movement towards her van, the glint of something in one man's hand. The most vivid memories are auditory-the sharp, commanding voice telling her to get out, the scrape of her keys being pulled from the ignition, and the sound of her own van's tires screeching as they drove it away. The police who arrived later were professional, but their questions felt hollow, their presence a confirmation of the violation rather than a source of safety. In the weeks that followed, Priya tried to convince herself it wasn't that bad; it was just a van, just a phone, things that could be replaced. This magical thinking was a fragile shield against the intrusive memories.\n\nThe memories themselves became the engine of her distress. When a snapshot of the man's face flashed into her mind, it wasn't just a picture; it was a verdict on her character. She would see her own frozen posture and be consumed by a wave of self-loathing, the thought \"I will never forgive myself for not doing more to stop what happened\" echoing in her mind. This deep sense of inaction guilt made each memory fragment feel like a fresh accusation, reinforcing her belief that she had failed a fundamental test. This conviction that she was irrevocably broken seemed to conjure the memories as proof, each intrusive image serving as fresh evidence for this harsh self-judgment. This conviction that she was somehow different-weaker, more culpable-carved out a space between her and her friends. She felt profoundly isolated, as if she were living behind a pane of glass, watching others move through a world that no longer felt safe or accessible to her.\n\nHer core belief that she was fundamentally helpless and unable to stop bad things from happening began to poison her perception of the world. This appraisal transformed her environment into a constant source of potential danger. Even in her own apartment, she found she was unable to relax, her body locked in a state of high alert. This pervasive sense of threat would wake her several times a night, compelled to check the locks on her doors and windows. When she had to go out, her first action upon entering any new space-a grocery store, a doctor's office-was to immediately identify all possible escape routes. Sometimes, a memory fragment, like the sound of a man shouting on the street, would trigger a visceral conviction that the danger was imminent, that she was about to be attacked again, sending her heart racing.\n\nThis state of hypervigilance made her acutely sensitive to triggers, expanding the list of things that felt dangerous. The sight of a police car, once a symbol of order, now just reminded her of her own powerlessness. People acting in any way she deemed suspicious-loitering, walking too quickly behind her-would send a jolt of terror through her. Any situation where she felt a loss of autonomy, like being boxed in on a crowded sidewalk, felt unbearable. These moments often triggered the most unsettling of her memory phenomena: a sudden, overwhelming wave of the pure emotional intensity of the robbery, a disembodied terror with no accompanying image. The most devastating trigger, however, was her job. The thought of getting behind the wheel of a company vehicle was intolerable. This led her to avoid driving altogether, first by calling in sick, and then by quitting, a maladaptive strategy that felt like a life-saving necessity, born from her conviction that she was helpless to prevent another attack.\n\nThe strategies she deployed for safety began to form a cage. Avoiding driving cemented her unemployment and deepened her social isolation. To numb the long, anxious hours at home, she began to use drugs, seeking a temporary escape from the constant feeling of being on edge. This state of threat, in turn, drove her further into avoidance, as she tried to eliminate any possibility of being triggered. This very avoidance, however, had the paradoxical effect of making external cues more potent; just the sight of a delivery van turning a corner was now enough to make her flinch. The constant threat reinforced her negative appraisals; every day she spent unable to work or leave her home was further proof that she truly was helpless and set apart from others.\n\nIt was the sheer exhaustion that finally brought Priya to therapy. Six months after the robbery, her world had shrunk to the four walls of her room. She was unemployed, estranged from friends who didn't understand why she'd \"just disappeared,\" and tormented by a feeling of imminent doom she couldn't shake. She feels irrevocably broken by her failure to act during the robbery and is terrified that this constant, vigilant fear is now a permanent part of who she is. Her most fervent hope is to one day feel normal again, to be able to walk down the street without her body screaming that she is in danger.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

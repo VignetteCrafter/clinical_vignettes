@@ -1,0 +1,169 @@
+{
+  "persona_id": 152,
+  "source_persona_id": 152,
+  "experiment_timestamp": "2026-05-02 17:13:31",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Widowed",
+    "occupation": "Tailor",
+    "trauma_type": "Military",
+    "pcl5": 50
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Certain Conversation Topics",
+        "value": "Certain conversation topics"
+      },
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Events",
+        "value": "Situations that might make me feel happy or hopeful"
+      },
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Friends",
+        "value": "avoid seeing friends"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Rage on Recall",
+        "value": "When I remember the event I feel intense rage"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.6374,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0622,
+    "Negative Appraisals -- Triggers": 0.7807,
+    "Memory -- Maladaptive Strategies": 0.5175,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7365,
+    "Memory -- Triggers": 0.961,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.045,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5343285714285714,
+  "edge_density": 0.35,
+  "vignette_word_count": 624,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2941,
+    "output": 7149,
+    "total": 10090
+  },
+  "vignette": "Ingrid, a seventy-nine-year-old tailor, had once been known for her cheerful demeanor and the vibrant hum of her small shop. But that was decades ago, before the war descended upon her small European village, leaving an indelible mark on her youth. She remembers the chaos-the sudden, deafening explosions, the frantic screams, and the sight of her younger brother, barely a man, lying amidst the rubble, his uniform soaked crimson. The image of the blood remains sickeningly vivid, a silent film loop in her mind, yet the precise sequence of events surrounding his final moments remained frustratingly confused, a jumble of fragmented sensory details that she could never quite put into words. When these fragments surfaced, a searing rage would ignite within her, a fury at the senselessness, at the helplessness she felt, even all these years later.\n\nThis profound, inexpressible memory of the trauma, with its unyielding rage and confused sequence, gradually led Ingrid to withdraw. She started to avoid seeing friends, particularly those who might bring up old stories or even just lighter, more hopeful conversation topics that felt too much like a betrayal of her enduring grief. She found herself pushing away any positive emotions, convinced they were unsafe, a dangerous vulnerability. This careful strategy of avoiding positive events and feelings calcified over time, leaving her with a profound sense that she had lost the happiness she once knew. She came to believe, with a heavy certainty, that she was now always miserable, feeling utterly dead inside.\n\nThe belief that she had lost her happiness and was perpetually miserable made her particularly sensitive. Even a fleeting intrusive thought about the past or the accidental sight of a red stain on a customer's fabric, reminiscent of blood, would trigger an immediate descent into despair. These triggers would instantly confirm her negative appraisal: \"Nothing good can happen to me anymore,\" she would think, the misery tightening its grip. Her tailoring shop, once a bustling hub, became a solitary refuge. She would meticulously clean her work area, ensuring no stray threads resembled anything unsettling, and she would carefully manage conversations, politely but firmly redirecting clients away from certain conversation topics like current events or personal histories, fearing what might arise.\n\nThe very act of avoiding her friends and positive events and feelings reinforced Ingrid's conviction that she was now truly dead inside and that she had lost her happiness. This constant state of emotional numbness, a direct consequence of her withdrawal, deepened her negative appraisals. These appraisals, in turn, subtly distorted her memory further; the belief that nothing good could happen to her anymore made it seem futile to try and make sense of the past, contributing to the persistent confused sequence of her traumatic recollection. The raw, inchoate memory itself, with its lingering rage and unarticulated horror, continually fed her conviction that she was always miserable and dead inside. Occasionally, the sheer weight of this nonverbal memory, with its visceral impact, would itself become a trigger, unleashing a wave of intrusive thoughts that confirmed her worst fears.\n\nIngrid's world had shrunk to the four walls of her shop and her quiet apartment. The once fulfilling work of tailoring became a mechanical task, devoid of joy. Her meticulous stitches, once a source of pride, now served merely to fill the silent hours. She finally sought help after a particularly vivid intrusive thought, sparked by a customer's casual mention of a distant conflict, left her paralyzed for an entire afternoon, unable to lift her needle. She was tired of feeling dead inside, yet what frightened her most was the faint, persistent whisper that perhaps nothing good could happen to her anymore, and that she was doomed to live out her remaining years in this desolate state.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

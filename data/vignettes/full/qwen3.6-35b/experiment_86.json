@@ -1,0 +1,179 @@
+{
+  "persona_id": 86,
+  "source_persona_id": 86,
+  "experiment_timestamp": "2026-05-03 15:15:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Police violence",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.732,
+    "Triggers -- Memory": 0.0213,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6962,
+    "Memory -- Threat": 0.7891,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4438,
+    "Threat -- Memory": 0.1747,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.883,
+    "Maladaptive Strategies -- Memory": 0.3816,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5152125,
+  "edge_density": 0.4,
+  "vignette_word_count": 631,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2676,
+    "output": 759,
+    "total": 3435
+  },
+  "vignette": "Elena Ruiz, a seventy-nine-year-old Latina of widowed status and former combat pilot, had spent four decades commanding heavy aircraft until a routine highway patrol two decades ago fractured her sense of safety. She had been driving home from a base handover when two marked cruisers boxed her sedan in, their blue and red lights flashing against the dusk. The officers' voices were sharp, demanding, and when she reached for her license, the sudden crack of a door and the heavy thud of boots on asphalt triggered a fight-or-flight response that froze her throat. Even now, the traumatic event does not unfold as a narrative; it strikes her as a series of frozen frames-a close-up of the driver's jaw, a flash of a holster, the acrid sting of burnt rubber and stale tobacco that clung to the car's interior. Because the sight of crowded places or the wail of a siren directly ignites physical reactivity and an inability to relax, she finds herself pulled back into the exact second her hands trembled on the steering wheel. Those same external cues pull the snapshot memories to the surface, layering sudden pieces over the original ambush until the past feels as immediate as the present. Each time those olfactory flashes and frozen frames surface, they immediately trigger her body to bristle, sharpening her focus on noticing weapons and dangerous objects in any environment. Her persistent hypervigilance and physical arousal feed directly back into her memory, causing sudden pieces and snapshot recall to surface with greater frequency. She had come to believe that danger is always waiting in plain sight, a certainty that tightens her shoulders and sends her scanning the parking lot before she even starts her engine. As her nervous system remains in a state of high alert, she becomes exponentially more sensitive to the presence of police, finding that even a distant siren now demands immediate attention. What frightened her most was the realization that her own body had become a constant alarm, firing long after the original threat had passed. The constant physical reactivity and inability to relax have driven her to check her surroundings meticulously and stay awake past midnight. Because those fragmented recollections refuse to fade, she has constructed a rigid routine of avoidance, deliberately delaying sleep and avoiding similar clothes to keep the images at bay. Since her husband passed five years ago, she has lived alone and developed a strict protocol to manage the tension. Every time she checks the locks or walks the perimeter of her patio, her hyper-vigilance inadvertently sharpens the very images she wants to forget, as the act of scanning seems to trigger fresh flashes. The longer she avoids similar clothes and delays sleep, the more her nervous system remains hyper-aroused, which in turn ensures that each encounter with a uniformed authority figure instantly reignites the cycle. Now, sitting in the quiet of the flight simulator annex where she volunteers as a mentor, Elena feels the familiar tightening in her chest as a group of cadets walks past in their crisp, dark flight jackets. The presence of that uniformed authority triggers a fresh wave of physical reactivity, which immediately pulls another snapshot memory of the original ambush to the surface. She has come to rely on the late-night insomnia and the meticulous inventory of her surroundings, yet she is exhausted by the effort of keeping the horizon guarded. What finally brought her to seek treatment was the realization that she could no longer focus on the students' instruments without her hands shaking, and that the fear of being cornered was stealing the last years of her freedom. She hopes to reclaim her peace, to sit in a crowded room without bracing for a siren, and to stop waiting for the boots to follow.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

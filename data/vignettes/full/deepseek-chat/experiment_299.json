@@ -1,0 +1,208 @@
+{
+  "persona_id": 299,
+  "source_persona_id": 299,
+  "experiment_timestamp": "2026-05-02 20:01:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Shopowner",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0229,
+    "Triggers -- Negative Appraisals": 0.6507,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4043,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0667,
+    "Memory -- Maladaptive Strategies": 0.0401,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6115,
+    "Memory -- Triggers": 0.182,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5501,
+    "Threat -- Negative Appraisals": 0.3758,
+    "Threat -- Triggers": 0.7162,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8524,
+    "Maladaptive Strategies -- Triggers": 0.8357,
+    "Maladaptive Strategies -- Threat": 0.4489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44286923076923074,
+  "edge_density": 0.65,
+  "vignette_word_count": 897,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3329,
+    "output": 1062,
+    "total": 4391
+  },
+  "vignette": "Mai Tran was fifty-seven years old, a married woman who had run a small grocery store in a suburban strip mall for nearly two decades. The life-threatening illness of her youngest son, now twelve years in the past, had changed everything for her, though she rarely spoke of it directly. Her son had developed a sudden, severe infection that required multiple surgeries and weeks in intensive care. What Mai remembered most viscerally was not the sequence of events but the moment she saw the blood in his urine, the way the doctor had shaken his head, and the sight of the IV needle taped to her child's small hand. She had sat beside his bed for days, unable to eat or sleep, certain that she was watching him die. The hospital staff had been brusque, overwhelmed, and at one point a nurse had dismissed her concerns, telling her to calm down. Mai had never forgotten that. She had come to believe that the institution had failed her son, that the people who should have protected him had let them both down, and that she herself had failed to protect him by not demanding more, by not being louder, by not somehow stopping the whole thing from happening in the first place.\n\nNow, years later, her son was healthy and thriving, but Mai could not shake the sense that something had been stolen from her. When she saw blood-even a small cut on her own finger while stocking canned goods-her heart would race and her chest would tighten, and the memory of that hospital room would surge back, not as a clear narrative but as a wave of pure dread. She would feel the full emotional intensity of the event without any clear image, just a crushing weight of fear and helplessness. When she saw medical equipment, like the needle at her annual physical, she would feel the same way, and the injustice of what had happened would flood her mind again. She had come to believe that nothing had been done about it, that the hospital had never apologized, that the system had simply moved on. These moments of exposure to triggers made her feel as though the event was happening all over again, and they reinforced her conviction that she had failed, that the institution had failed, and that no one cared.\n\nTo manage this, Mai had developed a set of strategies that she believed kept her safe. She avoided all feelings, positive or negative, because she had learned that feeling anything at all could open the door to the terror. She tried to erase the memory of the event, pushing it away whenever it surfaced, but this only seemed to make the memory more fragmented and harder to access deliberately. She knew what had happened but could not find words to describe it, and this inability to articulate the experience deepened her sense of failure and injustice. She also sought constant reassurance from her husband, asking him repeatedly if she was okay, if her son was okay, if the world was safe. She would ask the same questions over and over, and when he reassured her, she felt a momentary relief, but it never lasted. The reassurance-seeking itself began to feel like evidence that something was wrong with her, that she was not okay, that she was failing again.\n\nHer constant scanning for danger-checking her son's skin for bruises, monitoring her own body for any sign of illness, watching the faces of strangers in her store for threat-kept her in a state of high alert. She was unable to relax even when she knew she was in a safe place, because her body was always ready for the next catastrophe. This hypervigilance made her more sensitive to triggers: the sight of a bandage on a customer's arm, the sound of a hospital siren outside the store, the smell of antiseptic from a cleaning product. Each trigger then activated the memory and the appraisals, and the cycle tightened. The threat she felt was not just a thought; it was a physical reactivity that left her trembling and short of breath, and this physical response itself became a trigger, because it reminded her of the helplessness she had felt in the hospital.\n\nOver time, the consequences accumulated. Mai had stopped going to her own medical appointments, avoiding the examination room and the needles, and she had begun to delegate the ordering of supplies to her husband because she could not bear to handle the first-aid kits and the bandages that the store sold. She had become short with customers who complained about minor things, unable to tolerate any perceived injustice, and her once-friendly demeanor had hardened. Her husband had grown weary of the constant reassurance-seeking, and their conversations had become strained. What finally brought Mai to seek help was a morning when she saw a child in her store with a small scrape on his knee, and she had to excuse herself to the back room, where she sobbed uncontrollably for ten minutes. She was afraid that she was losing control, that the memory was taking over her life, and that she would never be able to feel safe again. She hoped that someone could help her find a way to stop the cycle, but she was also terrified that talking about it would make it worse.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

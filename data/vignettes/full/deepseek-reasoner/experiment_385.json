@@ -1,0 +1,199 @@
+{
+  "persona_id": 385,
+  "source_persona_id": 385,
+  "experiment_timestamp": "2026-05-03 03:04:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 18,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Single",
+    "occupation": "Police Officer",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Discomfort",
+        "value": "Feeling uncomfortable"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Fear Going Crazy",
+        "value": "My reactions since the event mean that I am going crazy"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.6888,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5763,
+    "Negative Appraisals -- Memory": 0.894,
+    "Negative Appraisals -- Triggers": 0.0486,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9883,
+    "Memory -- Negative Appraisals": 0.8232,
+    "Memory -- Triggers": 0.1782,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.9935,
+    "Threat -- Negative Appraisals": 0.5974,
+    "Threat -- Triggers": 0.5308,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.63191,
+  "edge_density": 0.5,
+  "vignette_word_count": 793,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 21969,
+    "output": 36072,
+    "total": 58041
+  },
+  "vignette": "Jabari was seven years old when he watched his father beat his mother in their living room. He remembers it not as a story but as a series of snapshots: the sharp crack of the first slap, his mother's eyes widening in disbelief, the way his father's silhouette loomed against the window. He stood frozen in the doorway, his body locked in a posture he would later recognize as the same one that returned in moments of sudden touch or silence. He couldn't move, couldn't call out, and afterward he told himself he should have done something-a thought that burrowed into him and stayed.\n\nThat feeling of helplessness shaped the years that followed. He began avoiding places he didn't know, because he couldn't assess the danger there. Silence made his stomach tighten; he felt sure something bad was about to happen. He started noticing objects that could be used as weapons-a beer bottle on a table, a screwdriver left on a counter-and scanning for them before anything else. That constant sense of imminent danger kept the memory coiled just beneath the surface; on nights when his hypervigilance was at its highest, the image of his father's silhouette would surface unbidden, as if the threat itself had summoned it. Feeling this threatened all the time, he had quietly concluded that he must be permanently damaged-that the fear itself was proof he wasn't the person he used to be. His mother eventually left his father, but for Jabari the threat never really left.\n\nAt eighteen, he became a police officer-a job that, he thought, would let him be the one who acted instead of the one who froze. Instead, it put him directly in the path of his triggers every day. Patrolling a quiet residential block at dusk, the unusual silence would press against his ears, and the snapshot memory of that living room would flash: his mother's face, his father's arm. After that image surfaced, even the most ordinary things-the hum of a refrigerator, a door slamming in the station-felt like warnings he couldn't afford to ignore. That memory, in turn, made him scan more intently for weapons, confirming his sense that danger was near. He came to believe that his reactions since the event meant he was going crazy-a thought that made every minor discomfort, a person acting suspiciously or an unexpected touch on the shoulder, feel like a warning signal of imminent collapse. That belief-that he was losing his grip on reality-meant that even neutral situations could become triggers, because his own mind had become the most convincing sign that something was wrong. That belief-that he was losing his grip on reality-kept pulling him back to the image of himself frozen in the doorway, as if the memory itself could confirm that he truly was falling apart.\n\nOne afternoon, a colleague clapped him on the back in a briefing room. Jabari's body instantly locked-the same frozen posture from when he was seven-and the snapshot of his mother's eyes returned with a wave of grief so sharp he had to excuse himself. The memory reinforced his belief that he couldn't rely on himself; if a friendly pat could incapacitate him, how could he handle a real threat? That self-doubt drove him to check every corner, every shadow, every unfamiliar street, and the more he checked, the more he noticed potential weapons and suspicious movements, which triggered new memories and deepened his sense that he was losing control.\n\nThe cycle tightened over weeks. His hypervigilance turned ordinary interactions into triggers: a shopper acting oddly made him replay the moment his father's hand connected; the hush in an elevator brought back the silence before the first blow. Each trigger revived the memory, and each memory strengthened his helplessness. He began avoiding unfamiliar parts of his beat, asking for reassignment to the same two blocks he knew, but even there he couldn't shake the feeling that he was about to be caught off guard.\n\nWhat finally brought him to seek help was a night when he pulled over a car for a minor infraction. The driver's sudden movement toward the glove box made Jabari's mind go blank-he later realized he had frozen, just like when he was seven, while his hand rested inches from his service weapon. He drove home shaking, certain he was going crazy, unable to trust himself on duty. In the clinic, he said he wasn't sure what he was most afraid of: that he would freeze again, or that he would finally stop caring and react the wrong way. Either way, he wanted the snapshots to stop. \"After that image surfaced, even ordinary sounds-a car backfiring, a raised voice on the radio-felt like warnings that the past was about to repeat itself.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "persona_id": 143,
+  "source_persona_id": 143,
+  "experiment_timestamp": "2026-05-02 16:14:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 28,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Teacher",
+    "trauma_type": "Stalking",
+    "pcl5": 52
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Breathing)",
+        "value": "Heavy breathing sounds"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2108,
+    "Triggers -- Memory": 0.2606,
+    "Triggers -- Negative Appraisals": 0.8569,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0157,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.593,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.416,
+    "Memory -- Negative Appraisals": 0.6041,
+    "Memory -- Triggers": 0.5519,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.562,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1568,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.6,
+  "mean_required_edge_weight": 0.42278000000000004,
+  "edge_density": 0.5,
+  "vignette_word_count": 1446,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 27344,
+    "output": 3702,
+    "total": 31046
+  },
+  "vignette": "Lila, a 28-year-old teacher with a passion for her students, found her life irrevocably altered when a former acquaintance began stalking her. Initially, it was subtle-a fleeting gaze in her peripheral vision, a feeling of being watched that would rise in her stomach like bile. The fear crystallized into something tangible the night he confronted her outside her favorite café, his voice low and menacing as he whispered threats cloaked in a veneer of familiarity. This was the moment that would haunt her, a traumatic imprint that layered itself onto her consciousness, leaving her with a patchwork of memories-some vivid and detailed, others enveloped in a fog of confusion. Now, several months later, Lila feels the repercussions of that night weaving through her daily life. Even mundane moments can turn sinister. Lila often finds herself gripped by anxiety when she hears heavy breathing, a sound that instantly transports her back to that night, amplifying the shadows of her memories. These cues lead to a feeling of danger that feels as real as the original event, as her body reacts to them with an urgency that makes her heart race and palms sweat, convincing her that she is in imminent peril. Each time the sound reaches her ears, it ignites a primal fear that feels like a tangible threat, overwhelming her with the certainty that she is once again in danger. These cues lead to a feeling of danger that feels as real as the original event, making her heart race and her palms sweat as if she were reliving that moment all over again. It feels as if the air is thick with danger; her heart races when she senses someone approaching, even in the safety of her classroom or while walking through a crowded mall. The presence of authority figures like police officers, who once offered her reassurance, now only serves to heighten her anxiety. Whenever she encounters them, she is flooded with a sense of dread, convinced that they are reminders of her vulnerability rather than protectors. Lila has come to believe that threats lurk behind every corner, especially from strangers, and this hypervigilance has taken a toll on her emotional well-being. Having decided that she was permanently vulnerable, she walks into rooms already braced for danger, the threat arriving with her before anything has happened. This conviction that she is a target means that every new situation feels laden with potential danger, intensifying her perception of threat even in safe environments. She grapples with a persistent undercurrent of negative emotions-fear and anger that sometimes manifest as guilt for not feeling safe in her own world. Despite her efforts to push through the day, Lila's memories of the stalking incident are fragmented. Some moments are painfully clear; she can recall his smirk, the coldness in his eyes, the way her heart pounded in her chest. The clarity of these memories, especially when triggered by seemingly innocuous reminders, solidifies her fear, making it feel as though the threat is not just in the past but very much alive in her present. Each time the vivid recollections surface, they reinforce her negative belief that she is incapable of protecting herself, deepening her conviction that the world is a perilous place. Other recollections slip away like sand through her fingers, leaving her frustrated and lost. This inconsistency fuels her anxiety. Her persistent sense of danger keeps her close to the event in her mind, as if she needs to keep reviewing it to stay one step ahead of whatever comes next. She often feels she cannot articulate what happened, which only deepens her sense of isolation. This inability to express her experience makes her question her reality, leading her to distrust not only others but also her own perceptions. It is a vicious cycle-her mistrust of people feeds her feeling of being threatened, and the more threatened she feels, the harder it becomes to piece together the memories of her trauma. Lila's negative appraisals of her situation have reshaped her worldview. She has internalized the belief that her life has been irrevocably altered by this trauma, which compounds her feelings of helplessness. This conviction that she is permanently vulnerable looms over her, intensifying her sense of threat in everyday situations and leading her to perceive danger where there may be none. She believes she must remain vigilant at all times, a state of being that has become exhausting. Avoiding places she used to love, like the café, has become a necessity. Lila fears that if she doesn't, she might encounter her stalker again, and that thought alone sends her spiraling into panic. Each day, she feels the weight of her life being destroyed by this ongoing threat, which makes her more susceptible to feeling threatened by everyday encounters. Her belief that the world is fundamentally unsafe means that even minor interactions, like passing a stranger on the street, trigger waves of anxiety, reinforcing her fear that danger is lurking just around the corner. This heightened sense of threat manifests itself in her daily life, as she reacts to ordinary encounters with an intensity that confirms her fears and keeps her on high alert. As Lila navigates her role as a teacher, it has become increasingly difficult to engage fully with her students. When she feels the threat heightening, the memories of her trauma come flooding back, rendering her unable to focus, as if the past is intruding on her present. She often finds herself distracted, identifying potential threats in the classroom, and it worries her that her students may sense her unease. Each flashback is accompanied by a visceral sense of threat, as if the past is intruding upon her present, rendering her unable to escape the feeling of being hunted. This ongoing sense of danger also amplifies her memories, making them more vivid and immediate, as if she is reliving her trauma anew with every surge of anxiety. In moments of heightened alertness, her memories return with startling clarity, compelling her to relive the trauma as if it were unfolding again, reinforcing her beliefs about the ongoing threat she faces. Living under this constant threat means that almost anything can trigger her memories, reinforcing her belief that she must remain vigilant, as she perceives danger in even the most benign situations. \"This belief shapes her perception of every new environment, leading her to interpret the most benign interactions as potential threats, further entrenching her sense of danger.\" She is hyperaware of their movements, her mind racing with a sense of impending danger that she knows is irrational yet inescapable. \"When these memories emerge, they bring with them an overwhelming sense of threat, as if the danger she faced is not confined to the past but is alive and lurking in her present.\" This constant state of alertness not only impacts her teaching but also her relationship with her partner, who struggles to understand the depths of her fear and anxiety. \"The distressing sounds became a constant reminder that danger lurked around every corner, intensifying her sense of threat and amplifying her anxiety to a point where she felt she was in imminent peril again.\" Now, sitting in the therapist's office for the first time, Lila feels a mix of apprehension and hope. \"This belief that she is a target meant that every new situation felt heavy with potential danger, reinforcing the sense of threat that gripped her even before she stepped through the door.\" She wants to reclaim her life, to feel safe again, but she is terrified that the feelings of fear and mistrust will never dissipate. \"The heightened threat she felt in those moments pulled memories to the surface with alarming clarity, forcing her to confront the past as if it were happening again, which deepened her distress.\" She hopes to find a way to untangle the threads of her memories, to confront the shadows that still loom large, and to learn how to navigate the world without the suffocating weight of trauma. \"The pervasive sense of threat she carried made her hyper-aware of her surroundings, causing ordinary cues to become alarming triggers that confirmed her fears and heightened her anxiety.\" The journey ahead feels daunting, yet she knows that taking this first step is essential for her healing. \"This auditory trigger sends her heart racing, flooding her with a visceral sense of danger that feels as immediate as the original confrontation, as if she were once again facing her stalker.\" \"Each time these memories broke through, they left her with the conviction that she was incapable of protecting herself, feeding the negative belief that her life had been irrevocably altered by the trauma.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

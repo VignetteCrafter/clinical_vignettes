@@ -1,0 +1,148 @@
+{
+  "persona_id": 234,
+  "source_persona_id": 234,
+  "experiment_timestamp": "2026-05-02 23:49:04",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 53,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Tax Consultant",
+    "trauma_type": "Police violence",
+    "pcl5": 57
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Victim Memories",
+        "value": "Reminders of victims"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.5964,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6898,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1512,
+    "Threat -- Triggers": 0.2747,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.428025,
+  "edge_density": 0.2,
+  "vignette_word_count": 494,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2597,
+    "output": 3087,
+    "total": 5684
+  },
+  "vignette": "Miguel is a 53-year-old tax consultant who, eighteen months ago, was walking home from a downtown office when he came upon two police officers beating a young Latino man on the sidewalk. The man's face was bloody, his arm twisted at an unnatural angle. Miguel tried to shout for them to stop; an officer shoved him hard to the ground, wrenching Miguel's shoulder. The officers finally dragged the young man away, leaving Miguel kneeling on the pavement, his arm throbbing, the image of the victim's injuries seared into his mind. In the days that followed, he found himself replaying that moment and arriving at a terrible conclusion: something about him-his presence, his failure to act more forcefully-had made it happen. That belief took root and never loosened.\n\nWithin weeks, Miguel began avoiding unfamiliar neighborhoods entirely, certain he could not assess the danger in places he did not know. At work, he planned escape routes in every new meeting room before he could sit down, and he started checking behind him constantly on the walk to his car. The more he scanned his surroundings, the more he noticed other people's visible injuries-a bandaged hand, a bruised cheek-and each sighting sent him back into the old loop: he felt isolated and set apart, as if he carried a stain that others could see. The physical pain in his shoulder, which flared unpredictably, became an immediate reminder of his intrinsic fault; once it started, he would think, This is proof that I deserved it, that my life isn't worth continuing. His vigilance then intensified further-he would look behind him more often, recalculate his exits-and his hopelessness deepened: the very act of checking confirmed for him that the world was dangerous and that he, alone, was the flawed one.\n\nHis occupation made these patterns inescapable. As a tax consultant, Miguel had always met clients in their own offices, but now he refused any appointment in a part of town he had not visited before. Colleagues noticed his reluctance and stopped inviting him to team lunches; he began eating alone at his desk, where he could keep his back to the wall and watch the door. The isolation he felt became a self-fulfilling prophecy. He stopped returning calls from his adult children, convinced they would see the shame in him. The days blurred into a routine of work, scanning, and silent despair.\n\nWhat finally brought Miguel to a clinic was the weight of the constant surveillance. He could no longer go to the grocery store without mapping every aisle for exits, and a recent flare of shoulder pain had sent him into a three-day spiral of suicidal thinking. He made an appointment because he could no longer bear the loop-but he also feared that no one could understand the truth he carried: that the event happened because of who he was. He sat in the waiting room with his back to the wall, already planning how he would leave.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

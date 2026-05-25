@@ -1,0 +1,179 @@
+{
+  "persona_id": 86,
+  "source_persona_id": 86,
+  "experiment_timestamp": "2026-05-04 04:08:18",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 79,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Widowed",
+    "occupation": "Combat Pilot",
+    "trauma_type": "Police violence",
+    "pcl5": 80
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crowding",
+        "value": "Crowded places"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Similar Clothes",
+        "value": "avoid wearing similar clothes"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Sudden Pieces",
+        "value": "Fragments of the memory appear suddenly without warning and then disappear"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.732,
+    "Triggers -- Memory": 0.0213,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6962,
+    "Memory -- Threat": 0.7891,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4438,
+    "Threat -- Memory": 0.1747,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.883,
+    "Maladaptive Strategies -- Memory": 0.3816,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5152125,
+  "edge_density": 0.4,
+  "vignette_word_count": 616,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2654,
+    "output": 737,
+    "total": 3391
+  },
+  "vignette": "María, a 79-year-old Latin American widow with a distinguished past as a combat pilot, has been struggling with symptoms of PTSD since she was subject to police violence several years ago. The event left indelible marks on her psyche, and the triggers that once were mere reminders have now become insidious sources of distress. María vividly recalls the day when police stormed into her home, their actions leaving a trail of physical and emotional trauma. Crowded places now trigger intense anxiety for María as she relives the chaos and fear from that fateful encounter. The sound of sirens is equally jarring; each time one wails in the distance, it transports her back to that moment of helplessness. Even the presence of authority figures like police officers brings a sense of dread, making public spaces almost unbearable for her. Her maladaptive strategies have evolved over time as she tries to cope with these triggers. María often stays up until very late at night, unable to sleep due to the constant vigilance that consumes her mind. She avoids wearing clothes similar to what she wore during the traumatic event and is perpetually scanning her surroundings for signs of potential threats. These behaviors are not just coping mechanisms; they are deeply intertwined with her memories and ongoing sense of threat. When María encounters a trigger, such as a crowded place or a police siren, it often evokes vivid snapshots from that day, each moment like a photograph in her mind. The olfactory recall is equally potent; certain scents can transport her back to the traumatic event, making everyday experiences feel dangerous. The fragments of memory appear suddenly and unexpectedly, which only heightens her sense of threat. She cannot relax even when she knows she is safe because these memories surface with such intensity that they overshadow any semblance of calm. This constant state of alertness makes her hyper-aware of potential weapons or dangerous objects in every environment she encounters. María's maladaptive strategies have been a response to the intrusive memories and heightened sense of threat. She avoids wearing similar clothes out of fear that they will trigger another episode, and her habit of staying up late is fueled by an underlying belief that it keeps her safer, albeit temporarily. Each memory that surfaces reinforces this need for vigilance. Her life has become a cycle where triggers activate intense memories, which in turn fuel her maladaptive behaviors and heightened sense of threat. This loop has tightened over time, making daily activities increasingly difficult. María's occupation as a former combat pilot has added another layer to her struggles; she cannot help but notice the resemblance between certain situations and those from her past. The consequences of this cycle are not just internal but have also affected her life in tangible ways. She has distanced herself from family gatherings, avoiding crowded places and even small get-togethers that once brought joy. This isolation has taken a toll on her relationships and sense of belonging. What finally brought María to seek help was the realization that she could no longer bear the weight of these memories and fears alone. She is most afraid of losing control completely and being unable to function in any meaningful way. However, she also holds onto hope for regaining some semblance of peace and normalcy in her life. She hopes therapy can provide a roadmap to navigate through the labyrinth of her memories and fears. María's story is one of resilience amidst trauma, but it also underscores the need for intervention before her coping mechanisms spiral further into isolation and despair. Her journey towards healing begins with understanding these complex interconnections between her triggers, memories, threats, and maladaptive strategies.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

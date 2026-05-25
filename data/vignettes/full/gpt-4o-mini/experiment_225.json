@@ -1,0 +1,202 @@
+{
+  "persona_id": 225,
+  "source_persona_id": 225,
+  "experiment_timestamp": "2026-05-02 18:23:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 25,
+    "gender": "Male",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Data Scientist",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 40
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      },
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Suppress Anger",
+        "value": "never allow myself to feel or express anger"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5942,
+    "Triggers -- Threat": 0.3943,
+    "Triggers -- Memory": 0.7736,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.6671,
+    "Threat -- Maladaptive Strategies": 0.1155,
+    "Threat -- Memory": 0.8538,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.818,
+    "Maladaptive Strategies -- Memory": 0.2267,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.156,
+    "Maladaptive Strategies -- Threat": 0.7496
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.53488,
+  "edge_density": 0.5,
+  "vignette_word_count": 1547,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 29020,
+    "output": 4031,
+    "total": 33051
+  },
+  "vignette": "Luis, a 25-year-old data scientist of Latin American descent, has been grappling with a heavy weight of distress since his younger brother's life-threatening illness. At the time, Luis had been just a teenager, but the harrowing experience of watching his brother endure painful treatments and near-death moments left an indelible mark on his psyche. The memory remains vivid yet fragmented; he struggles to piece together the chaotic moments in the hospital - the beeping machines, the sterile scent of antiseptic, and the piercing sound of sirens that seemed to follow him everywhere. Every time he hears a siren, a jolt of fear courses through him, sending him spiraling back to that helpless time. In those moments, he instinctively resorts to avoiding any reminders of hospitals or medical situations, believing that steering clear of such triggers will protect him from the anxiety they evoke. This auditory trigger sends him into a panic, causing him to suppress any anger he feels, fearing that allowing himself to feel even a hint of that emotion would be a betrayal to his brother's struggle. In those moments of panic, Luis instinctively turns to avoidance strategies, steering clear of any reminder of hospitals, convinced that such measures are necessary to keep the anxiety at bay. Each time the siren blares, he feels the panic wash over him, and in response, he avoids any situation where he might hear that sound again, believing that steering clear of reminders will shield him from the anxiety they evoke. In the years since that traumatic episode, Luis has developed a repertoire of maladaptive strategies to cope with the overwhelming waves of fear and anxiety that threaten to engulf him. These intrusive thoughts amplify his sense of threat, making it feel as though danger lurks just beyond his awareness, which in turn heightens his sensitivity to any reminders of the trauma. The maladaptive strategies he employs to cope, such as avoiding emotional confrontation, only serve to reinforce his memories, keeping them fresh and vivid, as he never allows himself the chance to process them. This perceived threat of emotional vulnerability drives him to adopt further avoidance strategies, as he believes that staying stoic is the only way to protect himself from the pain of confronting his feelings. The more he feels threatened by the possibility of exposure, the more he finds himself avoiding social interactions, convinced that keeping his distance is the only way to maintain his fragile sense of control. His constant avoidance of emotional confrontation leads him to live in a heightened state of anxiety, as he never allows himself to test whether his fears are justified, locking him in a cycle of perceived threat that feels ever-present. However, each time he chooses to suppress his emotions, the memories become more potent and overwhelming, reinforcing his anxiety and deepening his sense of threat. In turn, every time he avoids dealing with his emotions, he finds that the memories of his brother's suffering become more vivid and harder to manage, amplifying his anxiety and reinforcing his need to withdraw even further. These fragmented memories create a persistent sense of threat, where even the most innocuous sounds can become triggers, reinforcing his anxiety and making him feel perpetually on edge. He avoids hospitals and any medical cues like the plague, steering clear of the very places that remind him of his brother's suffering. Even the faint smell of sweat or body odor can trigger memories he desperately tries to suppress. When these memories surface, the anxiety they invoke leads Luis to avoid places where he might encounter such smells, reinforcing his maladaptive strategy of steering clear of reminders of his brother's suffering. Each time he encounters a trigger, he instinctively retreats, which only strengthens the memory's grip on him, making it feel as if those moments are constantly haunting him, ready to spring forth again at any moment. He has come to believe that if he can just avoid these reminders, he can keep the memories at bay. Yet, this avoidance only serves to tighten the grip of his anxiety; when he cannot escape the triggers, he finds himself startled by ordinary sounds that elicit a physical response he cannot control. His heart races and his palms sweat, as if he is back in that moment of terror, perpetually on high alert. This heightened state of vigilance leads him to engage in avoidance behaviors, as he feels that limiting his exposure to potentially triggering situations is the only way to manage the overwhelming threat he perceives. However, this avoidance only solidifies his sense of threat, as it prevents him from experiencing situations that could have reassured him of his safety, leaving him in a perpetual state of anxiety and unease. Each time he avoids confronting his feelings and the memories associated with them, he only reinforces the belief that there is something inherently dangerous about his emotions, heightening his sense of threat. When Luis recalls that traumatic time, he feels as if the memory is a surreal nightmare, almost too extreme to believe it was real. As those memories surface, even the most ordinary things around him - like the hum of a coffee machine or the distant sound of traffic - start to feel threatening, reminders of the chaos he once endured, prompting an instinctive need to retreat. The vividness of these memories often transforms ordinary situations into triggers, as even the sound of an ambulance siren can evoke the panic he felt during his brother's illness. Because the memory surfaces with such intensity, even everyday sounds, like a door slamming or a loud conversation, can suddenly feel charged with threat, compelling him to retreat deeper into avoidance. The sequence of events is jumbled in his mind, each recollection bringing forth a wave of terror that he struggles to contain. He often finds himself lying awake at night, unable to sleep, needing to stay vigilant against the intrusive thoughts of his brother's illness. The physical reactivity is inescapable; he can feel the tension in his muscles and the pounding in his chest whenever he is reminded of the hospital visits. Each trigger reinforces the memory, and the memories further exacerbate his triggers, creating a cycle that feels inescapable. Luis's efforts to suppress his thoughts only seem to amplify his distress. When he tries to push away the memories, they come back stronger, often leaving him in tears. He fears that expressing his feelings will expose him to a vulnerability he cannot afford, so he remains stoic, trapped in a façade of control. This suppression, however, leaves him feeling isolated and disconnected, as if he is living behind a glass wall. As he continues to avoid confronting his memories, they remain vividly intact, making it increasingly difficult for him to break free from the cycle of distress they perpetuate. This constant suppression leaves Luis feeling even more threatened, as he never tests whether his fears are justified, reinforcing the belief that his emotions pose a real danger. The more he avoids his feelings and the memories associated with them, the more powerful they become, and the more he finds himself startled by the world around him. His efforts to suppress these memories through avoidance have paradoxically kept them fresh and overwhelming, as if his attempts to forget only serve to remind him of the trauma he is trying to escape. At work, the stress has begun to seep into his daily life. Luis has noticed that he struggles to focus, often haunted by the echoes of his past. His avoidance strategies, like working from home to escape the reminders of his brother's suffering, have only deepened his sense of threat, as he feels increasingly isolated and disconnected from his colleagues. The constant anxiety and avoidance have created a feedback loop, where his inability to confront his memories heightens his feelings of threat, making even mundane tasks feel overwhelming. The sirens of ambulances outside his office send him spiraling into a state of distress, making it difficult to concentrate on his data analysis. His colleagues have started to notice his withdrawal, and he fears that they see him as less capable or even fragile. This fear amplifies his avoidance, as he believes that distancing himself from his workplace interactions is the only way to protect himself from potential judgment, further entrenching his sense of threat and isolation. This fear only deepens his avoidance; he chooses to work from home, isolating himself further from the very interactions he once enjoyed. After years of battling these overwhelming feelings alone, Luis has finally reached a breaking point. The weight of his avoidance strategies has only deepened his sense of threat, making it feel as though he is trapped in an unending cycle of fear and distress that he can no longer manage alone. The exhaustion from constantly suppressing his trauma has become unbearable. He feels trapped in a life that seems dictated by fear and memories that refuse to fade. Seeking help feels daunting, but he knows he cannot continue this way. What frightens him most is the possibility that he may never be free from the shadows of his past, yet there's a flicker of hope that perhaps, with the right support, he might find a way to reclaim his life.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 146,
+  "source_persona_id": 146,
+  "experiment_timestamp": "2026-05-04 04:20:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7861,
+    "Triggers -- Threat": 0.7452,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7277,
+    "Negative Appraisals -- Threat": 0.5405,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6886,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9699,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0409,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.844
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6678625,
+  "edge_density": 0.4,
+  "vignette_word_count": 695,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2801,
+    "output": 839,
+    "total": 3640
+  },
+  "vignette": "Ahmed, a 30-year-old Middle Eastern man, recently divorced and working as a tax inspector in Los Angeles, has been struggling with profound distress following a life-threatening motor vehicle collision. The event itself was seared into his memory: he had been driving home from work when another car, likely impaired by alcohol, veered into his lane and collided head-on with his vehicle. Ahmed remembers the smell of burning rubber and fuel, the screech of metal grinding against metal, and the overwhelming scent of alcohol that permeated the air. The impact was so severe that it left him trapped inside his car for nearly an hour before he could be extricated by emergency personnel. Since then, Ahmed has been on a downward spiral, unable to shake off the haunting images and visceral reactions. Any sight or smell reminiscent of the crash triggers intense anxiety and panic. The sound of screeching tires or the alcohol aroma wafting from nearby bars are enough to send him into a tailspin. His response to these triggers is to escape into his phone, playing games or browsing the internet for hours on end to avoid confronting his thoughts and emotions. Ahmed had come to believe that he could not rely on himself anymore; the trauma had left him feeling incapable of doing the things that once defined him as competent and strong. This sense of helplessness has further exacerbated his coping mechanisms. He spends long hours on his phone, avoiding social interactions and even driving altogether. His hypervigilance is constant: he is superalert and jumps at unexpected or loud sounds, which only reinforces his belief that he cannot trust himself to navigate the world safely. The fear of encountering another triggering situation has led him to avoid driving entirely, severely limiting his ability to perform essential tasks required for his job as a tax inspector. Ahmed's undereating is also a manifestation of this coping strategy; he often skips meals or restricts his food intake, feeling that controlling something in his life gives him a semblance of order. However, this only deepens the cycle of negative appraisals and maladaptive behaviors. His belief that he will never feel normal emotions again leads him to further isolate himself from others, which makes it harder for him to seek support or find healthy ways to cope. The interplay between his triggers and threats is a self-reinforcing loop. Every time Ahmed encounters a car similar to the one involved in the crash or smells alcohol, he becomes hyperalert, certain that danger lurks around every corner. This hypervigilance only heightens his anxiety and reinforces the idea that he cannot trust himself to handle these situations. As a result, he retreats even further into avoidance behaviors like playing games on his phone for hours. Ahmed's work as a tax inspector has become increasingly difficult due to his inability to drive to inspections or meetings outside of his immediate office location. His colleagues have noticed his absence and the quality of his work has suffered, leading to tension with supervisors who are growing concerned about his performance. The realization that he is no longer capable of fulfilling his professional responsibilities further erodes his self-esteem and reinforces his negative appraisals. What finally brought Ahmed to seek help was a combination of increasing isolation, worsening anxiety attacks at the mere thought of leaving his house, and the fear that he would lose his job if things didn't improve. He is most afraid of never being able to return to his former self or feeling like a burden on others due to his struggles. At the same time, Ahmed hopes for a way to regain some sense of control over his life and find healthier coping mechanisms to deal with his trauma. Through the lens of Ehlers & Clark's (2000) cognitive model, it is evident that Ahmed's core negative appraisals are driving both his maladaptive strategies and heightened threat monitoring. His triggers, while potent, are also part of a broader cycle where each component fuels the other in a relentless feedback loop. Seeking help represents a critical step for Ahmed to break this cycle and regain some semblance of control over his life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

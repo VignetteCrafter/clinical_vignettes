@@ -1,0 +1,171 @@
+{
+  "persona_id": 367,
+  "source_persona_id": 367,
+  "experiment_timestamp": "2026-05-02 19:54:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Punishment Thinking",
+        "value": "I tell myself I deserve to suffer because of what happened"
+      },
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.4789,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.5913,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9947,
+    "Memory -- Triggers": 0.9631,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2596,
+    "Maladaptive Strategies -- Triggers": 0.2529,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5900833333333334,
+  "edge_density": 0.3,
+  "vignette_word_count": 693,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3007,
+    "output": 5549,
+    "total": 8556
+  },
+  "vignette": "Rohan, a 42-year-old tax inspector of South Asian descent, sought help after nearly two years of struggling with the aftermath of a devastating car accident. He had been driving home from work, momentarily distracted, when he swerved and collided with another vehicle, causing serious, life-altering injuries to its driver. The immediate shock of the event quickly gave way to a profound sense of self-blame and despair.\n\nIn the wake of the accident, Rohan's core \"Shattered Beliefs\" about the world being a predictable and safe place, and himself as a competent, careful individual, were completely destroyed. He found himself wrestling with an overwhelming sense of \"Humiliation,\" a deep shame that felt permanently etched into his identity, especially since the incident had been publicly reported in local news. This profound internal shift seemed to actively shape how his mind held onto the event; his recollections of the moments leading up to the crash were an \"Incomplete Picture,\" as if his brain was protecting him from the full horror of his perceived failure, yet this very incompleteness ironically fueled his self-blame. The fragmented, incomplete nature of his memory, coupled with the vivid, intrusive \"Auditory Recall\" of the impact - the screech of tires, the crunch of metal, the other driver's groan - left Rohan with a terrifying puzzle he couldn't piece together. He felt as though he was only remembering parts of what happened, the rest completely missing, which cemented his deep conviction that he \"Failed to Protect\" the other driver. The missing pieces tormented him, reinforcing his \"Punishment Thinking\" that he deserved this suffering and confusion.\n\nThe \"Auditory Recall\" was particularly visceral; the screech of tires or the crunch of metal was so intense that any passing car accident on the news or even a sudden brake sound while he was driving would trigger an intense wave of anxiety, making \"Crash Imagery\" a potent and unavoidable trigger. The \"Partial Clarity\" of his memories, where some horrific details were searingly clear while others were completely blank, meant that even just \"talking about the event\" could instantly transport him back to those vivid, painful fragments, making him shut down. When Rohan encountered \"Crash Imagery\" - perhaps seeing a minor fender bender on his commute or scrolling past a news report - he immediately resorted to \"Suppress Thoughts,\" trying desperately to push away the intrusive images and sounds. This suppression was often accompanied by \"Punishment Thinking,\" where he told himself he deserved to feel this way, that his suffering was just recompense for his actions. He'd also try \"Downward Comparison,\" reminding himself it could have been worse, but it offered little solace.\n\nHis habit of \"Punishment Thinking,\" telling himself he deserved to suffer, had cemented his \"Humiliation\" and reinforced his \"Shattered Beliefs\" about his own competence and safety. The relentless effort to \"Suppress Thoughts\" about the accident meant he never truly processed the event, leaving his \"Failed to Protect\" appraisal unchallenged and growing in intensity. This constant effort to \"Suppress Thoughts\" about the accident paradoxically made him hyper-vigilant to \"Event Recall\" triggers. The more he tried not to think about it, the more sensitive he became to any mention, sound, or image that might bring it to mind, creating a vicious cycle where his coping mechanism exacerbated the very things he tried to avoid. At work, sitting across from clients in his tax office, he found himself dreading conversations that veered into personal loss or hardship, as \"Funerals/Graves\" or grief-related discussions often emerged, triggering profound distress he struggled to conceal. He'd become withdrawn from his wife, often lost in thought, and his efficiency at work had noticeably declined, making him fear for his career.\n\nRohan finally sought help when the tightening grip of his internal suffering began to severely impact his external life, particularly his marriage and his ability to function in his demanding job. He was exhausted by the constant battle against his own mind, terrified that he would never escape the prison of his guilt and humiliation. He hoped to find a way to quiet the intrusive memories and stop feeling like a permanently broken man, but mostly, he just wanted the relentless self-punishment to stop.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

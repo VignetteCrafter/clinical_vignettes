@@ -1,0 +1,158 @@
+{
+  "persona_id": 9,
+  "source_persona_id": 9,
+  "experiment_timestamp": "2026-05-03 13:34:34",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 37,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Database Administrator",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Avoid Exercise",
+        "value": "Exercise"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.1709,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.4182,
+    "Maladaptive Strategies -- Threat": 0.9252
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat"
+  ],
+  "required_edges": [
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Threat → Maladaptive Strategies",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5047666666666667,
+  "edge_density": 0.15,
+  "vignette_word_count": 562,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2482,
+    "output": 679,
+    "total": 3161
+  },
+  "vignette": "Caleb was thirty-seven when the quiet hum of his home server rack gave way to the violent clatter of an ambulance bay, marking the sudden onset of a life-threatening cardiac event. He remembered the crushing weight on his chest, the frantic paramedics pressing needles into his veins, and the terrifying sensation of the breathing tube forcing its way down his throat while monitors screamed in a relentless chorus. He survived the ICU stay, but the physical scars were merely the perimeter; the real damage settled into his cognitive landscape. Within weeks of discharge, his body refused to settle. His chest perpetually tightened, his muscles coiled as if bracing for another collapse, and any minor reminder of the hospital sent his heart hammering against his ribs. He found himself consumed by a sharp, unrelenting anger at his own fragility and a heavy shame over leaving his daughter alone during the darkest hours. His body remained wired, reacting violently to labored respiration, the sight of a tourniquet, or the glint of medical tubing, turning every ordinary moment into a potential relapse. Because his nervous system stayed locked in a state of high alert and his mind flooded with fear and guilt, Caleb systematically dismantled his daily routine to regain a sense of safety. He stopped going to the gym, convinced that any elevated heart rate would restart the crisis. He began tracking calories with obsessive precision, cutting his portions until eating felt like managing a dangerous system, the only variable he could control when his body felt like a liability. He also established a strict rule never to step inside urgent care facilities or answer emergency hold calls, routing his database administration work exclusively through a remote terminal to keep himself isolated from any scene that might require an ambulance or a physical examination. Over the following months, this rigid isolation only sharpened his sensitivity to the very things he fled. His complete avoidance of physical exertion meant that even walking to his home server rack left him suddenly winded, and that abrupt breathlessness instantly pulled him back to the ventilator tubes that had first stolen his air. Every time he glanced at his coffee maker's tubing or a contractor's glucose monitor during a remote audit, the needle imagery flared, unbuffered by any real intervention. Worse, his strict dietary restriction and total physical inactivity left his nervous system utterly unconditioned to stress; the moment a minor cough echoed in his shared office breakroom, his shoulders locked and a fresh wave of dread crashed over him, proving that the safety behaviors he relied on were only feeding the alarm rather than silencing it. By the time he scheduled his intake, the quiet architecture of his professional life had frayed. The constant vigilance and caloric counting drained his focus, and the avoidance of medical settings left a nagging, unaddressed phantom pain in his ribs. What finally drove him to the clinic was a Tuesday afternoon when a simple blood draw at a routine occupational screening sent him into full panic, forcing him to abandon his workstation and call in sick for the third time that month. Sitting in the waiting room now, Caleb fears he is slowly hollowing himself out through precautions that only deepen his vulnerability, hoping instead that a clinician might help him untangle the wires before his own safety behaviors become his cage.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

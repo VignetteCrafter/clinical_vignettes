@@ -1,0 +1,191 @@
+{
+  "persona_id": 135,
+  "source_persona_id": 135,
+  "experiment_timestamp": "2026-05-02 17:00:49",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Natural disaster",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2041,
+    "Negative Appraisals -- Threat": 0.7383,
+    "Negative Appraisals -- Memory": 0.0809,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9249,
+    "Memory -- Negative Appraisals": 0.675,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3548,
+    "Threat -- Memory": 0.5979,
+    "Threat -- Negative Appraisals": 0.3118,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9903,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1544
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50324,
+  "edge_density": 0.5,
+  "vignette_word_count": 690,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6527,
+    "output": 9724,
+    "total": 16251
+  },
+  "vignette": "David, a 65-year-old African American man, sought help for persistent distress stemming from a hurricane that struck his city three years ago. He had been working his shift at a large department store when the storm suddenly intensified. The wind howled, the power flickered and died, and water began to seep in under the main doors. Debris from outside soon blocked the primary exit, trapping David and his colleagues and customers inside. The building creaked and swayed, and for what felt like an eternity, David was certain they would all perish, overcome by a terrifying sense of helplessness as he scanned for any possible escape route that wasn't there.\n\nIn the aftermath, David found his memories of the frightening event were like a film that played over and over in his mind. He would often relive the event, feeling vividly like it was happening right now rather than something that was over and done with. As these intrusive memories continued to replay, David started to believe that the world was a dangerous place and that he had permanently changed for the worse, irrevocably altered by the terror he had experienced. This conviction that the world was inherently perilous made him feel he had to be on guard all the time, leading to a pervasive state of hypervigilance where he was constantly superalert and watchful. This belief also kept the traumatic memories feeling disturbingly current and vivid, as if the past danger they represented was still an active threat. His constant state of being on edge, always scanning for potential threats, only served to solidify his belief that the world was indeed a dangerous place and that his vigilance was absolutely necessary for survival.\n\nConvinced that he had to be on guard all the time, David began to implement specific strategies to feel safer. He'd make sure to stay close to the exit in any room or building he entered, and constantly check his surroundings for any signs of danger. His general hypervigilance directly translated into actively scanning for exits as soon as he entered any building, a habit that became second nature. When the memories or anxiety became too intense, David would try to distract himself with something else, though often to little avail.\n\nThe intrusive memories continued to exert a powerful pull on David's present experience. When he would relive the event, feeling like it was happening right now, it would immediately trigger a surge of hypervigilance and an intense need to scan for exits. This heightened state of alertness, always on guard, seemed to make his memories of the event more vivid and frequent, creating a distressing feedback loop. At night, this hypervigilance would manifest as severe sleep vigilance; he had great difficulty falling asleep because he felt he needed to stay alert, often lying awake for hours, straining to hear every sound. This constant sleep deprivation and hyperarousal only further reinforced his belief that the world was dangerous and that he had permanently changed for the worse, unable to ever truly relax again.\n\nDavid's coping strategies, while designed to keep him safe, paradoxically tightened the grip of his distress. His constant need to stay near exits and scan his surroundings, particularly in his retail job where he was always interacting with the public in a large, open space, only reinforced his belief that the world was a dangerous place and that he had permanently changed for the worse, needing these elaborate precautions. Actively checking surroundings and scanning for exits kept him in a state of heightened arousal, contributing to his overall hypervigilance and making it almost impossible to relax. His wife, Maria, noticed his increasing preoccupation, his constant scanning of their home, and his difficulty being fully present in conversations. He was exhausted, irritable, and withdrawn, often snapping at her due to his sleep deprivation and persistent anxiety.\n\nThe escalating cycle of fear and avoidance eventually brought David to seek help. He was tired of feeling like a prisoner in his own life, constantly on edge, and deeply afraid that he would never feel safe again, forever condemned to a world he perceived as hostile and unpredictable.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

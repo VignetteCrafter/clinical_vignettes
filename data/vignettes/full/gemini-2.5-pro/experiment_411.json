@@ -1,0 +1,171 @@
+{
+  "persona_id": 411,
+  "source_persona_id": 411,
+  "experiment_timestamp": "2026-05-05 11:56:48",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Product Manager",
+    "trauma_type": "Torture",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7142,
+    "Negative Appraisals -- Threat": 0.4718,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0578,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1005,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4977,
+    "Maladaptive Strategies -- Triggers": 0.6476,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4149333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 711,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6643,
+    "output": 8239,
+    "total": 14882
+  },
+  "vignette": "Sameer, a 58-year-old product manager, presented as a man holding himself together with immense effort. His posture was rigid, his gaze constantly scanning the room, and he spoke in quiet, clipped sentences. The events that shattered his world had occurred eight months prior, during a business trip to a country where he was a visible minority. Mistaken for a political dissident, he was detained and held for three days. The experience was a blur of disorientation and terror: the constant, incomprehensible chatter of his captors in a language he couldn't place, the suffocating hood that left him dizzy and nauseous, and the recurring wail of sirens from the street outside, each blast a fresh wave of fear. He remembers the rough fabric of a uniform, the cold metal of a weapon pressed against his neck, and the profound, chilling certainty that he would die there.\n\nSince his release and return home, Sameer has found that the interrogation room has, in a sense, come with him. He has come to believe that the world is fundamentally a dangerous place and that people, by their nature, cannot be trusted. This deep-seated conviction that he is unsafe fuels a state of relentless hypervigilance. He is unable to relax, even in his own home with his wife, Anjali, and startles violently at the slightest unexpected touch. Most nights, he finds himself waking abruptly in the dark, heart pounding, listening for intruders and checking the locks he knows he has already secured. In this state of constant, exhausting tension, his sensitivity to perceived threats has sharpened, and even the distant sound of an ambulance siren now feels like a personal, imminent danger closing in.\n\nThis pervasive sense of threat has dictated the radical reshaping of his life. Because he feels perpetually unsafe, Sameer has adopted a series of rigid strategies to manage the perceived danger. Having concluded that the world is a fundamentally dangerous place, these behaviours felt less like a choice and more like a logical, necessary shield against inevitable harm. He has begun to constantly monitor his own body, scanning for any sign of injury or a recurrence of the dizzying disorientation he felt while captive. This relentless internal focus has, in turn, made him exquisitely sensitive to the very sensations he fears; the slightest feeling of lightheadedness from standing up too quickly now registers as a terrifying trigger, plunging him back into the memory of the hood. He also meticulously avoids any situation he deems potentially stressful, a category that has expanded to include most of his former life. He changes his route to work to avoid driving past the local police station, the sight of the uniforms too much to bear.\n\nThese very strategies, meant to keep him safe, have become a cage. His avoidance of stress led him to step back from a major project at work, an opportunity he had been pursuing for years. Seeing a less-experienced colleague take his place cemented his painful belief that there is something intrinsically wrong with him, that he is fundamentally broken by what happened. This feeling of being flawed only deepens his mistrust of others. He watches his colleagues, certain they are judging his weakness. In this way, his attempts to cope only serve to confirm his deepest fears: that he is damaged beyond repair and that nothing good can happen to him anymore.\n\nThe office, once a place of achievement, has become a landscape of triggers. The open-plan design means he is often surrounded by the low hum of conversations, and when a nearby team of developers speaks in a language he doesn't understand, the sound of the incomprehensible chatter is enough to make his palms sweat and his vision tunnel. He will abruptly leave his desk, feigning a phone call, and hide in a bathroom stall until the feeling passes. He has used every excuse to work from home, but he knows his career is stalling. It was after he flinched away from Anjali's gentle touch on his shoulder last week, seeing the deep hurt in her eyes, that he finally made this appointment. He is terrified that he is permanently broken, but a small, desperate part of him hopes he can one day feel safe in his own home again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

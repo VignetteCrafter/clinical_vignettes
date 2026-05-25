@@ -1,0 +1,210 @@
+{
+  "persona_id": 35,
+  "source_persona_id": 35,
+  "experiment_timestamp": "2026-05-02 15:55:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Social Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6019,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0753,
+    "Triggers -- Negative Appraisals": 0.6816,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7265,
+    "Negative Appraisals -- Threat": 0.9073,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5869,
+    "Memory -- Maladaptive Strategies": 0.3563,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.398,
+    "Memory -- Triggers": 0.9386,
+    "Threat -- Maladaptive Strategies": 0.3829,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8307,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5311,
+    "Maladaptive Strategies -- Triggers": 0.4292,
+    "Maladaptive Strategies -- Threat": 0.369
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5582357142857143,
+  "edge_density": 0.7,
+  "vignette_word_count": 866,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11572,
+    "output": 19192,
+    "total": 30764
+  },
+  "vignette": "Eleanor, an 80-year-old social worker, had always prided herself on her resilience, but the events of decades past had etched themselves deeply into her being. It was the night her then-partner, a man she had trusted, turned violent. The memory of the physical abuse was not a smooth narrative; instead, it existed as a series of disjointed, terrifying snapshots-a raised hand, the sound of a struggle, the feeling of being trapped-each moment a vivid picture in her mind, leaving the sequence of events perpetually confused. Because these memories were so intensely vivid and fractured, Eleanor began to perceive countless aspects of her daily environment - from unexpected noises to certain facial expressions - as direct and potent reminders, transforming them into formidable triggers. Recalling these fragments brought an overwhelming wave of grief that could still buckle her knees. These vivid, fragmented memories constantly reaffirmed her deep-seated belief that she was fundamentally tainted by the violence and that the world was an inherently dangerous place where trust was a delusion.\n\nIn the aftermath, Eleanor's understanding of the world shattered. Her belief that people could be trusted was completely destroyed, replaced by a profound mistrust that permeated all her interactions. She had also come to feel dirty, contaminated by what had happened, a pervasive sense of shame that no amount of time could wash away. These negative appraisals, born directly from the trauma, made her feel constantly on edge, profoundly impacting her sense of safety. She found herself hypervigilant, always superalert and watchful, particularly in her work environment where she often met new clients. This constant state of threat meant she was always scanning for exits as soon as she entered any room or building, a habit that became second nature.\n\nHer deep mistrust, a core negative appraisal, meant that the mere presence of men, particularly when she found herself alone with them, became a potent trigger. This heightened state of threat, a direct consequence of her shattered beliefs, also made her exquisitely sensitive to other cues; a door opening or slamming unexpectedly, for instance, could immediately yank her back to those fragmented memories of the abuse. Even the familiar faces of people related to her past could become triggers. These triggers, in turn, violently activated those confused, snapshot memories, flooding her with the same overwhelming grief she felt during the event itself. To escape this relentless internal assault, she would then instinctively push the thoughts away, or avoid places and people she knew might provoke such intense flashbacks. The constant activation by these triggers, repeatedly pulling her back to the trauma, solidified her belief that the world was inherently dangerous and untrustworthy.\n\nTo cope with this relentless intrusion of memory and threat, Eleanor developed a series of maladaptive strategies. She diligently tried to erase the memory of the event, pushing it away whenever it surfaced, believing that if she could just forget, the pain would cease. She also carefully avoided situations or times of day that tended to bring on nightmares, an effort to control her sleep, although her persistent trouble falling or staying asleep indicated its futility. These avoidance strategies, however, paradoxically kept her threat system on high alert, making her even more hypervigilant and prone to scanning for danger. Her attempts at memory erasure and avoidance also made her more susceptible to triggers; by trying so hard not to remember, any slight reminder became a huge threat.\n\nHer core negative appraisals, particularly her deep mistrust and feelings of contamination, heavily influenced these coping mechanisms. She reasoned that if the world was dangerous and she was tainted, then avoiding potential threats and suppressing the past was the only logical path. This cycle was self-reinforcing: her maladaptive strategies, while meant to protect her, only served to reinforce her negative appraisals, solidifying her belief that she was still in danger and that the world was an untrustworthy place. The constant hypervigilance and scanning for exits, driven by her pervasive sense of threat, also directly led her to double down on these maladaptive strategies, convinced they were her only defense.\n\nIn her work as a social worker, Eleanor's vigilance was a constant companion. She would meticulously plan her visits to clients' homes, always ensuring she knew the layout and exit routes, and found herself increasingly reluctant to take on cases involving male clients, particularly those who might be seen alone. This made her job, once a source of immense purpose, increasingly isolating. The profound mistrust she felt also made it difficult to form close bonds, leaving her single and often lonely despite her outward professional competence. Her pervasive meaning-seeking, constantly pondering why the event had happened to her, offered no solace, only deepening her sense of injustice and confirming her shattered beliefs.\n\nAfter decades of living with this tightening spiral, the physical toll had become undeniable. The exhaustion from years of poor sleep and constant vigilance, combined with the increasing interference in her ability to do the work she loved, finally brought Eleanor to seek help. She arrived, still scanning the clinic room for exits, hoping for a release from the grip of her past, yet deeply afraid that her shattered beliefs about the world could never be mended.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

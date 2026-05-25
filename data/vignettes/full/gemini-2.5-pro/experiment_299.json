@@ -1,0 +1,212 @@
+{
+  "persona_id": 299,
+  "source_persona_id": 299,
+  "experiment_timestamp": "2026-05-02 20:48:55",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Female",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Shopowner",
+    "trauma_type": "Child's life-threatening illness",
+    "pcl5": 33
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Reassurance Seeking",
+        "value": "I keep asking others to reassure me that I am okay"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0229,
+    "Triggers -- Negative Appraisals": 0.6507,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4043,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0667,
+    "Memory -- Maladaptive Strategies": 0.0401,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.6115,
+    "Memory -- Triggers": 0.182,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5501,
+    "Threat -- Negative Appraisals": 0.3758,
+    "Threat -- Triggers": 0.7162,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8524,
+    "Maladaptive Strategies -- Triggers": 0.8357,
+    "Maladaptive Strategies -- Threat": 0.4489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.44286923076923074,
+  "edge_density": 0.65,
+  "vignette_word_count": 934,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7651,
+    "output": 10129,
+    "total": 17780
+  },
+  "vignette": "Mai has owned the small specialty grocery store on the corner for twenty years, its shelves stocked with familiar spices and imported teas. Now, at fifty-seven, she finds the familiar space has become a landscape of potential threats. The crisis began eight months ago, when her son, visiting for dinner, collapsed in her kitchen. The terrifying hours that followed are a blur of disconnected images: the shocking crimson on the white linoleum, the paramedics with their urgent movements, the tangle of tubes and IV drips that soon surrounded him in the intensive care unit. For two days, doctors struggled to diagnose the internal hemorrhage, a period of agonizing uncertainty where Mai felt a profound sense of helplessness, a conviction that the very people meant to save him were failing. This belief, that she should have done more to protect him and that the institution she trusted had let her down, settled deep within her.\n\nIn the months since her son's recovery, Mai has found herself living in a state of constant, exhausting vigilance. She is unable to relax, even at home with her husband, and spends her days scanning her surroundings for any sign of danger. Feeling this afraid all the time, she has eventually come to accept the conclusion her body keeps offering: that she is fundamentally unable to keep her family safe and that the world is a hostile place. This pervasive sense of threat makes her hyper-aware of any reminder of the hospital; the sight of a medical drama on television can make her heart pound, and she now insists on doing the inventory at her shop herself to avoid seeing the red ink on supplier invoices, which feels too much like blood. This feeling of being perpetually unsafe often triggers fragmented sensory replays of the trauma. It's rarely a clear picture; more often, it is a sudden, gut-wrenching wave of the same terror and powerlessness she felt in the ICU waiting room, an emotion without an image attached. This raw feeling only serves to reinforce her appraisal of the world as a hostile place where she is fundamentally unable to keep her family safe.\n\nThe memory of the event itself remains stubbornly inaccessible when she tries to grasp it. When her husband encourages her to talk about it, Mai finds she knows what happened but is unable to find the words to form a coherent story. It exists instead as a collection of potent, disjointed fragments. This fragmentation fuels her negative beliefs about herself and the world. The visceral memory of her own helplessness solidifies into the conviction that she failed to protect her son, while the memory of the doctors' initial confusion hardens into a deep sense of injustice. This belief that she is inadequate and the world is untrustworthy means she moves through ordinary days as if they were mined-every ambiguity becomes a potential signal of threat. In turn, these shards of memory make her exquisitely sensitive to triggers in her daily life. A customer with a simple bandage on their finger can bring the entire edifice of her fear crashing down. The sight doesn't call forth a narrative; rather, the trigger launches the raw, wordless emotion of the memory, which immediately validates her appraisal that the situation was deeply unfair and that she was powerless.\n\nThese powerful convictions-that she failed, that the system failed, that the world is unjust-have become the engine of her daily life, compelling her toward a set of rigid, self-defeating strategies. To manage the unbearable guilt, she actively tries to erase the memory, pushing away any thought of the hospital the moment it arises. She seeks constant reassurance, calling her son multiple times a day under the guise of casual conversation, needing to hear his voice to believe he is okay. She has also begun to avoid anything that might provoke a strong feeling, positive or negative, turning down invitations from friends and keeping her interactions with customers brief and superficial. But these attempts to control her inner world have backfired. The effort to suppress the memory only seems to make it erupt more forcefully at unexpected moments, which in turn keeps her perpetually on edge, unable to relax. Her avoidance of potential triggers has paradoxically made her scan for them more intensely, making her world feel smaller and more dangerous. Each time she asks for reassurance, it subtly reinforces the deep-seated belief that she cannot trust her own perceptions and is not equipped to handle a crisis.\n\nThe cycle came to a head last week. Mai had a routine check-up with her doctor, an appointment she had postponed twice. Sitting in the examination room, the sight of the sterile equipment and the needle on the tray was an overwhelming trigger. A wave of pure panic washed over her, a physical reaction so strong she felt she couldn't breathe. It was the hospital all over again-the same wordless terror, the same conviction of impending doom. She fled the office before the doctor even entered, the memory fragment confirming her belief that she was broken and had failed even at the simple task of caring for her own health. She spent the rest of the day trying to block out the experience while simultaneously calling her son's phone, desperate for the comfort of his voice. It was this incident, her complete inability to endure basic medical care, that finally convinced her husband they needed to seek help. Mai agreed, arriving at her first therapy session unable to articulate what she wanted, only that she could no longer live inside this tightening loop of fear.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

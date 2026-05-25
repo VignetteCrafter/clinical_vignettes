@@ -1,0 +1,202 @@
+{
+  "persona_id": 97,
+  "source_persona_id": 97,
+  "experiment_timestamp": "2026-05-04 04:10:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 52,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Widowed",
+    "occupation": "Actor",
+    "trauma_type": "Trauma to a loved one",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Media Exposure",
+        "value": "Related media content"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Auditory (Sounds)",
+        "value": "Related sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "People Pleasing",
+        "value": "go along with whatever others want to feel safe"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Avoid Crowds",
+        "value": "Crowded places such as shopping centres or public events"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1376,
+    "Triggers -- Threat": 0.5928,
+    "Triggers -- Memory": 0.8256,
+    "Triggers -- Negative Appraisals": 0.2979,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.3445,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.9024,
+    "Memory -- Threat": 0.1965,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2361,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7367,
+    "Threat -- Triggers": 0.1773,
+    "Maladaptive Strategies -- Memory": 0.654,
+    "Maladaptive Strategies -- Negative Appraisals": 0.8778,
+    "Maladaptive Strategies -- Triggers": 0.5394,
+    "Maladaptive Strategies -- Threat": 0.9947
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5366642857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 595,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2816,
+    "output": 711,
+    "total": 3527
+  },
+  "vignette": "Ahmed is a 52-year-old Middle Eastern man who has been widowed for several years. He was once an accomplished actor, but his life took a devastating turn when he witnessed the tragic death of his young daughter during a shooting at her school. The traumatic event left him with a profound sense of guilt and a deep-seated fear that haunts his daily life. Since the tragedy, Ahmed has been acutely sensitive to auditory triggers such as children crying or related sounds, which immediately transport him back to the day he lost his daughter. These triggers also surface when he encounters media coverage related to similar incidents. Each time these triggers occur, they evoke intense negative emotions and fragmented memories of that harrowing day. Ahmed's distress has led him to develop maladaptive strategies such as people-pleasing behaviors and a strong aversion to being alone or in crowded places. He often goes along with whatever others want to feel safe, even if it means compromising his own needs and desires. His fear of being alone intensifies when he is reminded of the event through auditory triggers, which makes him seek out company as a coping mechanism. The fragmented nature of his memories compounds his distress. When he remembers the event, the pieces do not fit together coherently, leading to intense guilt each time he recalls it. This photographic recall makes it difficult for him to feel safe or trust that he is truly out of danger, even when others reassure him otherwise. Ahmed's negative appraisals further exacerbate his symptoms. He feels that institutions and people who were supposed to protect them failed him, and the lack of accountability from those responsible adds to his sense of injustice. The guilt he carries for not being able to prevent what happened is overwhelming, leading him to doubt his own efficacy and worth. Over time, these triggers have reinforced his maladaptive strategies, creating a cycle that tightens with each encounter. His inability to concentrate and his deep-seated distrust in safety make it challenging for him to function normally. The fragmented memories of the event often surface when he is alone or in crowded places, leading him to avoid such situations altogether. Ahmed's people-pleasing behavior has strained his relationships, as he has difficulty asserting his own needs and boundaries. His work as an actor has suffered, with performances becoming increasingly difficult due to his concentration issues and heightened anxiety around auditory triggers. He often avoids auditions or rehearsals in crowded venues, further isolating himself from his craft. The negative appraisals of institutional failure and lack of accountability have also led Ahmed to question the broader systems that are supposed to provide safety and security. This constant vigilance has made it nearly impossible for him to feel truly secure, even in environments where others perceive no threat. The guilt he feels is a continuous source of self-doubt and fear. What finally brought Ahmed to seek help was a particularly intense episode triggered by media coverage of another school shooting. He realized that his avoidance behaviors were increasingly interfering with his ability to function and maintain meaningful relationships. He is most afraid that the memory will never leave him, but he also hopes for some relief from the guilt and fear that plague him daily. Ahmed's journey into therapy aims to break this cycle by addressing both his triggers and the underlying negative appraisals that have kept him trapped in a loop of distress. He seeks understanding and support to navigate through these overwhelming emotions and restore a sense of safety and self-worth.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

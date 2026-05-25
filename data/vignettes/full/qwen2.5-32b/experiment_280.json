@@ -1,0 +1,177 @@
+{
+  "persona_id": 280,
+  "source_persona_id": 280,
+  "experiment_timestamp": "2026-05-04 04:48:43",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 21,
+    "gender": "Female",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Single",
+    "occupation": "Forester",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Crash Discussions",
+        "value": "Talk about accidents"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Blocked Before Complete",
+        "value": "I find myself pushing the memory away before I can fully recall it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.249,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.6151,
+    "Triggers -- Negative Appraisals": 0.6225,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8929,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.9376,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.042,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.2085,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2122,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7598,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5044,
+  "edge_density": 0.45,
+  "vignette_word_count": 560,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2639,
+    "output": 670,
+    "total": 3309
+  },
+  "vignette": "Layla, a 21-year-old Middle Eastern American woman and forester, has been struggling with the aftermath of witnessing a traumatic event at work. It was a particularly hot summer day when Layla witnessed her colleague in a horrific accident on the forest trail she was patrolling. The scene was overwhelming; blood was splattered across the ground where the impact had occurred, and the smell of earth mixed with the metallic scent of blood still haunts her. Since that fateful day, Layla has found herself consumed by triggers that remind her of the incident. Any discussion about accidents or images of cars involved in crashes send waves of distress through her body. These triggers have led to a complex set of maladaptive strategies and cognitive patterns that have taken hold of her life. One significant trigger is the smell of earth mixed with blood, which often brings back vivid but fragmented memories of the accident. When she thinks about the event, Layla can sometimes smell things from that day, but the memory feels disconnected, like it belongs to someone else rather than her. This disconnection has made it difficult for her to fully process what happened, leading her to push these memories away before they complete their course in her mind. The experience of pushing away these memories has been compounded by Layla's belief that she failed to protect others and violated her own values. She is haunted by the feeling that she could have done more to prevent the accident and now questions who she truly is as a result. This internal conflict has made it increasingly difficult for her to engage with reminders of the event, causing her to avoid conversations about what happened. Layla's maladaptive strategies have developed in response to these triggers and negative appraisals. She often stays up late at night to avoid falling asleep and potentially reliving the trauma through nightmares. This lack of sleep has made her more prone to scanning her environment for any signs of threat, which only reinforces her sense of vulnerability and anxiety. The cycle has tightened significantly over time. Layla's negative appraisals-her belief that she violated values and failed to protect others-have led her to adopt these maladaptive strategies as a way to cope with the intense distress. These strategies, in turn, prevent her from engaging fully with the memories, keeping them fragmented and alienating. In the forest, where Layla works, she finds herself constantly scanning for signs of danger or reminders of that day, which only exacerbates her anxiety. Her colleagues have noticed changes in her behavior; Layla is more distant and less engaged during discussions about work-related accidents. The weight of these thoughts has left her feeling miserable most days, a stark contrast to the happy person she used to be. What finally brought Layla to seek help was an incident where she nearly missed an important deadline due to her preoccupation with avoiding triggers and ensuring her surroundings were safe. She realized that if she did not address these issues, they would continue to affect her relationships and work performance. Layla is most afraid of never being able to fully process what happened and feeling like a different person. At the same time, she hopes for some relief from the constant distress and an opportunity to reclaim parts of herself that have been lost since that day.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

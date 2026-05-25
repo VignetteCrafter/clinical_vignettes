@@ -1,0 +1,200 @@
+{
+  "persona_id": 352,
+  "source_persona_id": 352,
+  "experiment_timestamp": "2026-05-02 11:58:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 75,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Auditor",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Sweat/Body)",
+        "value": "Sweat or body odour"
+      },
+      {
+        "key": "Feeling Happy",
+        "value": "Feeling happy or relaxed"
+      },
+      {
+        "key": "Workplace",
+        "value": "Workplace"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      },
+      {
+        "key": "Rumination: Meaning",
+        "value": "go over and over why the event happened to me"
+      },
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Risky Behavior",
+        "value": "Taking too many risks or doing things that could cause you harm"
+      },
+      {
+        "key": "Checking Behind",
+        "value": "I frequently look behind me to check if someone is following me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Exposed to Others",
+        "value": "I feel that others can see what happened to me just by looking at me"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0894,
+    "Triggers -- Negative Appraisals": 0.1393,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7373,
+    "Negative Appraisals -- Memory": 0.3869,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0456,
+    "Memory -- Threat": 0.6999,
+    "Memory -- Negative Appraisals": 0.8051,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.3487,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4939,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9142,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6696
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.48453636363636365,
+  "edge_density": 0.55,
+  "vignette_word_count": 1156,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 13129,
+    "output": 2104,
+    "total": 15233
+  },
+  "vignette": "Eileen, a 75-year-old Oceania-born woman who had spent much of her adult life working as an auditor, described how the war had entered her life in the ordinary, humiliating spaces where she had once tried to keep order. During a bombing in the city where she was living as a civilian, she became separated from her husband in the confusion and spent hours moving through damaged streets and crowded shelters, trying to account for people and papers while the smell of sweat, unwashed bodies, dust, and fear clung to the air. She said that when she thinks of it now, the memory comes back \"like photographs,\" fixed and stark, and yet she cannot find words for what happened in a way that feels adequate; she knows it happened, but the experience sits in her mind as vivid scenes and sensations rather than a story she can tell. The smell of sweat or body odour, even now in a busy room, can throw her back into those images, and moments of feeling happy or relaxed can do the same, because she becomes abruptly aware of how vulnerable she was when she had briefly let herself feel safe. When that smell catches her off guard, the feeling is not only that the war is back but that she should have known better than to relax at all, and it immediately feeds her conviction that she is permanently marked by what happened and that other people can see it on her. Those reminders have fed the thought that others can see what happened to her just by looking at her, as if the terror were written on her face, and she has come to believe that her life is not worth living anymore and that she will never be able to feel normal emotions again. Since then, Eileen has become preoccupied with what the event meant and how it might have been avoided. She goes over and over, in a painstaking and self-reproaching way, why it happened to her and how she might have prevented it, replaying every decision from the day of the attack, every route she took, every delay, and every choice she made while trying to preserve a sense of control. That rumination keeps the scene alive in a vividly visual form: the more she searches for a reason, the more she sees those same photographic fragments, and the more she tries to put the experience into words, the more the images take over. The act of thinking it through has only deepened her sense that something terrible was exposed in her, something others can detect immediately, and it has strengthened her belief that she is changed in a permanent, visible way. That conviction of being permanently altered kept pulling the memory back into focus, as if she had to look at it again and again to confirm the proof of her failure. Each return made the scenes feel more vivid and harder to shake, not less. At night she often lies awake reviewing it all, and the memory of the event is intensified rather than settled by this effort to explain it. She had also learned, without quite naming it, to keep herself busy and to avoid quiet moments so the images would not get a foothold; silence and stillness had become things to outmanoeuvre, not rest in. Her sense of danger has become organized around those appraisals. The memory itself had begun to feel like danger arriving in the present, so that when it broke through she no longer experienced it as something finished and over, but as something still happening in her body. Eileen sits with her back against a wall whenever she can, scanning the room so that no one can come up behind her, and she frequently looks over her shoulder as though someone might be following her. After the image broke through, she found herself thinking that if it could still arrive so sharply, there must be something deeply wrong with her, and that thought made her more certain that she was permanently changed. In the workplace, where she still tries to do bookkeeping and audit-related tasks in a small office, she chooses seats that give her a clear view of the door and avoids being trapped in the middle of a meeting room; the smell of sweat from a crowded corridor or the sudden ease of a calm afternoon can be enough to make her tense, alert, and ready to bolt. Keeping herself positioned that way has brought only brief relief, and it has also convinced her that she cannot manage without constant precautions, which only strengthens her belief that the danger is still there. What frightens her most is that if she relaxes, she will be caught off guard again, and that fear has begun to shape her behavior in risky, almost self-defeating ways, as though she were testing whether danger will find her anyway. Even while she is trying to keep herself safe, her mind stays on guard, and every glance behind her or shift of a chair back toward the wall seems to confirm how unsafe she feels. These strategies, however, have not settled her. The rehearsing of conversations before any interaction has made even simple exchanges feel loaded and unnatural, and she often leaves the encounter more aware of herself than of the other person, more convinced that others can tell something happened to her. Her repeated mental reviews of how it could have been prevented and why it happened to her have not brought relief; they have deepened her hopelessness and made her feel that normal emotions are no longer available to her. Each time the memory returns, she becomes more vigilant, and that vigilance, in turn, pulls the images back into focus, so that the photographs in her mind and the bodily feeling of being watched keep reappearing together. The cycle has narrowed her world and made her husband worry, because she is less able to settle into ordinary conversation, more easily startled by the atmosphere of a room, and increasingly withdrawn from the very moments of feeling safe that once gave her some respite. By the time she sought help, Eileen said she was exhausted by the constant effort of bracing herself, replaying the event, and trying to keep her composure in public. She wanted relief from the sense that her face betrays what happened to her and from the conviction that she will never feel normal again, but she was also afraid that if she stopped checking, stopped replaying, or stopped positioning herself defensively, the memory would flood back with the force of the war zone all over again. Once that sense of danger takes hold, the memory seems to come with it; on those high-alert moments, the photographs in her mind surface fully formed, as if her body is still living inside the bombing and the separation from her husband.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

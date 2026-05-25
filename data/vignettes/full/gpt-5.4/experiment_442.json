@@ -1,0 +1,175 @@
+{
+  "persona_id": 442,
+  "source_persona_id": 442,
+  "experiment_timestamp": "2026-05-02 01:53:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 64,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 45
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stranger Interaction",
+        "value": "Talking to strangers"
+      },
+      {
+        "key": "Military Topics",
+        "value": "Talks about military"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Overworking",
+        "value": "I throw myself into work or tasks to keep my mind occupied"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9691,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9703,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.2075,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.1231,
+    "Threat -- Maladaptive Strategies": 0.0273,
+    "Threat -- Memory": 0.3554,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4524,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5012
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4507875,
+  "edge_density": 0.4,
+  "vignette_word_count": 891,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3101,
+    "output": 1034,
+    "total": 4135
+  },
+  "vignette": "Nadim is a 64-year-old American politician of Middle Eastern background who came to treatment after months of telling himself that discipline and work should be enough. Years earlier, before entering public office, he had spent time as a relief worker in a war zone, moving supplies and coordinating passage for civilians through shelled neighborhoods. What stays with him most is not a single clean narrative but flashes that break through without warning: a street gone unnaturally quiet, the smell of something burnt hanging in the air, a stranger stepping toward him with urgent questions he could not immediately place. He remembers trying to judge, in seconds, whether a man approaching was asking for help or drawing attention to his convoy. He recalls scorched concrete and smoke, then gaps. When he tries to tell it now, the memory comes in disconnected pieces that do not fit together, and when one piece lands clearly enough, the terror is the same terror he felt then. He becomes so emotionally overwhelmed on recall that he has to stop.\n\nThose fragments have followed him into his current life. In public office he spends much of his day in meetings, constituent events, and media appearances, settings in which strangers routinely approach him. A voter lingering too close after a town hall, a donor launching into military policy, or a burnt smell drifting in from a catering tray or city street can jolt him before he has time to think. In those moments the present gives way to pieces of the war zone: the sense of heat, the uncertainty about who was safe, the sick certainty that danger had already started before anyone could name it. Because these encounters so often pull the memory close, he has developed a practiced response. He forces his face still, tries hard to control his emotions, redirects conversations, and buries himself in briefings, committee work, or late-night reading so that his mind never has room to settle on what was stirred up.\n\nThe trouble is that the memory itself has taught him to expect danger. When fragments come back with that original intensity, Nadim does not experience them as old material merely being remembered; his body reads them as proof that threat is close. What frightens him most is silence. In the war zone, silence had not meant safety; it had meant waiting for the next blast or the realization that something was wrong. Now an unusually quiet hallway in his office suite or the hush after staff have gone home can make him feel something dangerous is about to happen. On those evenings he checks doors and windows repeatedly and scans his surroundings for signs that he has missed something, his attention moving to entrances, corners, and the behavior of people nearby.\n\nThat constant vigilance has gradually shaped how he manages himself. If he notices the building grow quiet or catches himself watching every movement in a room, he responds by doubling down on control. He keeps working, calls for another memo, reviews speeches, or reaches for any task that can distract him from what is building internally. He tells himself that if he can stay composed and occupied, he can prevent the rush from taking over. Yet the harder he works to push the reactions down, the less room there seems to be for the memory to settle into a coherent past. Instead it returns in jagged pieces, and each aborted attempt to think about it leaves him more certain that the feelings are too strong to tolerate.\n\nThe pattern tightens in both directions. A stranger's question about military aid can trigger the burnt smell and broken images; after one such exchange he may spend the rest of the day scanning the room, keyed up by the sense that danger has entered with the conversation. On other days he is already on edge from the unnerving quiet of his office, checking locks before a meeting, and in that state even a routine interaction with an unfamiliar visitor is enough to bring the war back in fragments. He has come to believe that letting himself feel any of it fully would be destabilizing, so he clamps down harder, distracts himself faster, and overworks more relentlessly. But those strategies leave the memory unprocessed and close to the surface, and the next trigger arrives to find him already braced.\n\nThe cost has become visible. Staff have noticed that he stays long after everyone else leaves and insists on personally checking the office doors. He avoids lingering with unfamiliar attendees after events and steers conversations away from military topics with a stiffness that has begun to affect his public ease. Divorced and living alone, he has fewer buffers once he gets home; the silence there is often the hardest part. He finally sought help after a constituent forum where a man he did not know approached him with questions about troop deployments just as a burnt smell drifted in from outside. Nadim felt the memory slam into him so forcefully that he had to end the interaction and retreat to his office, where he checked the locks repeatedly and sat unable to steady himself. He came in afraid that his world is narrowing around vigilance and work, and hoping, cautiously, that the past might become something he can remember without having to outrun it.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

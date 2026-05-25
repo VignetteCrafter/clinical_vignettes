@@ -1,0 +1,202 @@
+{
+  "persona_id": 476,
+  "source_persona_id": 476,
+  "experiment_timestamp": "2026-05-03 04:44:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "In a relationship",
+    "occupation": "Parole Officer",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Sexual Objectification",
+        "value": "Being looked at sexually"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Positive Feelings",
+        "value": "push away positive emotions because they feel unsafe"
+      },
+      {
+        "key": "Avoid Eye Contact",
+        "value": "Making eye contact with other people"
+      },
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Taste Vividness",
+        "value": "I can taste what I tasted during the event when the memory returns"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2291,
+    "Triggers -- Memory": 0.1043,
+    "Triggers -- Negative Appraisals": 0.7896,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6467,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.2518,
+    "Memory -- Maladaptive Strategies": 0.9595,
+    "Memory -- Threat": 0.4199,
+    "Memory -- Negative Appraisals": 0.0238,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3902,
+    "Threat -- Memory": 0.7966,
+    "Threat -- Negative Appraisals": 0.0164,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9755,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8777,
+    "Maladaptive Strategies -- Threat": 0.7921
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5195142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 603,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3004,
+    "output": 6678,
+    "total": 9682
+  },
+  "vignette": "Kwame was thirty-four when his girlfriend Denise beat him so badly that he ended up in the emergency room, choking on his own blood. He had never told anyone she hit him-the shame was too much-but that night, as she pinned him to the floor and screamed accusations he no longer tried to follow, he tasted copper and heard the wet sound of his own breathing. In the hospital, the antiseptic smell burned his nose, and when a male nurse looked at him with what felt like a clinical, almost hungry gaze, Kwame felt a deep wrongness that he could not name.\n\nBack at work as a parole officer, the smell of hand sanitizer in the intake room would immediately put his body on alert-shoulders bunching, fists tightening-and at the same time, the metallic taste of that night would flood his mouth, the screaming ringing in his ears, making the memory feel as if it were happening right now. When a male parolee locked eyes with him during an interview, Kwame felt objectified all over again, his mind racing with the injustice: She got away with it, no one ever held her accountable, and now my life is destroyed. He began avoiding eye contact, dropping his gaze whenever someone looked at him too long, and he started steering clear of any conversation that could turn into a disagreement, even with his current partner, Maria. Positive emotions felt dangerous too-when Maria touched his arm affectionately, he pulled away, because the brief warmth only reminded him that happiness could be ripped away.\n\nAfter months of this, Kwame had come to believe that the abuse had ruined him permanently. He sometimes caught himself thinking that life was not worth living anymore. That belief made him even more vigilant: every glance from a man, every unexpected smell, every flicker of tension in a room felt like confirmation that the world was still unsafe and that nothing had been put right. The memory kept pushing its way in-the taste of blood, her voice in his head-and each time it did, his body snapped into a state of urgent readiness, his eyes scanning every corner, watching for the next threat. The scanning itself triggered new memories: a parolee's sudden movement would conjure the sound of her fist hitting the floor beside his head.\n\nThe more he avoided-the averted eyes, the silent retreats from conflict, the refusal to let himself feel joy-the more the memories intruded, as if his own mind were punishing him for trying to shut down. And the more the memories came, the more convinced he became that his life had no future, which made him avoid every possible confrontation with Maria, leaving her confused and him isolated. His body stayed on alert all the time, and that constant tension fed both the feeling that danger was imminent and the memory of the night when danger had been real. He began to interpret even a neutral look from a male colleague as a sexual assessment, the trigger snapping him straight back into the injustice of it all.\n\nEventually, Kwame's avoidance cost him a promotion-his supervisor noted he was \"too withdrawn\" during team meetings-and Maria told him she felt like she was living with a ghost. What finally brought him to a therapist's office was the morning he caught himself thinking, for the third time that week, that it might be easier not to wake up. He was terrified that if he opened up, he would only confirm that his life was indeed over, but he was even more afraid of what might happen if he did nothing.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

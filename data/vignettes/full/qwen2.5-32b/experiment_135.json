@@ -1,0 +1,187 @@
+{
+  "persona_id": 135,
+  "source_persona_id": 135,
+  "experiment_timestamp": "2026-05-04 04:18:24",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 65,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Retail Worker",
+    "trauma_type": "Natural disaster",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      },
+      {
+        "key": "Distraction",
+        "value": "I distract myself with something else"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "I have to be on guard all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2041,
+    "Negative Appraisals -- Threat": 0.7383,
+    "Negative Appraisals -- Memory": 0.0809,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.9249,
+    "Memory -- Negative Appraisals": 0.675,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.3548,
+    "Threat -- Memory": 0.5979,
+    "Threat -- Negative Appraisals": 0.3118,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.9903,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1544
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.50324,
+  "edge_density": 0.5,
+  "vignette_word_count": 563,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2682,
+    "output": 690,
+    "total": 3372
+  },
+  "vignette": "Mr. Johnson, a 65-year-old African American man, has been working at his local retail store for over three decades. Married and deeply rooted in his community, he was initially resilient against life's challenges. However, the recent natural disaster that devastated much of his city left an indelible mark on him. The torrential rain and flooding not only destroyed his home but also claimed the lives of several close friends and neighbors. Since then, Mr. Johnson has been struggling to find peace in a world he now perceives as perilous. The trauma of the natural disaster is vividly replayed in his mind like an unending film, making it feel as if the event continues to unfold before him. This relentless memory replays when he least expects it-often triggered by something mundane, such as the sound of rain or the sight of a flooded street. Mr. Johnson finds himself scanning for exits as soon as he enters any room or building, and this hypervigilance has become his constant companion. He believes that he must be on guard at all times because the world is now inherently dangerous. The floodwaters could return without warning, bringing with them a repeat of that horrific day. Mr. Johnson's thoughts are dominated by the belief that he has permanently changed for the worse. This conviction drives him to engage in maladaptive strategies like staying close to exit points and constantly scanning his surroundings for signs of threat. He distracts himself from these persistent fears through constant activity, but the underlying anxiety persists. The idea that the world is dangerous compels him to take extreme precautions; he feels compelled to check every shadow and sound, always anticipating the worst. His sleep has become a battleground. Difficulty falling asleep due to his need to stay alert exacerbates his hypervigilance. Even when he does manage to drift off, his dreams are often filled with scenes from the natural disaster, making him wake up in a cold sweat. These experiences reinforce his belief that the event is not over and that danger lurks around every corner. The constant reliving of the event has led Mr. Johnson to feel that it is happening all over again, further deepening his negative appraisals. He has come to believe that he must be on guard all the time because something catastrophic could happen at any moment. This perpetual vigilance has taken a toll on his daily life and work. His colleagues have noticed his distracted behavior and frequent absences as he avoids situations where he feels trapped or vulnerable. Mr. Johnson's hypervigilance and constant scanning of exits are not just coping mechanisms but also manifestations of his deep-seated belief that the world is dangerous. This maladaptive strategy, however, only serves to reinforce his negative appraisals, creating a vicious cycle of anxiety and fear. He has become increasingly isolated from social activities and family gatherings because he fears being caught in a situation where he cannot quickly escape. The weight of these experiences finally brought Mr. Johnson to seek help. He is most afraid that the disaster could strike again at any moment, leaving him unprepared. What he hopes for is a way to reclaim his sense of safety and security without constantly living in fear. Despite his reservations, Mr. Johnson is determined to find a path forward where he can once again trust in the world around him.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

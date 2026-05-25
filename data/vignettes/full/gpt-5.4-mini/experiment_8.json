@@ -1,0 +1,162 @@
+{
+  "persona_id": 8,
+  "source_persona_id": 8,
+  "experiment_timestamp": "2026-05-02 11:02:38",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "UX Designer",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8311,
+    "Negative Appraisals -- Threat": 0.3402,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.98,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4474,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1208
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5439,
+  "edge_density": 0.25,
+  "vignette_word_count": 867,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2993,
+    "output": 1016,
+    "total": 4009
+  },
+  "vignette": "Daniel Tran was 35, a UX designer who had always prided himself on being calm, precise, and dependable. That sense of himself changed after a winter morning when a viral illness he had assumed would pass turned into a medical emergency. He had gone from shivering at home to struggling to breathe, watching his wife call an ambulance while he tried and failed to keep up with what the paramedics were saying. The fluorescent lights, the beeping monitors, the cold pressure of repeated physical examinations, and the long hours in the hospital settled into his memory as a single, unbearable stretch of fear. Even after he was discharged, he could not make the experience feel finished. He would replay the hospital corridor, the ambulance doors, and the sensation of his own body betraying him, but he now forced himself away from those thoughts almost immediately. He had come to believe there was something wrong with him as a person, that he was weak, and that he was no longer the steady man his family needed. At times he described feeling dead inside, as if the illness had taken something essential from him and left only a numb shell. Because of that, he steered clear of anything that might bring the event back into focus. He avoided hospitals and ambulances entirely, refused routine checkups, and found excuses to skip even minor physical examinations.\n\nIn the months that followed, Daniel's sense that his body had failed him fed his fear that he was defective and fragile, and that belief made every sign of bodily strain feel dangerous. He began avoiding anything that put his body under stress: he stopped running, carried groceries in smaller loads, and made his schedule around not getting out of breath. He told himself that if exertion had once tipped him into crisis, then pushing himself again would be foolish. At work, where he sat in front of design mockups for most of the day, he became increasingly careful about anything that might leave him physically taxed. He would take the stairs only if he absolutely had to, and when colleagues suggested a lunchtime walk he often declined, saying he had too much to do. These choices offered short-term relief, but they also left his world shrinking around the fear that his body might fail again.\n\nDaniel's threat system stayed on a hair trigger. When a delivery arrived late, when his wife was delayed getting home, or when a meeting ran longer than expected, he assumed something bad was happening. He would check his phone repeatedly and feel his chest tighten until he had some explanation, and even then he found it impossible to trust reassurance for long. When his wife told him he was safe, or when his primary care office's receptionist explained that the doctor was simply behind schedule, he could not really believe them. His body felt constantly tense and ready to react, as if it were waiting for the next sign of collapse. That state of alertness, in turn, made the medical world feel even more dangerous, and it strengthened his conviction that he should stay away from anything that might expose him to the possibility of being examined, delayed, or told that he was not actually safe. The more he watched for danger, the more he saw it everywhere, and the more convinced he became that he could not rely on anyone else's word about his condition.\n\nHis avoidance gave the fear a life of its own. Each skipped appointment, each refusal to talk about what had happened, and each decision not to push his body seemed to confirm that the threat was real and still present. Because he would not think about the event for more than a moment, there was no chance to settle it in his mind; instead, the memory stayed raw and unfinished, returning most sharply when he was alone and his mind drifted toward his breathing or heartbeat. He began structuring his days around preventing that alarm from being activated, but the pattern only made him more vigilant. If a reply from a doctor's office took too long, he assumed the worst. If his own body felt slightly off, he scanned it for signs of the same downward slide that had landed him in the ambulance. In that way, the fear he tried to avoid kept circling back, and his efforts to protect himself reinforced the very sense of danger he was trying to escape.\n\nBy the time he came to therapy, Daniel was exhausted by how much of his life had been organized around not being reminded of the illness. He had finally sought help after his wife noticed how often he refused appointments and how tense he remained even on ordinary days. What brought him in was not only the fear of becoming ill again, but the growing sense that he was losing confidence in his own body, his work, and his marriage. He hoped treatment might help him feel safe enough to stop living as though danger were always about to arrive, though what frightened him most was the possibility that he was, in fact, weak in the way he now believed.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

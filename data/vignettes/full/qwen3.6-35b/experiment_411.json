@@ -1,0 +1,167 @@
+{
+  "persona_id": 411,
+  "source_persona_id": 411,
+  "experiment_timestamp": "2026-05-03 22:37:21",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Product Manager",
+    "trauma_type": "Torture",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Somatic (Dizziness)",
+        "value": "Feeling dizzy or lightheaded"
+      },
+      {
+        "key": "Auditory (Sirens)",
+        "value": "Sirens"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      },
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7142,
+    "Negative Appraisals -- Threat": 0.4718,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0578,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1005,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4977,
+    "Maladaptive Strategies -- Triggers": 0.6476,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4149333333333333,
+  "edge_density": 0.3,
+  "vignette_word_count": 534,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2589,
+    "output": 678,
+    "total": 3267
+  },
+  "vignette": "Arjun was forty-two when he was abducted and held in a windowless concrete room during an overseas assignment. For weeks, he listened to the guards speak in a rapid, unfamiliar dialect, their incomprehensible chatter blending into a relentless hum. Prolonged interrogations left him chronically dehydrated, creating a persistent lightheadedness that made the floor feel tilted. When heavy boots echoed nearby, distant emergency sirens would bleed through the walls, signaling that restrained violence was imminent. The torture dismantled his predictability, leaving him convinced the world had turned predatory. When he returned to his role as a product manager in Chicago, he brought that fractured baseline home, where the silence quickly became suffocating. Within months, Arjun found he could not relax, his shoulders perpetually raised even in his bedroom. He woke several times each night to check the locks, the trauma clinging to him as a somatic imprint. This waking alertness kept his nervous system locked in high alarm. What frightened him most was his conviction that there was something about him that made the event happen, a belief that he was inherently defective. Because he was certain he could not trust anyone to intervene, and because he believed nothing good could happen to him anymore, his chronic dread actively maintained his physiological arousal, making it impossible to settle. These appraisals directly shaped his behavior, compelling him to avoid anything stressful, steer clear of uniforms and weapons, and constantly scan his own body for signs of injury. The physiological reality of his threat state quickly dictated his daily routines. His inability to settle and his fragmented sleep sapped his stamina, forcing him to withdraw from high-stakes product reviews. His startle response to unexpected touch-whether a client's firm handshake or his wife's hand on his arm-sent him into immediate panic. This relentless physiological alarm pushed him further into avoidance, but the avoidance only reinforced his original conclusions. By isolating himself and constantly monitoring his posture and pulse, he learned nothing to disprove his mistrust, and the habit of scanning his body for phantom injuries only deepened his conviction that he was fundamentally broken. As his world narrowed, the remaining connections tightened into a self-sustaining loop. His hyperaroused state meant that when his team spoke rapidly in multiple languages during a meeting, the sudden wave of dizziness hit him so fast he had to grip the table edge. A passing siren triggered a violent startle, his heart hammering as if the guards were returning. Because he avoided stressors and kept his attention locked on his own physiology, normal office chatter and distant sirens now consistently triggered lightheadedness and panic, each reaction making his next avoidance strategy feel necessary. The tighter he pulled himself away, the more the triggers dominated his awareness. Now fifty-eight, the exhaustion had frayed his marriage and left him unable to lead cross-functional teams. He finally walked into a clinician's office after a routine client call triggered dizziness and startle, leaving him shaking in his car. Arjun sought help because he was terrified he would never trust his own mind again, and what he most hoped for was a way to step back into his home without feeling like he was walking through a minefield.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "persona_id": 4,
+  "source_persona_id": 4,
+  "experiment_timestamp": "2026-05-01 22:34:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4",
+      "persona_crafter": "gpt-5.4",
+      "vignette_crafter": "gpt-5.4",
+      "vignette_validator": "gpt-5.4"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Environmental Scientist",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 36
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Arguments",
+        "value": "Arguments"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Conflict",
+        "value": "Any situation that might involve disagreement or confrontation"
+      },
+      {
+        "key": "Avoid Being Alone",
+        "value": "Being alone in a room or building"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Threat in Faces",
+        "value": "I study people's faces and body language to detect if they are a threat"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.1345,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.9474,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.5324,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.9647,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.64475,
+  "edge_density": 0.2,
+  "vignette_word_count": 862,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2938,
+    "output": 1004,
+    "total": 3942
+  },
+  "vignette": "Omar is a 19-year-old Middle Eastern American man who married young and now works as a junior environmental scientist, spending long days moving between a shared office, lab space, and field sites with older coworkers. In the first sessions he described a childhood shaped by physical abuse from a caregiver whose violence was often preceded by ordinary family conflict. He remembers arguments changing the air in the house before anything happened: voices sharpening behind a door, an adult face tightening, the sound of someone crying in another room. He learned to watch for those moments because they could be followed by being grabbed or hit without warning. What stayed with him most was not only the pain but the suddenness of it, the sense that once emotion showed on someone's face, he had to be ready.\n\nAs he grew older, those early lessons did not fade. In the present, arguments are not just unpleasant to Omar; they feel like the beginning of danger. If two coworkers disagree in the office, or if he hears a couple bickering in a parking lot after work, his body reacts before he can talk himself down. Crying is especially difficult for him. When his wife tears up during a discussion, even if she is sad rather than angry, he feels a jolt of alarm and starts scanning her expression and posture, as if distress in another person could turn the room volatile at any second. Unexpected touch has a similar force. A colleague brushing past him in the lab or tapping his shoulder while he is focused can make him tense immediately, his mind jumping to the possibility that he has lost control of what is happening around him.\n\nBecause those moments set off such a strong sense of threat, Omar has come to organize himself around staying protected. He rarely sits casually anywhere. In meetings at the environmental office, he chooses a seat where his back is against the wall and he can see the door and everyone's faces; if that seat is taken, he remains distracted and guarded through the whole discussion. He studies facial expressions and body language constantly, trying to tell who might escalate, who looks irritated, who seems too emotional. That vigilance shapes what he does next. He avoids conflict whenever he can, backing out of conversations that might involve disagreement, keeping his opinions brief, and sometimes agreeing with things he does not actually agree with just to keep tension from building. He also dislikes being by himself in a room or building and will linger near others at work rather than stay alone in a sampling room or return to the office after hours. At the same time, he often keeps distance from people generally, especially if he senses strong feeling in them, because being around them feels risky.\n\nThe vigilance itself has made him more reactive to the world around him. Because Omar is already reading every face and holding himself ready, arguments seem to flare brighter and faster for him than they do for other people. A small disagreement that others might dismiss catches his full attention; once he notices a hard look, a raised voice, or tears in someone's eyes, he cannot stop tracking it. The more he watches for danger in people's expressions and positions himself defensively, the easier it is for crying, confrontation, or a sudden touch to hit him like confirmation that something bad is about to happen. He described feeling as if his nervous system is \"already halfway there,\" so it takes very little to push him into alarm.\n\nOver time, his ways of coping have narrowed his life and made those triggers feel even more loaded. By avoiding disagreement, he never gets the chance to find out that many arguments end without anyone being harmed; instead, conflict remains something he approaches as if it carries the same meaning it did in childhood. By steering away from people and dreading being alone, he spends much of the day preoccupied with where he can safely place himself rather than with the actual work in front of him. In the office this has become visible: he drifts to the edges of group discussions, chooses protected corners during team briefings, and times his movements so he is less likely to be startled by someone coming up beside him. His wife has begun to notice that even ordinary emotional conversations are hard to have with him. If she cries, he becomes watchful and withdrawn instead of comforting, which leaves both of them feeling alone.\n\nWhat finally brought Omar to seek help was the accumulation of these moments at work and at home. He worries that he is living as if danger is always about to break out, and he is frightened by how quickly a raised voice, tears, or an unexpected touch can change the entire room for him. He says he wants to be able to sit through a meeting without planning escape routes and to be present with his wife when she is upset, but what he fears most is that if he lets his guard down even briefly, he will be caught unprepared again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

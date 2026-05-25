@@ -1,0 +1,179 @@
+{
+  "persona_id": 67,
+  "source_persona_id": 67,
+  "experiment_timestamp": "2026-05-02 16:38:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Married",
+    "occupation": "Veterinarian",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 78
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      },
+      {
+        "key": "Driving with Others",
+        "value": "Driving with people"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1827,
+    "Triggers -- Negative Appraisals": 0.5643,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.411,
+    "Negative Appraisals -- Triggers": 0.6441,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0389,
+    "Memory -- Negative Appraisals": 0.2054,
+    "Memory -- Triggers": 0.3949,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7548,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3995125,
+  "edge_density": 0.4,
+  "vignette_word_count": 795,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6910,
+    "output": 7420,
+    "total": 14330
+  },
+  "vignette": "Kealani had been a veterinarian for twenty years, a profession she chose for its quiet certainties and the gentle logic of healing. That logic was shattered eight months ago. Volunteering with an animal rescue NGO during a regional conflict, she was helping evacuate a shelter in a repurposed delivery van. She remembers the frantic energy, the smell of dust and fear, the press of other aid workers and crated animals. The memory of the event itself does not exist as a coherent story, but as a series of sharp, disconnected pieces: the sudden, deafening roar of the roadside bomb, the violent lurch of the van, the feeling of being thrown hard against the metal siding. A man's hand grabbed her arm in the darkness, a grip of pure panic, but in her memory, it felt like an assault. These fragments play in her mind not as a narrative she can process, but like a film that plays over and over, each viewing as raw as the first. Because these sensory fragments are so dominated by sound and touch, her mind has become intensely attuned to any sudden noise or unexpected physical contact, treating them as imminent warnings.\n\nThe sensory echoes of that moment now dictate her life. Because the memories can surface without warning, triggered by the most mundane events, she has come to believe she is never truly safe. This conviction has hollowed out her sleep; she lies awake for hours, certain she must stay alert, her body rigid and her ears straining for any sound. Even in the quiet of her own home, she is unable to relax, constantly scanning rooms for threats she cannot name. The memories feed this pervasive sense of threat; when a fragment of the explosion surfaces, her body responds as if it is happening now, her heart pounding as she scans her surroundings for danger. She feels profound shame when these memories come, a burning sense of failure for having frozen, for not having done more to help the others in the van, for having survived when others did not. This shame reinforces her belief that she is helpless, that she is fundamentally unable to stop bad things from happening.\n\nAt her veterinary clinic, a place that was once her sanctuary, the world is now a minefield of triggers. A dropped metal water bowl, a loud noise that once would have been an annoyance, now brings the memory of the explosion rushing back with visceral force. When a colleague places an unexpected hand on her shoulder to get her attention, the tactile shock sends a jolt of panic through her, and for a second, she is back in the dark, chaotic van. These triggers not only bring back the memory but also confirm her most deep-seated fears about the world and herself; each startling sound or touch is fresh evidence that she can't rely on herself to stay safe. Driving, once a simple act, has become an ordeal. She can no longer be a passenger, as the feeling of being in a vehicle with others is inextricably linked to the trauma.\n\nHer negative appraisals have become the lens through which she views everything. The profound sense that what happened to her was deeply unfair, and that no one has been held accountable, keeps the memory raw and immediate, preventing it from settling into the past. It is this feeling of injustice that seems to demand the memory replay itself, as if her mind is refusing to let the event go until some cosmic balance is restored. This belief in her own helplessness has, in turn, made her hypervigilant to the very triggers that torment her; because she is certain she cannot protect herself, she is always listening for the next loud noise or anticipating the next unexpected touch, which only makes her more susceptible to being startled by them.\n\nThe cycles have tightened over the months, creating a feedback loop of fear and avoidance. The intrusive memories, steeped in shame, reinforce her conviction that she is broken and helpless. The constant state of threat and hypervigilance has exhausted her, which she interprets as further proof that she can't rely on herself. Her husband's attempts to comfort her, to touch her, are now another source of threat. She has started taking separate cars to family events, a change that has created a painful distance in her marriage. Kealani sought therapy after her husband told her, his voice heavy with sadness, that he felt he was living with a ghost. Her greatest fear is that he is right, and that the vibrant, confident woman she once was is gone for good. Her hope is a simple, yet seemingly impossible one: to one day feel safe in her own skin again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

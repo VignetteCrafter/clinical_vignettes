@@ -1,0 +1,216 @@
+{
+  "persona_id": 101,
+  "source_persona_id": 101,
+  "experiment_timestamp": "2026-05-02 15:13:23",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Military Medic",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 64
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Thought Monitoring",
+        "value": "constantly monitor own thoughts for signs of going crazy"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.7699,
+    "Triggers -- Memory": 0.5694,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3449,
+    "Negative Appraisals -- Threat": 0.7036,
+    "Negative Appraisals -- Memory": 0.6651,
+    "Negative Appraisals -- Triggers": 0.3523,
+    "Memory -- Maladaptive Strategies": 0.391,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.9879,
+    "Memory -- Triggers": 0.647,
+    "Threat -- Maladaptive Strategies": 0.8504,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4967,
+    "Maladaptive Strategies -- Memory": 0.9704,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2305,
+    "Maladaptive Strategies -- Triggers": 0.4092,
+    "Maladaptive Strategies -- Threat": 0.4645
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [],
+  "edge_coverage_rate": 0.0,
+  "mean_required_edge_weight": 0.5901866666666666,
+  "edge_density": 0.75,
+  "vignette_word_count": 1853,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 33511,
+    "output": 5396,
+    "total": 38907
+  },
+  "vignette": "James, a 67-year-old widowed military medic, had always prided himself on his resilience. However, the traumatic memory of a life-threatening motor vehicle collision he experienced six months ago had shattered his sense of control. The accident had occurred abruptly on a rainy afternoon when a car swerved into his lane, leaving him with mere seconds to react. Flashes of metal colliding and the acrid smell of burnt rubber haunted him, pulling him back to that moment whenever he encountered anything reminiscent of it. Now, every time he caught a whiff of alcohol - a scent that reminded him of the crash - his heart would race, and he would be flooded with anxiety. It was as if the past had become a prison, with triggers lurking at every corner. The sensory reminders of the crash had an undeniable grip on James. Each time he encountered these triggers, they led to a feeling of danger that felt as real as the original event, amplifying his anxiety and reinforcing his belief that he was always at risk of experiencing something similar again. Each encounter with these triggers led to a feeling of danger that felt as real as the original event, intensifying his anxiety and making him believe he was always at risk of experiencing something similar again. The sight of cars on the road, particularly those that had been in accidents, sent his mind spiraling back to the chaos of that day. These reminders fed a constant undercurrent of fear, making him feel that he was always in danger of experiencing a similar traumatic event again. Each encounter with these vehicles intensified his sense of danger, amplifying the belief that he was perpetually at risk of experiencing something similar again. Because the memory of the crash was so vivid, even ordinary moments - like seeing a similar vehicle or hearing the sound of brakes - would trigger a flood of anxiety, as if he were reliving the event. Each time he saw a vehicle that resembled the one involved in the crash, a wave of danger washed over him, making him feel as if he were right back in that moment where his life hung in the balance. He often found himself unable to articulate his thoughts, struggling to explain the events to others, as if the narrative of the crash belonged to someone else entirely. Each time he reflected on the accident, he couldn't shake the belief that he should have somehow prevented it, which made the memory more vivid and accessible - a constant reminder of his perceived failures. His conviction that he was to blame for the accident kept drawing him back to the moment of the crash, each recollection intertwined with guilt that made the memory feel more immediate and sharper. The belief that he should have somehow prevented the accident made the memories more vivid and accessible, as if they were waiting to remind him of his perceived failures. The belief that he should have somehow prevented the accident made the memories more vivid and accessible, as if they were waiting to remind him of his perceived failures. It was as though the memory, while vivid, was a jigsaw puzzle with missing pieces, leaving him feeling helpless and confused. After the image broke through again, he would find himself thinking that if he couldn't even piece together the details of the event, there must be something fundamentally wrong with him. Each recollection was accompanied by intrusive auditory memories - the screeching tires, the shattering glass - echoing in his mind like a haunting refrain that he couldn't silence. After each flashback, he would catch himself thinking that if he couldn't even piece together the details of the event, there must be something fundamentally wrong with him, further entrenching his negative self-assessment. Because these memories resurfaced so vividly, they led him to perceive everyday triggers as warnings, heightening his anxiety and making it difficult to feel safe in any situation. James's negative self-appraisals intensified the turmoil within him. He had come to believe that the accident was his fault, that if he had acted differently, perhaps the outcome would have been better. This self-blame gnawed at his core, fostering a deep-seated doubt about his capabilities. Once he had internalized this sense of inadequacy, even mundane situations began to trigger a heightened sense of threat, as he perceived potential dangers everywhere, confirming his belief that he could not trust himself. His negative appraisal of himself meant that ordinary moments - like hearing a sudden sound or encountering a busy street - became potential signals of danger, heightening his sense of threat and making him hyper-vigilant. Convinced that he had failed in his response during the accident, James found himself adopting strategies that only reinforced his sense of inadequacy, as he avoided situations that could challenge this belief. Every time he chose to avoid driving or social situations, he felt a quiet confirmation of his fear that he was incapable of handling anything unexpected, further entrenching his negative self-assessment. Each time he executed a safety behaviour, it reinforced the belief that he was weak and fragile, accumulating evidence against his ability to cope with life's challenges. It was this pervasive feeling of weakness that led him to adopt maladaptive strategies. He found himself constantly monitoring his thoughts, terrified that he might lose control or \"go crazy\" as he processed the trauma. Each time he executed a safety behaviour, it served as a reminder of his perceived inability to cope, reinforcing the belief that he was weak and fragile. When the sense of threat felt all-consuming, it seemed logical to avoid situations that could provoke those fears, leading him to retreat further into a world defined by his anxieties. This pervasive feeling of danger drove him to adopt maladaptive strategies, seeking to control his environment by steering clear of anything that might expose him to the potential for distress. This pervasive feeling of danger drove him to adopt maladaptive strategies, seeking to control his environment by steering clear of anything that might expose him to the potential for distress. Driving had become a source of unbearable anxiety; he avoided it at all costs, fearing that he might not react properly in an emergency. Each time he chose to avoid driving, he felt a momentary relief from the anxiety, but deep down, he knew this only solidified the belief that he was incapable of handling unexpected situations, perpetuating a cycle of fear. Even as a passenger, he felt trapped, his body tense and hyper-vigilant, anticipating the slightest jolt that might send him spiraling back into panic. The impact of these maladaptive strategies was profound. His avoidance created a distorted reality where he felt trapped in his own fears, reinforcing the idea that there was always something to be afraid of, thus keeping the perceived threat alive and unchallenged. His constant attempts to suppress the memories and avoid triggers only deepened their grip, making each recollection more intense and intrusive when they inevitably resurfaced. The constant need to avoid triggers only further isolated him, creating a web of limitations that encapsulated his fears and heightened his sense of vulnerability. James's choice to avoid situations that triggered his anxiety ensured he never had the chance to learn that he could manage these fears, keeping his sense of threat alive and unchallenged. His avoidance of driving and the constant suppression of thoughts related to the crash created a cycle of denial that left him feeling disconnected from his own reality. As he retreated into avoidance, he felt the weight of his negative beliefs about himself grow heavier, leading him to question whether he would ever be able to reclaim the social connections he had lost. His avoidance strategies only deepened the memories of the crash, as the more he shied away from confronting them, the more potent and intrusive they grew whenever they resurfaced. Each time he attempted to dismiss the memories, they would resurface with greater intensity, feeding into his sense of inadequacy. He would think, \"If I can't even handle these thoughts, how can I trust myself in any situation?\" This belief further deepened his anxiety, leaving him feeling more isolated than ever. The more he isolated himself, the more he reinforced the idea that the world was dangerous, convincing himself that staying away from social situations was the only way to keep himself safe. The jumpiness he experienced at ordinary sounds - the creaking of floorboards or the honking of horns - served only to reinforce his sense of danger, making every day seem like a battle against an unseen threat. These reactions were rooted in the belief that he was always at risk, and each startled response only confirmed to him that the world was a dangerous place, filled with potential threats. This heightened state of alertness made even the smallest sounds feel like warnings, confirming his belief that he was surrounded by potential danger, and ensuring he remained vigilant at all times. This self-perception of being weak and incapable heightened his sense of threat in everyday situations, making him hyper-aware of potential dangers that felt all too real. James's mind was a battlefield, where memories of the crash clashed with his perceptions of himself. Every triggered thought was a reminder of his perceived weakness, and the more he tried to suppress those thoughts, the louder they grew. He would often catch himself in moments of reflection, spiraling back to the accident, each recollection tinged with self-doubt. \"I should have done something differently,\" he would repeat in his mind, replaying the scenario like a broken record. This relentless cycle of blame and fear not only strained his mental health but also impacted his social life. Each time he chose to withdraw from social gatherings, the memories of the crash would resurface, reinforcing his negative self-assessment and deepening his isolation. Friends had started to notice his withdrawal; he could no longer participate in gatherings, especially those involving travel, as the prospect of being in a vehicle would send him into a tailspin of anxiety. Now, as James sat in his therapist's office, he felt a flicker of hope amidst the suffocating weight of his trauma. He had sought help after recognizing that the coping mechanisms he had adopted were failing him. Yet, the fear of confronting the memories and the beliefs about his inadequacy loomed large, making him doubt whether he could truly face the trauma that had so deeply affected his life. The fear that loomed over him was palpable; he was terrified of confronting the memories that had plagued him for months, yet he yearned for a way to reclaim his life. His greatest hope was that by facing the trauma, he might find a path to healing - a way to break free from the chains of guilt and fear that had ensnared him since that fateful day. This confusion only intensified his feelings of inadequacy, as he often thought that if he couldn't piece together the details of the event, it must mean there was something fundamentally wrong with him.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 15
+    }
+  ]
+}

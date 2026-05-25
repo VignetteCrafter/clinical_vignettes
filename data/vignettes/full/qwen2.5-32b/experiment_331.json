@@ -1,0 +1,191 @@
+{
+  "persona_id": 331,
+  "source_persona_id": 331,
+  "experiment_timestamp": "2026-05-04 04:59:28",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Widowed",
+    "occupation": "Painter",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 47
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid News",
+        "value": "News reports about events similar to what happened to me"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.8604,
+    "Triggers -- Memory": 0.9313,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.9556,
+    "Negative Appraisals -- Memory": 0.2102,
+    "Negative Appraisals -- Triggers": 0.9695,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3959,
+    "Memory -- Negative Appraisals": 0.4271,
+    "Memory -- Triggers": 0.3287,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5736444444444444,
+  "edge_density": 0.45,
+  "vignette_word_count": 550,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2680,
+    "output": 670,
+    "total": 3350
+  },
+  "vignette": "Maria, a 73-year-old widow and painter, has been experiencing significant distress since surviving a man-made disaster that occurred several months ago. The event was traumatic not just for its sheer violence but also because it shattered her sense of security and normalcy. She vividly recalls the acrid smell of burning chemicals mixed with the stench of smoke, which she now associates with any alcohol smell she encounters. One day, while working on a landscape painting at her easel, Maria was startled by the smell of spilled paint thinner. The pungent odor instantly transported her back to that fateful night when the disaster unfolded. She felt irritable and began to cry uncontrollably, recalling how her heart raced and her body tensed in fear. Her hands trembled as she put down her brush, feeling physically overwhelmed by the memories. In the weeks following the trauma, Maria's irritability became more pronounced. Simple things like a hug from her neighbor or even hearing the creaking of floorboards would send her into an agitated state. She began to listen for any sounds that might suggest someone was entering her home, making it difficult for her to fall asleep at night. The constant vigilance took its toll, leaving her exhausted and on edge. Maria's intrusive memories are as vivid as photographs in her mind, replaying the moments of chaos and terror she experienced. She would often wake up from a dream where she was reliving those horrifying seconds, feeling her body reenact the same tense posture it had been in during the event. The guilt she felt upon waking added to her distress, making her believe that she should have done more to prevent what happened. These memories not only intensified her feelings of threat but also reinforced her negative appraisals about life and her emotions. She began to feel that her life was no longer worth living and that she would never be able to experience normal emotions again. This belief was further compounded by the realization that her understanding of how the world works had been irrevocably shattered. Maria's efforts to suppress these thoughts and keep her mind occupied with other activities became a central coping mechanism, but they were only marginally effective. She avoided news reports about similar events, fearing that any mention would trigger another wave of intrusive memories and heightened anxiety. The constant cycle of triggers, negative appraisals, and threats had created a self-perpetuating loop that was becoming increasingly difficult to manage. Maria's painting work suffered as well; she found it hard to concentrate on her art, often pushing aside canvases and brushes out of frustration. Her irritability made interactions with clients and colleagues strained, leading to misunderstandings and a decline in her professional relationships. She had come to believe that her life was no longer worth living and that she would never regain a sense of normalcy. What finally brought Maria to seek help was the realization that her quality of life was deteriorating rapidly. She was most afraid of losing herself completely, but at the same time, she hoped for a way to reclaim some semblance of peace and stability in her daily life. Her current state is one where she clings to the hope that therapy could provide the tools to navigate through her overwhelming memories and fears.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

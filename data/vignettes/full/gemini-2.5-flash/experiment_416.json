@@ -1,0 +1,173 @@
+{
+  "persona_id": 416,
+  "source_persona_id": 416,
+  "experiment_timestamp": "2026-05-02 20:24:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 73,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "QA Engineer",
+    "trauma_type": "Physical abuse by caregiver (childhood)",
+    "pcl5": 74
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Funerals/Graves",
+        "value": "Funerals, cemeteries, or grief-related events"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Threat in Movements",
+        "value": "Sudden movements by others put me immediately on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Photographic Recall",
+        "value": "Remembering what happened during the frightening event is just like looking at photographs of it in my mind."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Betrayal",
+        "value": "I was betrayed by someone I trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6096,
+    "Triggers -- Memory": 0.3746,
+    "Triggers -- Negative Appraisals": 0.7105,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.19,
+    "Negative Appraisals -- Triggers": 0.9954,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.1739,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6297,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5262428571428571,
+  "edge_density": 0.35,
+  "vignette_word_count": 703,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2982,
+    "output": 5356,
+    "total": 8338
+  },
+  "vignette": "Eleanor, at 73, presented with a quiet weariness that belied a mind in constant motion. For decades, her life as a QA Engineer had been marked by meticulous attention to detail, a trait that helped her manage the relentless inner vigilance that had taken root in her childhood. The trauma she endured as a young girl, at the hands of a trusted male caregiver, had instilled in her a profound sense of an unpredictable world, where safety could vanish without warning. She remembered the sudden shifts in his mood, the sharp pain, and the overwhelming feeling that she was utterly powerless to stop what was happening. This early experience seeded a deep-seated belief that she couldn't stop bad things from happening to her, a feeling of helplessness that shadowed her every step.\n\nEven now, the echoes of those early years were potent. Simple situations often acted as triggers, pulling her back into a state of acute distress. The inherent uncertainty of project timelines at work, for instance, or moments when she found herself alone with male colleagues in a quiet office, could instantly put her on guard. Her body would react to danger before her mind had even had time to think, her muscles tensing, her breath catching. She described being superalert and watchful, her eyes constantly scanning her surroundings, particularly sensitive to sudden movements by others which immediately put her on guard, a constant state of hypervigilance that exhausted her. This physical readiness for threat made her feel perpetually vulnerable, reinforcing her conviction that she was helpless against the bad things that might still befall her.\n\nWhen these triggers struck, they didn't just evoke physical sensations; they also brought forth a flood of memories. Sometimes, she experienced what she called photographic recall, remembering what happened during the frightening event just like looking at photographs in her mind, vivid and precise. Other times, she would recall what happened but feel completely numb, as if it happened to a stranger, a detached replay of the abuse. And often, she knew what had happened but was unable to find words to describe it, the horror locked away without language. The sheer vividness of these memories, or conversely, their chilling detachment, served only to deepen her conviction that she had been betrayed by someone she trusted, a wound that never truly healed. She would often find herself consumed by inaction guilt, believing she would never forgive herself for not doing more to stop what happened, even though she was just a child.\n\nThese negative appraisals then began to cast a long shadow over her life, subtly influencing her perception of the world. Her deeply held belief that she couldn't stop bad things from happening to her made her interpret ambiguous situations, like an unexpected change in a work procedure, as inherently threatening. This heightened sensitivity meant that things that might once have been neutral now served as potent triggers, tightening the cycle. Furthermore, her persistent feelings of betrayal and guilt often colored her memories, making her dwell on specific details that confirmed her self-blame, or causing her to re-experience the numbness, reinforcing the idea that the past was an inescapable burden.\n\nOver the years, Eleanor developed a pattern of quiet withdrawal. She avoided company outings if she knew she might be alone with men, and meticulously planned her workdays to minimize unexpected interactions. The constant demand for certainty in her QA role, while initially a comfort, became a source of immense stress when projects inevitably hit snags, making her feel increasingly overwhelmed. More recently, the increasing frequency of funerals among her peers and family had become a particularly potent trigger. The solemnity, the grief, the stark presence of death in cemeteries, would invariably bring back her sense of helplessness and betrayal, solidifying her belief that she could never truly escape the past. She often found herself unable to fully engage with her husband, John, after such events, retreating into a shell of silence and hypervigilance. It was this growing isolation, coupled with the sheer exhaustion of her constant internal battle, that finally led Eleanor to seek help, hoping to find a way to quiet the insistent echoes of a past she was desperate to leave behind.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

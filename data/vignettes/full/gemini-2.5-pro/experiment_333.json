@@ -1,0 +1,177 @@
+{
+  "persona_id": 333,
+  "source_persona_id": 333,
+  "experiment_timestamp": "2026-05-05 10:34:33",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "gemini-2.5-pro",
+      "persona_validator": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 27,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Sexual assault",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Olfactory (Cologne/Perfume)",
+        "value": "A specific perfume or cologne"
+      },
+      {
+        "key": "Somatic (Pain)",
+        "value": "Physical pain in a part of the body"
+      },
+      {
+        "key": "Sexual Situations",
+        "value": "Sexual situations or intimacy"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Dissociation",
+        "value": "I pretend it happened to someone else"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Body Monitoring",
+        "value": "constantly check body for signs of danger or injury"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      },
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Body Shame",
+        "value": "I feel ashamed of what happened to my body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.112,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6031,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8707,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8383,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6417,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.7268,
+    "Maladaptive Strategies -- Threat": 0.2592
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5788285714285715,
+  "edge_density": 0.35,
+  "vignette_word_count": 772,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6711,
+    "output": 6564,
+    "total": 13275
+  },
+  "vignette": "Amir, a 27-year-old physical therapist, presented for treatment eight months after being sexually assaulted by a male client during a home visit session. He described his life since as a slow collapse, a shrinking of the world until only a small, precarious space remained. The assault itself was a violation of everything he understood about his profession and his own body. Pinned on the therapy table in his client's home, the overpowering, cloying scent of the man's cologne had filled his senses as he was held down, the pain sharp and specific in his shoulder and lower back. This memory is not a coherent narrative for Amir, but a series of sensory fragments that ambush him daily.\n\nThe triggers are relentless and often found in the very place he once felt most competent: his clinic. The scent of a patient's perfume can send a jolt through him, and in that moment, the belief that he is fundamentally broken crashes down. It is not just a smell; it is proof of his own failure to protect himself, a confirmation of the deep, corrosive shame he feels about what happened to his body. When a patient reports pain in their lower back, the same area he was injured, Amir feels the echo in his own muscles. This somatic cue immediately brings forth the conviction that he can no longer rely on himself, that his own physical instincts are untrustworthy. These appraisals-that he is unreliable, that his body is an object of shame, that he will never feel normal emotions again-are not just thoughts, but what he now understands as fundamental truths about himself. This conviction that he is permanently damaged leads him to constantly scan his environment for evidence confirming this belief, making him exquisitely sensitive to any reminder of the assault, from a patient's cologne to the specific way a client describes their pain.\n\nThis profound sense of self-betrayal and shame fuels a constant, humming state of threat. Believing he is no longer in control of his own body or safety, Amir lives in a state of high alert. He is jumpy and easily startled, a devastating liability in a profession that requires steady hands and calm proximity. An unexpected movement from a patient on a treatment table causes him to flinch violently, as if he were in danger. His wife, Layla, reaching to touch his arm in the kitchen, now provokes an instinctive, sharp recoil that leaves a chasm of silence between them. This pervasive sense of danger makes him even more sensitive to potential threats, priming him to notice the faintest whiff of cologne or the slightest unexpected shift in his peripheral vision, which in turn re-activates the entire cycle of shame and fear.\n\nTo manage this unbearable state of hyperarousal, Amir has developed a series of strategies that only serve to entrench his suffering. When the feeling of being in imminent danger becomes overwhelming, he finds himself constantly checking his body for signs of injury or tension, a frantic monitoring that paradoxically serves as a constant reminder of his physical vulnerability. This focus on bodily sensations often magnifies minor aches, turning them into potent triggers for his trauma memories. Feeling constantly on edge also leads him to try and force any thoughts of the assault from his mind, a battle he always loses, which only reinforces his sense of being out of control. The strategy of pretending it happened to someone else, of watching the memory as if it were a film about a stranger, leaves him feeling hollowed out and disconnected, further cementing his fear that he has lost the capacity for genuine emotion.\n\nHis attempts to cope have tightened the trap. By constantly monitoring his body, he inadvertently creates his own somatic triggers, and the resulting physical sensations heighten his sense of threat. His avoidance of intimacy with his wife, born from the terror of sexual situations, has created a painful distance in his marriage. Layla's confusion has turned to hurt, and Amir is paralyzed by the shame of being unable to explain the revulsion he feels, not for her, but for his own body. He recently requested a transfer at work to a role with less direct patient contact, a move that felt like a public admission of defeat. He finally sought therapy after an incident last week, when his wife sprayed a new perfume and he found himself backed into a corner of their bedroom, shaking and unable to speak. He came to the first session with one question, his voice barely a whisper: \"Can you help me feel like I'm in my own body again?\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

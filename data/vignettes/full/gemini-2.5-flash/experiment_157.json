@@ -1,0 +1,183 @@
+{
+  "persona_id": 157,
+  "source_persona_id": 157,
+  "experiment_timestamp": "2026-05-02 17:19:00",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8064,
+    "Triggers -- Negative Appraisals": 0.8134,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.331,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.146,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3421,
+    "Maladaptive Strategies -- Triggers": 0.1498,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43145000000000006,
+  "edge_density": 0.3,
+  "vignette_word_count": 663,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6460,
+    "output": 7320,
+    "total": 13780
+  },
+  "vignette": "Ethan, a 26-year-old detective, had always prided himself on his steady composure, a trait essential in his line of work. Yet, the past year had eroded that foundation, leaving him adrift in a storm of internal turmoil. It began after the night his then-partner, in a fit of alcohol-fueled rage, subjected him to a brutal physical assault, leaving him with injuries that faded on his skin but etched themselves permanently into his mind. That night, the smell of cheap liquor had been thick in the air, sickeningly sweet, and the sight of his own bloodied face in the mirror had been a stark, horrifying revelation.\n\nNow, even a year later, the world felt like a minefield. A sudden wave of nausea, a familiar churning in his gut, could instantly transport him back to the terror of that night, the vivid memory forcing its way into his mind without warning. He'd find himself hearing the shouted accusations, the sickening thud of impacts, as if they were happening in the room with him, the auditory recall chillingly clear. This visceral re-experiencing was not limited to internal sensations; during his detective work, any visible injuries or wounds on a victim or suspect would likewise snatch him back to the scene of his own trauma. These potent triggers, both somatic and visual, served as cruel reminders, cementing a profound shift in his worldview. He had come to believe that people were not what they seemed, that a veneer of normalcy could hide a terrifying capacity for violence, leading him to a deep distrust of others. This conviction that danger could lurk beneath the surface, that he had been dangerously naive, made the memory of his partner's sudden, brutal transformation all the more insistent, replaying itself as if to hammer home the lesson he now believed he had to learn.\n\nThe constant intrusion of these vivid, unwanted memories, often accompanied by the sickening echoes of sound, became so overwhelming that Ethan instinctively developed ways to cope, however maladaptive. He started to numb his feelings, pushing down any emotion that threatened to surface, whether it was fear, anger, or even joy. This emotional numbing, he found, created a protective barrier, but it also made him feel permanently an outsider, detached from his colleagues and even his wife. He began to avoid physical contact with others, finding any form of touch, even a casual brush of an arm, intensely jarring and reminiscent of the violation he'd experienced. His once-easygoing nature vanished, replaced by a constant vigilance; he would avoid relaxing, convinced that letting his guard down, even for a moment, felt dangerous, a vulnerability he could not afford.\n\nThese coping strategies, though providing a fleeting sense of control, only tightened the grip of his distress. His emotional numbing and the distance it created reinforced his belief that he was permanently an outsider, isolated by an experience no one could truly understand, and further solidified his distrust of others. He knew his wife felt the growing chasm between them, the lack of intimacy a direct consequence of his avoidance of being touched. Moreover, his constant state of high alert and his refusal to relax, ironically, made him more susceptible to the very triggers he sought to avoid. Without periods of genuine rest, his nervous system remained hyper-aroused, causing the smell of alcohol on a suspect during an interrogation, for instance, to hit him with an even greater, more disorienting force.\n\nThe relentless cycle had left Ethan exhausted and profoundly alienated. The detective who once thrived on connection and insight now found himself struggling to engage, his mind constantly bracing for the next internal assault. He came to therapy not knowing if he could ever truly escape the prison of his past, desperately hoping for a way to quiet the echoes of that night and rediscover the sense of safety he had lost. What frightened him most was the thought that this detached, distrustful version of himself was all that was left.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

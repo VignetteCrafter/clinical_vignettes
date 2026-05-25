@@ -1,0 +1,162 @@
+{
+  "persona_id": 8,
+  "source_persona_id": 8,
+  "experiment_timestamp": "2026-05-02 18:50:57",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 35,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "UX Designer",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 73
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      },
+      {
+        "key": "Avoid Physical Stress",
+        "value": "Situations that put my body under stress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8311,
+    "Negative Appraisals -- Threat": 0.3402,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.98,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4474,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1208
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5439,
+  "edge_density": 0.25,
+  "vignette_word_count": 691,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2875,
+    "output": 3702,
+    "total": 6577
+  },
+  "vignette": "Duc was thirty-two when a routine stomach cramp became sepsis. He remembered the ambulance ride as a blur of sirens and the paramedic's voice saying his blood pressure was dropping. The hospital smelled of antiseptic; a doctor's face appeared above him, then vanished. He spent six days in the ICU with a central line and a ventilator, and when he finally went home, he carried the discharge papers like a death sentence he had somehow escaped.\n\nIn the months that followed, Duc could not shake the feeling that he had come back defective. \"There is something wrong with me as a person,\" he told himself, and this belief soon seeped into everything. He felt hollow-dead inside-and that emotional numbness only confirmed his worst suspicion: he was weak. The weakness was the worst part, because it meant he could not trust his own body to keep him alive. As a UX designer, Duc spent his days fine-tuning interfaces for other people's ease, yet he could not engineer safety for himself. When a colleague said, \"You look healthy now,\" he smiled but felt nothing; he knew better.\n\nThe first time he drove past the hospital on his way to work, his chest tightened and his hands gripped the wheel until his knuckles went white. He began taking a different route. Soon he was avoiding any medical cue-a Red Cross van, a doctor's office sign, even a box of surgical masks in a drugstore. His wife noticed he flinched when she mentioned her annual physical. \"I just don't want to think about it,\" he said, and he meant it: he actively pushed away any memory of the ICU. The act of avoidance, however, did not calm him. Instead, it sharpened his hypervigilance. On the rare occasions he allowed himself to remember the beeping monitors, he felt a surge of anxiety that lasted for hours, leaving his body tense and ready to react. That constant alertness, in turn, reinforced his belief that he was inherently fragile-why else would his body stay on guard? The causal loop tightened: because he saw himself as weak, he avoided more; because he avoided, the world felt more dangerous; because it felt dangerous, he believed even more strongly that something was fundamentally broken in him.\n\nDuc's threat system locked onto anything uncertain. When a software build took longer than expected, he instantly assumed the worst-a server crash, a lost job, a cascade of failures. At stand-up meetings, if a teammate paused before answering, his stomach dropped. \"What's wrong?\" he would ask, his voice pitched high. He could not trust reassurances. \"No one can convince me I'm safe,\" he admitted to himself. Even after his doctors had cleared him, he felt no relief; his body stayed coiled, as if danger were always two seconds away. That physical tension exhausted him, and exhaustion fed his sense of being weak. He started avoiding situations that put his body under any stress-a brisk walk, climbing stairs, even carrying groceries-because the rise in heart rate felt too close to the panic of the ICU.\n\nWork suffered. He stopped volunteering for projects with tight deadlines because the threat of delays was unbearable. He declined team-building hikes, claiming he was busy. His wife grew worried. \"You never come with me anymore,\" she said softly. Duc wanted to explain that staying home was the only way he could keep a lid on the terror, but the words felt stuck. Emotional numbness had hollowed out even his marriage.\n\nWhat finally brought him to a therapist was a single moment: his boss scheduled a quarterly review, and Duc spent three days convinced he was about to be fired. The review went fine-praise, even-but the dread did not lift. He sat in his car afterward, trembling, and realized this was not about his job. He was exhausted from living in a world where every small delay felt like the beginning of the end, and he no longer knew who he was without that fear. He wanted to trust safety again. He wanted to believe he was not weak. But mostly, he wanted the constant weight in his chest to go away.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

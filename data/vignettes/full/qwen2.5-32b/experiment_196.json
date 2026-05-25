@@ -1,0 +1,206 @@
+{
+  "persona_id": 196,
+  "source_persona_id": 196,
+  "experiment_timestamp": "2026-05-04 04:31:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "In a relationship",
+    "occupation": "Painter",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 39
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Uncertainty",
+        "value": "Uncertainty"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Freeze When Threatened",
+        "value": "freeze completely when feeling threatened"
+      },
+      {
+        "key": "Avoid Perpetrator Cues",
+        "value": "Anything that reminds me of the person who harmed me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Character Blame",
+        "value": "The event happened to me because of the sort of person I am"
+      },
+      {
+        "key": "Inadequacy",
+        "value": "I am inadequate"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2226,
+    "Triggers -- Threat": 0.6801,
+    "Triggers -- Memory": 0.5634,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.6401,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9483,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.1712,
+    "Memory -- Negative Appraisals": 0.4899,
+    "Memory -- Triggers": 0.9684,
+    "Threat -- Maladaptive Strategies": 0.5338,
+    "Threat -- Memory": 0.4609,
+    "Threat -- Negative Appraisals": 0.1653,
+    "Threat -- Triggers": 0.9225,
+    "Maladaptive Strategies -- Memory": 0.8538,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3759,
+    "Maladaptive Strategies -- Triggers": 0.5275,
+    "Maladaptive Strategies -- Threat": 0.3119
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.552225,
+  "edge_density": 0.8,
+  "vignette_word_count": 568,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2812,
+    "output": 681,
+    "total": 3493
+  },
+  "vignette": "Nguyen is a 24-year-old South Eastern Asian man who works as a painter. He has been in a relationship for several years but recently experienced severe physical abuse at the hands of his romantic partner, leading to significant psychological distress. The traumatic event occurred during an argument that escalated into violent outbursts and brutal assaults. Nguyen was left feeling helpless and overwhelmed by fear. The memory of this event is fragmented and incomplete; some moments are crystal clear while others remain completely blank. When he remembers the frightening event, it feels as though he is reliving it right now, which further exacerbates his distress. Nguyen's intrusive thoughts often resurface unexpectedly, causing him to feel uncertain about his safety and constantly watchful for potential threats. These triggers have led Nguyen to adopt maladaptive strategies such as avoiding situations or times of day that tend to bring on nightmares and freezing completely when feeling threatened. He also avoids anything that reminds him of the person who harmed him. The uncertainty he feels during intrusive thoughts has made Nguyen more vigilant, leading to a constant scanning for exits as soon as he enters any room or building. When something takes longer than expected, he assumes something bad is happening. This hypervigilance extends to his home where he listens intently for sounds that might indicate someone is entering. The fragmented and reliving nature of Nguyen's memories intensifies the threat he perceives in daily life. As a painter, certain visual cues at work can trigger these unwanted thoughts and memories. For instance, the sight of an aggressive gesture from a colleague or hearing his partner's voice over the phone can instantly transport him back to that traumatic event. Nguyen's negative appraisals play a significant role in perpetuating his distress. He has come to believe that the event happened to him because of the sort of person he is, and this inadequacy makes him feel as though he no longer belongs anywhere. These beliefs intensify his feelings of being watched or observed, further exacerbating his triggers. The negative appraisals also contribute to Nguyen's heightened threat perception. His belief in his inadequacy causes him to constantly monitor for potential dangers, making even mundane situations seem threatening. This constant monitoring and avoidance behaviors have created a cycle that makes it difficult for Nguyen to function normally in his daily life. Nguyen has been experiencing these symptoms for several months now, leading to significant disruptions in both his personal relationships and occupational performance. He has started avoiding social gatherings and interactions at work, which has strained his professional relationships and led to conflicts with coworkers who do not understand why he is constantly on edge. What finally brought Nguyen to seek help was a particularly distressing episode where the intrusive thoughts led him to freeze completely while working on a large mural for an important client. This incident deeply affected his confidence and prompted him to realize that his symptoms were becoming unmanageable. He is most afraid of being trapped in this cycle of fear and inadequacy but also hopes to regain control over his life and feel safe again. Nguyen's journey towards recovery begins with understanding the connection between his intrusive thoughts, maladaptive strategies, heightened threat perceptions, fragmented memories, and negative appraisals. The therapy aims to help him process these experiences in a way that allows for healing and the development of more adaptive coping mechanisms.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

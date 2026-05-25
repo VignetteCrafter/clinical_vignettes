@@ -1,0 +1,222 @@
+{
+  "persona_id": 215,
+  "source_persona_id": 215,
+  "experiment_timestamp": "2026-05-02 18:08:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 34,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "School Counselor",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Stress",
+        "value": "Stress"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      },
+      {
+        "key": "Olfactory (Smell)",
+        "value": "Related smells"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Mental Distraction",
+        "value": "keep mind occupied all the time"
+      },
+      {
+        "key": "Avoid Police",
+        "value": "Police"
+      },
+      {
+        "key": "Avoid Thinking",
+        "value": "Thinking about the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      },
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.2581,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.6736,
+    "Triggers -- Negative Appraisals": 0.4667,
+    "Negative Appraisals -- Maladaptive Strategies": 0.6605,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.4761,
+    "Negative Appraisals -- Triggers": 0.1698,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.1855,
+    "Memory -- Negative Appraisals": 0.744,
+    "Memory -- Triggers": 0.6747,
+    "Threat -- Maladaptive Strategies": 0.2805,
+    "Threat -- Memory": 0.1862,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.4476,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6384,
+    "Maladaptive Strategies -- Triggers": 0.6659,
+    "Maladaptive Strategies -- Threat": 0.1118
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.6,
+  "mean_required_edge_weight": 0.44262666666666667,
+  "edge_density": 0.75,
+  "vignette_word_count": 2032,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 33824,
+    "output": 5575,
+    "total": 39399
+  },
+  "vignette": "Jacob, a 34-year-old school counselor, had always been someone who thrived on helping others, but his life took a devastating turn when an accident changed everything. During a school field trip, he had been responsible for supervising a group of children when one of them, distracted by a game, collided with a metal fence. Jacob's hasty reaction to pull the child back resulted in a serious injury, leaving him paralyzed by guilt. The aftermath of that day haunted him relentlessly; he could still hear the echoes of the child's cries and see the look of sheer terror on their face. These vivid memories would often flood back with a jolt whenever he encountered certain triggers, such as seeing children playing in the park or hearing an ambulance siren, instantly transporting him to the scene of the accident. Each time he encountered reminders of that event, from the smell of antiseptic lingering in medical offices to the distant sirens of police cars, sharp waves of anxiety would wash over him, triggering a cascade of distressing thoughts and memories. In those moments, Jacob found himself increasingly drawn to filling his time with work tasks, believing that if he stayed busy, he could escape the grip of those overwhelming feelings that threatened to pull him under. In those moments, Jacob instinctively sought to fill his time with meetings and tasks at work, believing that staying busy would shield him from the overwhelming guilt and anxiety that surged at the thought of the accident. But this constant busyness only led to more triggers; he would find himself avoiding certain topics in meetings, fearing that any mention of safety protocols would remind him of the child's injury, which only reinforced his feelings of inadequacy. In the months that followed, Jacob found himself employing various coping strategies to keep his mind occupied, avoiding any moments of stillness that might allow the horrific memory to surface. He would stay busy at work, filling his days with meetings and responsibilities, yet even in those moments, he could feel the faint tug of his trauma. However, this avoidance strategy only kept the memories of the accident fresh and vivid in his mind, as he found that the more he tried to ignore them, the more they seemed to resurface with even greater intensity. The busy schedule he maintained seemed to be a necessary shield against the emotional turmoil, but it only served to reinforce his belief that he was fragile and incapable of coping. Each time Jacob leaned on his coping mechanisms, he felt a deepening conviction that he could not handle life's challenges without them, which further entrenched his sense of fragility and inadequacy. The scent of antiseptic would take him back to the hospital where the child was treated, and he'd feel the panic rise in his chest. The panic triggered by these reminders often led Jacob to keep himself constantly busy at work, filling his days with meetings and responsibilities to avoid confronting the memories that threatened to surface. However, this constant busyness also served to reinforce his belief that he was fragile and incapable of coping, as he found himself relying on distractions rather than confronting his feelings head-on. As memories flooded his mind, he sometimes felt as if the event was happening all over again, the guilt and shame consuming him anew. It was as if he had been thrust back into that moment, unable to find the words to articulate the depth of his sorrow and regret. Jacob's self-doubt morphed into an ever-present shadow, making him question his ability to make the right decisions. This deep-seated belief that he had made a grave mistake led him to avoid challenging situations, convinced that he would only prove his inadequacy again. His negative appraisals became self-fulfilling prophecies, as he rationalized that steering clear of difficult conversations was essential to avoid reaffirming his belief that he was unworthy of success and respect. Each time he chose to sidestep a difficult conversation or a decision, he felt a surge of guilt that confirmed his negative self-image, intensifying his fear of further failure. Each time he chose to avoid taking initiative, it reinforced his internal narrative that he was unworthy and incapable, solidifying his sense of failure in his own mind. His conviction that he was unworthy of making decisions often led him to avoid taking initiative, as he feared that any misstep would only reinforce his sense of failure. He felt as though his life had been irrevocably destroyed by that single moment of misjudgment. This pervasive sense of blame-believing that he had caused the injury because of his actions-only served to intensify his avoidance of the memories and situations associated with the accident. As he navigated his daily life, even the most innocuous encounters-a call from a parent or a discussion about student safety-would trigger a wave of anxiety, reminding him of his perceived failure and reinforcing his need to withdraw. He avoided places where he might run into police officers or area hospitals, as their presence could easily trigger another wave of guilt and anxiety. This avoidance created a pattern where the very act of steering clear of these reminders only broadened his landscape of fear, as he felt increasingly trapped by the reminders he had constructed around himself. This avoidance became a map of his fear, with every location he bypassed reinforcing his belief that the world was filled with reminders of his failure and that confronting them was too dangerous to consider. With each place he avoided, he felt a growing sense of fragility, as though needing to escape these reminders confirmed that he was incapable of facing the reality of his past. He was terrified of the judgment he might face, both from the authorities and from himself, reinforcing a cycle of avoidance that left him feeling increasingly isolated. In his mind, each avoidance behavior became a testament to his belief that he was incapable of handling the scrutiny that would inevitably come if he were to confront his trauma. This fear of judgment turned even innocuous interactions, like a parent's inquiry about a child's safety, into triggers for anxiety, making him retreat further into himself. In the throes of his trauma, Jacob's sleep became a battleground. Each night, he lay awake, caught between the need to remain vigilant and the overwhelming fatigue that settled in. The fear of those memories rising to the surface only intensified his sense of threat, making sleep feel like a dangerous gamble that could transport him back to the scene of the accident at any moment. Each time he opted to stay awake instead of allowing himself to relax, it only served to heighten his perception of danger, as he had never allowed himself the chance to discover that his memories could be managed rather than overwhelming. The fear of falling asleep was palpable; he worried that if he closed his eyes, the memories would come rushing back with full force, accompanied by the visceral sensations of horror and despair. Each time those memories emerged, they carried with them a sense of immediate danger, as if the trauma were still unfolding, amplifying his fear and keeping him in a constant state of vigilance. He would lie awake at night, convincing himself that if he just stayed alert, he could protect himself from reliving the trauma, but this only deepened his exhaustion and sense of dread, strengthening his belief that he was trapped in a terrifying cycle. Each time he was reminded of the accident, the threat felt immediate and physical, leading him to stay awake, believing that vigilance was the only way to protect himself from reliving the trauma. As he struggled to drift into sleep, he was haunted by a relentless replay of the accident, which not only served as a reminder of his failure but also magnified his emotional turmoil. The effort to suppress these memories only seemed to strengthen their hold on him, as if his avoidance was a signal to his mind that the threat of reliving that day was still very real. In trying to keep his trauma at bay, Jacob inadvertently reinforced the notion that his memories were too dangerous to confront, deepening his fear of facing them head-on. The more he tried to push the memories away, the more they loomed large in his mind, reinforcing his belief that he was eternally trapped in a cycle of pain and failure. The sense of physical reactivity became a constant companion, with his heart racing and palms clammy whenever he was reminded of that fateful day. In his attempts to escape the grip of his memories, Jacob had fallen into a pattern of mental distraction-filling his mind with trivial concerns to stave off the pain that lingered beneath the surface. This strategy, however, only perpetuated his negative appraisals. Each time he successfully distracted himself, he felt a fleeting sense of relief, but it was always followed by a deeper sense of self-blame and the nagging thought that he was simply delaying the inevitable confrontation with his trauma. He was aware that his methods were not solving anything; yet, the fear of facing the full weight of his past kept him ensnared in this cycle of avoidance. This cycle only deepened his negative appraisals, making him believe that his inability to confront his trauma confirmed he was fragile and incapable of moving past it. Eventually, Jacob realized that he could no longer live in this state of turmoil. His relationships began to suffer, particularly with his wife, who felt the emotional distance growing between them. This distancing was fueled by his belief that he was unworthy of love and support, leading him to avoid discussing his feelings and fears, which only exacerbated the misunderstandings between them. The guilt and shame kept him from being present, leading to arguments and misunderstandings that deepened his isolation. While he had tried to shield his loved ones from his pain, he found that the very act of avoidance had alienated him from their support. His reluctance to engage in open conversations about his feelings only deepened his isolation, as he began to internalize the idea that he was unworthy of their love and understanding. This pattern of avoidance further entrenched his belief that he was incapable of handling the emotional weight of his trauma, leading him to feel even more inadequate and alone. These intense feelings would often lead him to engage in avoidance strategies, as he rationalized that steering clear of conversations about the accident or the child would prevent him from experiencing the depth of those emotions again. Ultimately, it was the painful realization that he was not only struggling to help himself but also failing to be the partner and counselor he aspired to be that pushed Jacob to seek help. He recognized that his pattern of avoidance had begun to define his life, and he feared that each act of evasion was a confirmation of his belief that he was unfit for both love and responsibility. He feared that his continued avoidance and reliance on distractions would only solidify the notion that he was less capable than others, and he desperately wanted to break free from this cycle before it consumed him entirely. Each act of avoidance seemed to confirm his fragile self-image, as if his inability to confront his trauma was evidence that he truly was incapable of handling his emotions. He feared that if he didn't act soon, he would be trapped in this cycle of guilt and shame forever, losing not just himself but also the connection to those he loved. He hoped to regain a sense of peace and reconnect with those he loved, fearing that if he didn't act soon, he might lose everything he once held dear. Every moment spent avoiding his feelings felt like a step toward isolation, reinforcing his belief that he was unworthy of support and connection from those he cared about. Each time he avoided discussing his feelings or the accident, he felt a growing sense of inadequacy, as if his inability to confront his trauma confirmed that he was less capable than others.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    }
+  ]
+}

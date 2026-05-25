@@ -1,0 +1,198 @@
+{
+  "persona_id": 300,
+  "source_persona_id": 300,
+  "experiment_timestamp": "2026-05-03 01:12:44",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Chaplain",
+    "trauma_type": "Terrorism",
+    "pcl5": 79
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Positive Emotion Confusion",
+        "value": "Positive emotions"
+      },
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Authority Figures",
+        "value": "Being around people in authority or uniform"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Bad Coper",
+        "value": "My reactions since the event show that I am a lousy coper"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6389,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.565,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4716,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.931,
+    "Negative Appraisals -- Triggers": 0.9188,
+    "Memory -- Maladaptive Strategies": 0.0956,
+    "Memory -- Threat": 0.6304,
+    "Memory -- Negative Appraisals": 0.1776,
+    "Memory -- Triggers": 0.6416,
+    "Threat -- Maladaptive Strategies": 0.8784,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.6841,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3855
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5848749999999999,
+  "edge_density": 0.6,
+  "vignette_word_count": 647,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6640,
+    "output": 9140,
+    "total": 15780
+  },
+  "vignette": "Rebecca, a 44-year-old hospital chaplain, was at an interfaith peace rally when a bomb detonated. The moment shattered an afternoon of genuine hope and connection-positive emotions that would later become profoundly confusing. In the chaos, she saw people misbehaving, pushing past the injured rather than helping; she lost all sense of control. The explosion left her unable to sequence what happened: the blast, the screams, the crush of bodies all blurred together in her memory. In the weeks after, those memories returned not as recollections but as full sensory reliving. She could smell smoke, hear the ringing silence after the blast, feel the ground shake, and these intrusions felt more real than ordinary memories, as if she were still trapped there.\n\nBecause the attack had happened despite the presence of police and security, Rebecca came to believe that the institutions meant to protect her had failed. She began to see the world as fundamentally dangerous and herself as a lousy coper-unable to simply move on. The conviction that she was too weak to handle it made the memory push in more insistently, each return proving to her that she had indeed been broken in that moment. These negative appraisals sharpened her sensitivity to triggers: positive emotions now felt threatening, signs of people misbehaving (even minor rudeness) rekindled her fury, and any situation where she lacked control made her panic. For example, a moment of unexpected joy with a recovering patient confused and frightened her, and she would immediately perform a mental ritual-repeating the same prayer three times-to prevent something bad from following. When she saw a visitor cut in line at the hospital cafeteria, her belief that the world was dangerous was reinforced, and she would restrict her food that day, feeling that controlling her body was the one thing she could manage. She also began avoiding authority figures altogether, including her supervisor and hospital security, because they reminded her of institutional failure.\n\nThe vivid, confused memories themselves fed her hypervigilance. Each intrusion served as fresh evidence that the world was unsafe, that no one had protected her, and that she could not cope. The intrusions also made her hyperaware: even a hint of positive emotion, a minor loss of control, or someone acting out of order could precipitate a full memory. When a memory broke through-sound, smell, confusion-she would immediately scan for threats, watching others for signs of harm, seeking a seat with her back to the wall, and jumping at unexpected noises. This threat monitoring, in turn, deepened her negative appraisals: constantly scanning proved to her that danger was real and that she was not coping well. The hypervigilance also drove more maladaptive strategies: the more she watched others, the more she felt the need to perform rituals to stay safe, and the more her anxiety knotted her stomach, the less she ate.\n\nOver months, a tightening cycle emerged. Rebecca's mental rituals, undereating, and avoidance of authority paradoxically increased her sense of threat. By never testing whether things would be okay without the rituals, she remained convinced that only her constant vigilance kept disaster at bay. At work, she always chose a specific chair in the chapel, facing the door, and watched every person who entered. She skipped meals during shifts, finding hunger helped her feel more controlled. She never discussed her symptoms with her supervisor, isolating herself further and reinforcing her belief that institutions could not be trusted.\n\nWhat finally brought Rebecca to seek help was a hospital emergency drill: the loud alarm triggered a full sensory reliving so intense she froze, unable to move, and afterward she could not recall the correct order of events. She feared she was losing control entirely. She hoped to understand why she felt so unsafe, and she wanted to stop the rituals that exhausted her. Yet she was terrified that letting them go would invite another disaster.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

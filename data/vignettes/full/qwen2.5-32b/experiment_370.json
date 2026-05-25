@@ -1,0 +1,187 @@
+{
+  "persona_id": 370,
+  "source_persona_id": 370,
+  "experiment_timestamp": "2026-05-04 05:07:58",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 19,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "In a relationship",
+    "occupation": "Counselor",
+    "trauma_type": "Life-threatening illness",
+    "pcl5": 67
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Needles/Medical)",
+        "value": "Medical equipment such as needles or drips"
+      },
+      {
+        "key": "Medical Procedures",
+        "value": "Undergoing a medical examination or procedure"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Therapy Content",
+        "value": "avoid thinking about anything discussed in therapy"
+      },
+      {
+        "key": "Delay Sleep",
+        "value": "stay up until very late"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Startle to Movement",
+        "value": "Unexpected movement nearby causes me to react as if I am in danger"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Meaning",
+        "value": "Nothing in my life feels meaningful anymore"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5641,
+    "Triggers -- Threat": 0.1559,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.7045,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0694,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6693,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0188,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9215,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.48
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4479375,
+  "edge_density": 0.4,
+  "vignette_word_count": 667,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": false
+    },
+    {
+      "attempt": 5,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2755,
+    "output": 804,
+    "total": 3559
+  },
+  "vignette": "Thomas, a 19-year-old counselor of European descent, has been struggling with the aftermath of a life-threatening illness that he encountered just over a year ago. His journey since then has been marked by a series of intense triggers and maladaptive strategies that have profoundly impacted his daily life. The traumatic event began when Thomas was rushed to the hospital after collapsing at work. The stark white walls, antiseptic smell, and medical equipment surrounding him during the emergency procedures were seared into his memory. Since then, any visual or olfactory cue reminiscent of the hospital has triggered intense reactions. Medical equipment such as needles and drips, undergoing a medical examination, or even the faint scent of antiseptics can send Thomas spiraling back to that terrifying moment. These triggers have led Thomas to adopt several maladaptive strategies. He avoids thinking about anything discussed in therapy sessions because it reminds him of his time in the hospital and the fear he felt then. Instead of facing these memories, he chooses to stay up until very late, delaying sleep as a way to avoid confronting the intrusive thoughts that come with it. His aversion extends beyond mere avoidance; Thomas actively steers clear of hospitals, ambulances, and any physical examinations. Thomas's triggers not only lead to maladaptive strategies but also exacerbate his feelings of threat. Unexpected movements around him can startle him, causing a reaction as if he were still in danger. When something reminds him of the stressful experience, he experiences strong physical reactions such as rapid heartbeat and sweating. These heightened states of alertness make it difficult for him to feel safe or relaxed. These threats have further reinforced his maladaptive strategies. The fear of encountering medical cues keeps him up late into the night, where he finds a temporary respite from the intrusive memories that plague him during the day. However, this avoidance has only deepened his sense of threat, creating a vicious cycle where his fears and reactions intensify over time. The trauma has also led Thomas to develop negative appraisals about himself and his body. He feels like nothing in his life holds any meaning anymore, a sentiment that stems from the overwhelming fear and uncertainty he experienced during his illness. This loss of meaning is intertwined with his belief that his body can no longer be trusted. His physical reactions, such as heart palpitations or nausea, remind him that his body is not reliable and often feels like an enemy. These negative appraisals have fueled Thomas's maladaptive strategies further. The feeling that nothing in his life holds meaning anymore has driven him to avoid situations where he might face reminders of his illness, including therapy sessions. He is certain that talking about it will only deepen the sense of futility and fear. Additionally, this belief that his body is unreliable and an enemy contributes to his heightened startle response and physical reactivity. The cycle of triggers, maladaptive strategies, threat perceptions, and negative appraisals has become tightly interwoven in Thomas's life. His job as a counselor, which once gave him purpose and meaning, now feels meaningless because it often involves discussing difficult topics that remind him of his traumatic experience. This occupational stress has strained both his work relationships and personal life with his girlfriend. What finally brought Thomas to seek help was the realization that he could no longer function normally without these overwhelming fears and reactions. He is most afraid that his body will betray him again, but he is also hopeful that therapy can provide a way out of this cycle of fear and avoidance. His greatest hope is to regain a sense of trust in himself and find meaning in life once more. Thomas's journey underscores the complex interplay between triggers, maladaptive strategies, threat perceptions, and negative appraisals that characterize his struggle with PTSD. As he begins therapy, it is clear that breaking this cycle will require addressing each component to help him reclaim a sense of safety and purpose in his life.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

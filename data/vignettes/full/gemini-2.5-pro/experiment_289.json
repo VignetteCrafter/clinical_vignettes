@@ -1,0 +1,218 @@
+{
+  "persona_id": 289,
+  "source_persona_id": 289,
+  "experiment_timestamp": "2026-05-02 20:35:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "Student",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Darkness",
+        "value": "Dark spaces"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Event Site",
+        "value": "avoid site of the event"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      },
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Body as Enemy",
+        "value": "My body keeps reacting as if I am still in danger even when I am safe"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.9453,
+    "Triggers -- Threat": 0.3044,
+    "Triggers -- Memory": 0.5685,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8456,
+    "Negative Appraisals -- Threat": 0.3296,
+    "Negative Appraisals -- Memory": 0.1866,
+    "Negative Appraisals -- Triggers": 0.8158,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.5239,
+    "Memory -- Triggers": 0.6193,
+    "Threat -- Maladaptive Strategies": 0.2919,
+    "Threat -- Memory": 0.2811,
+    "Threat -- Negative Appraisals": 0.8865,
+    "Threat -- Triggers": 0.9185,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.1496
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5476142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 846,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 3,
+    "passed": 1,
+    "failed": 2,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 11148,
+    "output": 14106,
+    "total": 25254
+  },
+  "vignette": "Sofia was a promising graduate student in chemistry, a field she loved for its precision and logic. Six months ago, that logic was shattered. Now, at twenty-six, she finds herself unable to enter the science building, her academic career stalled and her life circumscribed by a fear she cannot articulate. The accident itself is a chaotic slideshow in her mind, a series of sensory fragments she can't piece together into a coherent narrative. She remembers the late hour, the sterile quiet of the lab, and the sharp crack of shattering glass. Then, darkness as the power failed, the acrid smell of spilled reagents catching in her throat, and a searing pain that felt like it was dissolving her lungs from the inside. When the memory surfaces, it is not as a story but as a physical echo; the phantom burn returns to her chest, a visceral reminder of her helplessness. Trying to explain it to others feels impossible. She knows what happened, but the words evaporate, leaving her mute and frustrated, which has only deepened her conviction that something inside her is fundamentally and irreparably broken. This belief that she is permanently damaged seems to call the memory forward, as if her mind is constantly re-examining the moment of impact to find the source of the flaw.\n\nThis belief that she is defective has become the lens through which she views her own body. She has come to see it as an enemy, an unreliable vessel that keeps reacting as if the danger is still present, even in the safety of her own apartment. This profound mistrust keeps her perpetually on edge, her muscles coiled and ready to react to a threat that never materializes. This constant state of physical alert makes her scan every room she enters, her eyes darting to corners and exits, a habit she can't seem to stop. Her conviction that she is no longer safe means that things she would have once ignored-the hiss of a radiator, a chemical odor from a cleaning cart-now register as immediate and potent threats. This pervasive feeling that danger is lurking everywhere has driven her to try and control her environment, avoiding any place or situation that might contain a hidden risk. The high tension also makes her vulnerable to the past; feeling unsafe in the present seems to pull the fragmented memories of the accident forward, making them more likely to intrude without warning.\n\nHer world has become a minefield of sensory triggers. The faint, clean scent of antiseptic from a first-aid kit in the student union is enough to make her heart hammer against her ribs and her breath catch in her throat. This intense physical reactivity only confirms her belief that her body has betrayed her. Waking up in the middle of the night, plunged into the disorienting darkness of her bedroom, she is instantly transported back to the lab, gasping for air that feels thick with chemicals. In response to these ambushes, she has begun to systematically shrink her life. She takes long detours to avoid the entire science quadrant of campus, a decision born from the conviction that she is too broken to handle even being near the site of the trauma.\n\nThe strategies she uses to cope only seem to tighten the trap. By treating the north side of campus as a forbidden zone, she reinforces its danger, which in turn keeps her body locked in a state of high alert. This hyperarousal makes her even more sensitive to potential threats; the ordinary sounds of her apartment building at night become signs of intrusion, and her own shadow can make her jump. The memory of the chemical smell now makes any antiseptic scent feel like a direct assault, a process that makes her feel increasingly fragile. A few weeks ago, a friend tried to comfort her by placing a hand on her arm in the library, and Sofia flinched away with a strangled cry, a reaction that left them both shaken and ashamed.\n\nThis constant bodily betrayal has cemented her belief that she is no longer a whole person. She feels her physical reactions are proof of an intrinsic flaw, a weakness that makes her different from everyone else. This sense of being defective fuels her desperate attempts to avoid triggers and to try and scrub the memories from her mind, a futile effort that leaves her exhausted. The more she avoids and suppresses, the more powerful the threat feels, and the more her body screams danger, confirming her deepest fear: that she is unreliable, broken, and alone in a world that is no longer safe. Sofia finally sought help after receiving a formal warning from the university about her academic standing. The letter felt less like a warning and more like a verdict, an official confirmation of the failure she felt in every cell of her body. She is terrified that this is who she is now, and she is desperate, but not hopeful, to find a way back to the person she was before the darkness fell.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

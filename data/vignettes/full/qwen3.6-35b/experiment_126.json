@@ -1,0 +1,202 @@
+{
+  "persona_id": 126,
+  "source_persona_id": 126,
+  "experiment_timestamp": "2026-05-03 16:09:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 47,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Clergy/Pastor",
+    "trauma_type": "Torture",
+    "pcl5": 53
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.718,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1592,
+    "Triggers -- Negative Appraisals": 0.3485,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8015,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7935,
+    "Negative Appraisals -- Triggers": 0.8451,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7779,
+    "Memory -- Negative Appraisals": 0.4754,
+    "Memory -- Triggers": 0.8431,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7705,
+    "Threat -- Triggers": 0.7735,
+    "Maladaptive Strategies -- Memory": 0.7402,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4662,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9823
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.6782071428571428,
+  "edge_density": 0.7,
+  "vignette_word_count": 575,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2824,
+    "output": 707,
+    "total": 3531
+  },
+  "vignette": "Meera had been twenty-two when the detention cell became a room that swallowed sound and time. Her captors forced a bitter, metallic paste down her throat while demanding confessions she could not give, their boots echoing against concrete as they struck her ribs whenever she trembled. The torture left her with partial clarity: some hours burned in stark, unblinking detail, while others dissolved into static. Fragmented pieces of those days drifted through her mind, refusing to stitch together. Because the violence had arrived without warning, tied to a specific taste and the sound of weeping, those sensory anchors became lethal. When she later tasted the same metallic tang at a parish potluck, or heard a grieving congregant cry, her body locked before her mind could register safety. The mere thought of recounting her past triggered a surge of guilt on recall, as if remembering itself were a betrayal, and the fear that a single memory would fracture her composure completely. Those memories, in turn, fed a suffocating hopelessness and the conviction that she was no longer capable of the pastoral care that once defined her. In the weeks that followed, the triggers she encountered at church steadily hardened into rigid habits. When the taste of bitter coffee crossed her tongue, she found herself restricting eating strictly to feel in control, her throat closing at the memory of forced feeding. The urge to talk about the event would surface during counseling sessions, only for her to suppress thoughts so fiercely that she would abruptly change the subject or leave the room. Hypervigilance towards people took root in the nave; she learned to scan the back pews for dangerous people, her shoulders bracing whenever a shadow moved. These responses did not isolate her; they rewired her. The negative appraisals they birthed directly dictated her maladaptive strategies, as the belief that she could not handle her own thoughts became the blueprint for her daily survival. Conversely, her suppression and restriction actively fractured her memory further, deepening the guilt on recall and widening the gaps between partial clarity. Her hopelessness and sense of being no longer capable then pulled the triggers sharper, making the metallic taste or a sob in the sanctuary feel like immediate imminence. Her body reacting before mind, unable to trust safety despite clergy colleagues' reassurances, kept her in a permanent state of hypervigilance. This unyielding threat state then cemented her negative appraisals, reinforcing the conviction that her future was closed off, and amplified her trigger responses until even a whispered prayer felt like a demand she could not meet. Over eighteen months, the cycle tightened into a professional and relational impasse. Meera's restricting eating left her too weak to stand during long services, while her constant scanning of the congregation meant she missed congregants' actual cries for help, interpreting them instead as prelude to violence. Her suppress thoughts strategy left her hollow when asked to preach, and the resulting gaps in her ministry fueled the negative appraisal that she was no longer capable of her calling. She came to the clinic not because she wanted to analyze herself, but because she had missed three weddings and canceled her evening prayer group after a congregant's laugh had sent her into a full-body panic she could not explain. She is here hoping to find a way to trust that the room is safe, and terrified that the moment she stops fighting the memories, she will unravel completely.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

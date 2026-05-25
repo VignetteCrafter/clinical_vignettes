@@ -1,0 +1,198 @@
+{
+  "persona_id": 146,
+  "source_persona_id": 146,
+  "experiment_timestamp": "2026-05-02 16:19:13",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 30,
+    "gender": "Male",
+    "ethnicity": "Middle Eastern",
+    "relationship_status": "Divorced",
+    "occupation": "Tax Inspector",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Car Similarity",
+        "value": "Similar cars"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Screen Escape",
+        "value": "I spend long hours on my phone, games, or internet to avoid thinking"
+      },
+      {
+        "key": "Undereating",
+        "value": "I avoid eating or restrict food as a way of coping"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Emotions",
+        "value": "I will never be able to feel normal emotions again"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.7861,
+    "Triggers -- Threat": 0.7452,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7277,
+    "Negative Appraisals -- Threat": 0.5405,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.6886,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.9699,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0409,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.844
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.375,
+  "mean_required_edge_weight": 0.6678625,
+  "edge_density": 0.4,
+  "vignette_word_count": 1403,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 27086,
+    "output": 3351,
+    "total": 30437
+  },
+  "vignette": "Rami, a 30-year-old tax inspector of Middle Eastern descent, found himself grappling with the aftermath of a life-threatening motor vehicle collision that occurred almost a year ago. The event had been a harrowing experience, one that left him with haunting memories of twisted metal and the sounds of screeching tires. It was a rainy evening when another car collided head-on with his, the impact reverberating through his body in a way that felt almost surreal. Even now, Rami could vividly recall the acrid smell of gasoline mingling with the scent of alcohol from the other driver. Such memories had become triggers, making ordinary moments feel charged with an unsettling tension. In the months following the crash, Rami noticed a growing aversion to driving, which initially seemed like a natural response to a traumatic event. However, as time passed, it morphed into a profound fear that began to govern his life. He started avoiding not just driving, but even being a passenger in a vehicle. Each time he was reminded of the crash, whether through a news report or by seeing a similar car, it would spark a wave of anxiety that drove him further into avoidance, making any journey feel like an insurmountable challenge. Each time he encountered cars similar to his, or even witnessed an accident on the news, he felt a rush of panic. The imagery of the crash would flood his mind, forcing him to escape into the comforting yet isolating realm of his phone. Long hours spent scrolling through social media or diving into online games became his refuge, a way to distance himself from the intrusive thoughts and overwhelming emotions that threatened to engulf him. Yet, he had come to realize that this escape only deepened his sense of inadequacy, leading him to skip meals and restrict his eating as a form of coping. He believed that by avoiding the stress of food, he could somehow regain a semblance of control. Yet, as he relied on these strategies, he only reinforced his negative self-image, feeling more fragile and convinced that he was incapable of managing even basic aspects of his life. Rami's heightened state of alertness soon became a constant companion, as he found himself jumpy at the faintest sounds-unexpected noises would send him spiraling into a state of hypervigilance. He was on guard, convinced that danger lurked around every corner. These feelings of threat were compounded by his negative self-appraisals. The more he withdrew from situations that might evoke memories of the crash, the stronger his sense of threat became; without exposure to the outside world, he couldn't gather evidence that his fears were unfounded. \"These beliefs convinced him that he was fundamentally unsafe, making him hyper-aware of his surroundings, as he interpreted ordinary sensations as potential threats that could trigger his trauma.\" He often thought, \"I can't rely on myself anymore,\" and \"I will never be able to feel normal emotions again.\" These beliefs led him to seek solace in his phone, convincing himself that immersing in distractions was the only way to cope with the chaos in his mind, even as he felt increasingly isolated and inadequate. \"The more he withdrew from situations that might evoke memories of the crash, the stronger his perception of threat became, reinforcing his belief that danger was imminent whenever he ventured outside.\" Such beliefs fortified the walls he built around himself, as they fed into his avoidance behaviors and further distanced him from the life he once led. \"This chronic sense of danger made him interpret even neutral stimuli as potential threats, turning everyday experiences into reminders that kept his anxiety alive.\" Rami felt trapped in this cycle, where the very act of avoiding triggers only amplified his sense of incapability and fear. \"The relentless reminders led Rami to avoid situations where he might encounter cars, convincing himself that staying home was the only way to escape the anxiety that came with those memories.\" As the months dragged on, Rami's self-doubt deepened. He felt he was no longer capable of doing the things that defined him, like engaging with friends or pursuing hobbies. The thought that he might never reclaim the emotional stability he once had filled him with despair. The combination of negative appraisals and the resultant avoidance created a perfect storm of anxiety. He began to associate everyday stimuli with a potential return to trauma, and any sound that startled him would spiral into a cascade of memories related to the crash, reinforcing his belief that he was perpetually at risk. Rami's coping strategies, intended to shield him from pain, ultimately became a source of further distress. As he spent more time in isolation, indulging in distractions, he felt himself slipping further into a void, where the most mundane activities became monumental challenges. The struggle with his mental health had begun to seep into his professional life, making it difficult for him to concentrate on his work. He found himself exhausted, not just from the avoidance but from the constant inner turmoil that accompanied it. \"His constant avoidance convinced Rami that the threats he perceived were real and ongoing, preventing him from challenging his distorted beliefs and leading to a persistent cycle of fear.\" \"Each time he engaged in avoidance, he felt reinforced in the notion that he was fragile and incapable, further entrenching the negative self-appraisal that left him feeling powerless.\" Finally, he reached a breaking point. \"However, this reliance on avoidance only reinforced his underlying sense of threat, as he never faced the situations that triggered his anxiety, leaving him convinced that danger was always just around the corner.\" The realization that he could no longer navigate his life with the weight of trauma pressing down on him sparked a glimmer of hope for change. \"His continued avoidance of driving and social situations confirmed to him that the world was indeed dangerous, as he never had the opportunity to test his beliefs against reality.\" \"This constant state of threat made even the most benign stimuli feel like potential triggers, turning everyday experiences into reminders of the crash that kept his anxiety alive.\" Rami decided to seek help, though he was apprehensive about confronting the memories that haunted him. \"To cope with this overwhelming surge of anxiety, Rami began to retreat from driving altogether, often choosing to take longer routes or avoid the road entirely when he could, believing that steering clear of potential triggers would keep him safe.\" \"This cycle of avoidance left him feeling more vulnerable, as he never had the chance to experience safety in those situations, reinforcing the belief that he was perpetually at risk.\" He feared that revisiting those moments would be unbearable, yet he also hoped that this step could lead to reclaiming the life he felt he had lost. \"Rami's avoidance of difficult situations at work, such as team meetings or client interactions, only heightened his anxiety as he feared judgment and the potential for failure, which he interpreted as a threat to his competence.\" What frightened him most was the thought that he might never feel like himself again, but the desire to break free from the chains of his trauma propelled him forward. \"His conviction that he was deeply flawed and vulnerable meant that every unfamiliar situation felt charged with danger, heightening his sense of risk and making it nearly impossible for him to venture out without feeling a looming threat.\" This panic was intensified by his belief that he was vulnerable and unable to protect himself, making him hyper-attuned to any potential danger, even in mundane situations. \"Each time he felt the anxiety rising, he would retreat into his phone or avoid any situation that might remind him of the accident, believing these distractions would shield him from the distressing memories and emotions.\" \"Yet, each time he turned to these distractions, he felt an unshakeable sense of defeat, that his reliance on them only confirmed his belief that he was incapable of facing the world without help.\" \"This panic often led him to retreat further into his phone or avoid situations that could trigger such feelings, believing that these distractions were his only means of coping with the overwhelming distress.\" \"His belief that he was deeply flawed and unable to manage even basic aspects of his life made him interpret every unfamiliar situation as a potential source of danger, heightening the anxiety that already gripped him.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

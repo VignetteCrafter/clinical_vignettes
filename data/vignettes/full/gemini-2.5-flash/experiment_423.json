@@ -1,0 +1,183 @@
+{
+  "persona_id": 423,
+  "source_persona_id": 423,
+  "experiment_timestamp": "2026-05-02 20:30:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 33,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Graphic Designer",
+    "trauma_type": "Stalking",
+    "pcl5": 34
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Proximity",
+        "value": "Physical proximity"
+      },
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Being Followed",
+        "value": "Feeling followed or tracked"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Stay Near Exit",
+        "value": "make sure to stay close to exit"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6403,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.9278,
+    "Negative Appraisals -- Maladaptive Strategies": 0.4835,
+    "Negative Appraisals -- Threat": 0.8623,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.9013,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8095,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.7669,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1522,
+    "Maladaptive Strategies -- Triggers": 0.1792,
+    "Maladaptive Strategies -- Threat": 0.3558
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.60788,
+  "edge_density": 0.5,
+  "vignette_word_count": 819,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3186,
+    "output": 7750,
+    "total": 10936
+  },
+  "vignette": "Sarah, a 33-year-old graphic designer, first sought therapy after a year of increasing distress following a terrifying period of being stalked. The incident began subtly but escalated when a man started following her daily commute home, always on a bicycle, often matching her pace for blocks. She vividly recalled the chilling sensation of his physical proximity as he would cycle directly behind her, sometimes too close, his presence a heavy weight on her back. The feeling of being followed or tracked became a constant dread, especially as she rode her bicycle through the city streets. The police had been unhelpful, dismissing her concerns until the man's behaviour became overtly threatening, but even then, the system felt inadequate, leaving her with the bitter appraisal that the people responsible have faced no consequences.\n\nIn the months that followed, Sarah found herself increasingly on edge. The mere sight of a bicycle on the street, or the sound of wheels approaching from behind, would instantly trigger a surge of adrenaline, her heart pounding as if she were back in that terrifying moment. These triggers quickly activated a profound sense of threat, often leading to false alarms where she would react as if in danger even when nothing was actually wrong, her body priming for flight. This constant state of alert, where she was often reacting as if in danger even when nothing is actually wrong, reinforced her growing conviction that the world is a dangerous place. She started to believe that people are not what they seem, especially after the casual indifference she perceived from authorities. The frequent activation of these triggers also contributed to her growing belief in the inherent danger of her surroundings.\n\nHer pervasive negative appraisals, particularly the belief that the world is a dangerous place and that people are not what they seem, began to dictate her daily life. These beliefs strongly influenced her adoption of maladaptive strategies; she stopped cycling to work altogether and began to avoid going to or near the place where the event happened, taking circuitous routes to the studio even if it meant a longer commute. Moreover, these appraisals kept her in a heightened state of alert, fueling her pervasive sense of threat and manifesting as a constant feeling of jumpiness and the need to always identify an escape route planning before she felt comfortable anywhere. This constant sense of threat, manifesting as a pervasive feeling of jumpiness and the need to always identify an escape route planning before she felt comfortable anywhere, further propelled these maladaptive strategies. She found herself compulsively checking her surroundings, her eyes darting across coffee shops and waiting rooms, always ensuring she was positioned to stay close to an exit.\n\nThe more Sarah engaged in these maladaptive strategies, the more entrenched her difficulties became. Her constant vigilance and checking her surroundings meant she was perpetually scanning for danger, which kept her nervous system primed, leading to an exacerbated startle response and making her feel jumpy or easily startled by everyday noises. This heightened state of threat also made her more sensitive to triggers; a sudden movement in her peripheral vision or a fleeting shadow could instantly make her feel like she was being followed or tracked again. Her avoidance of her usual commute, a maladaptive strategy, also made her more susceptible to these triggers when they did inevitably occur, as she hadn't habituated to them. This avoidance, while offering temporary relief, paradoxically strengthened her conviction that the world was indeed perilous, contributing to her negative appraisals.\n\nSarah's negative appraisals about the world also made her hyper-aware of potential threats, causing her to be more susceptible to triggers like unexpected physical proximity from strangers, where her fight-or-flight response would instantly activate. Her maladaptive strategies, like always choosing a table near the door, paradoxically intensified her threat response, as her body was constantly prepared for an emergency that rarely materialized. The persistent feeling of threat, the false alarms and jumpiness, made her feel that her life was dominated by a danger that wasn't always visible but always felt imminent, further deepening her conviction that the world is a dangerous place. This constant vigilance, driven by her negative appraisals that the world is dangerous, meant that even when she was home with her husband, she was rarely truly present. He noticed her increasing distractibility at work, her creative output suffering as her mind was always elsewhere, monitoring for perceived dangers. This self-reinforcing cycle, where her actions to feel safe inadvertently trapped her deeper in fear, eventually led her to seek help. She was exhausted, her marriage strained, and her work as a graphic designer, which once brought her so much joy, now felt like another arena where she had to manage her overwhelming anxiety. She desperately wanted to feel safe again, to trust the world, and most of all, to reclaim her life from the shadow of the man on the bicycle.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

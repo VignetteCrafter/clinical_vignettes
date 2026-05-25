@@ -1,0 +1,173 @@
+{
+  "persona_id": 350,
+  "source_persona_id": 350,
+  "experiment_timestamp": "2026-05-02 19:41:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 37,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Divorced",
+    "occupation": "Financial Analyst",
+    "trauma_type": "Captivity",
+    "pcl5": 59
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Expressions of Affection",
+        "value": "Physical affection such as hugs"
+      },
+      {
+        "key": "Auditory (Silence)",
+        "value": "Sudden or complete silence"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Dehumanization",
+        "value": "I feel like an object, not like a person"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.2884,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1222,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.049,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4821,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.9879,
+    "Threat -- Negative Appraisals": 0.4465,
+    "Threat -- Triggers": 0.4529,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4041428571428572,
+  "edge_density": 0.35,
+  "vignette_word_count": 642,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6252,
+    "output": 12058,
+    "total": 18310
+  },
+  "vignette": "Lars, a 37-year-old financial analyst, carried the quiet weight of a past trauma that had slowly reshaped his world. It had been years since he was held captive during a business trip abroad, an ordeal that lasted weeks in a cramped, damp cell. He was treated as a commodity, an object to be bartered, and the experience ingrained in him a profound sense of dehumanization. He remembered the sickening feeling of being physically restrained, which now made any expression of affection, even a well-meaning hug from his sister, feel deeply violating. The captors had sometimes left children in an adjacent, unseen room, their cries echoing through the thin walls, a sound that became inextricably linked to his helplessness. Periods of intense, disorienting noise would abruptly cease, plunging him into a terrifying, sudden silence that was often a precursor to further intimidation. To survive, he'd made concessions and followed instructions that, in retrospect, felt like he acted in ways that went against who he truly was, a persistent shame he carried. The perpetrators were never brought to justice, leaving him with an enduring bitterness that the people responsible have faced no consequences.\n\nIn the years that followed, Lars found himself increasingly estranged from the world. His hypervigilance became a constant companion, a pervasive sense of being superalert or watchful, scanning every environment. This ingrained alertness made him particularly sensitive to certain stimuli, transforming innocuous sounds into potent reminders of his past. He noticed that when kids were crying, for instance in a supermarket aisle, he would instantly become tense and on guard, his heart racing as he scanned for danger, his body preparing for a threat that wasn't there. This constant state of vigilance, of feeling alert at home even within the perceived safety of his own apartment, only served to reinforce his profound belief that he was still an object, not a person, perpetually vulnerable to forces beyond his control. This pervasive sense of his own objectification and vulnerability made him interpret even neutral cues, like the sudden silence in his office or the distant cries of children, as direct threats, transforming them into triggers that confirmed his worst fears.\n\nThe difficulty falling asleep because he needed to stay alert was a nightly battle, often giving way to intrusive memories of the frightening event. These memories were vivid and detailed, sometimes accompanied by an olfactory recall of the metallic, musty smell of his cell, making them feel more real than normal, far more tangible than ordinary recollections. When these vivid memories surfaced, they brought with them the crushing weight of his violated values, reinforcing his internal narrative of shame and perceived moral failing. His constant state of threat monitoring, of being perpetually on edge, also deepened his convictions about his own dehumanization and the injustice that had gone unpunished.\n\nHis life began to shrink. The constant guardedness made it challenging to maintain intimate connections, eventually leading to his divorce. Even in his work as a financial analyst, the quiet hum of the office could be interrupted by a sudden, complete silence, triggering a rush of anxiety and plunging him into despair, reminding him anew that the people responsible had faced no consequences. This deep conviction that he had acted in ways that went against who he was made him recoil from physical affection, interpreting innocent gestures as potential invasions, further isolating him. The feedback loop tightened: his vigilant state made him perceive more situations as threatening, turning everyday occurrences into triggers, which in turn amplified his sense of being an object, not a person, and intensified his need to stay alert.\n\nLars finally sought help when the exhaustion from perpetual vigilance became unbearable. He was tired of feeling like a ghost in his own life, constantly bracing for impact, and deeply afraid that he would never truly feel safe or whole again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

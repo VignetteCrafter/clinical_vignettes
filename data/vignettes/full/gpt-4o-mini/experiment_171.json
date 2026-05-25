@@ -1,0 +1,224 @@
+{
+  "persona_id": 171,
+  "source_persona_id": 171,
+  "experiment_timestamp": "2026-05-02 17:01:36",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 66,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Roofer",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 36
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Olfactory (Hospital)",
+        "value": "Hospital or antiseptic smell"
+      },
+      {
+        "key": "Olfactory (Smell)",
+        "value": "Related smells"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      },
+      {
+        "key": "Avoid Assertiveness",
+        "value": "never disagree or assert myself to avoid conflict"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Self",
+        "value": "I can't rely on myself"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5917,
+    "Triggers -- Threat": 0.6739,
+    "Triggers -- Memory": 0.1541,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.584,
+    "Negative Appraisals -- Threat": 0.8566,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5099,
+    "Memory -- Maladaptive Strategies": 0.8214,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.7187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.7565,
+    "Threat -- Memory": 0.7281,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.7012,
+    "Maladaptive Strategies -- Triggers": 0.6768,
+    "Maladaptive Strategies -- Threat": 0.8364
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 0.6923076923076923,
+  "mean_required_edge_weight": 0.6622538461538461,
+  "edge_density": 0.65,
+  "vignette_word_count": 1703,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 30130,
+    "output": 4401,
+    "total": 34531
+  },
+  "vignette": "Ravi, a 66-year-old roofer, had always taken pride in his work, climbing high above the ground to build roofs that sheltered families. However, his life took a drastic turn three years ago when he was exposed to toxic chemicals on the job site. The incident was sudden: a spill of industrial solvents that permeated the air, leaving him gasping for breath and feeling the weight of a suffocating cloud. Since that day, he has struggled with the haunting memories of that moment, and now, as he sits in a dimly lit room for his first therapy session, he feels a familiar sense of dread wash over him. The dark corners of the room remind him of those nights spent tossing and turning, roused from sleep by the oppressive darkness that feels suffocating, as if the shadows themselves are hiding dangers he cannot see. This sense of threat makes him hyper-vigilant, causing him to overreact to benign stimuli, convinced that even the slightest sound could signal danger. In response to this overwhelming sense of threat, Ravi began to plan his exits meticulously whenever he found himself in crowded spaces, feeling that he needed to be prepared for any potential danger that could arise. Each time he felt that sense of threat, it would trigger an avalanche of intrusive memories, pulling him back to that suffocating moment on the job site, where he was left gasping for breath amidst the chaos. These intrusive memories led him to develop maladaptive strategies, such as meticulously planning his exits in crowded spaces, believing that this would help him avoid a repeat of his traumatic experience. In response to this constant sense of threat, Ravi has adopted a pattern of avoiding crowded places and loud environments, believing that by staying away, he can minimize the risk of being overwhelmed and feeling unsafe again. These nighttime awakenings are more than just unsettling; they trigger a cascade of maladaptive strategies that Ravi has developed in a futile attempt to shield himself from the pain of his trauma. He finds himself dwelling on how he used to be-confident and assertive, capable of handling life's challenges. This negative appraisal of himself has made him hyper-aware of situations where he might be judged or criticized, leading him to withdraw from conversations and avoid expressing his opinions in meetings, fearing that any disagreement could echo the sense of failure he feels. When he recalls his past self, he is reminded of how far he has fallen, which triggers feelings of inadequacy that only reinforce his desire to avoid situations where he might have to confront those emotions. His belief that he could no longer handle life's challenges made every interaction feel risky, as he feared that any reminder of his past confidence could expose his current fragility. The more he internalized this belief that he had lost his confidence, the more any reminder of his past achievements became a trigger, as it contrasted sharply with his current feelings of fragility and self-doubt. Once he had come to believe he could no longer handle life's challenges, even minor reminders would trigger a flood of anxiety, making him feel exposed and vulnerable once again. Now, he avoids conflict at all costs, letting others dictate decisions in his home and at work. The fear of confrontation is so palpable that he often suppresses thoughts of the traumatic event altogether, hoping that by ignoring it, he can somehow regain control over his life. However, this avoidance only heightened his sense of threat, as he never allowed himself to confront the reality of his past, leaving him feeling more vulnerable and anxious in situations where he might face reminders of his trauma. Each time he relied on avoidance, it reinforced his belief that he was fragile and incapable of handling life's challenges, making the world feel increasingly unsafe and confirming the very fears he sought to escape. Yet, these strategies only seem to deepen his sense of hopelessness. Each time he relied on these maladaptive strategies, he felt a quiet confirmation that he was incapable of coping with life's challenges, reinforcing the negative beliefs he held about himself. With each avoidance, he internalizes the belief that he is unable to cope with life's challenges, leading him to feel increasingly powerless and trapped. Ravi has come to believe that he cannot rely on himself anymore, and the world outside feels like an unpredictable minefield, each unfamiliar place a potential threat lurking just beyond his vision. His maladaptive strategies, like avoidance and withdrawal, reinforce this belief, as they prevent him from testing the safety of the world around him, leaving him feeling more vulnerable than ever. As the memories of that frightening event replay in his mind like an unending film, Ravi grapples with vivid recollections of the chemical exposure-the acrid smell, the panic, the urgency of needing help. These haunting memories often led him to seek solace in isolation, as he learned that distancing himself from potential triggers was the only way to stave off the emotional intensity that accompanied them. The isolation he chose only reinforced his negative appraisals, as each time he withdrew, he felt a quiet confirmation that he was unworthy of connection and incapable of coping with the outside world. These memories distort his self-perception, leading him to believe that he is broken and incapable of coping, strengthening his negative appraisals of himself whenever they surface. These intrusive memories have led him to avoid any reminders of the incident, including certain areas of the job site and discussions about safety protocols, as he fears that engaging with these topics might trigger a resurgence of those distressing feelings. Each time these memories resurface, they amplify his negative appraisals of himself and the world around him, leading him to believe he is fragile and incapable of handling even minor stressors. He sometimes experiences the emotional intensity of that day without clear images, leaving him disoriented and terrified. This emotional turmoil only intensifies his maladaptive behaviors. When he is unable to shake off the memory, he retreats further into himself, convinced that he is trapped in a dangerous world where he must tread carefully to avoid further harm. To cope with the overwhelming nature of these memories, he has begun to isolate himself, avoiding social situations and even family gatherings, as these interactions often bring about reminders of his trauma and the feelings of helplessness that accompany them. His concentration falters; simple tasks become daunting hurdles, and everyday encounters in public spaces fill him with anxiety. As he avoids these situations, he begins to feel that each missed opportunity to engage only confirms his belief that he is incapable of managing his own life and relationships. Ravi's negative appraisals of himself and his surroundings feed into his avoidance strategies. He finds himself shying away from discussions where he might need to assert his opinion, believing that any form of disagreement could lead to conflict and ultimately to a repeat of the trauma he so desperately wishes to escape. The dark thoughts of a bleak future loom over him; he feels that life will never return to how it used to be. This hopelessness, coupled with his belief that he is incapable of managing himself, creates a self-perpetuating cycle of avoidance and anxiety. Each time he feels a familiar smell reminiscent of the hospital or antiseptic, he is transported back to that moment, triggering more memories that he tries to suppress, yet cannot escape. Over time, Ravi has begun to notice the toll these strategies take on his relationships. Each time he chose to isolate himself rather than face a social situation, he felt an unspoken confirmation of his belief that he was unworthy of connection, reinforcing his negative self-image and deepening his sense of loneliness. His wife, once his partner in all things, now seems like a distant companion navigating around his emotional landmines. With each avoidance of shared activities, he felt a growing sense of inadequacy, leading him to believe that he was not only failing to support her but also that his inability to engage reflected a deeper flaw within himself. He avoids outings and gatherings, fearing that an unfamiliar environment might expose him to triggers that could reignite his trauma. This conviction that the world is inherently unsafe drives him to avoid not just social situations but also any place he associates with his trauma, further entrenching his sense of isolation. His overwhelming sense of threat made it feel necessary to withdraw from the world, leading him to avoid interactions that could potentially remind him of his trauma, further solidifying his belief that he was fragile and unable to handle life's challenges. The avoidance had drawn a map of his fears, marking every place he could no longer go and every opportunity he let slip away, creating a constant reminder of the limitations he felt trapped by. The world outside feels increasingly dangerous, and he often withdraws into his own thoughts to cope, convinced that the outside world holds nothing but peril. This withdrawal only serves to heighten his perception of threat, as he never allows himself the chance to experience safety outside of his home, reinforcing his fears and anxieties. Every time he shied away from expressing his opinions or engaging in discussions, it confirmed his belief that he could not manage conflict, leading to an increased sense of threat that prevented him from seeing situations as safe. After years of enduring this internal struggle, Ravi finally decided to seek help. Yet, he remains haunted by the fear that his reliance on avoidance strategies has only solidified his belief that he is fragile and incapable of change, leading him to wonder if he will ever reclaim the life he once knew. His wife's gentle encouragement played a crucial role in his decision, as she expressed concern for his well-being and the distance that had grown between them. Yet, within him, a lingering fear remains-what if he cannot change? What if this is the new normal for him? As he sits in therapy, Ravi hopes for a way to reclaim his life, to breathe freely without the oppressive memories and fears that have become his unwelcome companions.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 8
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

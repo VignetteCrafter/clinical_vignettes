@@ -1,0 +1,198 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-04 04:22:09",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 680,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2889,
+    "output": 809,
+    "total": 3698
+  },
+  "vignette": "Aisha, a 22-year-old South Asian woman and delivery driver, has been struggling with the aftermath of a traumatic mugging that occurred six months ago. On that day, she was delivering packages in a dimly lit alley when two men approached her, forcing her to hand over her wallet and phone. She felt overwhelmed by the sense of being trapped and helpless, compounded by the presence of one man who seemed to be acting suspiciously. Since then, Aisha has developed strong triggers that evoke intense distress whenever she encounters similar situations. Being forced to do something against her will is particularly distressing for her; even the mere thought of it can lead to a surge of anxiety. The police are another trigger because their presence reminds her of that night's sense of helplessness and vulnerability. The traumatic event has deeply affected Aisha's daily life, especially as a delivery driver. She now avoids driving as much as possible, often opting for public transportation or finding other ways to avoid being alone in her vehicle. This avoidance is rooted in the belief that she will never forgive herself for not doing more to stop what happened and the persistent feeling of isolation from others who seem unaffected by similar incidents. Aisha has also turned to drug use as a way to cope with her distress, telling herself that the event did not really happen or was not that bad. This magical thinking provides temporary relief but does little to address the underlying issues. The emotional intensity she feels often occurs without clear images, leaving her in a state of heightened anxiety. During moments when Aisha experiences auditory recall of the traumatic event-such as hearing the voices of the men who mugged her-it intensifies her sense of threat. She frequently wakes up during the night to check if she is safe and always identifies escape routes before feeling comfortable anywhere, even though she knows these places are safe. The snapshots in her mind that represent moments from the traumatic event exacerbate her feelings of helplessness. Aisha's negative appraisals have significantly influenced her coping mechanisms. She believes she will never forgive herself for not doing more to stop what happened, leading her to isolate further and avoid situations that remind her of the trauma. Her sense of isolation deepens when she compares herself to others who seem unaffected by similar incidents, which fuels her reliance on drug use and magical thinking. The cycle of distress intensifies as Aisha's memories trigger intense emotions and a heightened sense of threat, leading her to engage in maladaptive strategies such as avoiding driving and using drugs. These behaviors further isolate her from others and reinforce the belief that she cannot stop bad things from happening to her. For example, on one particularly difficult day at work, Aisha encountered a police officer while making deliveries, which immediately triggered intense anxiety. She avoided further interaction by taking an alternate route home but found herself unable to relax even in the safety of her own apartment. This experience left her feeling more isolated and convinced that she cannot control such situations. The combination of these factors has significantly impacted Aisha's work performance and personal relationships. Her avoidance behaviors have led to frequent absences from work, causing tension with her supervisor. She also struggles to maintain connections with friends who do not understand the depth of her distress. Despite her efforts to cope, Aisha is finally seeking help because she feels that the cycle of anxiety and avoidance has become overwhelming. What frightens her most is the constant fear of encountering another situation where she might feel helpless again. However, she also hopes that therapy will provide a way to reclaim control over her life and find peace with what happened. In summary, Aisha's experience after the traumatic mugging has created a self-reinforcing cycle of distress and avoidance, deeply impacting her daily life as a delivery driver. The interplay between her triggers, negative appraisals, memory disturbances, sense of threat, and maladaptive strategies forms a complex network that tightens around her with each encounter.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

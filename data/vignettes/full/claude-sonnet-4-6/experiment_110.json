@@ -1,0 +1,210 @@
+{
+  "persona_id": 110,
+  "source_persona_id": 110,
+  "experiment_timestamp": "2026-05-02 14:15:40",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 60,
+    "gender": "Female",
+    "ethnicity": "North American",
+    "relationship_status": "Divorced",
+    "occupation": "Politician",
+    "trauma_type": "Accidentally caused serious injury to another",
+    "pcl5": 68
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Physical Reactivity",
+        "value": "Having strong physical reactions when something reminded you of the stressful experience"
+      },
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Humiliation",
+        "value": "I feel permanently humiliated by what happened"
+      },
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.6746,
+    "Triggers -- Memory": 0.2923,
+    "Triggers -- Negative Appraisals": 0.2016,
+    "Negative Appraisals -- Maladaptive Strategies": 0.3351,
+    "Negative Appraisals -- Threat": 0.6965,
+    "Negative Appraisals -- Memory": 0.5712,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.3201,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2839,
+    "Threat -- Memory": 0.6828,
+    "Threat -- Negative Appraisals": 0.4852,
+    "Threat -- Triggers": 0.777,
+    "Maladaptive Strategies -- Memory": 0.1177,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0912,
+    "Maladaptive Strategies -- Triggers": 0.8282,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4541,
+  "edge_density": 0.7,
+  "vignette_word_count": 816,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4239,
+    "output": 1124,
+    "total": 5363
+  },
+  "vignette": "Margaret is a sixty-year-old divorced politician who has spent three decades building a reputation as a composed, decisive public servant. Fourteen months ago, she was driving herself home from a late legislative session when, misjudging a rain-slicked intersection, her car struck a pedestrian crossing on a green light. The impact was not at high speed, but it was violent enough: the sound of the collision - a sharp, percussive crack followed by shouting from bystanders - was the last thing she registered clearly before the world seemed to compress into a narrow tunnel of shock. The man survived but sustained a fractured pelvis and permanent nerve damage to his left leg. Margaret walked away with a cervical strain that left her with intermittent neck pain for months. She was never charged. That absence of formal consequence, she came to feel, only deepened the injustice of her own survival.\n\nIn the weeks that followed, Margaret found that the memory of the accident did not behave like an ordinary recollection. When it returned - unbidden, in fragments - she did not simply see the moment; she heard the crack and the shouting as though they were occurring inside her skull, and she felt a tight, radiating ache climb up the back of her neck into the base of her skull, her body reprising the injury as though the event were still unresolved. Yet when she sat down deliberately and tried to reconstruct what had happened - to give testimony to her own attorney, or simply to understand the sequence - the memory became strangely inaccessible, slipping behind a kind of fog. This inconsistency frightened her: she was certain that the gaps in her deliberate recall were evidence that she had suppressed something incriminating, something that would confirm what she already believed about herself.\n\nWhat she believed about herself had calcified quickly and completely. Margaret was convinced that the accident had happened because of the way she drove that night - too fast, too distracted, too arrogant about her own competence after a long day of performing authority. She felt permanently humiliated: not privately, but in a way that she was sure was visible to everyone who looked at her. Worse was the guilt about inaction - she had stood at the roadside for what felt like minutes before calling emergency services, frozen, and she was certain that delay had cost the man something irreversible. She would never forgive herself for it. These appraisals did not remain static; they fed directly into her sense of ongoing danger, sharpening a vigilance about her own character that kept her in a state of chronic internal threat. The self-condemnation itself became a source of physiological arousal - her heart rate would climb, her concentration would fracture, and the shame would arrive in her body before it arrived in her thoughts.\n\nThese states of threat and self-recrimination began to drive her behaviour in ways that accumulated across months. She stopped driving entirely and refused to be a passenger in any vehicle, arranging for staff to accompany her on public transport to legislative sessions - an arrangement that required explanations she found excruciating to give. She began avoiding anything she identified as potentially stressful, which in a political career meant withdrawing from contentious committee hearings, delegating confrontational press briefings, and declining events where she might be caught unprepared. More strikingly, she had moved to suppress not only distress but any strong feeling at all, dampening positive affect along with negative, because she had learned that emotional arousal of any kind could open a door she was not willing to walk through. The avoidance narrowed her world, but it also, paradoxically, kept the trauma alive: by never processing the memory in a sustained way, she prevented any revision of the fragmented, pain-laden recollections that returned during moments of exposure. When a colleague raised their voice in a meeting - standard political theatre - the shouting would cut through her composure, and suddenly she was back at the intersection, neck aching, hearing the crack, and the self-blame would arrive with the physical memory as a single fused experience. The avoidance of triggers meant that each encounter with them, when unavoidable, hit harder; the narrowed life produced its own humiliation, confirming to her that she was diminished, which deepened the appraisals, which tightened the vigilance, which made the next trigger more potent.\n\nMargaret sought help after she declined to attend a floor vote on a transportation safety bill - a bill she had co-authored - because the subject matter felt unbearable. A trusted aide asked her, quietly, whether she was all right. She was not. What she most fears is that therapy will confirm what she already suspects: that the gaps in her memory are hiding something unforgivable. What she most hopes, though she can barely articulate it, is that she might one day drive herself home.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "persona_id": 12,
+  "source_persona_id": 12,
+  "experiment_timestamp": "2026-05-02 12:54:22",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 59,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Divorced",
+    "occupation": "Project Manager",
+    "trauma_type": "Captivity",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Entrapment",
+        "value": "Having no options"
+      },
+      {
+        "key": "Locked Spaces",
+        "value": "Being in a locked or confined room"
+      },
+      {
+        "key": "Somatic Pain (Neck)",
+        "value": "Neck pain"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      },
+      {
+        "key": "Self-Blame Rumination",
+        "value": "I dwell on what I have done wrong"
+      },
+      {
+        "key": "Overanalysing",
+        "value": "I go over and over the details of the event trying to make sense of it"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Happiness",
+        "value": "I used to be a happy person but now I am always miserable."
+      },
+      {
+        "key": "Emotional Numbness",
+        "value": "I feel dead inside"
+      },
+      {
+        "key": "Fear of Harm",
+        "value": "You can never know who will harm you"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.988,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.9505,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.7221,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.8323,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.8982,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2666,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6413,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.6305
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.5,
+  "mean_required_edge_weight": 0.7411875,
+  "edge_density": 0.4,
+  "vignette_word_count": 1568,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 28584,
+    "output": 3851,
+    "total": 32435
+  },
+  "vignette": "Clara, a 59-year-old project manager, sat in her dimly lit living room, surrounded by remnants of a life once filled with joy. Her Latin American heritage was evident in the vibrant colors of her home decor, but the spirit that once animated those colors had long since faded. The walls, once a backdrop for laughter and gatherings, now felt like a cage, echoing with her heavy sighs. Clara's trauma had left her feeling trapped, not just in her memories, but in the very spaces she occupied. The incident that had forever altered the trajectory of her life occurred years ago when, during a business trip abroad, she was taken hostage in a hotel room for several harrowing days. The memory of being locked away, powerless and alone, haunted her. Even now, the thought of confined spaces sent waves of panic through her, reminding her of that suffocating captivity. The memories were so potent that they triggered an immediate sense of threat, as if the walls were closing in again, prompting her body to respond with fear before her mind could rationalize the safety of the moment. Every time she encountered a narrow hallway or a crowded room, her heart raced as if she were facing an immediate threat, confirming her belief that danger was always lurking just around the corner. The cues led to a feeling of danger that felt as real as the original event, leaving Clara's heart racing and her breath shallow, as if she were once again locked away. Each reminder of her past captivity ignited a sense of danger that felt inescapable, as if the walls around her were closing in again, triggering the same paralyzing fear she had felt during her ordeal. In the years that followed, Clara's sense of safety eroded gradually, giving way to a constant state of hypervigilance. She felt perpetually on guard, even within the supposed sanctuary of her home, where she should have been able to relax. Having decided that she was permanently vulnerable, she walked into rooms already braced - the threat arrived with her before anything had happened. Her conviction that the world was unsafe meant that even the slightest noise or unexpected movement heightened her sense of danger, turning her environment into a minefield of potential triggers. Having decided that she was permanently vulnerable, she approached each new situation with a heightened sense of alertness, where a rustle or a shadow could easily confirm her belief that danger lurked just beneath the surface. Instead, the walls seemed to close in on her, amplifying her fear of harm. It was as if danger lurked in every shadow, every creak of the floorboards, leading her to react with alarm even when nothing was amiss. This state of tension was not just emotional; Clara often experienced a tightening in her neck, a physical manifestation of her anxiety, serving as a cruel reminder of her imprisonment. Never having stayed in a situation long enough to find out it was safe, her body had learned to react as if the threat was always present, reinforcing the idea that the danger she feared was real and ongoing. Her certainty that she was a target meant that even the most benign situations felt charged with risk, as if each encounter could trigger another episode of panic, reinforcing her belief in her own vulnerability. The belief that she couldn't trust her own judgment meant that things she would once have registered and dismissed now snagged and held her attention, turning everyday sounds into potential threats. Once Clara had concluded that the world was fundamentally unsafe, her negative appraisals magnified her anxiety, making any unfamiliar face or unexpected movement feel like a harbinger of danger. To cope with the overwhelming feelings of fear and vulnerability, Clara developed maladaptive strategies. When the threat felt this close, planning her exit from every room she entered wasn't a symptom - it was just sensible. Each reliance on these coping mechanisms reinforced her belief that she was unable to face her experiences without them, leading her to conclude that she was weaker than others who seemed to manage their lives with ease. The fact that she still needed to engage in these safety behaviors confirmed, in a wordless way, that something was fundamentally wrong with her ability to cope, deepening her negative self-appraisal. She found herself embracing magical thinking, telling herself that perhaps the event hadn't really happened, or that it wasn't as bad as she remembered. Yet each time she relied on these thoughts to shield herself from her painful memories, it only deepened her negative self-appraisal, leading her to believe that she was incapable of dealing with her trauma effectively. This self-deception was a desperate attempt to shield herself from the truth of her experience, but it only deepened her sense of isolation. Each time she used a safety behavior to get through the day, she felt the quiet accumulation of evidence that she couldn't cope without it, reinforcing her belief that she was weaker than others. However, each time she engaged in this magical thinking, it only served to confirm her negative beliefs about herself; she felt more fragile and less capable of managing her world, which in turn fed her anxiety and fear of being trapped. Clara would dwell on her perceived failings-her self-blame became an unyielding companion, feeding a narrative where she believed she had somehow invited her own suffering. The checking and the avoidance had kept her alive, in her nervous system's accounting, which meant the danger they were responding to must be real and ongoing, further deepening her negative appraisals of herself. Each time she replayed the details of her captivity, trying to make sense of the senseless, she felt the grip of despair tighten around her heart. Clara's negative appraisals spiraled further, leading her to a profound loss of happiness. She used to be a vibrant person, full of laughter and dreams, but now, she felt emotionally numb, as if she were merely existing rather than truly living. The joy she once possessed had been replaced by a pervasive sense of misery. The fear that enveloped her extended beyond her immediate surroundings; she felt as if she could never know who might harm her next. This pervasive dread not only affected how she viewed the world but also how she perceived her own safety, triggering memories of her captivity, which in turn fueled her anxiety about being trapped again. As weeks turned into months, Clara found herself avoiding situations that reminded her of that fateful time. She limited her interactions, withdrawing from friends and colleagues, fearing that any moment of entrapment could lead to another bout of panic. The more she avoided these triggers, the more entrenched her negative appraisals became, as she felt increasingly disconnected from the person she once was. \"Her conviction that something terrible could happen at any moment meant that even the most benign interactions became triggers, sending her mind racing with thoughts of possible threats.\" Each act of avoidance confirmed her fears that she was weak and fragile, reinforcing the narrative that she could not face the world without these protective barriers. Her belief that she was permanently vulnerable to danger meant that even the slightest reminder of her trauma reinforced her sense of threat, further isolating her from the world around her. It was a vicious cycle; each time she felt threatened, she would retreat further into her magical thinking and self-blame, convinced that if she just analyzed her past enough, she could prevent future harm. This cycle led her to feel that her coping mechanisms were not just necessary, but essential, further entrenching her belief that she was inadequate and destined to be trapped in her fears. Yet, with every passing day, the weight of her symptoms grew heavier, leaving her exhausted and desperate for relief. Never having stayed in a situation long enough to find out it was safe, her body had never received the evidence it needed - the threat remained as high as the day it was set, leaving her in a constant state of alertness. \"When she thought about those narrow hallways, it was as if her mind painted a vivid picture of confinement, heightening her sense of threat and making her heart pound as if she were reliving that trauma all over again.\" Eventually, Clara reached a breaking point. The pain in her neck became unbearable, and she realized she could no longer ignore the toll her trauma had taken on her life. It was this physical manifestation of her emotional turmoil that led her to seek professional help, driven by a flicker of hope that perhaps she could reclaim her happiness. What frightened her most was the thought of living in this state indefinitely, of being trapped not just by her memories, but by her own mind. As she prepared to step into therapy, Clara clung to the hope that she might find a way to break the cycle of fear, reconnect with herself, and learn to live again. \"This belief that she was a target made her hyper-aware of her surroundings, causing her to perceive every creak of the floorboards as a possible signal of impending danger.\" \"This growing dependence on safety behaviors only deepened her negative self-appraisal, as she began to see herself as someone who couldn't handle even the smallest of challenges without help.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

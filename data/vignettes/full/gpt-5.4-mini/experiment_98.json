@@ -1,0 +1,162 @@
+{
+  "persona_id": 98,
+  "source_persona_id": 98,
+  "experiment_timestamp": "2026-05-02 11:16:32",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Hairdresser",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Being Criticised",
+        "value": "Being criticised or corrected"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Blame Rumination",
+        "value": "I dwell on what I have done wrong"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1229,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2067,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2704,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.2097,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.049,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.17174,
+  "edge_density": 0.25,
+  "vignette_word_count": 723,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2816,
+    "output": 867,
+    "total": 3683
+  },
+  "vignette": "Jamal, a 58-year-old African American man who had spent most of his adult life cutting hair in a small neighborhood salon, came to treatment after his wife said she no longer recognized how withdrawn and tense he had become. The robbery had happened just after closing one winter evening, when he was locking up the shop and counting the day's cash by the counter. Two men approached from the alley, one of them smelling strongly of alcohol before either spoke, and their manner shifted from uncertain to threatening in a way Jamal still described as suspicious, like they were circling him and deciding what to do. One shoved him against the wall, demanded the money, and struck him hard enough to leave him stunned; what stayed with Jamal most was not a neat story he could tell, but flashes of the men's faces, the glint of the knife, his own hands dropping the bills, and the sound of his wife's voice in his head later asking how it had happened so fast. He said he knew what happened, but when he tried to explain it, the words would not come; it was all \"just pictures,\" as if the scene kept arriving in fragments he could not arrange into language. Those pictures replayed like a film over and over, especially at night, and the more they returned, the more he found himself scanning the street for people acting suspiciously and tensing whenever he caught alcohol on someone's breath or coat. \n\nIn the weeks that followed, Jamal noticed that criticism and correction began to sting in a new way. In the salon, if a customer complained that he had cut too much hair off one side, or if a fellow stylist casually corrected his technique, he felt the same hot rush of shame and danger that had come with the robbery, as though being wrong in front of another person might somehow make him vulnerable again. Those moments sent him back to the alley in his mind: the sudden threat, the shove, the helplessness, the pictures that would not stay still. He came to dread the return of those images, because once they started he would spend hours trying to force them away, clenching his jaw and telling himself not to think about it, not to picture the knife, not to remember the smell of alcohol on the man's breath. Yet the harder he tried to suppress it, the more forcefully it seemed to break through, and afterward he would dwell on what he had done wrong-whether he should have left the shop earlier, whether he should have looked more alert, whether he had somehow invited it by not being careful enough. That self-blame made him even more watchful in public, and the watchfulness kept the event alive; every suspicious glance on the sidewalk, every man speaking too loudly near the storefront, every whiff of liquor at the end of the day pulled him back into the same frightened state.\n\nBy the time he sought help, Jamal had narrowed his life to an effort to avoid other people as much as possible. He stopped lingering after work, no longer accepted invitations from longtime friends, and let his wife handle errands that would have brought him into crowded stores or onto busy blocks. At the salon he still worked, but he kept to the chair, moved quickly between clients, and avoided conversation that might feel like criticism. Even there, with scissors in hand and the familiar smell of shampoo in the air, he watched the door too often, bracing whenever someone entered looking edgy or uncertain. He had come to believe that if he stayed guarded enough and kept his thoughts pushed down, he could prevent the memories from taking over and could avoid the kind of situation that had trapped him once before. Instead, the isolation gave the memories more room to play, and the memories made him more eager to withdraw and more easily startled by the very cues that reminded him of the mugging. By the time his wife insisted he speak to someone, Jamal was exhausted by the loop of fear, blame, and vigilance, and what he wanted most was to stop feeling that every critical remark, every smell of alcohol, and every suspicious stranger meant danger was about to begin again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

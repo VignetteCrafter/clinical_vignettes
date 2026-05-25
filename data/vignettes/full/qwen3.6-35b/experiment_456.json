@@ -1,0 +1,173 @@
+{
+  "persona_id": 456,
+  "source_persona_id": 456,
+  "experiment_timestamp": "2026-05-03 23:38:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 48,
+    "gender": "Female",
+    "ethnicity": "African",
+    "relationship_status": "Married",
+    "occupation": "Rabbi",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 41
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      },
+      {
+        "key": "Being Watched",
+        "value": "Feeling watched or observed"
+      },
+      {
+        "key": "Media / News",
+        "value": "Related news"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Reminders",
+        "value": "Being reminded of the event by others"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Night Vigilance",
+        "value": "I find it harder to feel safe at night than during the day"
+      },
+      {
+        "key": "Scanning for Danger",
+        "value": "I constantly scan my surroundings for signs of danger"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      },
+      {
+        "key": "No Good Ahead",
+        "value": "Nothing good can happen to me anymore"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1436,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.4307,
+    "Threat -- Triggers": 0.1198,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2119,
+    "Maladaptive Strategies -- Triggers": 0.7381,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.32882,
+  "edge_density": 0.25,
+  "vignette_word_count": 629,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2651,
+    "output": 757,
+    "total": 3408
+  },
+  "vignette": "Amara, a forty-eight-year-old African American rabbi serving a multicultural congregation in Atlanta, had spent three years trying to outrun the day a coordinated explosion at a nearby municipal plaza shattered her community. She had been coordinating a solidarity march when the detonation ripped through the afternoon air, hurling her against a stone fountain and filling her lungs with acrid smoke. In the immediate aftermath, as emergency responders cordoned off the perimeter, she felt an inescapable sensation of being watched, convinced that every figure in uniform was tracking her movements. Her chronic state of threat-marked by an inability to trust that she was safe and a constant need to scan the perimeter-meant that environmental cues were instantly pathologized. When she now heard a car backfire or saw a documentary featuring industrial accidents on the evening news, these auditory blasts and media reports immediately triggered a visceral reliving of the explosion. The persistent inability to trust that she was safe, even when her husband gently reassured her, gradually poisoned her outlook. This chronic state of dread convinced her that she had to be especially careful because danger could materialize without warning, and that nothing good could happen to her anymore. Her own fear of the dark compounded the collapse of her self-assurance; she found it distinctly harder to feel safe at night than during the day, a discrepancy that left her isolated in the dark hours. What frightened her most was the conviction that she would never forgive herself for not doing more to stop the attack, a belief that quickly reshaped how she navigated her daily life. Because she was certain she had failed her community, Amara began to withdraw from every situation that might force her to confront the anniversary. She avoided invitations to speak at synagogue functions, actively sidestepping conversations with congregants who tried to remind her of the event by others who kept asking about the memorial. When her husband attempted to initiate physical intimacy, she found herself pulling away and refusing sex, believing that her lingering tension made her presence unbearable. The only coping mechanism that felt remotely controllable was her constant need to check the sanctuary's side alleys and parking lots before she could even unlock the main doors. These precautions, however, quickly cemented her worst beliefs. By constantly scanning the environment for signs of threat, she inadvertently reinforced her conviction that she had to remain on guard, convincing her that her hypervigilance was the only thing keeping catastrophe at bay. The avoidance of social and physical closeness further deepened her despair, convincing her that she was fundamentally unwhole and that no good lay ahead for her life. As her routines narrowed, the cycle tightened: her avoidance and monitoring made the world feel increasingly hostile, which in turn validated her guilt and her belief that she was uniquely vulnerable to harm. Her relentless scanning also kept her nervous system permanently tuned to environmental cues, meaning that routine events quickly escalated into alarms. When a delivery truck backfired on her way to the rabbi's study, the sudden bang immediately mirrored the original explosion, bypassing any rational analysis and sending her heart into a frantic rhythm. The more she monitored her surroundings for danger, the more heavily the weight of the past pressed on her present, ensuring that every media report or loud noise felt like a direct continuation of the disaster. By the time she finally sat in my office, the exhaustion of managing this self-reinforcing loop had become her primary symptom. She hoped to reclaim the steady confidence she once carried as a spiritual leader, but what she feared most was that the feeling of being watched would follow her forever, making it impossible to trust even her own home or her own mind again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

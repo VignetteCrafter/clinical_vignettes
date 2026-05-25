@@ -1,0 +1,183 @@
+{
+  "persona_id": 83,
+  "source_persona_id": 83,
+  "experiment_timestamp": "2026-05-02 16:24:14",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 61,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Bus Driver",
+    "trauma_type": "Witnessed other trauma",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual/Bodily Cues",
+        "value": "Blood"
+      },
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Grief Reminders",
+        "value": "Anything that reminds me of someone I have lost"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Full Sensory Reliving",
+        "value": "When the memory comes back it feels completely real across all my senses at once"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Life Not Worth Living",
+        "value": "I am not sure my life is worth living anymore"
+      },
+      {
+        "key": "Failed to Protect",
+        "value": "I should have protected others and I failed"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0523,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1763,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.8235,
+    "Negative Appraisals -- Triggers": 0.0392,
+    "Memory -- Maladaptive Strategies": 0.1811,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.1953,
+    "Memory -- Triggers": 0.8846,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3022,
+    "Maladaptive Strategies -- Triggers": 0.5552,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.38327,
+  "edge_density": 0.5,
+  "vignette_word_count": 845,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 7329,
+    "output": 13036,
+    "total": 20365
+  },
+  "vignette": "Maria, a 61-year-old bus driver, had always prided herself on her composure and capability, navigating the bustling streets of her city with practiced ease. That changed abruptly eighteen months ago when, stopped at a busy intersection on her route, she witnessed a horrific car accident. A speeding vehicle careened into another, flipping it violently. Through her bus window, Maria watched in frozen horror as first responders pulled a small, critically injured child, bleeding profusely, from the twisted metal. The sight of the blood on the child's face, the crash imagery of the mangled cars, and her overwhelming sense of loss of control - stuck in her bus, unable to move, unable to help - seared themselves into her memory.\n\nIn the weeks and months that followed, the memory of the accident began to reassert itself with terrifying intensity. Sometimes, the entire scene would flood her mind, feeling completely real across all her senses at once, as if she were back there, smelling the burning rubber and hearing the sirens. At other times, she would experience the full emotional devastation without any clear image, a visceral emotion without image that left her gasping. What was most distressing was how these memories consistently felt like they were happening right now rather than something that is over, making it impossible to distance herself from the trauma. Because these memories were so vivid and immersive, they left her acutely attuned to any hint of similar danger, making her hyper-aware of sounds like distant sirens or the screech of tires, which would instantly pull her back into a state of alarm. These vivid and intrusive memories often led Maria to believe, with a heavy heart, that she would never forgive herself for not doing more to stop what happened, a profound inaction guilt that gnawed at her.\n\nThe persistent and harrowing quality of her memories directly fueled these painful self-recriminations. The way the accident replayed itself, feeling so immediate and real, constantly reinforced her belief that she failed to protect the child, deepening her guilt. This pervasive sense of guilt and failure, her negative appraisals, in turn, profoundly shaped how she coped. Indeed, the very conviction that she should have done more, that she was fundamentally flawed for her inaction, seemed to compel her mind to revisit the traumatic scene over and over, as if to find irrefutable proof of her failure within the memory itself. Maria started to develop various maladaptive strategies to manage her distress. She began to perform elaborate mental rituals, counting streetlights or repeating specific phrases, which she had come to believe were a form of magical prevention, a way to mentally ward off future bad things from happening again. She also found herself increasingly sensitive to any reminders of her perceived failure; even a fleeting thought of the accident could trigger a cascade of guilt. This meant that her negative self-appraisals actually made her more susceptible to being triggered by cues related to the accident, like seeing similar car models or hearing sirens, which she would then interpret through the lens of her guilt.\n\nThe ever-present threat of her memories bursting forth also drove many of her avoidance behaviours. The sheer intensity of the memory often became too much to bear, leading Maria to pull away from people and situations. She started to avoid being touched by her husband, even a comforting hand on her arm, because any physical contact felt like it might shatter her fragile composure and unleash another flashback. This avoidance, however, had a perverse effect; by trying to push away the memories, they often felt more potent and out of her control, ironically strengthening their power. Consequently, these avoidance strategies, intended to protect her, only served to reinforce her belief that her life was now irrevocably broken, leading her to feel increasingly that her life was not worth living anymore. This deepened sense of despair further entrenched her avoidance, creating a tight, self-perpetuating cycle.\n\nHer daily life as a bus driver became a minefield of triggers. The sight of cars hit by accident on the news, or even a minor fender bender on her route, would immediately plunge her back into the horror, resurrecting her profound sense of inaction guilt. This overwhelming guilt, in turn, fueled her defensive behaviours. She started taking longer, less direct routes, even if it meant delays, just to avoid grief reminders like passing by the hospital where the child was taken, or the intersection itself. This constant effort to avoid triggers made her job far more stressful and exhausting, and her husband had noticed her growing distance and the increasing chill in their physical intimacy. Her avoidance behaviours, while offering momentary relief, also subtly primed her to be more alert for potential triggers, creating a heightened state of vigilance that made her more reactive to everyday sights and sounds. Maria felt trapped, constantly reliving the past, weighed down by guilt, and utterly alone, which is what finally compelled her to seek help, desperately hoping to find a way out of the suffocating grip of her past.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

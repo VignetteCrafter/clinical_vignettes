@@ -1,0 +1,198 @@
+{
+  "persona_id": 398,
+  "source_persona_id": 398,
+  "experiment_timestamp": "2026-05-02 20:24:10",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Married",
+    "occupation": "Welder",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 60
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Auditory (Cars)",
+        "value": "Car sounds"
+      },
+      {
+        "key": "Somatic (Breathlessness)",
+        "value": "Difficulty breathing or feeling short of breath"
+      },
+      {
+        "key": "Media Exposure",
+        "value": "Related media content"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Talking",
+        "value": "Talking with others about the event or its aftermath"
+      },
+      {
+        "key": "Redirection",
+        "value": "I think of something else"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Story Feels Unreal",
+        "value": "The memory is so extreme it is hard to believe it actually happened to me"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5949,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.2565,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.426,
+    "Negative Appraisals -- Threat": 0.5027,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.1993,
+    "Memory -- Maladaptive Strategies": 0.1369,
+    "Memory -- Threat": 0.6444,
+    "Memory -- Negative Appraisals": 0.6743,
+    "Memory -- Triggers": 0.0498,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1416,
+    "Maladaptive Strategies -- Memory": 0.9598,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6553,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4367916666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 627,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3000,
+    "output": 787,
+    "total": 3787
+  },
+  "vignette": "Kiet arrived in the United States in 1979, a young man carrying a weight he could not name. Now seventy-four, a retired welder living in a quiet suburb with his wife, he still felt the war in his bones. His hands, calloused from decades of metalwork, would tremble when a car backfired outside. He had been a civilian in a small village in Laos when the bombs fell; he remembered the sudden, crushing pressure in his chest as he ran for cover, the way the air itself seemed to vanish. He had survived, but a part of him had never left that field. The sound of a car engine-any car-would send a jolt through him, and he would find himself short of breath, his lungs seizing as if the sky were falling again. He had come to believe that this was his fault, that he had acted carelessly, that if he had been faster, quieter, more alert, the bombing would not have happened. He was certain that the people responsible had faced no consequences, and the injustice of it burned in him, a low, constant ember.\n\nWhen the car sounds came, Kiet would immediately turn his mind away. He would think of something else-the garden he used to keep, the welds he had perfected-anything to avoid the memory. He refused to talk about the war with anyone, not even his wife, because speaking about it felt like opening a door he could never close again. The memory itself felt strange to him, like it belonged to someone else, a story so extreme it was hard to believe it had actually happened to him. He only remembered fragments-the flash, the heat, the sound of a woman screaming-and the gaps in the picture made him doubt his own mind. He had begun to avoid open spaces, preferring the cramped familiarity of his garage, where the walls felt like they held him together. This habit had cost him; he no longer joined his wife on walks to the market, and she had stopped asking.\n\nThe memory would surface unbidden, and with it came a spike of hypervigilance. Kiet would find himself scanning the street from his window, his hands clenched, his concentration shattered. At night, he had difficulty falling asleep because he felt he needed to stay alert, as if the danger were still out there, waiting. This constant watchfulness meant that every unexpected sound-a neighbor's car, a delivery truck-became a trigger, pulling him back into that moment of breathless terror. The more he tried to redirect his thoughts, the more alien the memory felt, and the more he blamed himself for not doing more. He had come to believe that the war was a punishment for his own failings, and that belief made the triggers more frequent, more potent. A documentary on the news, a headline about Laos-he would change the channel, but the image would already be burned into his mind.\n\nThe cycle tightened over the years. The more he avoided, the more fragmented and unreal the memory became, and the more convinced he grew that he had done something wrong. This self-blame fed his sense of threat, which made him more vigilant, which made the triggers more frequent. He had stopped leaving the house for anything but the most necessary errands, and even then, he would hold his breath until he was back inside. His wife had begun to worry, and it was her quiet, persistent concern that finally brought him to a clinic. He sat in the waiting room, his hands on his knees, listening to the distant hum of traffic. He was afraid that talking about it would make it real, but he was more afraid of what he might become if he did not.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

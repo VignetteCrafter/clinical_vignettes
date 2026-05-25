@@ -1,0 +1,226 @@
+{
+  "persona_id": 464,
+  "source_persona_id": 464,
+  "experiment_timestamp": "2026-05-02 23:23:41",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 24,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "In a relationship",
+    "occupation": "Diplomat",
+    "trauma_type": "Civilian in war zone",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Feeling Vulnerable",
+        "value": "Feeling emotionally vulnerable"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Compulsive Exercise",
+        "value": "I push myself to exercise excessively"
+      },
+      {
+        "key": "Concealing Clothing",
+        "value": "wear concealing clothing to avoid being noticed"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Flashbacks",
+        "value": "Suddenly feeling or acting as if the stressful experience were actually happening again"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Olfactory Recall",
+        "value": "When I think about the frightening event I can sometimes smell things that I smelt when the frightening event happened."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.5584,
+    "Triggers -- Threat": 0.7284,
+    "Triggers -- Memory": 0.4112,
+    "Triggers -- Negative Appraisals": 0.4645,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2417,
+    "Negative Appraisals -- Threat": 0.5599,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4778,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4904,
+    "Memory -- Negative Appraisals": 0.3704,
+    "Memory -- Triggers": 0.5954,
+    "Threat -- Maladaptive Strategies": 0.459,
+    "Threat -- Memory": 0.4599,
+    "Threat -- Negative Appraisals": 0.6963,
+    "Threat -- Triggers": 0.0321,
+    "Maladaptive Strategies -- Memory": 0.4373,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9638
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.75,
+  "mean_required_edge_weight": 0.49665625,
+  "edge_density": 0.8,
+  "vignette_word_count": 1843,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 33501,
+    "output": 5357,
+    "total": 38858
+  },
+  "vignette": "Aarav, a 24-year-old diplomat of South Asian descent, sat in the quiet corner of a café, his fingers nervously tracing the rim of his coffee cup. He had been back from his posting in a war-torn region for several months, yet the scars of his experiences clung to him like a shadow. During his time in the region, he had witnessed the chaos of conflict up close; the sound of explosions and the smell of smoke were etched into his memory. The constant threat he felt during those harrowing moments amplified his sense of danger, leading him to believe that he was forever at risk, and this notion pushed him to develop coping strategies that he thought would keep him safe. The bombings and the loss of life had stripped away the veneer of safety he once took for granted. As the memories of those explosions replayed in his mind, they heightened his sense of threat, leaving him on edge and making even mundane sounds feel like potential triggers for panic. Now, even the faintest sound of a car backfiring could send him spiraling into a state of panic, feeling as if he were back in that chaotic environment. To cope with this overwhelming threat, Aarav began exercising excessively, believing that pushing his body to its limits might distract him from the anxious thoughts and feelings that the sounds evoked. After the trauma, Aarav often found himself feeling emotionally vulnerable and isolated, unsure of whom to trust. This sense of vulnerability was a constant companion, leading him to avoid social situations where he might encounter strangers. In an attempt to cope with this overwhelming sense of threat, Aarav had developed maladaptive strategies that he thought might provide him some relief. He found himself exercising excessively, pushing his body to the limits, convinced that physical exertion would help him escape his turbulent thoughts. When the threat of panic loomed large, he believed that these physical outlets were essential to managing his fear, as they provided a temporary distraction from the anxious thoughts that plagued him. Yet, at the end of the day, the relief was fleeting. He also turned to drugs, believing that they could numb the memories that haunted him. These choices, however, only deepened his feelings of hopelessness and further estranged him from his partner, who grew increasingly concerned about his well-being. Aarav often wore concealing clothing, hoping to blend into the background, terrified that attention would draw him back into a world he desperately wanted to escape. His memories of the traumatic events remained vivid and detailed, yet he struggled to articulate them. Moments would arise where he would feel as if he were reliving the explosion, the sounds and smells flooding back in a rush that left him breathless. Each vivid memory not only haunted him but also solidified his belief that he was somehow responsible for the trauma, deepening his sense of hopelessness and further entrenching his negative self-appraisal. This belief that he was to blame made him hyper-aware of his surroundings, turning ordinary sights and sounds into reminders of his past trauma, which only intensified his anxiety and avoidance. He could almost smell the acrid smoke again, a cruel reminder of his past that triggered an intense sense of threat. This recollection of the past reinforced a pervasive belief that he could not trust safety, even when reassured by friends and family. The continuous threat to his sense of safety led him to internalize the idea that he was fundamentally vulnerable, and this belief made him feel as though he could never truly relax or trust anyone again. They would tell him he was safe now, but he could not shake the feeling that danger lurked just around the corner. His negative view of the world confirmed this feeling, making even harmless situations seem threatening and reinforcing the need to avoid places or people that might trigger the panic he feared. He started interpreting the most innocuous encounters as potential threats, convinced that danger was lurking in every corner, which led him to withdraw further into himself and isolate from others. This lack of faith in his surroundings seeped into his interactions, making him wary of others and paranoid around strangers. Aarav's negative appraisals of himself and the world around him created a self-perpetuating cycle. \"Each recollection intensified his belief that he was fundamentally vulnerable, making the world around him feel unsafe and confirming his negative appraisals of himself.\" He had lost faith in people, convinced that there was something intrinsically flawed within him that led to the trauma he experienced. This negative appraisal of himself made it feel reasonable to seek relief through maladaptive strategies, as he thought that numbing his emotions or pushing his body to the limits might somehow dull the pain of his perceived inadequacy. This belief in his own inadequacy fueled his drug use and excessive exercise, as he sought to escape the guilt and hopelessness that had become his new reality. The more he believed that he was at fault, the more he felt threatened by the world, interpreting ordinary encounters as potential dangers. This mindset led to a constant state of hyper-vigilance, where even mundane interactions became fraught with anxiety and mistrust. As he navigated through the day-to-day, Aarav felt trapped in a web of memories that kept him tethered to his trauma. These memories loomed over him, making it feel as if the danger he had faced was still present, compelling him to avoid any situation that might force him to confront the past. The vivid recollections not only reminded him of the danger he had faced but also reinforced his belief that he had no future and that others could not be trusted. Each time he recalled those moments, he felt the tightening grip of fear, leading him to avoid situations that might trigger those memories. The cycle of avoidance, memory, and negative appraisal felt inescapable, leaving him with the haunting knowledge that he was stuck in a loop. \"Yet, the more he engaged in these maladaptive strategies, the more he felt the threat of panic looming over him, reinforcing his belief that he was in constant danger.\" Despite these struggles, it was the love for his partner that eventually prompted Aarav to seek help. \"Each time he found himself in public, the lurking threat made him hyper-aware of his surroundings, interpreting ordinary interactions as potential dangers that he had to evade.\" He realized that his coping mechanisms were driving a wedge between them, and he was terrified of losing the one person who truly cared for him. \"The constant threat he felt from these reminders further entrenched his negative view of himself, leading him to feel that he could never truly trust anyone or anything again.\" Aarav longed for a way to break free from the chains of his past, to rebuild trust in himself and the world, and to find a path toward healing. \"With every intrusive flashback, the threat of his past felt immediate and real, leading him to recoil from situations that could trigger those memories.\" He wanted to reclaim his life, to feel safe again, and most importantly, to believe that the future could hold something better than what he had experienced. \"The more he used these strategies to cope, the more he felt the threat of losing his partner, amplifying his sense of inadequacy and isolation.\" \"In those moments, the trigger of the backfire would take hold of him, leading him to exercise excessively afterwards, believing that pushing his body to its limits might distract him from the anxious thoughts and feelings the sound evoked.\" \"Each time the panic arose, it drove him to engage in these maladaptive strategies, as he believed that only through physical exertion could he escape the haunting memories that threatened to overwhelm him.\" \"These memories would often surface unexpectedly, dragging him back into the chaos, and leaving him convinced that he was somehow to blame for what had happened.\" \"His belief that he was flawed only deepened his reliance on drugs and excessive exercise, as he sought to escape the guilt and hopelessness that haunted him.\" \"His attempts to avoid drawing attention were rooted in a belief that he was unsafe and that others would see his vulnerabilities, which only served to reinforce his negative self-image.\" \"His belief that he could not trust anyone only confirmed his sense of threat, making him interpret even casual conversations as potential dangers.\" \"This belief in the world being unsafe made him hyper-vigilant, with each interaction felt like a test of his ability to navigate a landscape fraught with peril.\" \"He had begun to realize that the ongoing threat he felt was driving a wedge between them, and he feared that his maladaptive strategies would lead him to lose the very support he needed.\" \"The sound of a car backfiring would send him spiraling, each instance pulling him back into the horror of his experiences, reinforcing his belief that he was still in danger and driving him to find ways to cope with the overwhelming anxiety that followed.\" \"Each trigger would not only evoke the memory of the traumatic events but also amplify the sense of threat he felt, making him believe he was still trapped in that violent world.\" \"Whenever these memories surfaced, they felt so real that they reignited the threat he thought had faded, bringing with them a wave of anxiety that he couldn't shake.\" \"The reemergence of these memories made him question his worth, leading him to conclude that he was flawed, a belief that only compounded his feelings of inadequacy and despair.\" \"His negative appraisal of himself left him believing that he was unworthy of connection, which made it feel reasonable to withdraw from situations where he might be judged or exposed to risk.\" \"The thought that he could be exposed and vulnerable reinforced his negative self-image, leading him to view every interaction as a potential threat to his fragile emotional state.\" \"He realized that the ongoing sense of threat and his maladaptive coping strategies were creating an insurmountable barrier between them, making him fear that he would lose the one person who truly understood him.\" \"He hoped to move beyond the memories that haunted him, feeling that if he could confront them, perhaps the threat they posed could finally be diminished.\" \"When those sounds echoed around him, they triggered a desperate need to escape, leading him to exercise excessively in an attempt to outrun the anxiety they brought on.\" \"After each recollection emerged, he couldn't help but think that if he had acted differently, perhaps the chaos wouldn't have unfolded, reinforcing a belief that something was fundamentally wrong with him.\" \"With this constant sense of threat looming over him, he felt compelled to withdraw from social situations, as engaging with others seemed like an invitation for danger.\" \"To cope with this overwhelming sense of danger, he turned to drugs, believing that numbing his emotions would help shield him from the anxiety that threatened to engulf him.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 16
+    },
+    {
+      "passed": false,
+      "violation_count": 16
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

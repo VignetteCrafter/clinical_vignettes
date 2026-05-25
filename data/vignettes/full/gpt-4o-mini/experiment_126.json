@@ -1,0 +1,218 @@
+{
+  "persona_id": 126,
+  "source_persona_id": 126,
+  "experiment_timestamp": "2026-05-02 15:51:15",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 47,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Clergy/Pastor",
+    "trauma_type": "Torture",
+    "pcl5": 53
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Gustatory (Taste)",
+        "value": "A specific taste associated with the event"
+      },
+      {
+        "key": "Affective Expression",
+        "value": "Crying"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Restrict Eating",
+        "value": "control eating strictly to feel in control"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      },
+      {
+        "key": "Body Reacts Before Mind",
+        "value": "My body reacts to danger before I have even had time to think"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      },
+      {
+        "key": "Guilt on Recall",
+        "value": "When I remember the event I feel intense guilt"
+      },
+      {
+        "key": "Partial Clarity",
+        "value": "Some moments of the event are extremely clear while others are completely blank"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "Hopelessness",
+        "value": "I have no future"
+      },
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.718,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.1592,
+    "Triggers -- Negative Appraisals": 0.3485,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8015,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.7935,
+    "Negative Appraisals -- Triggers": 0.8451,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.7779,
+    "Memory -- Negative Appraisals": 0.4754,
+    "Memory -- Triggers": 0.8431,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.7705,
+    "Threat -- Triggers": 0.7735,
+    "Maladaptive Strategies -- Memory": 0.7402,
+    "Maladaptive Strategies -- Negative Appraisals": 0.4662,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9823
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 0.7142857142857143,
+  "mean_required_edge_weight": 0.6782071428571428,
+  "edge_density": 0.7,
+  "vignette_word_count": 1515,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 28313,
+    "output": 3965,
+    "total": 32278
+  },
+  "vignette": "Asha, a 47-year-old South Asian woman, had dedicated her life to serving as a clergy member in her community. Her faith had always been a source of strength, but it was now eclipsed by the shadows of a traumatic past that haunted her every day. Years ago, she was subjected to torture during a politically motivated conflict in her home country, an experience that left her grappling with fragmented memories and an overwhelming sense of guilt. The taste of the stale bread served during her captivity often triggered visceral responses, causing her to feel as if she were back in that dark place. Each time she encountered that taste, her body would react before her mind could catch up, pushing her into a hypervigilant state where she felt the weight of danger lurking around every corner. In the months that followed her traumatic experience, Asha had developed strict control over her eating habits. She believed that by restricting her food intake, she could maintain a semblance of control over her life, which felt increasingly chaotic. This maladaptive strategy, however, only served to amplify her feelings of hopelessness. Each time the taste of stale bread triggered memories of her captivity, Asha felt compelled to restrict her eating even more, believing that by controlling her food intake, she could somehow manage the chaos within her mind. In those moments, the taste of stale bread ignited not just memories, but also a profound need to reassert control, leading her to believe that by restricting her eating, she could push away the emotional turmoil that threatened to engulf her. She had come to think that not only was she incapable of handling the trauma, but also that she could never reclaim the future she once envisioned for herself. Conversations about her past would often lead her to tears; she would suppress her thoughts and emotions, believing that if she did not think about the trauma, it would somehow lose its power over her. Yet, the memories of her ordeal were fragmented, surfacing in disconnected pieces that felt like a puzzle she could never solve. Some moments were excruciatingly clear, while others remained shrouded in darkness. Each recollection brought with it an avalanche of guilt, leaving her feeling as if she had somehow failed those who had endured the same fate. Once the memory had surfaced, it felt as if the danger was still present-her heart raced and her surroundings blurred, as if she were back in that moment, trapped and vulnerable, not just recalling past events but living through them all over again. Once the memories emerged, they flooded her with a sense of danger, making her feel as though she was still there, trapped and vulnerable, as if the trauma were happening all over again. Each time a memory surfaced, it carried with it a visceral threat that felt immediate and real, as if the danger had simply shifted from the past into her present, leaving her on high alert. This guilt fed into her negative appraisals, convincing her that she was no longer capable of fulfilling her pastoral duties or connecting with her congregation as she once had. As her self-doubt deepened, even the most innocuous reminders of her past-like a conversation about community support-transformed into triggers that magnified her sense of inadequacy, reinforcing her belief that she was unfit to lead and exacerbating her avoidance of these discussions. \"The more she restricted her eating in response to these triggers, the more she found herself consumed by guilt and inadequacy, reinforcing her belief that she could not cope with the emotions that arose from her past.\" Feeling unworthy and incapable, Asha began to avoid her pastoral duties altogether, thinking that if she stayed away, she would prevent further disappointment for herself and her community. \"This belief that she was unworthy meant that once she encountered these triggers, they felt even more threatening, as if confirming her worst fears about herself and her abilities.\" Each time she withdrew from her responsibilities, she convinced herself that it was a means of self-protection, yet this avoidance only reinforced her fear, as never facing her duties meant that her sense of threat remained unchallenged and ever-looming. \"The more she internalized this belief, the more ordinary reminders of her past took on a weight that felt unbearable, ensuring that her triggers became sources of heightened anxiety.\" Asha felt trapped in a cycle of despair; every time she recalled the events of her past, she was reminded of her limitations, which only intensified her belief that she could not trust in her own safety or that of her community. This conviction that she couldn't trust herself meant that when memories arose, even the most mundane situations began to feel threatening, as if they were a prelude to further trauma waiting to strike. Her experiences had cultivated a deep-seated mistrust of her surroundings. Asha often found herself scanning her environment for signs of danger, hyper-aware of the people around her. This hypervigilance was a response to her past experiences, yet it never afforded her the comfort she sought; instead, it perpetuated a constant state of alertness, convincing her that the threat was still there, lurking just beneath the surface. This hypervigilance was exhausting, and it compounded her feelings of hopelessness and isolation. She noticed that her inability to trust safety extended beyond her immediate environment. Even when her friends or family reassured her of their support, she struggled to believe in their sincerity. This pervasive sense of threat colored her perception of the world and fed back into her negative beliefs. Asha felt as though she existed in a perpetual state of fear, where even the simplest interactions could spark anxiety and a desire to withdraw. As time passed, Asha's maladaptive strategies only reinforced her negative appraisals and heightened her sense of threat. The more she avoided thinking about her trauma, the more she felt trapped in her own mind, caught in a loop of guilt and despair. This avoidance only reinforced her sense of threat; by not confronting her memories, she never allowed herself the opportunity to challenge the belief that danger was an ever-present reality, keeping her in a state of fear and vigilance. \"Her avoidance created a feedback loop, where each act of retreat validated her fears, convincing her that the threats she sensed were not only real but also insurmountable.\" Each time she attempted to suppress her memories, it felt as if they were only pushed deeper into her psyche, waiting to resurface with greater intensity. \"The more she engaged in avoidance strategies, the less evidence she had that her fears were unfounded, solidifying the sense that danger was a constant presence in her life.\" The interplay between her fragmented memories, feelings of unworthiness, and hypervigilance created an environment where she felt she had no choice but to retreat further into herself. \"Each act of avoidance only deepened her negative self-appraisal, confirming her belief that she was too fragile to handle her responsibilities.\" In retreating, she never allowed herself the opportunity to test whether the dangers she perceived were real, which only solidified her belief that her instincts were always correct, and that the world outside remained a perilous place. This retreat only heightened her sense of threat; the more she isolated herself, the more convinced she became that the world outside was dangerous and untrustworthy. During a recent pastoral meeting, a discussion about community resilience brought Asha's traumatic memories flooding back, overwhelming her with emotion. She felt the familiar taste of stale bread in her mouth, a reminder of her past that left her feeling vulnerable and exposed. It was in this moment of realization that Asha understood she could no longer bear this burden alone. Overwhelmed by the weight of her experiences and longing for relief, she finally reached out for help, hoping to reclaim her sense of safety and purpose. As she sat in the therapist's office, her heart raced with fear about the journey ahead, but deep down, Asha also felt a flicker of hope-perhaps this was the first step towards healing. \"This belief that she was unworthy became a lens through which her memories were filtered, making every recollection of her trauma feel more vivid and undeniable, as if they were proof of her failure to protect herself and others.\" \"The constant sense of danger that accompanied her vigilance only deepened her negative self-beliefs, convincing her that she was fundamentally flawed and incapable of achieving safety in her life.\" \"The longer she avoided confronting her trauma, the more her body remained on high alert, convinced that the danger she feared was real and imminent, which solidified her reluctance to engage with her past.\" \"These safety behaviors, while intended to shield her from pain, only added to her negative self-perception, reinforcing the belief that she was fragile and in need of constant protection.\" \"When the taste of stale bread triggered memories of her captivity, Asha would restrict her eating even more, believing that controlling her food intake allowed her to manage the chaos within her mind.\"",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    }
+  ]
+}

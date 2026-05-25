@@ -1,0 +1,154 @@
+{
+  "persona_id": 231,
+  "source_persona_id": 231,
+  "experiment_timestamp": "2026-05-02 18:17:51",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 37,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Married",
+    "occupation": "Psychologist",
+    "trauma_type": "Terrorism",
+    "pcl5": 69
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Control",
+        "value": "Lack of control"
+      },
+      {
+        "key": "Nighttime/Dark",
+        "value": "Night-time or waking up in the dark"
+      },
+      {
+        "key": "Auditory/Threat",
+        "value": "Gunshot noise"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Fantasy Escape",
+        "value": "I drift off into a world of my own"
+      },
+      {
+        "key": "Substance Use",
+        "value": "I drink alcohol, take medication or use drugs"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      },
+      {
+        "key": "Unrecognisable Self",
+        "value": "The person I have become is unrecognisable to me"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6911,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0543,
+    "Negative Appraisals -- Maladaptive Strategies": 0.1503,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1429,
+    "Maladaptive Strategies -- Triggers": 0.5959,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.3269,
+  "edge_density": 0.25,
+  "vignette_word_count": 645,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2874,
+    "output": 5640,
+    "total": 8514
+  },
+  "vignette": "Ravi, a 37-year-old South Asian male psychologist, sat across from me, his posture stiff, a weariness etched onto his face that belied his relatively young age. Married with a successful career, he described a life that, from the outside, appeared stable, yet internally, he felt a profound and growing disconnect. His struggles began intensely after a harrowing experience two years prior, when he was caught in a coordinated terrorist attack during a professional conference abroad. He recalled the sudden, deafening gunshot noise that shattered the evening calm, the terror of being trapped in a darkened hotel lobby as the lights flickered and died, and the absolute, paralyzing loss of control as he huddled, convinced his life was ending.\n\nSince that night, the world had fundamentally shifted for Ravi. The pervasive sense of threat that accompanied nighttime hours, or any sudden auditory disturbance, only reinforced his profound belief that the world was a dangerous place. Each time he felt that familiar loss of control - whether a demanding client or an unexpected traffic jam - it solidified his conviction that he couldn't stop bad things from happening to him. He found himself increasingly wary, his mind constantly scanning for threats, even in his quiet suburban neighbourhood.\n\nAs these triggers became more frequent and intense, Ravi started developing various coping mechanisms. When the darkness fell, bringing with it the familiar anxiety of nighttime, he would often reach for a glass of whisky, using substance use to numb the rising panic, sometimes even taking prescribed sedatives he had been given for travel anxiety. The sudden, unexpected sound of a car backfiring, mimicking a gunshot noise, would send a jolt through him, immediately prompting him to avoid anything that could be stressful for the rest of the day, cancelling appointments or retreating home. Convinced that the world was a dangerous place and that he couldn't stop bad things from happening, Ravi increasingly found himself avoiding anything that could be stressful, declining social invitations and even postponing challenging cases at work. The despair of feeling like the person he had become was unrecognisable to him often led him to drift off into a world of his own, losing himself in daydreams or online forums, anything to escape the present reality. He found himself zoning out during therapy sessions, mentally escaping the emotional demands of his clients, a behaviour that deeply shamed him.\n\nThis cycle, however, offered little true relief. His reliance on alcohol and medication to get through the night, while offering temporary respite, only deepened his internal shame and the gnawing sense that the person he had become was unrecognisable to him. He looked in the mirror and saw a stranger, a man consumed by fear and dependency, a stark contrast to the confident, empathetic psychologist he once was. The constant avoidance of stressors meant he rarely faced challenges head-on, which, in turn, reinforced his belief that he couldn't stop bad things from happening to him, perpetuating his sense of helplessness. Furthermore, his increasing substance use to cope with his anxiety often left him groggy and disoriented, making him even more susceptible to the disquieting experience of waking up in the dark, intensifying the nighttime trigger. By avoiding anything that could be stressful, Ravi ironically found himself more startled and overwhelmed by minor, everyday frustrations, which he interpreted as a profound loss of control, making him more sensitive to that specific trigger.\n\nHis marriage, once a source of comfort, was now strained by his withdrawal and unpredictable moods. His wife, weary of his constant need for reassurance and his increasingly isolated existence, had urged him to seek help. Ravi finally conceded, coming to therapy not with hope, but with a deep-seated fear that his current state was permanent, that the person he had become was truly unrecognisable, and that he might never escape the dangerous world he now inhabited.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

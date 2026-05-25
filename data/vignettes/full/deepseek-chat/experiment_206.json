@@ -1,0 +1,206 @@
+{
+  "persona_id": 206,
+  "source_persona_id": 206,
+  "experiment_timestamp": "2026-05-02 19:38:05",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Pharmacist",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Family-Related Comments",
+        "value": "Comments on family"
+      },
+      {
+        "key": "Emotional Closeness",
+        "value": "Someone getting emotionally close to me"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Own Body",
+        "value": "Paying attention to or looking at my own body"
+      },
+      {
+        "key": "Avoid Feelings",
+        "value": "Allowing myself to feel any strong emotion"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Bodily Reenactment",
+        "value": "When memories come to mind of what happened, I feel my body is in the same position as when the frightening event occurred."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Shame on Recall",
+        "value": "When I remember the event I feel intense shame"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "No Longer Capable",
+        "value": "I am no longer capable of doing the things that defined me"
+      },
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Weakness Belief",
+        "value": "I am a weak person"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.5775,
+    "Triggers -- Memory": 0.2637,
+    "Triggers -- Negative Appraisals": 0.7274,
+    "Negative Appraisals -- Maladaptive Strategies": 0.2507,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.3186,
+    "Negative Appraisals -- Triggers": 0.9601,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.8864,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3156,
+    "Threat -- Maladaptive Strategies": 0.3751,
+    "Threat -- Memory": 0.5906,
+    "Threat -- Negative Appraisals": 0.0667,
+    "Threat -- Triggers": 0.8368,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2035,
+    "Maladaptive Strategies -- Triggers": 0.9094,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.52015,
+  "edge_density": 0.7,
+  "vignette_word_count": 737,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3155,
+    "output": 892,
+    "total": 4047
+  },
+  "vignette": "María Elena had been a pharmacist for forty-three years, the kind who remembered every regular customer's blood pressure medication and asked after their grandchildren. That was before the night her husband, Roberto, came home from his brother's funeral and turned on her with a fury she had never seen in thirty-eight years of marriage. He shoved her against the kitchen counter, then pinned her to the floor with his knee on her chest, his hand clamped over her mouth as she struggled to breathe. She remembered it not as a story but as a series of frozen images: the crack of her head against the cabinet, the pattern of the linoleum tiles pressed against her cheek, the way his wedding ring dug into her lips. Whenever the memory surfaced, her body would lock into that same position-shoulders hunched, jaw clenched, arms pinned at her sides-as though she were still there on the cold floor. The shame that followed was immediate and crushing: she was a pharmacist, a woman who had raised three children and managed a household, and yet she had not fought back, had not screamed, had not even called the police afterward.\n\nNow, at seventy-four, María Elena still worked three days a week at the same pharmacy, but she had come to believe she was no longer capable of the things that had once defined her. When a customer made an offhand comment about family-a joke about a difficult mother-in-law, a complaint about a sibling-she felt a surge of heat in her chest and a ringing in her ears, her body tensing as though Roberto might appear from behind the vitamin aisle. She had lost her faith in people entirely; it seemed to her that anyone could turn violent without warning, that kindness was merely a mask. The weakness she felt was so complete that she could not stand to look at her own body in the mirror, because when she did, she saw only the woman who had lain helpless on the kitchen floor.\n\nThe door at the pharmacy was heavy and pneumatic, but whenever it slammed shut-a delivery driver, a teenager in a hurry-María Elena's heart would race and her gaze would dart to the entrance, scanning for threat. She found herself listening constantly for sounds that might mean someone was entering her home, even during the day when Roberto was at work. Her body felt perpetually tense, as though bracing for a blow that had not yet landed. This hypervigilance made her avoid other people altogether outside of work; she stopped attending church, declined invitations from her daughters, and told herself she was simply tired. When she did feel a strong emotion-anger at a rude customer, sadness during a commercial about an anniversary-she immediately pushed it away, because she had come to believe that feeling anything deeply was dangerous, that it would crack her open and reveal the pathetic person she had become.\n\nThe shame and the belief in her own weakness made the memories more vivid and more frequent. A door slamming at the pharmacy would trigger not just a racing heart but a full sensory flashback: the smell of floor cleaner, the pressure of Roberto's knee, the shame of her own stillness. And each time she relived it, she felt more convinced that she was no longer capable, that she had lost herself completely. This cycle tightened over the months. The more she avoided her feelings and her own body, the more she confirmed to herself that she was weak, and the more she scanned for danger. She watched for signs in Roberto's voice, in the way he walked through the door, in the silence of the house. She caught herself listening for footsteps in the hallway at night, even though he had never hurt her again after that single night.\n\nWhat finally brought her to seek help was a morning at the pharmacy when a young woman came to the counter, crying, and asked for a referral to a counselor. María Elena had filled the prescription without a word, her hands shaking, and had spent the rest of the day avoiding the memory of her own helplessness. That evening, alone in the bathroom, she caught a glimpse of her face in the mirror and did not recognize the woman staring back. She was terrified that she would never feel safe again, and she was desperate to believe she could.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,175 @@
+{
+  "persona_id": 400,
+  "source_persona_id": 400,
+  "experiment_timestamp": "2026-05-03 22:22:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 29,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Jeweler",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 70
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Heart Racing)",
+        "value": "Own heart racing or pounding"
+      },
+      {
+        "key": "Auditory (Children Crying)",
+        "value": "Kids crying"
+      },
+      {
+        "key": "Tactile (Unexpected Touch)",
+        "value": "Being touched unprepared"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Downward Comparison",
+        "value": "I remind myself it could have been worse"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Noticing Weapons",
+        "value": "I notice potential weapons or dangerous objects in any environment"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Cannot Trust Safety",
+        "value": "Even when others tell me I am safe I find it impossible to believe it"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "More Real Than Normal",
+        "value": "My memories of the event feel more real and vivid than memories of ordinary things"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.4855,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.1422,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.3907,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.6455,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.275,
+    "Maladaptive Strategies -- Memory": 0.2623,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.8634,
+    "Maladaptive Strategies -- Threat": 0.3171
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4227125,
+  "edge_density": 0.4,
+  "vignette_word_count": 637,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2709,
+    "output": 764,
+    "total": 3473
+  },
+  "vignette": "Julian had come to believe that survival depended entirely on how closely he watched the world. Six months earlier, while coordinating relief supplies in a conflict-torn region, a sudden mortar strike collapsed a clinic wall. Dust choked the air, and the wail of children echoed through the shattered doorway, cutting through the ringing in his ears. He remembered the exact moment his own heart began to pound, the tactile shock of a medic grabbing his shoulder without warning, and the way every shadow seemed to hold a weapon. That night, the memories did not fade like ordinary recollections; they lodged themselves with a visceral weight. Sometimes they returned without a clear image at all, just the raw emotional intensity of the collapse crashing through him. Now, back in his own city, the mere sound of kids crying on a sidewalk or an unexpected touch from a customer leaning over his workbench would instantly pull the full memory forward. The past did not just return; it rewired his nervous system, causing his heart to race before his mind could catch up. Over the following weeks, Julian's workshop became a landscape of calculated movements. He found himself constantly checking his surroundings for signs of threat, his eyes tracking every doorway and loose object on the counter. When the intrusive weight of the memory finally settled, he immediately tried to force himself to think only positive thoughts, reminding himself it could have been worse, that other relief workers had fared worse. But this mental maneuvering did not quiet the memories; instead, it trapped them, making the event feel more real than normal memories of ordinary things. The more he tried to reframe the moment or tell himself it could have been worse, the more the memory solidified, and the more acutely he noticed the same environmental cues. His heart would begin to race again, not from the past, but from the exhausting labor of fighting it. He quickly learned that trying to force positive thoughts or downward comparisons did nothing to dull his senses; it only left him exhausted and hyper-focused on potential weapons or dangerous objects in the heavy ring sizers and glass displays. By the third month, Julian's avoidance had calcified into rigid habits. He could never sit in the shop without ensuring his back was against the wall, because feeling exposed made it impossible to believe he was truly safe, even when the alarm system showed green. This constant need to monitor for danger kept him trapped in a state of low-grade alarm, which only made the memories bleed into his peripheral vision more frequently. His inability to trust safety and his rigid posture kept his nervous system perpetually primed, so that a sudden noise from the street or an unprepared touch would instantly trigger his racing heart. He would freeze, his breath catching, certain that the present environment was no longer reliable, which kept him scanning for threats in every new corner of the room. The cycle had grown heavy. Julian sat at his workbench now, a fresh order of diamond bands before him, but his hands trembled as he tried to file a prong. He had come to recognize the pattern long before he walked into Dr. Aris's clinic: the moment a sensation sparked the memory, his mind would automatically reach for reassurance, scanning the room, trying to convince himself he was safe. None of it worked. The memories only sharpened, his heart only raced faster, and the shop only felt more like a minefield. He sought help because he was terrified of losing his livelihood, of his own nervous system sabotaging his hands during a critical setting. He hoped, more than anything, to stop bracing for the next collapse and simply sit in the sunlit room without waiting for the roof to fall in.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

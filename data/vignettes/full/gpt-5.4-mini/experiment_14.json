@@ -1,0 +1,202 @@
+{
+  "persona_id": 14,
+  "source_persona_id": 14,
+  "experiment_timestamp": "2026-05-02 11:03:37",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 54,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Married",
+    "occupation": "Combat Engineer",
+    "trauma_type": "Military",
+    "pcl5": 62
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Visual (Fire/Flames)",
+        "value": "Fire or flames"
+      },
+      {
+        "key": "Tactile (Temperature)",
+        "value": "A specific temperature on the skin"
+      },
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Body on Alert",
+        "value": "My body feels constantly tense and ready to react to danger"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      },
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Defective Self",
+        "value": "There is something wrong with me as a person"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9517,
+    "Triggers -- Memory": 0.8366,
+    "Triggers -- Negative Appraisals": 0.7515,
+    "Negative Appraisals -- Maladaptive Strategies": 0.9524,
+    "Negative Appraisals -- Threat": 0.0779,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0407,
+    "Memory -- Maladaptive Strategies": 0.8408,
+    "Memory -- Threat": 0.2462,
+    "Memory -- Negative Appraisals": 0.1232,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2637,
+    "Threat -- Memory": 0.6098,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3179,
+    "Maladaptive Strategies -- Triggers": 0.9296,
+    "Maladaptive Strategies -- Threat": 0.9089
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5607785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 815,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3182,
+    "output": 952,
+    "total": 4134
+  },
+  "vignette": "Marisol Alvarez, a 54-year-old Latin American woman who had spent most of her adult life as a combat engineer, came to treatment after years of trying to outrun something she could never quite put into words. The event that marked her was not a single clean memory but a night in a deployment zone when a controlled burn went wrong near the perimeter and shouting broke out over the radio. She remembered the flare of fire against the dark, the heat stinging her skin in one exact way, and the sharp voices around her telling her to move. Even now, certain flames or the feel of a particular temperature on her skin could drop her back into that night without warning. When that happened, her body became instantly tense, as if braced for impact, and the danger felt near enough to touch. In the same moments, pieces of the memory would rush in unbidden: she would hear the voices again in her head, sometimes the shouting, sometimes the clipped commands, and she would lose the sense that she was telling herself a coherent story about what had happened at all. What remained was a conviction that there was something wrong with her for still being undone by it, that what had happened to her was deeply unfair and had never been made right, and that the world itself was a dangerous place.\n\nOver time, Marisol began to organize her life around not being caught off guard. She avoided anything that could be stressful, kept her emotions sealed down, and constantly scanned her surroundings for signs of threat. At home she sat where she could see the doors and windows; in the grocery store she noticed who was raising a voice before anyone else seemed to, and if a shopper shouted across an aisle she felt her whole chest tighten. Unusual silence was just as bad: when the house went quiet after her husband left for work, she felt as if something dangerous was about to happen. These moments did not simply make her anxious; they sharpened her sense that the world was unsafe and that she was somehow defective for still reacting this way. She had come to believe that if she were stronger or less damaged, she would not need to live on guard, and that belief made her watch herself with the same harshness she used for the world.\n\nThe more she tried to manage her fear, the more life shrank around it. At work she became wary of any task that might heat metal, bring her near flames, or place her in an environment where shouting could erupt unexpectedly. Because she was always braced for threat, she had difficulty concentrating, and when her attention slipped she blamed herself for being unreliable. That self-judgment only deepened her conviction that something was wrong with her and that the danger outside was matched by a flaw inside. The effort to numb her feelings helped her get through shifts and family gatherings, but it also left her cut off from her own reactions, so that when a trigger hit she was startled by the force of it and even less able to make sense of what was happening. The memory itself seemed to travel through her body first: a flash of flame at a job site, the sting of heat on her forearm from a kitchen oven, or a man shouting in a parking lot could pull the whole scene back with no warning, and each time the tension surged before she could think.\n\nMarisol's strategies, meant to keep her safe, had begun to make the world feel even more dangerous. Because she avoided stress, she turned down invitations, withdrew from friends, and took on less at work when she could, but each new restriction seemed to confirm that she could not cope. Her constant checking of the environment made silence and sudden voices stand out more sharply, and the very vigilance she relied on kept her body revved and ready. When a memory intruded, she felt the same heat and shouting all over again, and afterward she was left more convinced that she was flawed, that what had happened was unjust, and that no one had truly understood the damage. By the time she sought help, her husband had begun to notice how exhausted she looked, how often she sat rigidly at the table listening for sounds no one else heard, and how quickly she withdrew whenever a conversation became loud or tense. Marisol came in saying she was tired of living as if she were always one noise away from disaster, frightened that her life would keep narrowing if she could not find a way to stop the cycle, but hoping that treatment might finally help her feel safe enough to think, to sleep, and to believe that she was not broken beyond repair.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

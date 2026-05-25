@@ -1,0 +1,202 @@
+{
+  "persona_id": 326,
+  "source_persona_id": 326,
+  "experiment_timestamp": "2026-05-02 15:03:39",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-haiku-4-5",
+      "persona_crafter": "claude-haiku-4-5",
+      "vignette_crafter": "claude-haiku-4-5",
+      "vignette_validator": "claude-haiku-4-5"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 46,
+    "gender": "Male",
+    "ethnicity": "South Eastern Asian",
+    "relationship_status": "Divorced",
+    "occupation": "Firefighter",
+    "trauma_type": "Relief worker in war zone",
+    "pcl5": 44
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Moral Violation",
+        "value": "People misbehaving"
+      },
+      {
+        "key": "Sexual Trauma Cues",
+        "value": "Comments on sexual violence"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Self-Harm",
+        "value": "hurt myself physically to release overwhelming feelings"
+      },
+      {
+        "key": "Magical Prevention",
+        "value": "perform mental rituals to prevent bad things from happening again"
+      },
+      {
+        "key": "Suppress Thoughts",
+        "value": "try hard not think about the trauma"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Negative Emotions",
+        "value": "Having strong negative feelings such as fear, horror, anger, guilt, or shame"
+      },
+      {
+        "key": "Irritability",
+        "value": "Irritable behavior, angry outbursts, or acting aggressively"
+      },
+      {
+        "key": "Threat in Silence",
+        "value": "Unusual silence makes me feel something dangerous is about to happen"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Violated Values",
+        "value": "I acted in ways that go against who I am"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Belong Nowhere",
+        "value": "I no longer belong anywhere"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.9954,
+    "Triggers -- Negative Appraisals": 0.2182,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5118,
+    "Negative Appraisals -- Threat": 0.5136,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.3862,
+    "Memory -- Maladaptive Strategies": 0.962,
+    "Memory -- Threat": 0.3668,
+    "Memory -- Negative Appraisals": 0.0747,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2371,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.8121,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.9646,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.8489
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5742833333333334,
+  "edge_density": 0.6,
+  "vignette_word_count": 821,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4196,
+    "output": 1092,
+    "total": 5288
+  },
+  "vignette": "Clinical Vignette: Marcus Chen\n\nMarcus Chen, forty-six, sits with his hands folded so tightly his knuckles have gone white. He is a firefighter in Sacramento, a man built for crisis and trained to act, yet he speaks in a voice stripped of its usual authority. The trauma that brought him to this office began not in the streets he patrols but in a conflict zone half a world away, eight years ago, when he took a leave of absence to work as a relief worker in a war-torn region of Southeast Asia. What he encountered there has never left him.\n\nDuring his third month, Marcus and two colleagues were assessing a damaged medical facility when a mortar round struck nearby. The explosion came without warning-a sound that seemed to rupture the air itself and fling him sideways into rubble. When the dust cleared, he found himself alive but his colleague Sorn, a young Cambodian interpreter, was not. The worst part came after: in the chaos of evacuation, Marcus witnessed the clinic's director-a man he had come to trust-taking supplies meant for patients and selling them to armed groups. The moral machinery that had held Marcus together fractured in that moment. He had come to save lives, and he had failed. He had worked alongside corruption. He had survived when Sorn had not.\n\nHe returned to the States and tried to resume his life as a firefighter. For the first year, he managed. But then, on a routine call in 2019, a car backfired near the station. The sharp bang catapulted him back to that moment-his chest seized, his hands trembled, and suddenly he was certain something catastrophic was about to happen. The memory didn't return as a coherent narrative; instead it came in fragments that wouldn't arrange themselves in order. He could see Sorn's face, then the director's hands, then the rubble, but the sequence made no sense. He knew what had happened, but when he tried to explain it to his captain, the words dissolved. All he could say was: \"I was there. Something bad happened.\" The inability to articulate it only deepened his conviction that he was fundamentally broken.\n\nAny unexpected noise now-a car door slamming, a motorcycle engine, even the sound of voices raised in argument-sent him spiraling. When someone mentioned in the station's break room that they'd seen news coverage of sexual violence in conflict zones, Marcus felt a hot surge of shame and rage that he couldn't name. He had seen things. Things he couldn't protect people from. Things that had happened while he stood by. These triggers didn't just remind him of the trauma; they made him feel that he had acted in ways that went against everything he believed himself to be. He was supposed to be a protector. Instead, he had been complicit in a system of theft and suffering. His life, as he had understood it, was destroyed.\n\nThe weight of these convictions-that he was morally ruined, that he belonged nowhere-began to drive everything he did. He started performing small rituals, counting breaths in specific patterns, trying to mentally prevent the next disaster. When that didn't work, when the memories returned unbidden and he felt the phantom pain in his shoulders and ribs where the blast had thrown him, he would hurt himself deliberately-gripping his forearm until it bruised, pressing his fingernails into his palms-anything to replace the overwhelming dread with something he could control and understand. He would try desperately not to think about what happened, pushing the memories away with such force that he'd end up exhausted, only to have them crash through his defenses hours later with renewed intensity. The self-harm would follow, and then the rituals, a cycle that seemed to intensify the very memories he was trying to escape.\n\nHis threat system had become hypervigilant in a way that made no sense in his ordinary life. He was irritable with his colleagues, snapping at minor infractions. Unusual silence-a quiet station at night, a pause in conversation-made him certain something dangerous was imminent. The negative emotions came in waves: fear that he would hurt someone, horror at what he had witnessed, anger at the director and at himself, shame that he had survived. These feelings seemed to confirm what he already believed: that he was damaged beyond repair, that he no longer belonged in the brotherhood of firefighters, that his presence was a threat to others.\n\nIt was his ex-wife who finally insisted he seek help. She had noticed the bruises, the way he flinched at sounds, the emotional distance that had calcified into something like contempt for himself. Marcus came to this appointment because he was running out of places to hide, and because some small part of him-the part that still remembered why he had gone to that war zone in the first place-wondered if there was any way back from what he had become.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

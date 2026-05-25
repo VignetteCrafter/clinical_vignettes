@@ -1,0 +1,207 @@
+{
+  "persona_id": 23,
+  "source_persona_id": 23,
+  "experiment_timestamp": "2026-05-02 13:14:11",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Female",
+    "ethnicity": "Oceania",
+    "relationship_status": "Divorced",
+    "occupation": "Psychiatrist",
+    "trauma_type": "Life-threatening accident",
+    "pcl5": 37
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Trauma-Related Events",
+        "value": "Trauma-related events"
+      },
+      {
+        "key": "Intrusive Thoughts",
+        "value": "Unwanted thoughts"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Emotion Control",
+        "value": "I try hard to control my emotions"
+      },
+      {
+        "key": "Avoid Sex",
+        "value": "Sex"
+      },
+      {
+        "key": "Avoid Sleep",
+        "value": "Going to sleep or lying in the dark"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Startle Response",
+        "value": "Feeling jumpy or easily startled"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      },
+      {
+        "key": "No Coherent Story",
+        "value": "I cannot tell a clear story of what happened even to myself"
+      },
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "Self-Doubt",
+        "value": "I can't trust that I will do the right thing"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.1747,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0387,
+    "Negative Appraisals -- Threat": 0.0656,
+    "Negative Appraisals -- Memory": 0.4364,
+    "Negative Appraisals -- Triggers": 0.4179,
+    "Memory -- Maladaptive Strategies": 0.1883,
+    "Memory -- Threat": 0.6134,
+    "Memory -- Negative Appraisals": 0.6863,
+    "Memory -- Triggers": 0.5873,
+    "Threat -- Maladaptive Strategies": 0.6415,
+    "Threat -- Memory": 0.6702,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.2948,
+    "Maladaptive Strategies -- Memory": 0.0831,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9624
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [],
+  "edge_coverage_rate": 0.0,
+  "mean_required_edge_weight": 0.4186142857142857,
+  "edge_density": 0.7,
+  "vignette_word_count": 1882,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 32090,
+    "output": 5287,
+    "total": 37377
+  },
+  "vignette": "Lani, a 58-year-old psychiatrist of Oceania descent, sat in her office, the faint hum of the air conditioner struggling to mask the sounds of a bustling city outside. It had been over a year since the life-threatening accident that altered her existence. She recalled the moment vividly: the screech of tires, the sickening thud of metal colliding, and the aftermath where she helplessly witnessed the chaos unfold. It was an event that left her feeling irrevocably changed, as if a shadow had been cast over her once-bright outlook. Now, even mundane experiences could trigger unwanted memories of the crash, leading to a cascade of intrusive thoughts that invaded her mind without warning, making her feel trapped in a cycle of fear. Every time she encountered those memories, Lani found herself thinking that she was irrevocably changed, reinforcing her belief that she would never feel safe again. Each time a car zoomed by, it served as a reminder that her life was now defined by fear, leading her to think she was permanently damaged, and this only deepened her negative appraisals of the world around her. Lani's negative appraisals of herself and the world had taken root in the wake of the accident. Her conviction that she was vulnerable made her hyper-aware of her surroundings, where even the slightest noise or movement became a trigger, confirming her belief that danger was ever-present. This belief that she was always at risk made her feel that the world was fraught with threats, causing her to navigate her environment as if every sound or movement could signal impending danger. This belief meant that the sound of a car engine or the rustle of leaves would snag her attention, leading her to think that these ordinary events were signs of impending danger. Every time a car zoomed by or a loud noise erupted unexpectedly, Lani couldn't help but think, with a twinge of despair, that this was her life now - filled with fear and uncertainty, which only deepened her belief that she was permanently damaged and unable to trust herself or her surroundings. She had come to believe that she was permanently damaged, unable to trust her instincts or make the right decisions. The world had transformed into a dangerous place in her eyes, where every car on the road threatened her safety. Her conviction that she was vulnerable made her believe that staying home was the only rational decision, as any outing could lead to another traumatic experience. Whenever she saw a vehicle, her heart raced, and her mind would flash back to the moment of impact. The mere sight of cars would trigger a wave of anxiety, reminding her of the chaos that once engulfed her life. As these memories poured in, they heightened her sense of threat, making her feel as if the trauma was not just a past event but a looming presence she had to constantly guard against. This constant barrage of memories led her to feel that the threat was always close, amplifying her belief that she was fundamentally vulnerable and that danger was lurking just around the corner. Each time she saw a car, the thought crept in - this is your life now, filled with fear and uncertainty, reinforcing her belief that she was permanently damaged and unable to trust herself or the world around her. Every time she encountered a vehicle, Lani couldn't help but think that she was permanently damaged, leading her to believe she would never feel safe again. This overwhelming sense of being broken made her feel as though she was perpetually exposed to danger, only deepening her resolve to avoid situations that could trigger those memories. Every time she encountered a similar situation, she felt the weight of her beliefs pressing down on her, reinforcing her perception that she was forever changed for the worse. These negative beliefs led Lani to adopt maladaptive strategies to cope with her overwhelming emotions. She tried hard to control her feelings, putting on a façade of calm in front of her patients, yet inside, she felt like she was unraveling. Believing that her feelings were unreliable compounded her distress, driving her to suppress her emotions further, which only intensified her anxiety and sense of helplessness. The thought of intimacy became unbearable, and she avoided sexual encounters altogether, fearing vulnerability would expose her to more pain. At night, the darkness became a source of dread; she could no longer lie still without the suffocating anxiety of what might lurk in the shadows. This anxiety at night, coupled with her need to check locks repeatedly, stemmed from the belief that she was never truly safe, keeping her in a state of hyper-vigilance. Sleep was elusive, and she often found herself waking in a panic, checking the locks on her doors, ensuring she was safe from perceived threats. She had learned that if she kept the television on loud enough, the thoughts couldn't get a foothold - silence was the enemy, and it was in the quiet moments that the memories of the crash surged back to the forefront of her mind. As memories of the accident surfaced, they seemed disjointed and confusing. Lani struggled to create a coherent narrative of that day; the sequence of events felt jumbled in her mind, leaving her with a profound sense of disarray. Each time the memory surfaced, it seemed to strengthen her belief that she was weak, amplifying her negative appraisals and making her feel even more disconnected from herself and her capacity to cope. The relentless replay of that day made her think she was weak, intensifying the negative appraisal that she was forever broken, which fed into the intrusive memories that haunted her constantly. Each time the memory surfaced, she couldn't shake the thought that her inability to move past it proved she was fundamentally flawed, deepening her sense of despair. To cope with the unwelcome memories that surfaced, Lani began to avoid places that reminded her of the crash, telling herself that if she didn't confront those thoughts, perhaps they would lose their power, even as she felt them lurking just beneath the surface. However, this avoidance strategy only intensified the memories, as her attempts to keep them at bay paradoxically kept them vivid and alive in her mind, leading her to feel even more trapped in her own thoughts. This confusion exacerbated her negative beliefs, reinforcing her feeling of helplessness and further contributing to her maladaptive strategies. Her attempts to avoid triggers and suppress memories only made her feel more out of control and heightened her anxiety, as if every effort to manage her mind came with a steep price. She felt paralyzed by the memories, which triggered her anxiety and made her increasingly vigilant. This heightened state of alertness kept the memories fresh and vivid, as she constantly felt the need to be on guard against reliving the trauma, reinforcing her belief that the threat was imminent. The more she tried to suppress these memories, the more they seemed to surface, amplifying her sense of danger and reinforcing her belief that the trauma was an ever-present threat. Every unexpected sound would send her mind spiraling back to that day, making it feel as if she were reliving it and confirming that she had no control over her safety. Her attempts to avoid reminders only made the memories more vivid, as she kept pushing them away, believing that if she didn't confront them, they might lose their power, though in reality, they remained undisturbed and intact. The threat of reliving the trauma loomed large, and she often found herself jumping at the slightest noise, her body responding to dangers that only existed in her mind. This pervasive sense of danger led her to avoid situations where she might be reminded of the accident, as each reminder felt like an unavoidable confrontation with her past. The constant sense of threat she felt was palpable. This pervasive feeling of danger kept the memory of the crash fresh in her mind, as if she needed to keep reviewing it to remain alert to any potential risks. Feeling threatened all the time meant that she meticulously planned her exits from every room, believing it was the only way to keep herself safe. This need to manage her surroundings stemmed from an ever-present sense of threat, as the act of planning her escape routes reassured her that she was taking control, even though it only served to heighten her anxiety. When the threat loomed large and ever-present, Lani found that mapping out her escape routes became a necessity, a sensible strategy that made her feel more secure in an unpredictable world. The pervasive sense of danger drove her to meticulously plan her exits, as she had come to believe that every environment could harbor risks, and this constant vigilance only reinforced her belief that she was never truly safe. Lani often positioned herself with her back against the wall in social situations, needing to see the room around her to alleviate the underlying fear that gripped her. This need for awareness stemmed from the belief that something could happen at any moment, forcing her to scan her surroundings continuously for potential threats. This vigilant posture became a behavioral norm, yet it isolated her from others, as she felt unable to engage fully. Never having stayed in a situation long enough to find out it was safe, her body had never received the evidence it needed - the threat remained as high as the day it was set, perpetuated by her avoidance strategies. Her heightened startle response was a lingering reminder of her trauma, and the fear that she would be caught off guard by another event loomed heavily over her. Each time a car passed her window or someone approached too quickly, it sent her spiraling back to the crash, intensifying her anxiety and reinforcing her belief that the world was unsafe. Lani's journey had left her feeling trapped in a cycle of her own making, where the interplay of memories, negative appraisals, perceived threats, and maladaptive strategies coalesced into a daily struggle. This pattern of avoidance left her feeling isolated, as she had never given herself the opportunity to experience safety in any environment outside her home. This belief made her feel that she had no control over her life, which only heightened her sense of threat with every interaction and decision she faced. It wasn't until a close friend expressed concern for her well-being that she decided to seek help. Lani had begun to realize that her avoidance had only kept her memories fresh and her sense of threat high, leading her to feel trapped in a cycle she desperately wanted to break. Lani feared that she would never reclaim the life she once knew; she hoped that with support, she might begin to heal and break free from the chains of her trauma. With a heart full of trepidation, she stepped into her first therapy session, ready to confront the shadows that had taken hold of her life. The belief that she was permanently vulnerable meant that each small noise felt charged with potential risk, reinforcing her anxiety and making her hyper-vigilant in situations where she once felt at ease.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 14
+    },
+    {
+      "passed": false,
+      "violation_count": 14
+    }
+  ]
+}

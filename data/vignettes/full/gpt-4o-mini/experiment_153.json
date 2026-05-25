@@ -1,0 +1,213 @@
+{
+  "persona_id": 153,
+  "source_persona_id": 153,
+  "experiment_timestamp": "2026-05-02 16:30:59",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 22,
+    "gender": "Female",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Delivery Driver",
+    "trauma_type": "Mugging or robbery",
+    "pcl5": 49
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Authority Presence",
+        "value": "Police"
+      },
+      {
+        "key": "Perceived Threat",
+        "value": "People acting suspiciously"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Driving",
+        "value": "Driving or being a passenger in a vehicle"
+      },
+      {
+        "key": "Drug Use",
+        "value": "take drugs"
+      },
+      {
+        "key": "Magical Thinking",
+        "value": "I tell myself the event did not really happen or was not that bad"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      },
+      {
+        "key": "Waking Alert",
+        "value": "I wake during the night to check whether I am safe"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Emotion Without Image",
+        "value": "Sometimes I feel the full emotional intensity of the event without any clear image or memory"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Helplessness",
+        "value": "I can't stop bad things from happening to me"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8098,
+    "Triggers -- Threat": 0.7038,
+    "Triggers -- Memory": 0.8014,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0936,
+    "Negative Appraisals -- Threat": 0.9346,
+    "Negative Appraisals -- Memory": 0.501,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.4458,
+    "Memory -- Negative Appraisals": 0.2187,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.6458,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.1759,
+    "Threat -- Triggers": 0.3084,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.386,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Memory → Threat",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers"
+  ],
+  "edge_coverage_rate": 0.5833333333333334,
+  "mean_required_edge_weight": 0.5020666666666667,
+  "edge_density": 0.6,
+  "vignette_word_count": 1715,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 30406,
+    "output": 4634,
+    "total": 35040
+  },
+  "vignette": "Nisha, a 22-year-old South Asian woman, had always taken pride in her independence, especially as a delivery driver navigating the city streets. However, that sense of autonomy was shattered one fateful evening when she was mugged at gunpoint. The details of the event replayed in her mind like a broken record; she could still hear the muffled shouts of the assailant and feel the icy grip of fear that paralyzed her as she handed over her wallet. Since then, Nisha had found herself trapped in a cycle of anxiety and avoidance, with every day feeling like an uphill battle. The robbery had left a profound mark on her psyche, and she began to notice the smallest things would trigger her heightened state of alertness. The sight of people lingering too long in one spot, especially if they appeared suspicious, would send her heart racing. Once this heart-racing sensation occurred, it also colored her memories of the traumatic event, making her feel as if the danger was still present, urging her to remain on high alert. In those moments, Nisha could feel the same dread she had experienced during the robbery, prompting her to think about escape routes. This sense of dread drove her to adopt avoidance strategies, as she found herself steering clear of certain areas, convinced that by doing so, she could prevent another encounter that would leave her feeling powerless. Each time she felt that familiar pulse of anxiety, she would stop taking that route to work entirely - better to add twenty minutes to her commute than to feel that way again. When the threat felt this close, planning her exit from every room she entered wasn't a symptom - it was just sensible, a necessary response to the fear that had taken root in her life. This overwhelming sense of threat pushed her to avoid certain areas of the city altogether, as she believed that steering clear of those places would keep her safe from potential danger. The only way to move through the world at that level of fear was to make it smaller - fewer places, fewer people, fewer chances for something to go wrong. Each time she felt that familiar pulse of anxiety, she would double down on her avoidance strategies, actively deciding to take longer routes or skip outings altogether, convinced that minimizing her exposure would protect her from harm. When the threat felt this close, planning her exit from every room she entered wasn't a symptom - it was just sensible, a necessary response to the fear that had taken root in her life. Each place she avoided became a reminder in itself - the long way round she walked every morning was its own daily acknowledgment of what had happened, reinforcing her sense that the world outside was fraught with danger. She had come to identify exits in every environment, whether at work or social gatherings, as if anticipating another threat lurking around the corner. These triggers led her to avoid driving altogether, a decision that stripped her of her independence and forced her to rely on others for transportation. It was a painful irony for someone who had always cherished her freedom on the road. Nisha's coping mechanisms began to spiral. Her maladaptive strategies, such as avoiding social gatherings, only served to reinforce her triggers, as each missed event became a reminder of her struggle and a signal that the world outside was still too dangerous to face. Whenever she felt overwhelmed, she resorted to using substances to numb the pain and anxiety, convincing herself that the event had not been as bad as it was, almost wishing it away through magical thinking. However, these coping strategies only served to heighten her triggers, as each time she numbed her feelings, she would later find herself confronted by the memories and sensations she had tried to escape. Yet, deep down, she knew this was a temporary fix, and it did little to alleviate the guilt she felt for not being able to prevent the robbery. The inaction guilt was like a shadow, haunting her thoughts; she would often replay the moment in her mind, grappling with the idea that she could have done something different. This guilt intertwined with her sense of helplessness, which grew stronger with each passing day. Nisha felt as if she were a target for misfortune, unable to protect herself from the bad things that seemed to lurk in every corner of her life. This belief deepened her tendency to withdraw; if she truly was defenseless, staying home felt like the only logical choice to shield herself from the world's dangers. These negative appraisals led her to cope by numbing her feelings through substances, believing that if she could just avoid the pain, she could escape the reality of her perceived vulnerability. At night, the memories would come flooding back, often without clear images, just an overwhelming wave of emotion that would leave her breathless. Once these memories surfaced, they cast a long shadow over her perception of safety, making her feel as though the threat was not merely a remnant of the past but an ever-present danger that could emerge at any moment. After the memory broke through, the threat felt immediate and physical - not something that had happened, but something that was still happening. These memories contributed to her pervasive sense of threat, making her feel as though the trauma was not just a past event but a current reality that could resurface at any moment. Sometimes, she would wake up suddenly, her heart racing, convinced that she needed to check whether she was safe in her own home. The fear of being vulnerable, of losing control again, had taken away her ability to relax, even in what should have been safe spaces. Feeling this afraid all the time, she had eventually come to accept the conclusion her body kept offering: that she was not the kind of person who got to feel safe, a belief that compounded her distress. The constant sense of danger was the most convincing proof she had that her life had changed beyond repair. This constant sense of threat reinforced her belief that her safety was an illusion, leading her to feel that she was fundamentally unworthy of feeling secure in her own life. Each time she would hear a siren or see a police officer, it would serve as a stark reminder of her trauma, exacerbating her anxiety. Once these memories surfaced, they twisted her perception of safety, making it feel as though the danger was still lurking, ready to pounce, which heightened her vigilance to any cues that might confirm her worst fears. The mere presence of authority would send her spiraling back to that night, where she felt utterly powerless. Nisha's memories of the traumatic event were jarring and fragmented. She often recalled snapshots of the incident-moments frozen in time, each one a vivid picture in her mind. These memories would trigger a fresh wave of fear, forcing her to confront the belief that she was somehow to blame for what had happened. After the image broke through again, she caught herself thinking: if this keeps happening, there must be something deeply wrong with me, reinforcing her negative self-assessment and fueling her distress. She would dwell on these thoughts, feeling isolated from her friends and family who struggled to understand the depth of her experience. Each time the flashback came, the thought that followed it was always the same - that she had let this happen, and that it said something permanent about who she was. The emotional intensity that accompanied these memories left her feeling set apart from others, as if they could not fathom the weight of her guilt and despair. The belief that she was permanently changed kept bringing her back to the moment it had happened, as if she needed to locate exactly where she had been lost, reinforcing her feelings of isolation and helplessness. Telling herself that she should have seen it coming made the memory more vivid and easier to find - it sat there waiting, proof of her failure. The haunting memories ignited a pervasive sense of threat that colored her daily interactions, making every unfamiliar face or sudden movement feel like a potential risk. Each time the flashback came, the thought that followed it was always the same - that she had let this happen, and that it said something permanent about who she was, feeding into her self-doubt and fear. In the months following the robbery, Nisha's world grew smaller as she withdrew from social interactions that might expose her to triggers. She had become adept at avoiding situations that involved driving, opting instead to miss out on gatherings or stay home altogether. As her social life dwindled, so did her feelings of safety and autonomy. In avoiding social situations, Nisha inadvertently reinforced her triggers, as each missed event became a reminder of her inability to confront the world, further deepening her sense of isolation. Her avoidance behaviors created a cycle where the more she stayed away from potential triggers, the more her sense of threat grew, leading her to believe that the world was dangerous and that she was incapable of navigating it safely. Each time she successfully sidestepped a trigger, it reinforced her belief that danger lurked everywhere, solidifying the pattern of avoidance as a means of self-preservation. As this sense of threat loomed, it drove her to engage in compulsive safety behaviors, such as checking locks multiple times, convinced that only through meticulous control could she stave off the impending danger. The cycle tightened around her, a relentless grip of anxiety and avoidance spiraling from the traumatic event, manifesting in her daily thoughts and actions. Eventually, it was the realization that she could no longer carry this burden alone that motivated Nisha to seek help. She felt exhausted from battling her memories and living in constant fear. Seeking therapy felt like a daunting step, but the thought of reclaiming her life, of one day being able to drive freely again, was a hope that flickered within her. What frightened her most was the thought that she might never escape this cycle, but she knew she had to try.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 9
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 7
+    },
+    {
+      "passed": false,
+      "violation_count": 6
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    }
+  ]
+}

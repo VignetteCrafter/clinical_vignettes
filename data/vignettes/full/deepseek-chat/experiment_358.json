@@ -1,0 +1,206 @@
+{
+  "persona_id": 358,
+  "source_persona_id": 358,
+  "experiment_timestamp": "2026-05-02 20:15:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "School Principal",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Work or Study",
+        "value": "Going to work or study"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Comparison",
+        "value": "Somebody else would not have gotten into this situation"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.321,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8126,
+    "Negative Appraisals -- Threat": 0.9245,
+    "Negative Appraisals -- Memory": 0.3027,
+    "Negative Appraisals -- Triggers": 0.8859,
+    "Memory -- Maladaptive Strategies": 0.5091,
+    "Memory -- Threat": 0.3822,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2122,
+    "Threat -- Memory": 0.0385,
+    "Threat -- Negative Appraisals": 0.4272,
+    "Threat -- Triggers": 0.778,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3882,
+    "Maladaptive Strategies -- Triggers": 0.4497,
+    "Maladaptive Strategies -- Threat": 0.9375
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5263785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 685,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3074,
+    "output": 842,
+    "total": 3916
+  },
+  "vignette": "Arthur is a 67-year-old married man who worked for decades as a school principal, a role he loved for its order and predictability. That life ended on a rainy Tuesday evening eight months ago, when a driver ran a red light and T-boned Arthur's sedan at an intersection. The impact spun his car into a utility pole. He remembers the shriek of twisting metal, the sensation of his body being thrown sideways against the seatbelt, and then the silence before the ringing in his ears began. He was trapped for nearly twenty minutes before firefighters cut him free. Physically, he recovered; the bruises faded, the cracked ribs healed. But something else did not.\n\nNow, a car braking too hard on the street outside his home will send Arthur's heart racing, and he finds himself suddenly back in that spinning vehicle, the smell of gasoline sharp in his nostrils. He cannot put the event into words-when his wife asks what happened, he just shakes his head, because the memory is not a story he can tell; it is a film that plays over and over, and when it plays, he feels like it is happening right now. He has come to believe that he is permanently changed for the worse, that the world is a fundamentally dangerous place where catastrophe waits at every intersection. What frightens him most is the certainty that somebody else-a better man, a stronger man-would not have gotten into this situation in the first place.\n\nThis conviction drives almost everything Arthur does. Because the world is dangerous, he scans for threats constantly. When something takes longer than expected-a delayed staff meeting, a slow elevator-he immediately assumes something bad is happening, that the universe is about to spring another trap. He cannot relax, even at home, which he knows is safe; his body stays braced for impact. The trouble falling asleep began within weeks of the crash and has only worsened, because the moment he closes his eyes, the film starts playing again. The more he relives the event, the more convinced he becomes that he is broken, and the more dangerous the world feels.\n\nArthur has developed strategies to manage this unbearable state, though each one makes things worse. He forces himself to think only positive thoughts, a mental effort that leaves him exhausted and hollow, and which secretly confirms to him that he must be deeply damaged if he has to work this hard just to feel normal. He has also started eating excessively in the evenings, a habit that has added fifteen pounds and now makes him feel ashamed and out of control. The most consequential strategy, however, is his avoidance of work. As a principal, his days were filled with sudden loud noises-slamming doors, fire drills, a child shouting in the hallway-and every shout, every bang, every unexpected crash yanks him back into the crash. He began taking sick days, then medical leave. He has not set foot in the school in six weeks. His assistant principal calls with questions; Arthur stares at the phone and lets it ring. Each day he does not go in, he tells himself that a real principal would have handled this, that he is a coward, that he has permanently changed for the worse. The world is dangerous, he is broken, and the only way to survive is to stay still, to stay quiet, to stay home.\n\nBut staying home has not helped. In the silence, his mind replays the crash. The more he replays it, the more he feels its immediacy, and the more he feels the world closing in. A delivery truck backfiring on his street sends him to the floor. His wife found him there last week, and she insisted he call someone. Arthur is here now because he is afraid of what he is becoming-a man who cannot work, cannot sleep, cannot even answer his own front door without his chest seizing. He is hoping, though he barely dares to say it aloud, that someone can help him find a way back to the person he used to be.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

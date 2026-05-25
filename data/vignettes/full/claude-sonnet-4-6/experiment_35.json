@@ -1,0 +1,202 @@
+{
+  "persona_id": 35,
+  "source_persona_id": 35,
+  "experiment_timestamp": "2026-05-02 13:39:53",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "claude-sonnet-4-6",
+      "persona_crafter": "claude-sonnet-4-6",
+      "vignette_crafter": "claude-sonnet-4-6",
+      "vignette_validator": "claude-sonnet-4-6"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Social Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6019,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0753,
+    "Triggers -- Negative Appraisals": 0.6816,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7265,
+    "Negative Appraisals -- Threat": 0.9073,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5869,
+    "Memory -- Maladaptive Strategies": 0.3563,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.398,
+    "Memory -- Triggers": 0.9386,
+    "Threat -- Maladaptive Strategies": 0.3829,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8307,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5311,
+    "Maladaptive Strategies -- Triggers": 0.4292,
+    "Maladaptive Strategies -- Threat": 0.369
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5582357142857143,
+  "edge_density": 0.7,
+  "vignette_word_count": 748,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 4127,
+    "output": 1020,
+    "total": 5147
+  },
+  "vignette": "Marguerite is an eighty-year-old European American woman who has worked as a social worker for most of her adult life, spending decades in community service roles that required her to enter unfamiliar homes, sit across from strangers, and hold space for other people's suffering. She presents now with a PCL-5 score of 66, seeking help for the first time following a period of physical abuse perpetrated by a long-term romantic partner that ended approximately two years ago. The abuse was severe and sustained. What Marguerite describes most vividly - in fragments, in pictures - is a particular evening when her partner came through the front door in a rage. She remembers the sound of the door slamming, the shape of his silhouette filling the frame, the moment his hand connected with her face. She does not remember the sequence clearly; the event exists in her mind as a series of frozen images, each one sharp and terrible, with the connective tissue between them missing entirely. When she recalls these snapshots, what she feels is not fear but grief - a heavy, almost unbearable sorrow for the woman she was before it happened.\n\nThose frozen images do not stay contained. In Marguerite's daily work, she still visits clients in their homes, and it is in those settings that the memories surface most forcefully. When a door opens or slams in an adjacent room, her body responds before her mind can intervene - the sound pulls a snapshot forward, and she is briefly back in that hallway. Being alone with a male client, or finding herself unexpectedly in the company of a male relative of someone she is visiting, produces the same rupture. Even contact with people she knows - family members, longtime colleagues - can activate the memories, because her partner was someone she had trusted completely, and closeness itself has become a cue. These triggers arrive not as abstract reminders but as sensory ambushes that drag the fragmented memory back into the present, and each time they do, they reinforce her belief that the world is not what she thought it was.\n\nWhat the memories have done to Marguerite's understanding of herself and others is perhaps the most disabling part of her presentation. She had come to believe, across eighty years of life and decades of professional care, that people were fundamentally reachable - that relationships, however complicated, were safe enough to enter. That belief has been completely destroyed. She feels contaminated in a way she struggles to articulate, as though what happened to her body left a residue she cannot wash away. She trusts no one. These convictions, in turn, have made the triggers more potent: because she believes people cannot be trusted, any male presence or familiar face now carries threat, and she approaches each encounter already scanning for exits, already certain that danger is possible.\n\nThe appraisals and the memories together have driven Marguerite toward a set of strategies that made immediate sense but have steadily narrowed her life. She avoids the late afternoon and early evening hours when she knows nightmares are more likely to follow sleep - she stays up late, keeps lights on, resists the transition to bed - and the resulting sleep disruption leaves her exhausted and hypervigilant throughout the day. She works constantly to push the memories away, to erase them rather than process them, and she spends long hours turning over the question of why this happened to her, searching for an explanation that might restore some order to her shattered understanding of the world. But the erasure does not hold, and the meaning-seeking yields no answer, and both strategies quietly confirm her sense that she is contaminated and alone in a way others would not understand. The avoidance of sleep-triggering situations keeps her chronically under-rested, which sharpens her hypervigilance and lowers the threshold at which a slamming door or a man's voice sends her scanning for the nearest exit. The loop has been running for two years.\n\nWhat finally brought Marguerite in was a visit to a client's home last month in which an unknown male relative entered the room without warning. She froze, said nothing, left early, and drove home shaking. She sat in her car for an hour. She has spent her career helping other people survive exactly this kind of harm, and what she is most afraid of - and most hoping for - is that it is not too late to survive it herself.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

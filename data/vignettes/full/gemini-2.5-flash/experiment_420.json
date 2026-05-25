@@ -1,0 +1,214 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-02 20:28:20",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 992,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 4,
+    "passed": 1,
+    "failed": 3,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 16413,
+    "output": 27206,
+    "total": 43619
+  },
+  "vignette": "David, a 57-year-old single man, presented for therapy feeling increasingly trapped by a pervasive sense of dread and isolation. For years, he'd managed to maintain his work as a private tutor, but the demands of his profession were becoming unbearable, constantly brushing against the raw edges of a past trauma that had reshaped his entire life.\n\nThe turning point had been years ago, during an evening when he had been assaulted by an acquaintance. The memory of being physically restrained, unable to move or speak, while a man he had trusted violated his body, remained disturbingly vivid. The specific elements of this traumatic memory, particularly the feeling of being trapped and the presence of a male figure, subsequently became the very cues that would later trigger his distress. Because the memory was so vivid and intrusive, David began to see threads of it everywhere, and any reminder of physical restraint or male presence became a potent cue for its return. The constant intrusion of these vivid, fragmented images of the assault made him seek any distraction, increasingly turning to cigarettes to momentarily quiet the replay in his mind. Whenever the memory broke through, it wasn't just a recollection; it brought with it an immediate, visceral sense that the danger was still present, as if the assault were unfolding in the current moment. Yet, paradoxically, he also felt like he was only remembering parts of what happened, with crucial details missing, leaving him with an incomplete picture. Even now, when trying to articulate the experience, he found himself unable to find words to describe it fully, the horror often beyond language.\n\nIn the aftermath, David began to experience a profound shift in how he perceived himself and the world. He had come to believe, with a chilling certainty, that he could no longer trust his own body, feeling betrayed by its inability to resist. This deep-seated appraisal that his body was unreliable often pulled him back to the memory of the assault, as if replaying it could reveal where he had gone wrong, making the vivid, yet fragmented, images even more potent. With this conviction, ordinary interactions or sensations that might once have been benign now felt laden with potential threat, transforming them into potent triggers. This deep-seated appraisal that his body was unreliable quickly manifested in his daily life: he started to actively avoid any form of physical contact with others, flinching away from even a casual touch from a student's parent or a handshake from an acquaintance. He also became convinced that he had to be especially careful because you never know what can happen next, a constant vigilance that kept him on edge.\n\nThis pervasive sense of constant vigilance significantly amplified his threat monitoring. He found himself watching other people closely for signs that they might harm him, his eyes scanning for any perceived danger. The constant, exhausting state of high alert only served to solidify his conviction that he could no longer trust his body and that the world was an inherently dangerous place where he always had to be careful. This persistent sense of imminent danger kept the memory of the assault close at hand, as if replaying it was a way to stay vigilant against future threats. This hyper-awareness often led him to avoid unfamiliar places, as he felt he couldn't adequately assess the danger in new environments. Over time, this evolved into a routine of always choosing where to sit based on how safe or protected he felt, typically near an exit or with his back to a wall, a strategy he employed even when tutoring in students' homes.\n\nThe world quickly became a minefield of triggers for David. The simple act of physical touch, a student accidentally brushing his arm, could instantly send his mind reeling back to the assault, activating the vivid, yet fragmented, memory of the attack. Similarly, any situation where he felt a loss of autonomy, like being pressured into a commitment he didn't want, could evoke the terrifying helplessness he experienced during the assault, flooding him with a sense of current threat. His work as a tutor, often requiring him to be alone with male students or their fathers, made male presence a particularly potent trigger, immediately heightening his sense of danger and reinforcing his belief that you never know what can happen next.\n\nThese triggers, whether tactile or situational, not only activated his memories but also fed directly into his negative appraisals, solidifying his conviction that his body was unreliable and that he had to maintain constant vigilance. As his belief in constant vigilance deepened, it only intensified his threat responses, making him even more attuned to potential dangers and further reinforcing his need to watch others closely for harm. This cycle was relentless; the vividness of his memory, though incomplete, served to constantly remind him of the unpredictable nature of harm, reinforcing his negative appraisals and making him even more sensitive to potential triggers. Feeling this constant sense of threat, David often found himself reaching for a cigarette, a maladaptive strategy he'd increasingly relied upon, and he also began to avoid situations that made him feel strong emotions, retreating further into himself.\n\nThe cumulative effect of these interwoven symptoms had been profound. His avoidance of emotional stress and physical touch had left him feeling increasingly isolated and set apart from others, a painful appraisal that echoed the core loneliness of his struggle. His tutoring business, which once thrived on personal connection, now suffered. He found himself turning down home visits, insisting students meet in public libraries, and struggled to connect with parents, who sometimes interpreted his guardedness as aloofness. He knew he was struggling, feeling the relentless tightening of this self-reinforcing loop, and it was the fear of losing his livelihood and any last vestiges of connection that finally prompted him to seek help, hoping to find a way to break free from the invisible chains that bound him.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

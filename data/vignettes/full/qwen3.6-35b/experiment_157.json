@@ -1,0 +1,179 @@
+{
+  "persona_id": 157,
+  "source_persona_id": 157,
+  "experiment_timestamp": "2026-05-03 16:50:51",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Detective",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 72
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Somatic (Nausea)",
+        "value": "Feeling nauseous"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Relaxation",
+        "value": "avoid relaxing because it feels dangerous"
+      },
+      {
+        "key": "Emotional Numbing",
+        "value": "I numb my feelings"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Uncontrolled Access",
+        "value": "The memory forces its way into my mind when I do not want it to"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Lost Faith",
+        "value": "I have lost my faith in people, life, or a higher power"
+      },
+      {
+        "key": "Outsider",
+        "value": "I am permanently an outsider now"
+      },
+      {
+        "key": "Distrust Others",
+        "value": "People are not what they seem"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.8064,
+    "Triggers -- Negative Appraisals": 0.8134,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.331,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.146,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3421,
+    "Maladaptive Strategies -- Triggers": 0.1498,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43145000000000006,
+  "edge_density": 0.3,
+  "vignette_word_count": 792,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": false
+    },
+    {
+      "attempt": 4,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2894,
+    "output": 976,
+    "total": 3870
+  },
+  "vignette": "The assault happened on a Tuesday in November, when the humidity had given way to a brittle cold. At twenty-six, Elias had come home to find his girlfriend drinking heavily, her breathing shallow and erratic. When he reached for her arm to guide her to the couch, the alcohol smell hit him first, sharp and cloying. She shoved him backward. He struck his head against the drywall, hearing a sickening crack before his vision swam. What followed was a blur of strikes and kicks, the wet thud of his own ribs against the floorboards, the copper taste of blood pooling under his tongue. He lay there until she finally threw a ceramic mug against the wall and stormed into the bedroom, leaving him with a split lip, a purple bruise blooming across his collarbone, and a wave of nausea so violent he retched into the hallway rug. He fled the apartment that night, but the trauma did not stay behind. Within weeks, the precinct coffee machine became a minefield. Every time the barista frothed milk over the distinct, yeasty scent of spent beer, Elias felt his stomach drop, a sudden wave of nausea mirroring the one on his floorboards. That physical lurch did not pass unnoticed; it pulled the assault into sharp focus, his mind replaying the crunch of the mug shattering and his own desperate pleas with perfect, unfiltered clarity. The memories refused to sit quietly. They forced their way into his focus during roll call, vivid and uncontrolled, stripping away any distance between past and present. As the sensory echoes of that night multiplied, so did his conviction that the world had fundamentally shifted. He began to see every interaction through the lens of sudden violence. The smell of stale drinks in break rooms, the sight of a colleague's bruised knuckles from a basketball game, even a raised voice in the hallway-all of it confirmed a new, rigid belief that people are never as they appear and that he is permanently an outsider in his own life. That isolation, in turn, acted as fuel for the intrusions. Because Elias had come to believe that no one could be trusted and that safety was an illusion, his brain stopped filtering out threat. The negative appraisal that he was permanently on the outside made the traumatic memories feel more urgent, more real, and impossible to dismiss. The uncontrolled access to those vivid, sensory-laden recollections then dictated his daily behavior. He stopped trying to process what happened, opting instead to shut down completely. He began to emotionally numb himself, treating his feelings as liabilities rather than signals. When his wife, Sarah, reached out to hold him after a hard shift, he would stiffen and step back, avoiding being touched because any physical contact felt like the prelude to violence. He also refused to relax, lying awake on the couch with the television blaring or pacing the floors, convinced that letting his guard down was dangerously close to being caught off guard again. These defensive habits quickly calcified into a self-reinforcing trap. By consistently avoiding relaxation and cutting himself off emotionally, Elias found himself increasingly isolated from his wife and his partner's support network. This withdrawal cemented his belief that he was an outsider, reinforcing the distrust that had kept him in survival mode. He was certain that the emotional numbing meant to protect him instead left his nervous system chronically hyper-aroused, meaning that minor environmental shifts-like the clink of keys at the door or a heavy footstep on the stairwell-readily triggered that familiar wave of nausea and sensory flashbacks. He had tried to manage the threat by building walls, but those walls only narrowed his perception of danger, making the triggers feel omnipresent and inescapable. At work, his hyper-vigilance bled into his investigations; he started doubting the credibility of informants without cause, pushing away veterans who tried to debrief with him, and ultimately calling in sick three days in a row after a routine domestic dispute call left him frozen in the squad car, unable to speak. What finally brought Elias to my office was the night Sarah left his keys on the counter and walked out, telling him she could not live with a ghost. He realized the numbness and avoidance were not shielding him from the past but erasing his present. He now sits across from me, hands folded tightly in his lap, bracing for the next intrusion while quietly hoping that therapy might teach him how to stop bracing. He fears that if he finally lets go of the hyper-vigilance, the nausea and the memories will overwhelm him completely, but he is desperate to find a way back to a life where he is not waiting for the next blow.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

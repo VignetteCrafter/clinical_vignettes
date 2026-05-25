@@ -1,0 +1,196 @@
+{
+  "persona_id": 445,
+  "source_persona_id": 445,
+  "experiment_timestamp": "2026-05-04 05:23:27",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 44,
+    "gender": "Male",
+    "ethnicity": "South Asian",
+    "relationship_status": "Single",
+    "occupation": "Chef",
+    "trauma_type": "Refugee",
+    "pcl5": 42
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Emergency Contexts",
+        "value": "Ambulances"
+      },
+      {
+        "key": "Crash Discussions",
+        "value": "Talk about accidents"
+      },
+      {
+        "key": "Visual (Injuries)",
+        "value": "Visible injuries or wounds on others"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Uniform or Weapons",
+        "value": "Military, police uniforms or weapons"
+      },
+      {
+        "key": "Avoid Open Spaces",
+        "value": "Open or exposed spaces where I feel vulnerable"
+      },
+      {
+        "key": "Fawn Response",
+        "value": "become overly compliant when feeling threatened"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Concentration",
+        "value": "Having difficulty concentrating"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      },
+      {
+        "key": "Escape Route Planning",
+        "value": "I always identify escape routes before I feel comfortable anywhere"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Emotionless Recall",
+        "value": "Sometimes I can recall what happened but feel completely numb, as if it happened to a stranger"
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Inaction Guilt",
+        "value": "I will never forgive myself for not doing more to stop what happened"
+      },
+      {
+        "key": "Survival Guilt",
+        "value": "I feel guilty for surviving when others did not"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1825,
+    "Triggers -- Threat": 0.1912,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5992,
+    "Negative Appraisals -- Threat": 0.9128,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0245,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.4365,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.036,
+    "Threat -- Memory": 0.5204,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1798,
+    "Maladaptive Strategies -- Memory": 0.0644,
+    "Maladaptive Strategies -- Negative Appraisals": 0.6687,
+    "Maladaptive Strategies -- Triggers": 0.8052,
+    "Maladaptive Strategies -- Threat": 0.1041
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.36348461538461535,
+  "edge_density": 0.65,
+  "vignette_word_count": 619,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2853,
+    "output": 779,
+    "total": 3632
+  },
+  "vignette": "Suresh, a 44-year-old South Asian chef who is single and currently working in a busy restaurant kitchen, has been struggling with the aftermath of his experiences as a refugee. Suresh's journey to America was marked by harrowing incidents that have left him haunted by vivid memories and intense emotional responses. One particularly traumatic event stands out: during an escape from a conflict zone, Suresh witnessed a car crash that resulted in severe injuries to several individuals nearby. The sound of ambulances and discussions about accidents now trigger his distress, making everyday situations feel like a potential threat. For instance, while working in the kitchen, hearing sirens outside can immediately plunge him into a state of hypervigilance, as if he is back in that chaotic scene. Suresh's difficulty concentrating often manifests during these moments, leading to mistakes at work and causing stress for both himself and his colleagues. His constant vigilance has also led to an unspoken habit of always identifying escape routes before feeling comfortable anywhere, a behavior that he believes keeps him safe but disrupts his sense of normalcy. His triggers not only provoke hypervigilance but also influence his maladaptive strategies. For example, Suresh avoids places where he might encounter military or police uniforms and weapons, as well as open spaces where he feels vulnerable. This avoidance is rooted in a deep-seated belief that these contexts remind him of the dangers he faced during his escape. What frightens him most is the feeling that any moment could revert to those terrifying circumstances. Suresh's memory of the traumatic event remains nonverbal and fragmented, making it difficult for him to articulate what happened beyond visual flashes of injuries and grief-stricken faces. This inability to put the events into words has contributed to his negative appraisals, such as feeling guilty about not doing more to stop what happened or surviving when others did not. These beliefs have become a significant source of distress. Suresh's survival guilt is compounded by the idea that he has permanently changed for the worse, which further drives his maladaptive strategies and heightens his sense of threat. The grief he feels on recalling the event often leads to an overwhelming sense of numbness, as if it happened to someone else. This emotional detachment makes it difficult for him to fully process his experiences. Suresh's hypervigilance is not only a reaction to triggers but also a consequence of his negative appraisals and maladaptive strategies. The constant fear that he might encounter another emergency context or be reminded of the traumatic event keeps him on edge, making it challenging to focus on anything else. This heightened state of alertness often leads to feelings of being trapped in a perpetual cycle of threat. His fawn response is also deeply tied to his negative appraisals; when feeling threatened, Suresh becomes overly compliant as a way to avoid conflict and potential danger. However, this behavior has strained relationships with coworkers who perceive him as indecisive or lacking confidence. The avoidance behaviors have led to a sense of isolation and detachment from the community he once tried to integrate into. The weight of these experiences finally brought Suresh to seek help when his work performance began to decline significantly, affecting not only his job but also his self-esteem. He is most afraid of reliving the trauma or being unable to protect himself again. However, Suresh also hopes for a way to reconcile with his past and regain some sense of control over his life without feeling constantly on guard. In summary, Suresh's clinical portrait reflects a complex interplay between triggers, maladaptive strategies, threat perceptions, memory difficulties, and negative appraisals, all contributing to a deeply distressing cycle that has significantly impacted his daily functioning.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

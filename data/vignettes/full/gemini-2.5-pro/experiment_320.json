@@ -1,0 +1,169 @@
+{
+  "persona_id": 320,
+  "source_persona_id": 320,
+  "experiment_timestamp": "2026-05-02 21:14:50",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-pro",
+      "persona_crafter": "gemini-2.5-pro",
+      "vignette_crafter": "gemini-2.5-pro",
+      "vignette_validator": "gemini-2.5-pro"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 42,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Married",
+    "occupation": "Ship Captain",
+    "trauma_type": "Man-made disaster",
+    "pcl5": 56
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Object Throwing",
+        "value": "Throwing objects"
+      },
+      {
+        "key": "Visual (Uniforms)",
+        "value": "Military or police uniforms"
+      },
+      {
+        "key": "Auditory (Explosion)",
+        "value": "Explosion or bang sounds"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Drop Responsibilities",
+        "value": "give up important responsibilities to stay safe or avoid triggers"
+      },
+      {
+        "key": "Gambling",
+        "value": "I gamble to distract myself or feel excitement"
+      },
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      },
+      {
+        "key": "Sleep Vigilance",
+        "value": "I have difficulty falling asleep because I need to stay alert"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Can't Rely on Others",
+        "value": "I can't rely on other people"
+      },
+      {
+        "key": "Thought Avoidance",
+        "value": "If I think about the event, I will not be able to handle it"
+      },
+      {
+        "key": "No Accountability",
+        "value": "The people responsible have faced no consequences"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.5783,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.4439,
+    "Memory -- Maladaptive Strategies": 0.0,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.5511,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.5611,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.1491,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.4567,
+  "edge_density": 0.25,
+  "vignette_word_count": 759,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2995,
+    "output": 4570,
+    "total": 7565
+  },
+  "vignette": "David, a 42-year-old ship captain with a steady gaze that once commanded respect on the bridge, now sat with his shoulders hunched, a man adrift on dry land. It had been eight months since the incident aboard the St. Elias, a container ship under his command. The explosion had come without warning-a deafening, concussive roar from a midship container that buckled the deck plates. The force threw unsecured equipment across the bridge like shrapnel, and the air filled with acrid smoke and the cries of his crew. He remembers the chaos, the feeling of utter helplessness, and later, the sight of Coast Guard and port authority uniforms swarming his vessel, their presence a symbol not of rescue, but of his failure to keep his ship and his men safe. The subsequent investigation revealed the container had been loaded with undeclared hazardous chemicals, a catastrophic oversight by the shipping agent.\n\nIn the months that followed, David came to believe with absolute certainty that he could not rely on other people. The system of checks and balances he had trusted his entire career had failed catastrophically, and he saw now that the people responsible had faced no real consequences. This conviction poisoned his perception of the world, transforming it from a place of calculated risks to one of ambient, unpredictable danger. Because he was convinced of others' incompetence and malicious neglect, every unfamiliar place became a potential trap he could not possibly assess. He began to avoid new restaurants, grocery stores, any location where he didn't know the layout and couldn't anticipate the threats. His belief that he couldn't handle his own thoughts about the event also made him exquisitely sensitive to reminders; the sound of a car backfiring would send a jolt of adrenaline through him, while the sight of a police officer in uniform brought back the sickening helplessness he felt on the deck of his ruined ship. Even watching children throw a ball in the park could trigger a flash of flying debris from the bridge.\n\nThis pervasive sense of threat dictated the entire shape of his life. At home, he would only sit in the armchair in the corner of the living room, the one with its back to the wall and a clear view of both the front door and the hallway. His wife called it his \"command post,\" first as a joke, and then with a growing sense of despair. Sleep offered no escape; he would lie awake for hours, certain he needed to remain alert, his body rigid with a vigilance that had no specific target but was nonetheless absolute. This constant, exhausting state of alert only reinforced his appraisal that the world was a dangerous place and that he was losing his mind. The fact that he felt such profound fear even within the walls of his own home was, to him, proof that he was fundamentally broken.\n\nHis attempts to manage this overwhelming feeling of threat only dug him deeper into the hole. He turned down a coveted promotion to captain a new, larger vessel because the route involved ports he had never visited before. Giving up such a significant responsibility, something he had worked towards his entire adult life, cemented his belief that he was no longer the capable man he once was. The long, sleepless nights were now spent online, where he discovered the hollow thrill of gambling. It was a way to distract himself, a surge of excitement that could temporarily silence the fear, but the mounting debts became another source of shame, further proof of his inability to rely on himself. He became hypervigilant around people, scanning faces in a crowd, judging strangers with a cold, suspicious calculus that left him feeling isolated and perpetually on guard.\n\nThe cycle had become self-sustaining. His constant vigilance confirmed the world was dangerous, which justified his avoidance. His avoidance and abdication of his duties proved he was weak and unreliable, which made him feel even more helpless and unable to trust himself or others. It was his wife who finally gave him an ultimatum after he refused to attend their son's high school graduation because it was being held in a large, unfamiliar auditorium. Seeing the hurt in his family's eyes, David realized his strategies for staying safe were costing him everything he cared about. He came to therapy not with hope, but with a quiet desperation, asking if it was possible to ever feel safe again when he was so certain there was no safe harbor left in the world.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "persona_id": 35,
+  "source_persona_id": 35,
+  "experiment_timestamp": "2026-05-04 03:57:42",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_crafter": "qwen2.5-32b",
+      "persona_validator": "qwen2.5-32b",
+      "vignette_crafter": "qwen2.5-32b",
+      "vignette_validator": "qwen2.5-32b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Social Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6019,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0753,
+    "Triggers -- Negative Appraisals": 0.6816,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7265,
+    "Negative Appraisals -- Threat": 0.9073,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5869,
+    "Memory -- Maladaptive Strategies": 0.3563,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.398,
+    "Memory -- Triggers": 0.9386,
+    "Threat -- Maladaptive Strategies": 0.3829,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8307,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5311,
+    "Maladaptive Strategies -- Triggers": 0.4292,
+    "Maladaptive Strategies -- Threat": 0.369
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5582357142857143,
+  "edge_density": 0.7,
+  "vignette_word_count": 592,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2828,
+    "output": 722,
+    "total": 3550
+  },
+  "vignette": "Mrs. Ellen Thompson, an 80-year-old European American social worker who is single, has been struggling with a history of physical abuse by her former romantic partner. The traumatic event profoundly shaped her daily life and psychological well-being, leading to complex PTSD symptoms that have progressively worsened over time. The abusive relationship left deep scars in Mrs. Thompson's psyche, particularly the memory of the last incident when she was alone with him. Since then, any male presence has triggered intense fear and distress. This response is exacerbated by auditory cues such as doors opening or slamming, which remind her of those terrifying moments. The sight of known people, especially those related to her ex-partner, also evokes a visceral reaction. Mrs. Thompson's triggers have led to several maladaptive strategies that she uses to cope with the overwhelming anxiety and grief. For instance, being alone with men has made her more vigilant about avoiding situations or times of day when nightmares might occur, such as late at night when memories often intrude on her sleep. She has come to believe that erasing the memory of the event would bring some relief, but this futile attempt only intensifies her distress and confusion. Her fragmented and distorted memories further fuel these maladaptive behaviors. When recalling the traumatic events, she can only remember them as snapshots-distinct moments frozen in time, each one a vivid picture of fear and suffering. This disjointed recollection makes it challenging for her to put together a coherent narrative of what happened. The grief associated with each memory compounds her sense of helplessness and confusion. These fragmented memories have also reinforced Mrs. Thompson's shattered beliefs about the world. She now views the world as unsafe and unpredictable, where people cannot be trusted. This mistrust is particularly acute when she encounters men or familiar faces from her past. Her belief that she feels contaminated by what happened exacerbates her anxiety and drives her to isolate herself further. The negative appraisals have led to a cycle of heightened threat sensitivity. Mrs. Thompson's mistrust and sense of contamination trigger her hypervigilance and constant scanning for exits in any room or building, as she remains on guard against potential threats. This hyperalert state often results in sleep problems, making it difficult for her to fall asleep or stay asleep without waking up in a panic. Over time, these behaviors have become more entrenched, creating a self-reinforcing loop where each symptom feeds into the others. The fear of male presence and familiar faces triggers her memory distortions and negative appraisals, leading to more avoidance and hypervigilance. This cycle has gradually eroded her social life and made it increasingly difficult for her to perform her duties as a social worker. Mrs. Thompson's isolation has affected her ability to engage with clients and colleagues, often causing her to avoid situations where she might encounter men or experience triggers like the sound of doors opening or slamming. She feels that every interaction could potentially trigger a flashback or flood of memories, making it impossible for her to fully participate in her work. Her current state is marked by a deep sense of despair and fear. What frightens her most is the prospect of these feelings intensifying further, leading to complete isolation and an inability to function. Despite this, she remains hopeful that with help, she can regain some semblance of peace and control over her life. Her journey towards seeking therapy represents a critical step in breaking free from the cycle of fear and distress that has enveloped her for so long.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

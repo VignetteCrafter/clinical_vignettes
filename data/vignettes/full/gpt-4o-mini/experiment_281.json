@@ -1,0 +1,200 @@
+{
+  "persona_id": 281,
+  "source_persona_id": 281,
+  "experiment_timestamp": "2026-05-02 19:38:01",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-4o-mini",
+      "persona_crafter": "gpt-4o-mini",
+      "vignette_crafter": "gpt-4o-mini",
+      "vignette_validator": "gpt-4o-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 74,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Physical Therapist",
+    "trauma_type": "Refugee",
+    "pcl5": 35
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      },
+      {
+        "key": "Olfactory Danger Cue",
+        "value": "Burnt smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      },
+      {
+        "key": "Alcohol Use",
+        "value": "drink alcohol"
+      },
+      {
+        "key": "Past Dwelling",
+        "value": "I dwell on how I used to be before the event"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Intrusion Monitoring",
+        "value": "I listen for sounds that might mean someone is entering my home"
+      },
+      {
+        "key": "False Alarms",
+        "value": "I often react as if I am in danger even when nothing is actually wrong"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Visual Memories",
+        "value": "My memories of the frightening event are mostly pictures or images."
+      },
+      {
+        "key": "Feels Present Not Past",
+        "value": "The memory feels like it is happening right now rather than something that is over"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.9319,
+    "Triggers -- Memory": 0.784,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.6121,
+    "Memory -- Threat": 0.6868,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.4874,
+    "Threat -- Maladaptive Strategies": 0.3835,
+    "Threat -- Memory": 0.7043,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.1244,
+    "Maladaptive Strategies -- Memory": 0.6195,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.3497
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 0.7,
+  "mean_required_edge_weight": 0.56836,
+  "edge_density": 0.5,
+  "vignette_word_count": 1543,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 6,
+    "passed": 0,
+    "failed": 6,
+    "ultimately_passed": false
+  },
+  "token_usage": {
+    "input": 28225,
+    "output": 3923,
+    "total": 32148
+  },
+  "vignette": "At 74 years old, Edith had spent a lifetime navigating the complexities of her existence as a physical therapist, a devoted wife, and a resilient survivor. Yet, her past as a refugee haunted her. The horrors she had escaped from during the war left indelible marks on her psyche, reverberating through her daily life in ways she could scarcely articulate. The smell of alcohol, a scent she had once cherished during social gatherings, now sent her spiraling into panic. Each time the familiar aroma wafted through the air, it ignited a visceral sense of danger within her, reminding her that trouble was near, as if the scent itself bore the weight of her past experiences. Each time the familiar aroma wafted through the air, it led her to feel an overwhelming sense of danger, as if the very scent were a warning that trouble was near. The cues led to a feeling of danger that felt as real as the original event, as if the very aroma could conjure threats from her past. Each time the scent of alcohol brushed against her senses, it wasn't just a memory; it was a trigger that propelled her heart into a state of heightened alertness, convincing her that danger was lurking just beyond her perception. The scent instantly ignited memories of chaotic nights spent hiding from danger, amplifying her sense of threat as her body reacted to the familiar trigger, convincing her that peril was imminent. The moment the scent reached her nostrils, it transported her back to those harrowing nights, conjuring images of her frantic attempts to escape, thus deepening her perception of threat that felt immediate and palpable. In those moments, she felt the weight of danger pressing down on her chest, as if she were back in that chaotic time when survival hinged on the slightest misstep. The memories of that harrowing experience surged forward, vivid and uninvited, as she recalled the acrid smoke that filled the air, evoking the burnt smell that still lingered in her mind-a potent reminder of her trauma. Once these memories surfaced, they brought an undeniable sense of threat, making her feel as though she were still trapped in those moments of chaos, convinced that danger was not just a memory but a current reality.\n\nEveryday interactions became fraught with anxiety as Edith found herself constantly scanning her surroundings for signs of threat. Her heightened sense of danger meant that even mundane occurrences would trigger her memories of the past; a creaking floorboard or a sudden noise would echo with the specter of her traumatic experiences, pushing her to remain vigilant. The distant sound of footsteps or a sudden creak of the floorboards would send her heart racing, triggering an overwhelming sense of danger that felt as real as it had during the war. Even in the safety of her home, she remained on high alert, listening intently for any indication that someone might be entering her space. This hypervigilance was not merely a habit but a coping mechanism that had developed over the years, an automatic response to the unpredictability that had characterized her past. Her need to control her environment arose from a deep-seated belief that the world was inherently dangerous, and without testing this assumption, she continued to live in a state of heightened threat that kept her trapped. When the threat felt so immediate, her instinct was to avoid social situations altogether, believing that if she stayed away from potential triggers, she could sidestep the anxiety that accompanied them. This sense of constant threat made her feel that the only sensible way to navigate her world was to limit her interactions, creating a smaller, safer space where she could manage her fears. This avoidance became a way to cope, but it only reinforced her sense of threat, as she never allowed herself to test whether those dangers were as real as her body insisted they were. Each time she sidestepped social situations or turned to alcohol for relief, she unwittingly solidified her belief that the world was a perilous place, leaving her with no evidence that safety could exist outside her self-imposed boundaries. Every time she felt that heightened sense of alertness, it was as if her memories of the war whispered to her, reminding her that danger was always just around the corner. When strangers approached her on the street or at the grocery store, her instinctive reaction was to feel threatened, a response that felt ingrained within her, as if the world outside her front door was fraught with peril.\n\nEdith's memories of the traumatic events were not just fleeting recollections; they were vivid and alive. When she closed her eyes, she could see the images from that time replaying in stark detail-the faces of those she had lost, the sounds of chaos that echoed in her ears. These memories were not confined to the past; they felt present, as if she were reliving those moments all over again. In response to these vivid recollections, she often sought refuge in alcohol, believing it could numb the painful reminders that surged forth. These memories would flood her thoughts, compelling her to pour herself a drink, as she felt that drowning out the past was the only way to cope with the relentless reminders of her trauma. In those moments, the vivid recollections pushed her to seek solace in alcohol, reinforcing a cycle where her memories dictated her behavior, leading her further into avoidance as she tried to escape the pain. In those moments, she believed that the alcohol would shield her from the onslaught of vivid recollections, but instead, it often led her deeper into avoidance, making the memories more persistent and harder to escape. Each auditory recall, the sound of gunfire or the cries for help, would resurface at the most inconvenient times, forcing her to confront the trauma head-on. These memories not only flooded her with distress but also led her to seek solace in alcohol, believing that numbing herself could quiet the storm of recollections that overwhelmed her. Her reliance on alcohol became a maladaptive strategy; she thought it would shield her from the vivid memories, but in reality, it only perpetuated the cycle of avoidance and distress, making her memories more intrusive over time. In this way, her memories contributed to her maladaptive strategies. She would find herself dwelling on who she used to be before the war-hopeful, spirited, and unburdened-longing for a life that seemed irretrievably lost. The more she reminisced, the more she turned to alcohol as a means of escape, believing it could numb the pain and silence the haunting memories.\n\nThe interplay between her memories and her sense of threat created a vicious cycle. Each time a memory surfaced, it heightened her perception of danger, making her feel as though she were in imminent peril. The smell of burnt substances or the scent of alcohol would trigger a flood of recollections, further amplifying her anxiety and making her retreat deeper into her maladaptive strategies. As these memories surfaced, they magnified the sense of threat she felt, as if the danger from the past were still very much alive, lurking just beneath the surface of her reality. The connection between her fears and her behaviors became increasingly evident; she would pour herself a glass of wine, not just to unwind but to shield herself from the overwhelming sensations that threatened to engulf her. Yet, in those moments, she recognized an ironic twist: her efforts to find solace only further entrenched her fears, locking her in a cycle of avoidance and distress. The maladaptive strategies she adopted, such as drinking to escape, reinforced her ongoing sense of threat, leaving her convinced that the dangers she felt were real and persistent, as she had never allowed herself to confront them directly. Each time she turned to alcohol to escape, she inadvertently kept her memories alive, making them louder and more intrusive, as if her attempts to suppress them only ensured their persistence.\n\nNow, as she sat in her therapist's office, Edith felt the weight of her experiences pressing down on her. Her maladaptive strategies, formed in the crucible of fear, had kept her from confronting her memories, leaving her feeling trapped in a world where danger was ever-present. The decision to seek help was not easy; she was filled with apprehension about confronting her past and the fear that perhaps she would always be trapped in this cycle of pain. What terrified her most was the idea of being unable to reclaim the life she had lost, to remain forever in the shadow of her trauma. This persistent sense of threat, coupled with her avoidance behaviors, made her feel trapped in a world where she could never fully escape the memories that haunted her, as if they were woven into the very fabric of her existence. Yet, a flicker of hope emerged within her-perhaps, through the right guidance, she could learn to navigate her memories, understand her triggers, and find a path toward healing. What she longed for most was to break free from the cycle of threat and avoidance, to reclaim her life from the shadows of her past, and to finally begin the process of healing.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 10
+    },
+    {
+      "passed": false,
+      "violation_count": 5
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    },
+    {
+      "passed": false,
+      "violation_count": 10
+    },
+    {
+      "passed": false,
+      "violation_count": 3
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "persona_id": 492,
+  "source_persona_id": 492,
+  "experiment_timestamp": "2026-05-04 00:24:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 18,
+    "gender": "Male",
+    "ethnicity": "Oceania",
+    "relationship_status": "In a relationship",
+    "occupation": "Project Manager",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 55
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Transportation (Bicycle)",
+        "value": "Bicycle"
+      },
+      {
+        "key": "Olfactory (Alcohol)",
+        "value": "Alcohol smell"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Substance Use",
+        "value": "I drink alcohol, take medication or use drugs"
+      },
+      {
+        "key": "Avoid People",
+        "value": "avoid other people"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Door and Lock Checking",
+        "value": "I repeatedly check that doors and windows are locked"
+      },
+      {
+        "key": "Startle to Sounds",
+        "value": "I jump or startle at ordinary sounds that would not bother most people"
+      },
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Terror on Recall",
+        "value": "Remembering the event brings back the same terror I felt at the time"
+      },
+      {
+        "key": "Fragmented Pieces",
+        "value": "My memories of the event come in disconnected pieces that do not fit together"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.1007,
+    "Triggers -- Threat": 0.9764,
+    "Triggers -- Memory": 0.1956,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.79,
+    "Memory -- Threat": 0.5106,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.855,
+    "Threat -- Maladaptive Strategies": 0.1077,
+    "Threat -- Memory": 0.1644,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.6484,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.9631
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5311899999999999,
+  "edge_density": 0.5,
+  "vignette_word_count": 627,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2706,
+    "output": 761,
+    "total": 3467
+  },
+  "vignette": "Kaelo was ten when the floorboards in his childhood home stopped creaking and started screaming. His father would return from the liquor store with the sharp, sweet tang of alcohol on his breath, his heavy footsteps preceding the violent episodes. Kaelo remembered being forced to sit alone with the heavy quiet and the distant, rhythmic clatter of a bicycle chain outside the window-a mechanical whir that always signaled impending danger. Those memories never formed a coherent story; instead, they arrived as disconnected snapshots that refused to fit together, leaving him with only an incomplete picture of what had occurred. The terror of recalling those nights brought back the same paralyzing dread he had felt as a child, and because the memory remained so fractured, it made him instantly hyper-vigilant to environmental cues. The mere suggestion of a male presence in a room would pull those fragmented pieces to the surface, turning a casual glance into a flash of remembered violence. Consequently, the triggers themselves had become impossible to ignore, with ordinary male figures or parked bicycles functioning as immediate catalysts for the panic. This memory-driven terror calcified into a constant state of threat appraisal. Kaelo began to watch every man who entered a space, scanning their shoulders and hands for signs that they might harm him. When a colleague slammed a truck door or a supervisor shouted over machinery, his body reacted before his mind could catch up, jumping at ordinary sounds that would not bother most people. This heightened state of vigilance directly shaped his coping behaviors. Because his nervous system was locked in alarm, he found himself repeatedly checking that doors and windows were locked, a ritual that temporarily quieted the fear but ultimately left him exhausted. To manage the mounting pressure, he avoided people, preferring to work from his apartment, and leaned on smoking and drinking to dull the edge of his watchfulness. The strategies he adopted, however, only deepened his physiological arousal. The nicotine and alcohol fragmented his sleep and left him perpetually on edge, ensuring that the threat state never truly resolved. This persistent hypervigilance, in turn, made ordinary noises feel like threats, which continuously pulled his fragmented memories to the surface and kept his trigger sensitivity razor-sharp. Now eighteen and working as a junior project manager coordinating logistics for a local freight firm, Kaelo's daily environment became the stage where this loop tightened. He spent his hours in a sterile site office, constantly scanning the loading bay through the glass for male figures that resembled the trigger of his father. The smell of stale alcohol from delivery drivers' breakrooms would immediately spike his heart rate, pulling him back into the incomplete picture of his childhood. Because he remembered the terror of that house, he avoided group briefings and communicated exclusively through text, relying on cigarettes and occasional drinks to survive the isolation. These strategies actively maintained his threat appraisal, leaving him jumping at the clang of metal gates and perpetually watching coworkers for signs of aggression. The cycle felt inescapable; his avoidance and substance use fed his hypervigilance, which sharpened his sensitivity to triggers like bicycles and male presence, which in turn dragged him back into the fragmented, terrifying memories. He came to believe that the past was not a memory but a pattern he could not outrun. He sought counseling not because the fear had vanished, but because the weight of the loop had become too heavy to carry alone. He hoped to find a way to break the pattern, to trust that a bicycle parked on the street or a man sitting quietly across from him no longer meant he was back in that house, but it remained the single thing he was most afraid would ever happen again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

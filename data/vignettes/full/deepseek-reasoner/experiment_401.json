@@ -1,0 +1,177 @@
+{
+  "persona_id": 401,
+  "source_persona_id": 401,
+  "experiment_timestamp": "2026-05-03 03:19:26",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-reasoner",
+      "persona_crafter": "deepseek-reasoner",
+      "vignette_crafter": "deepseek-reasoner",
+      "vignette_validator": "deepseek-reasoner"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 58,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "In a relationship",
+    "occupation": "Dentist",
+    "trauma_type": "Police violence",
+    "pcl5": 77
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid All Feelings",
+        "value": "avoid anything that could cause negative or positive feelings"
+      },
+      {
+        "key": "Avoid Stressors",
+        "value": "avoid anything that could be stressful"
+      },
+      {
+        "key": "Checking Surroundings",
+        "value": "constantly scan environment for signs of threat"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Memory Feels Alien",
+        "value": "The memory feels like it belongs to someone else rather than to me"
+      },
+      {
+        "key": "Auditory Recall",
+        "value": "When I have memories of what happened I sometimes hear things in my head that I heard during the frightening event."
+      },
+      {
+        "key": "Pain Recall",
+        "value": "When the memory returns I feel physical pain in the same parts of my body as during the event"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Intrinsic Fault",
+        "value": "There is something about me that made the event happen"
+      },
+      {
+        "key": "Life Destroyed",
+        "value": "My life has been destroyed by the trauma"
+      },
+      {
+        "key": "Injustice",
+        "value": "What happened to me was deeply unfair and nothing has been done about it"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.6991,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.2075,
+    "Memory -- Threat": 0.8435,
+    "Memory -- Negative Appraisals": 0.5684,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.4771,
+    "Threat -- Memory": 0.2524,
+    "Threat -- Negative Appraisals": 0.3428,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.2488,
+    "Maladaptive Strategies -- Negative Appraisals": 0.2353,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Memory",
+    "Maladaptive Strategies → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.43054444444444445,
+  "edge_density": 0.45,
+  "vignette_word_count": 728,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3017,
+    "output": 3824,
+    "total": 6841
+  },
+  "vignette": "Mark, a 58-year-old dentist in a long-term relationship, still flinched every time a patient's shadow fell across the operatory doorway-a reflex that had begun three years earlier, after a traffic stop turned into what he could only describe as a beating. He had been driving home from a late appointment when two officers mistook his sedan for a stolen vehicle, pulled him out, and spent several minutes on his back and ribs while he pleaded. The memory returned not as a coherent story but as pieces that belonged to someone else: the metallic crunch of a boot against his spine, the scrape of asphalt across his cheek, the officer's voice ordering him to stay down. He knew it had happened to him, yet the scenes felt like a film he had stumbled into by mistake. That sense of dislocation was the only way his mind seemed able to hold what his body had endured.\n\nOver the following months, Mark became convinced that some flaw in him had drawn the violence. He replayed the moment the patrol car's lights came on and asked himself what he could have said, how he could have looked, to signal different-as if his own face or posture had been an invitation. This belief that his intrinsic fault was to blame made the memories feel even more alien; they belonged to a version of himself who had been weak or wrong, a person he no longer recognized. When the auditory flashbacks came-a sharp command, a crack of radio static-his ribs would ache as if freshly struck, and he would wonder whether the man in those sounds was even him.\n\nTo keep the memories at bay, Mark began steering his life into a narrow channel. He avoided anything that might stir emotion, positive or negative, because feeling anything seemed to crack the seal on the pain recall. He cancelled a dinner with old friends because the restaurant would be crowded and unpredictable. At his dental practice, he outfitted the waiting room with partitions so he could not see who was approaching the front desk, and he arranged his own operatory chair so his back faced a solid wall. He checked every new patient's name, then scanned the hallway before leaving a room. Still, the threat of strangers felt constant: a man walking too close on the sidewalk, a delivery driver who lingered at the door-each one triggered a spike of auditory recall, the officer's voice overlapping with the present moment, and a fresh wave of pain in his lower back.\n\nThat sense of threat also worsened his sleep. He lay awake listening for footsteps in the hall, his body braced, and when he finally drifted off, the dream version of the stop always ended with a blow he could not avoid. Waking from these nightmares, he would lie rigid and replay the injustice: no charges were filed, no apology came, the officers' names were never released. That feeling of being crushed by an unfair system reinforced his belief that his life had been destroyed-not just physically but morally, chronologically. Every avoidance, every checking of the room, every refusal to let a stranger stand behind him at a checkout line only confirmed that he was now a person who had to live this way.\n\nThe patterns tightened into a loop he could not see. Because he avoided all stress, he never went to the small park where he used to walk; because he never walked there, he never gave himself the chance to learn that strangers on a path were not officers with badges. Because he checked his surroundings compulsively, he stayed hypervigilant, and hypervigilance kept the auditory recall present. The alien quality of the memory-the sense that the whole event had happened to a different man-meant he could not integrate it into his story, so it stayed raw and easily triggered. And each triggered memory reaffirmed that he was fundamentally marked, that the injustice was permanent, that his life was over.\n\nWhat finally brought Mark to a therapist was his partner's quiet observation that he had not touched her in months-not out of anger but because he had shut down all feeling, even affection. He came not hoping to erase the memory, but terrified that he might never again feel like the person he had been before the lights came on in his rearview mirror.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

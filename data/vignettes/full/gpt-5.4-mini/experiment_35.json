@@ -1,0 +1,202 @@
+{
+  "persona_id": 35,
+  "source_persona_id": 35,
+  "experiment_timestamp": "2026-05-02 11:06:46",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gpt-5.4-mini",
+      "persona_crafter": "gpt-5.4-mini",
+      "vignette_crafter": "gpt-5.4-mini",
+      "vignette_validator": "gpt-5.4-mini"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 80,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Single",
+    "occupation": "Social Worker",
+    "trauma_type": "Physical abuse by romantic partner",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      },
+      {
+        "key": "Known People",
+        "value": "Related people"
+      },
+      {
+        "key": "Auditory (Door)",
+        "value": "Doors opening or slamming"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Dreams",
+        "value": "Situations or times of day that tend to bring on nightmares"
+      },
+      {
+        "key": "Memory Erasure",
+        "value": "I try to erase the memory of the event"
+      },
+      {
+        "key": "Meaning Seeking",
+        "value": "I think about why the event has happened to me"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Scanning Exits",
+        "value": "I scan for exits as soon as I enter any room or building"
+      },
+      {
+        "key": "Hypervigilance",
+        "value": "Being superalert or watchful or on guard"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Confused Sequence",
+        "value": "I cannot put the memories of the event in the right order"
+      },
+      {
+        "key": "Snapshot Memory",
+        "value": "I remember the frightening event as a few moments, and each moment is a picture in my mind."
+      },
+      {
+        "key": "Grief on Recall",
+        "value": "When I remember the event I feel overwhelming grief"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Shattered Beliefs",
+        "value": "My beliefs about how the world works have been completely destroyed"
+      },
+      {
+        "key": "Contamination",
+        "value": "I feel dirty or contaminated because of what happened"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.6019,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0753,
+    "Triggers -- Negative Appraisals": 0.6816,
+    "Negative Appraisals -- Maladaptive Strategies": 0.7265,
+    "Negative Appraisals -- Threat": 0.9073,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.5869,
+    "Memory -- Maladaptive Strategies": 0.3563,
+    "Memory -- Threat": 0.0,
+    "Memory -- Negative Appraisals": 0.398,
+    "Memory -- Triggers": 0.9386,
+    "Threat -- Maladaptive Strategies": 0.3829,
+    "Threat -- Memory": 0.0,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.8307,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.5311,
+    "Maladaptive Strategies -- Triggers": 0.4292,
+    "Maladaptive Strategies -- Threat": 0.369
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5582357142857143,
+  "edge_density": 0.7,
+  "vignette_word_count": 796,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3166,
+    "output": 927,
+    "total": 4093
+  },
+  "vignette": "Margaret, an 80-year-old European American woman who had worked for decades as a social worker, came to treatment after years of living with the aftereffects of a violent relationship that she still described with a kind of stunned disbelief. When she was younger, she had been involved with a man she trusted at first, a man who became physically abusive in private and whose temper seemed to erupt without warning. She could still picture it in fractured pieces: the hallway, a hand gripping her arm, a door slamming hard enough to make her jump, the awful sense of being trapped alone with him. Even now, she said, the memory would not settle into a proper sequence; it came back as a few stark moments, each one like a photograph she could not arrange into a whole story. Looking back, what overwhelmed her most was grief, not only for what she had endured but for the person she had been before it happened.\n\nIn the years that followed, certain moments and places became charged with danger for her. If she found herself alone with a man, if a relative or other known man entered the room, or if she heard a door open or slam, her body reacted before she could think. The sound of a door in her apartment building or at the grocery store could jolt her into the past, and the sight of a man standing too close could make her stomach tighten and send her scanning for the nearest exit. Those triggers seemed to pull the old fragments of memory into the present, and with them came the conviction that the world had changed beyond repair. She had come to believe that people could not be trusted, that the assumptions she once lived by had been destroyed, and that what happened to her had left her somehow dirty, contaminated, and set apart from other people. The more she remembered, the more she felt those beliefs harden. The more she felt trapped by the image of that frightened woman in the past, the more any man, any familiar face linked to family or acquaintanceship, or any sudden sound of a door could seem ominous and personally aimed at her.\n\nMargaret tried to manage this in ways that made sense to her at the time. She began avoiding the parts of the day and the situations she knew might bring nightmares, staying busy late into the evening or going to bed at odd hours in an effort to outrun them. She also tried to erase the memory from her mind, pushing away the scenes that arrived in those picture-like flashes, though the harder she tried, the more they seemed to press back. She spent long stretches thinking about why the event had happened to her, searching for some explanation that might restore order, but the questions only seemed to deepen her sense that the world was fundamentally unsafe and that she could not trust anyone not to harm her. Her efforts to blank out the past and make sense of it also kept the memories near the surface; whenever they surfaced, they brought fresh waves of mistrust and shame, and those beliefs in turn made her more likely to avoid sleep, social contact, and any setting where men might be present.\n\nBy the time she sought help, her daily life had narrowed considerably. As a retired social worker, Margaret still lived independently, but even ordinary routines had become organized around vigilance. She entered buildings with her eyes on the exits, noting who was nearby and where she might move quickly if she needed to leave. She described herself as superalert and watchful, never fully settling, and her sleep was broken by difficulty falling asleep and by waking in the night. The nights felt especially precarious because she feared the dreams that seemed to gather in certain hours, and the lack of sleep made her even more on guard the next day. That constant state of alertness also made her more susceptible to seeing danger in the presence of men or hearing a door as a warning, and each new alarm pushed her back toward avoiding people, erasing memories, or trying again to figure out why it had happened. In her mind, those attempts were necessary protections, yet they also kept confirming that the world was unsafe, that she remained contaminated by what was done to her, and that her life was still organized around the original violence.\n\nShe finally came for treatment because she was exhausted by the cycle and frightened by how much smaller her world had become. What she most wanted was to sleep without dread and to feel less haunted by the certainty that she could never fully trust another person again.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

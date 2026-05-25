@@ -1,0 +1,202 @@
+{
+  "persona_id": 420,
+  "source_persona_id": 420,
+  "experiment_timestamp": "2026-05-02 20:29:03",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "deepseek-chat",
+      "persona_crafter": "deepseek-chat",
+      "vignette_crafter": "deepseek-chat",
+      "vignette_validator": "deepseek-chat"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 57,
+    "gender": "Male",
+    "ethnicity": "North American",
+    "relationship_status": "Single",
+    "occupation": "Tutor",
+    "trauma_type": "Sexual assault",
+    "pcl5": 66
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Tactile (Touch)",
+        "value": "Physical touch"
+      },
+      {
+        "key": "Loss of Autonomy",
+        "value": "Being forced to do something"
+      },
+      {
+        "key": "Male Presence",
+        "value": "Being alone with men"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Emotional Stress",
+        "value": "Situations that make me feel strong emotions"
+      },
+      {
+        "key": "Smoking",
+        "value": "I smoke"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Watching Others",
+        "value": "I watch other people closely for signs that they might harm me"
+      },
+      {
+        "key": "Avoid Unfamiliar Places",
+        "value": "I avoid going to unfamiliar places because I cannot assess the danger"
+      },
+      {
+        "key": "Safe Seat Seeking",
+        "value": "I always choose where to sit based on how safe or protected I feel"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Vivid Memory",
+        "value": "My memories of the frightening event are very clear and detailed."
+      },
+      {
+        "key": "Incomplete Picture",
+        "value": "I feel like I am only remembering parts of what happened and the rest is missing"
+      },
+      {
+        "key": "Cannot Find Words",
+        "value": "I know what happened but I am unable to find words to describe it"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Isolation",
+        "value": "I feel isolated and set apart from others"
+      },
+      {
+        "key": "Body Unreliable",
+        "value": "I can no longer trust my own body"
+      },
+      {
+        "key": "Constant Vigilance",
+        "value": "I have to be especially careful because you never know what can happen next"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.4137,
+    "Triggers -- Memory": 0.6332,
+    "Triggers -- Negative Appraisals": 0.5866,
+    "Negative Appraisals -- Maladaptive Strategies": 0.417,
+    "Negative Appraisals -- Threat": 0.7327,
+    "Negative Appraisals -- Memory": 0.287,
+    "Negative Appraisals -- Triggers": 0.5003,
+    "Memory -- Maladaptive Strategies": 0.2887,
+    "Memory -- Threat": 0.7172,
+    "Memory -- Negative Appraisals": 0.1483,
+    "Memory -- Triggers": 0.8644,
+    "Threat -- Maladaptive Strategies": 0.6003,
+    "Threat -- Memory": 0.5599,
+    "Threat -- Negative Appraisals": 0.8737,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.0
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "satisfied_edges": [
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Triggers → Negative Appraisals",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Memory → Triggers",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5445,
+  "edge_density": 0.7,
+  "vignette_word_count": 819,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 3259,
+    "output": 1019,
+    "total": 4278
+  },
+  "vignette": "The assault happened seven years ago, in the small, cluttered office of a man who had hired him as a part-time academic consultant. James, then fifty, had thought they were reviewing grant language. He remembered the hand on his shoulder, the shift in tone, the sudden, paralyzing grip. He remembered the smell of stale coffee and the sound of a wall clock ticking. What he could not remember, no matter how hard he tried, was the sequence of events that followed. His memory of the event was at once impossibly vivid and strangely incomplete. He could see the pattern of the man's tie and the way the afternoon light fell across the desk, but there were minutes-whole stretches of time-that felt like a blank, a gap he could not fill. When he tried to tell his sister about it later, the words simply would not come; he knew what had happened, but his throat would close and his mind would go white, as if the language for it had been erased.\n\nAfterward, James began to feel that his own body had betrayed him. He could no longer trust it to be strong or safe, and this sense of physical unreliability bled into a broader, constant vigilance. He had to be careful, he told himself, because you never knew what could happen next. This vigilance was not abstract. When a male student asked for a private tutoring session in a quiet corner of the library, James felt his chest tighten. The trigger-being alone with a man-immediately sharpened his threat monitoring. He would watch the student's hands, the way he leaned in, scanning for any flicker of intention that might signal harm. The memory of the assault would then surface, unbidden, as if the trigger had unlocked a door. The vivid images-the tie, the light, the hand-would play behind his eyes, and with them came the crushing feeling of being set apart from others, isolated by something he could not explain. He had come to believe that other people lived in a world where bodies were trustworthy; he no longer lived there.\n\nThis constellation of negative appraisals-that he was alone, that his body was a liability, that danger was constant-drove his strategies. He began to avoid any situation that stirred strong emotions, because those emotions felt like a warning sign. He took up smoking, a habit he had quit decades earlier, because the ritual of it gave his hands something to do and his mind a narrow focus. Most of all, he avoided being touched. A hand on his arm from a well-meaning colleague would send a jolt through him, and he would pull away, apologizing, making excuses. The need to monitor for touch became exhausting. He started watching people closely for signs that they might harm him, reading their posture, their eye contact, their proximity. This threat monitoring, in turn, fed the memory. Every time he scanned a room for exits, every time he chose a seat with his back to a wall-a safe seat, he called it-the memory of the assault felt closer, more present, as if his vigilance kept it alive. The memory then reinforced his negative appraisals: see, you were right to be afraid, you were right to feel alone. He began to avoid unfamiliar places entirely because he could not assess the danger, and this avoidance meant he turned down tutoring jobs at new locations, shrinking his professional world.\n\nThe cycle tightened. His isolation deepened. He stopped going to a weekly book club he had enjoyed for years because the host, a man, had once clapped him on the back. The feeling of being forced to do something-even something as small as attending a party-became a trigger in itself, a loss of autonomy that echoed the original violation. The more he avoided, the more his negative appraisals seemed confirmed. He was isolated. He had to be careful. His body was not to be trusted. The memories, instead of fading, grew more intrusive, more vivid, and yet still incomplete, leaving him with the haunting sensation that the worst parts were hidden from him.\n\nWhat finally brought James to seek help was not a crisis, but a quiet, cumulative despair. He was now fifty-seven, single, and tutoring only from his own apartment, with a strict policy that no male students could come inside. He had smoked his way up to a pack a day. He had not let anyone hug him in over a year. One evening, he realized he could not remember the last time he had felt anything other than watchful or afraid. He was tired of being set apart. He was terrified that this was all that was left. But he had also begun to wonder, for the first time, whether the gap in his memory might be a place he could finally look into, if he had someone to help him find the words.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

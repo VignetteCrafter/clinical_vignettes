@@ -1,0 +1,179 @@
+{
+  "persona_id": 413,
+  "source_persona_id": 413,
+  "experiment_timestamp": "2026-05-03 22:39:52",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "qwen3.6-35b",
+      "persona_crafter": "qwen3.6-35b",
+      "vignette_crafter": "qwen3.6-35b",
+      "vignette_validator": "qwen3.6-35b"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 26,
+    "gender": "Female",
+    "ethnicity": "Latin American",
+    "relationship_status": "Single",
+    "occupation": "School Counselor",
+    "trauma_type": "Witnessed domestic violence (childhood)",
+    "pcl5": 40
+  },
+  "self_report": {
+    "Maladaptive Strategies": [
+      {
+        "key": "Hypervigilance towards people",
+        "value": "vigilant for dangerous people"
+      },
+      {
+        "key": "Avoid Location",
+        "value": "Going to or near the place where the event happened"
+      },
+      {
+        "key": "Rumination: Prevention",
+        "value": "ruminate about how event could have been prevented"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Alert at Home",
+        "value": "I feel on guard even inside my own home"
+      },
+      {
+        "key": "Back to Wall",
+        "value": "I feel unsafe unless my back is against a wall where I can see the room"
+      },
+      {
+        "key": "Startle to Touch",
+        "value": "I react with alarm when someone touches me unexpectedly"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Overwhelm on Recall",
+        "value": "When the memory returns I feel so overwhelmed by emotion that I have to stop"
+      },
+      {
+        "key": "Triggered Without Warning",
+        "value": "Something in my surroundings can instantly bring back the full memory without warning"
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Institutional Failure",
+        "value": "The people or institutions that should have protected me let me down"
+      },
+      {
+        "key": "Mistrust",
+        "value": "People can't be trusted"
+      },
+      {
+        "key": "Self-Blame",
+        "value": "The event happened because of the way I acted"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.0,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.5346,
+    "Negative Appraisals -- Threat": 0.0361,
+    "Negative Appraisals -- Memory": 0.997,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.8168,
+    "Memory -- Threat": 0.2234,
+    "Memory -- Negative Appraisals": 0.1564,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2823,
+    "Threat -- Memory": 0.086,
+    "Threat -- Negative Appraisals": 0.0461,
+    "Threat -- Triggers": 0.0,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.0,
+    "Maladaptive Strategies -- Threat": 0.5407
+  },
+  "active_nodes": [
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Negative Appraisals",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.37194,
+  "edge_density": 0.5,
+  "vignette_word_count": 514,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 1,
+    "passed": 1,
+    "failed": 0,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 2626,
+    "output": 624,
+    "total": 3250
+  },
+  "vignette": "At sixteen, Camila learned what safety felt like through the splintering of wood and the sharp cry of her mother. When her father's rage escalated to broken glass and siren lights, the officers who arrived merely exchanged weary words and left her mother bleeding on the kitchen tiles. Camila Rodriguez had come to believe that institutions could not be relied upon to intervene, that people were inherently untrustworthy, and that if she had only deflected his anger differently, the violence would never have reached her stage. Because she internalized those negative appraisals as absolute truths, her mind began to fracture the trauma under pressure; she found that whenever she tried to explain what happened, she would lose the thread and be unable to finish, while the memory itself returned so overwhelmingly that she had to stop mid-sentence to breathe. Those fractured appraisals also dictated her behavioral rules: convinced that danger was inevitable, she adopted strict avoidance patterns, steering clear of any neighborhood block where past arguments might echo, while her mind locked into relentless rumination about how the violence could have been prevented. Because she viewed the world as fundamentally hostile, she also ensured her nervous system remained chronically primed for danger. The unbidden nature of her memories then directly governed her physical posture. When a dropped tray or a sudden shout instantly brought the full memory back without warning, the emotional surge forced her to withdraw from the room, and that same intrusion pushed her body into constant defense. She began positioning herself with her back to a wall even inside her own home, and her nervous system now reacted with alarm whenever someone touched her unexpectedly from behind. These sudden recollections also recalibrated her internal narrative, reinforcing her conviction that authority figures would always fail to protect her and that her own presence was inherently responsible for the chaos. This sustained physical threat state then fed back into her cognition, directly amplifying her avoidance and prevention-focused rumination. Her avoidance behaviors and mental habits amplified the danger even further. By continuously retreating from familiar public spaces to prevent emotional overwhelm, she deprived herself of safety learning, while her compulsive mental rehearsal kept the original event vividly present. The constant physiological alarm kept her hyper-aware of potential dangers, which in turn triggered unbidden recollections whenever she caught a familiar scent of cheap tobacco or heard a raised voice in the school hallway. This relentless rumination and location avoidance directly heightened her physiological threat state, making her scanning for dangerous people increasingly urgent and exhausting. The loop tightened across months until it dictated her professional life. As a twenty-six-year-old school counselor, she avoided the old community center where her family had once lived, and in her office, she constantly scanned for volatile tones in student confessions, flinching when a parent approached from behind her desk. She finally sought help because the unexplained memories and constant alertness were making it impossible to sit through her weekly supervision, and what she most hoped for was to dismantle the self-blame that had kept her trapped for a decade.",
+  "vignette_attempts": [
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "persona_id": 358,
+  "source_persona_id": 358,
+  "experiment_timestamp": "2026-05-02 19:48:12",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 67,
+    "gender": "Male",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "School Principal",
+    "trauma_type": "Life-threatening motor vehicle collision",
+    "pcl5": 48
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Shouting",
+        "value": "Shouting"
+      },
+      {
+        "key": "Crash Imagery",
+        "value": "Cars hit by accident"
+      },
+      {
+        "key": "Auditory (Loud Noises)",
+        "value": "Loud noises"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Avoid Work or Study",
+        "value": "Going to work or study"
+      },
+      {
+        "key": "Positive Reframing",
+        "value": "I force myself to think only positive thoughts"
+      },
+      {
+        "key": "Overeat",
+        "value": "eat excessively to manage distress"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Threat in Delays",
+        "value": "When something takes longer than expected I assume something bad is happening"
+      },
+      {
+        "key": "Sleep Problems",
+        "value": "Trouble falling or staying asleep"
+      },
+      {
+        "key": "Cannot Relax",
+        "value": "I am unable to relax even when I know I am in a safe place"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      },
+      {
+        "key": "Memory Replay",
+        "value": "My memories of the frightening event are like a film that plays over and over."
+      },
+      {
+        "key": "Reliving Event",
+        "value": "When I remember the frightening event I feel like it is happening right now."
+      }
+    ],
+    "Negative Appraisals": [
+      {
+        "key": "Self-Comparison",
+        "value": "Somebody else would not have gotten into this situation"
+      },
+      {
+        "key": "Permanent Damage",
+        "value": "I have permanently changed for the worse"
+      },
+      {
+        "key": "World is Dangerous",
+        "value": "The world is a dangerous place"
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.0,
+    "Triggers -- Threat": 0.0,
+    "Triggers -- Memory": 0.321,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.8126,
+    "Negative Appraisals -- Threat": 0.9245,
+    "Negative Appraisals -- Memory": 0.3027,
+    "Negative Appraisals -- Triggers": 0.8859,
+    "Memory -- Maladaptive Strategies": 0.5091,
+    "Memory -- Threat": 0.3822,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0,
+    "Threat -- Maladaptive Strategies": 0.2122,
+    "Threat -- Memory": 0.0385,
+    "Threat -- Negative Appraisals": 0.4272,
+    "Threat -- Triggers": 0.778,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.3882,
+    "Maladaptive Strategies -- Triggers": 0.4497,
+    "Maladaptive Strategies -- Threat": 0.9375
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory",
+    "Negative Appraisals"
+  ],
+  "required_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Memory",
+    "Negative Appraisals → Maladaptive Strategies",
+    "Negative Appraisals → Threat",
+    "Negative Appraisals → Memory",
+    "Negative Appraisals → Triggers",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Threat → Maladaptive Strategies",
+    "Threat → Memory",
+    "Threat → Negative Appraisals",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Negative Appraisals",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.5263785714285715,
+  "edge_density": 0.7,
+  "vignette_word_count": 888,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": false
+    },
+    {
+      "attempt": 3,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 4,
+    "passed": 1,
+    "failed": 3,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 15737,
+    "output": 28112,
+    "total": 43849
+  },
+  "vignette": "Robert, a 67-year-old school principal, initially dismissed the persistent unease that settled over him after the life-threatening motor vehicle collision six months ago. He had been driving home from a late meeting when an oncoming truck swerved, its horn blaring in a deafening shriek before the sickening crunch of metal on metal. The impact threw him forward, the world a blur of shattering glass and the terrifying, guttural shouting of the truck driver who had emerged from his vehicle, enraged and unhurt. While physically recovering, Robert found himself increasingly preoccupied, a subtle shift that soon grew into a pervasive, debilitating pattern.\n\nNow, even the routine sounds of his bustling school could plunge him into distress. A sudden loud noise in the hallway, like a dropped stack of books, could instantly trigger a vivid memory replay of the collision, playing over and over in his mind like a horrifying film. What was most disturbing was that these recollections were not just images; he would often feel as if he was reliving the event entirely, the smell of burning rubber and the jolt of impact returning with visceral force. After these vivid replays, the danger felt immediate and physical, as if the threat from that day had simply relocated itself inside his body, rather than dissipated. He struggled to articulate the full horror of it; it remained a nonverbal memory, a knot of terror he couldn't put into words, which only amplified his sense that he had permanently changed for the worse. This conviction, that his mind was now fundamentally broken, fueled his attempts to cope, leading him to force himself to think only positive thoughts, a strategy he hoped would suppress the intrusive images, but which ultimately left him feeling more exhausted when the memories inevitably broke through. This certainty that he had been fundamentally altered kept pulling him back to the moment it happened, as if to re-examine the exact point of his irreparable damage. This strenuous mental effort made him increasingly brittle, causing minor disruptions to his forced positivity to register as magnified triggers, easily shattering his fragile calm.\n\nHis belief that the world is a dangerous place had tightened its grip, making him hypervigilant and unable to relax. He found himself constantly scanning his surroundings, and this heightened state of threat meant he was unable to relax even when he knew he was in a safe place, like his own living room. This pervasive sense of impending danger made him exquisitely sensitive, causing even minor sensory inputs to register as immediate threats and amplify their triggering potential. The smallest delay, such as a student being late to class or a meeting running over, would immediately trigger the assumption that something bad was happening, a direct consequence of his pervasive sense of vulnerability. On nights when this pervasive sense of threat felt highest, the memory of the collision was hardest to keep at bay, surfacing in the dark, vivid and unwelcome. This constant vigilance and inability to unwind severely impacted his sleep, leaving him with chronic trouble falling or staying asleep. The less he slept, the more fragmented and vivid his memories became, further confirming his appraisal that he had permanently changed for the worse and deepening his sense of being trapped.\n\nAs the months passed, his coping mechanisms began to create their own problems. The persistent feelings of threat and anxiety often led him to overeat excessively to manage distress, particularly in the evenings, which further exacerbated his sleep problems and general discomfort. He found himself increasingly dreading his job, a place once filled with purpose and pride. The sheer volume of shouting from children in the playground, the loud noises of the school bell, and even the sight of cars hit by accident in news reports or on his commute became potent triggers. His belief that the world is a dangerous place made him increasingly sensitive to these everyday occurrences, transforming them into fresh sources of anxiety. To avoid the relentless onslaught of these triggers and the subsequent reliving, he started to avoid going to work or study, frequently calling in sick or delegating duties he once relished, rationalizing that he was simply \"taking a break.\" This constant avoidance, however, prevented him from ever truly testing whether the world was indeed as dangerous as his nervous system insisted, leaving the threat feeling perpetually active. However, this avoidance strategy only served to reinforce his negative appraisal that he had permanently changed for the worse, as he watched himself retreat from the life he had built. When his attempts at positive reframing failed to quell the rising anxiety or the intrusive memories, it solidified his conviction that somebody else would not have gotten into this situation, or at least would have recovered better, confirming his permanent damage.\n\nThe cyclical nature of his distress eventually became undeniable. The more he struggled with sleep problems and the constant feeling of threat, the more his belief that he had permanently changed for the worse became entrenched. This deep-seated conviction, coupled with his persistent memory replay and reliving event, ultimately brought Robert to seek help. He was tired, fearful, and acutely aware that the once-vibrant life of Robert, the dedicated principal, was slowly being consumed by a terror he could no longer manage alone. He just wanted to feel safe again.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": false,
+      "violation_count": 4
+    },
+    {
+      "passed": false,
+      "violation_count": 1
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "persona_id": 302,
+  "source_persona_id": 302,
+  "experiment_timestamp": "2026-05-02 19:11:21",
+  "config": {
+    "pipeline": "vignette_from_persona",
+    "vignette_mode": "full",
+    "models": {
+      "persona_validator": "gemini-2.5-flash",
+      "persona_crafter": "gemini-2.5-flash",
+      "vignette_crafter": "gemini-2.5-flash",
+      "vignette_validator": "gemini-2.5-flash"
+    },
+    "temperature": 0.7,
+    "max_retries": 5,
+    "self_report_items": 3,
+    "use_formulation": true,
+    "node_prob": 0.7,
+    "edge_prob": 0.7,
+    "seed": 42
+  },
+  "demographics": {
+    "age": 51,
+    "gender": "Female",
+    "ethnicity": "European",
+    "relationship_status": "Married",
+    "occupation": "Civil Servant",
+    "trauma_type": "Toxic chemical exposure",
+    "pcl5": 53
+  },
+  "self_report": {
+    "Triggers": [
+      {
+        "key": "Unpredictability",
+        "value": "Unpredictable situations"
+      },
+      {
+        "key": "Auditory (Language Confusion)",
+        "value": "Incomprehensible chatter"
+      },
+      {
+        "key": "Event Recall",
+        "value": "Talking about the event"
+      }
+    ],
+    "Maladaptive Strategies": [
+      {
+        "key": "Rehearse Conversations",
+        "value": "rehearse what to say before any interaction"
+      },
+      {
+        "key": "Avoid Being Touched",
+        "value": "Any form of physical contact with others"
+      },
+      {
+        "key": "Avoid Medical Cues",
+        "value": "Hospitals/ Ambulances/ Physical Examinations"
+      }
+    ],
+    "Threat": [
+      {
+        "key": "Safe Zone Only",
+        "value": "I only feel safe in a very limited number of places"
+      },
+      {
+        "key": "Threat in Sounds",
+        "value": "I am on high alert when I hear unexpected or loud sounds"
+      },
+      {
+        "key": "Threat from Strangers",
+        "value": "I feel threatened by strangers approaching me even in ordinary situations"
+      }
+    ],
+    "Memory": [
+      {
+        "key": "Cannot Explain Clearly",
+        "value": "When I try to explain what happened I lose the thread and cannot finish"
+      },
+      {
+        "key": "Hard to Recall Deliberately",
+        "value": "When I try to deliberately remember what happened I find it difficult to access the memory"
+      },
+      {
+        "key": "Nonverbal Memory",
+        "value": "I can't seem to put the frightening event into words."
+      }
+    ]
+  },
+  "agg_edges": {
+    "Triggers -- Maladaptive Strategies": 0.8706,
+    "Triggers -- Threat": 0.4272,
+    "Triggers -- Memory": 0.6514,
+    "Triggers -- Negative Appraisals": 0.0,
+    "Negative Appraisals -- Maladaptive Strategies": 0.0,
+    "Negative Appraisals -- Threat": 0.0,
+    "Negative Appraisals -- Memory": 0.0,
+    "Negative Appraisals -- Triggers": 0.0,
+    "Memory -- Maladaptive Strategies": 0.914,
+    "Memory -- Threat": 0.4722,
+    "Memory -- Negative Appraisals": 0.0,
+    "Memory -- Triggers": 0.0315,
+    "Threat -- Maladaptive Strategies": 0.0,
+    "Threat -- Memory": 0.5802,
+    "Threat -- Negative Appraisals": 0.0,
+    "Threat -- Triggers": 0.4053,
+    "Maladaptive Strategies -- Memory": 0.0,
+    "Maladaptive Strategies -- Negative Appraisals": 0.0,
+    "Maladaptive Strategies -- Triggers": 0.3795,
+    "Maladaptive Strategies -- Threat": 0.6818
+  },
+  "active_nodes": [
+    "Triggers",
+    "Maladaptive Strategies",
+    "Threat",
+    "Memory"
+  ],
+  "required_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "satisfied_edges": [
+    "Triggers → Maladaptive Strategies",
+    "Triggers → Threat",
+    "Triggers → Memory",
+    "Memory → Maladaptive Strategies",
+    "Memory → Threat",
+    "Memory → Triggers",
+    "Threat → Memory",
+    "Threat → Triggers",
+    "Maladaptive Strategies → Triggers",
+    "Maladaptive Strategies → Threat"
+  ],
+  "edge_coverage_rate": 1.0,
+  "mean_required_edge_weight": 0.54137,
+  "edge_density": 0.5,
+  "vignette_word_count": 760,
+  "demographics_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": true
+    }
+  ],
+  "selfreport_validation_attempts": [
+    {
+      "attempt": 1,
+      "passed": false
+    },
+    {
+      "attempt": 2,
+      "passed": true
+    }
+  ],
+  "validation_summary": {
+    "attempts": 2,
+    "passed": 1,
+    "failed": 1,
+    "ultimately_passed": true
+  },
+  "token_usage": {
+    "input": 6881,
+    "output": 10145,
+    "total": 17026
+  },
+  "vignette": "Sarah, a 51-year-old civil servant, initially presented with a quiet demeanor, her hands clasped tightly in her lap. Her difficulties had begun five years prior, following a harrowing incident at her downtown office building. A sudden, unanticipated chemical spill from an adjacent industrial facility had plunged her workplace into chaos. Alarms blared, muffled shouts echoed through the hallways, and emergency responders in hazmat suits issued directives that, through the din and their protective gear, became nothing more than incomprehensible chatter. She remembered a burning sensation in her throat and eyes, the terrifying uncertainty of not knowing what was happening, and a profound sense of disorientation as she was evacuated. This unpredictable situation, the suddenness and the lack of clear information, had profoundly reshaped her world.\n\nIn the aftermath, Sarah found herself struggling profoundly with the memory of the event. When she tried to deliberately remember what happened, she found it difficult to access the memory, almost as if crucial parts were locked away. She also discovered she couldn't seem to put the frightening event into words; it remained a collection of sensory fragments rather than a coherent narrative. This persistent inability to explain what happened clearly made any attempt to talk about the event a potent trigger for intense distress, causing her to lose her train of thought and unable to finish. The fragmented, nonverbal nature of her memory also meant that any new unpredictable situation would instantly flood her with the same raw, inexpressible terror, becoming a significant trigger in its own right.\n\nThese triggers quickly began to dictate her life. Encountering unpredictable situations or even just hearing incomprehensible chatter, like a group of colleagues talking rapidly in the next cubicle, immediately sent her into a state of heightened alarm. She was constantly on high alert for unexpected or loud sounds, interpreting them as harbingers of danger, and felt an overwhelming sense of threat from strangers approaching her, even in ordinary settings. Each instance of unpredictable chatter, rather than clarifying the past, instead dragged her back into the disorienting, inexpressible terror of the evacuation, making the original memory feel even more fractured and inaccessible. This pervasive sense of external danger led her to believe she only felt safe in a very limited number of places, primarily her home. Her struggle to deliberately recall and organize the traumatic memory was further exacerbated by this constant state of hyper-vigilance; her mind, perpetually scanning for present threats, found it even harder to process the past.\n\nTo cope, Sarah developed a series of rigid routines. The overwhelming nature of unpredictable situations, coupled with her inability to articulate the traumatic event, led her to meticulously rehearse what to say before any interaction, whether with her husband, her colleagues, or even the grocery clerk. She spent hours crafting scenarios and responses, hoping to prevent any unexpected turns in conversation. What's more, the trauma had left her with a profound aversion to physical contact, causing her to avoid being touched by anyone, including her husband, which strained their marriage. Over time, the very act of meticulously planning her words for every interaction began to create new triggers; the absence of a rehearsed script for even a minor social exchange now felt as threatening as an unexpected loud noise, signaling potential chaos she couldn't control. Her difficulty explaining the event also made her intensely avoid medical cues like hospitals or ambulances, and she postponed necessary physical examinations, terrified of being asked to recount her story.\n\nThe cycles tightened over time. Her pervasive sense of threat from strangers or loud sounds made her perceive even the slightest deviation from routine, like a sudden change in her work schedule as a civil servant, as an extremely dangerous and unpredictable situation. This, in turn, intensified her reliance on maladaptive strategies; the more she rehearsed conversations, the more she felt the need to control every interaction, further limiting her world. The extensive effort Sarah put into rehearsing conversations, while intended to manage, subtly reinforced her belief that the world was an inherently threatening place, requiring constant vigilance and control. This constant state of threat, fueled by her fragmented memory and triggered by everyday events, made her feel increasingly isolated and trapped.\n\nSarah finally sought help when her avoidance of medical cues became unmanageable, and her doctor insisted on a long-overdue check-up. She fears what might happen if she can't regain a sense of safety and coherence, and most of all, she longs to be able to explain what happened to her, to herself and to others, without losing the thread entirely.",
+  "vignette_attempts": [
+    {
+      "passed": false,
+      "violation_count": 2
+    },
+    {
+      "passed": true,
+      "violation_count": 0
+    }
+  ]
+}
